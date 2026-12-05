@@ -72,8 +72,6 @@ internal static class GamesZh
         ["Cuff-a-Cur between GATEs"] = "机遇任务间隙游玩重击伽美什",
         ["Out on a Limb between GATEs"] = "机遇任务间隙游玩孤树无援",
         ["Wait between GATEs"] = "机遇任务间隙原地等待",
-        ["Start runner"] = "开始运行",
-        ["Stop runner"] = "停止运行",
         ["Stopped"] = "已停止",
         ["Between GATEs"] = "机遇任务间隙",
         ["Finishing the current round"] = "正在打完当前这一局",

@@ -214,6 +214,17 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         }
     }
 
+    internal static void StopEverything()
+    {
+        GoldSaucerGateRunner.Stop();
+        TriadRunSession.StopAllAutomation(announce: false);
+        C.SetModuleEnabled(ModuleNames.CuffACur, false);
+        C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
+        KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
+        C.Save();
+        Svc.Chat.Print(Loc.T("[Saucy] Stopped all navigation and automation."));
+    }
+
     private void OnCommand(string command, string arguments)
     {
         if (arguments.Length == 0)
@@ -225,13 +236,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         var args = arguments.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (args.Length >= 1 && args[0].Equals("stop", StringComparison.OrdinalIgnoreCase))
         {
-            GoldSaucerGateRunner.Stop();
-            TriadRunSession.StopAllAutomation(announce: false);
-            C.SetModuleEnabled(ModuleNames.CuffACur, false);
-            C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
-            KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
-            C.Save();
-            Svc.Chat.Print(Loc.T("[Saucy] Stopped all navigation and automation."));
+            StopEverything();
             return;
         }
 

@@ -66,7 +66,7 @@ internal static class PluginDependenciesUi
         using var id = ImRaii.PushId(entry.InternalName);
         var state = GetState(entry.InternalName, entry.IsInstalled);
 
-        ImGui.TextColored(SaucyTheme.ColorOr(SaucyTheme.SectionTitle, ImGuiCol.Text), entry.DisplayName);
+        ImGui.TextColored(SaucyTheme.SectionTitle, entry.DisplayName);
         ImGui.TextWrapped(entry.Description);
 
         ImGui.Spacing();

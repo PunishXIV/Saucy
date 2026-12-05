@@ -13,43 +13,49 @@ internal static class TriadSettingsUi
 {
     private static int DraftMatchCount = 1;
 
-    public static void Draw()
+    public static void SetEnabled(bool enabled)
     {
-        DraftMatchCount = Math.Max(1, C.TriadMatchCount);
-        var runTargetNpc = TriadRunTarget.Resolve();
-
-        var enabled = TriadRunSession.ModuleEnabled;
-        if (ImGui.Checkbox(Loc.T("Enable"), ref enabled))
+        if (enabled && !TriadNpcProximity.IsRelevantTriadNpcNearby())
         {
-            if (enabled && !TriadNpcProximity.IsRelevantTriadNpcNearby())
-            {
-                var npcName = TriadNpcProximity.ResolveTriadNpcForProximityCheck()?.Name;
-                DuoLog.Warning(string.IsNullOrEmpty(npcName)
-                    ? Loc.T("No Triple Triad NPC nearby. Move closer to the NPC you want to play.")
-                    : Loc.T("No Triple Triad NPC nearby ({0}). Move closer to the NPC you want to play.", npcName));
-            }
-            else
-            {
-                TriadRunSession.ModuleEnabled = enabled;
-                if (enabled)
-                {
-                    CommitDraftMatchCount();
-                    GoldSaucerArcadeMachineHelper.DisableConflictingModules();
-                    TriadRunSession.BeginAutomationSession();
-                    TriadCardFarmSession.SyncDisplay(runTargetNpc);
-                    TriadAutomator.RunModule();
-                }
-                else
-                {
-                    TriadCardFarmSession.DeactivateSession(clearProgress: true);
-                }
-            }
+            var npcName = TriadNpcProximity.ResolveTriadNpcForProximityCheck()?.Name;
+            DuoLog.Warning(string.IsNullOrEmpty(npcName)
+                ? Loc.T("No Triple Triad NPC nearby. Move closer to the NPC you want to play.")
+                : Loc.T("No Triple Triad NPC nearby ({0}). Move closer to the NPC you want to play.", npcName));
+            return;
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            Loc.T("Accepts match invites, selects a deck, and plays through rematches. Turn on before or during match prep."));
+        TriadRunSession.ModuleEnabled = enabled;
+        if (enabled)
+        {
+            GoldSaucerArcadeMachineHelper.DisableConflictingModules();
+            TriadRunSession.BeginAutomationSession();
+            TriadCardFarmSession.SyncDisplay(TriadRunTarget.Resolve());
+            TriadAutomator.RunModule();
+        }
+        else
+        {
+            TriadCardFarmSession.DeactivateSession(clearProgress: true);
+        }
+    }
 
+    public static void DrawPlay()
+    {
+        DraftMatchCount = Math.Max(1, C.TriadMatchCount);
+
+        SaucyTheme.DrawCard(Loc.T("Run mode"), null, DrawRunModeBody);
+        SaucyTheme.DrawCard(Loc.T("Options"), null, DrawOptionsBody);
+        SaucyTheme.DrawCard(Loc.T("Notifications"), null, DrawNotificationsBody);
+        SaucyTheme.DrawCard(Loc.T("Dependencies"), Loc.T("Optional integrations"), DrawDependencies);
+    }
+
+    public static void DrawDeck()
+    {
+        SaucyTheme.DrawCard(Loc.T("Deck"), null, DrawDeckBody);
+        SaucyTheme.DrawCard(Loc.T("Cache"), null, TriadCacheSettingsUi.Draw);
+    }
+
+    private static void DrawOptionsBody()
+    {
         var autoOpen = C.OpenAutomatically;
         if (ImGui.Checkbox(Loc.T("Open window when challenging an NPC"), ref autoOpen))
         {
@@ -77,13 +83,6 @@ internal static class TriadSettingsUi
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(
             "Uses Triple Triad card items in your inventory that aren't in your collection yet, once triad automation is idle.");
-
-        ImGui.Dummy(new(0, 4));
-
-        SaucyTheme.DrawCard(Loc.T("Deck"), null, DrawDeckBody);
-        SaucyTheme.DrawCard(Loc.T("Run mode"), null, DrawRunModeBody);
-        SaucyTheme.DrawCard(Loc.T("Notifications"), null, DrawNotificationsBody);
-        SaucyTheme.DrawCard(Loc.T("Dependencies"), Loc.T("Optional integrations"), DrawDependencies);
     }
 
     private static void DrawDeckOptimizerSettings()
@@ -481,7 +480,7 @@ internal static class TriadSettingsUi
             Loc.T("Logs out of the game when a run finishes: fixed match count reaches zero, card drop mode triggers, or card farm completes."));
     }
 
-    private static void CommitDraftMatchCount()
+    public static void CommitDraftMatchCount()
     {
         if (!TriadRunSession.PlayXTimes)
         {

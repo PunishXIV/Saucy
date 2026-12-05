@@ -1,7 +1,5 @@
-using Dalamud.Bindings.ImGui;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
-using Dalamud.Interface.Components;
 using ECommons.ImGuiMethods;
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.UI;
@@ -259,38 +257,27 @@ public unsafe class CuffACurAutomation
         return ObjectHelper.HasInitiatedArcadeMenu(ArcadeMachineScopes.Cuff);
     }
 
-    public static void DrawSettings()
+    public static void SetEnabled(bool enabled)
     {
-        var enabled = IsEnabled;
-        if (ImGui.Checkbox(Loc.T("Enable"), ref enabled))
+        if (enabled && !IsAnyCuffMachineInRange())
         {
-            if (enabled && !IsAnyCuffMachineInRange())
-            {
-                DuoLog.Warning(Loc.T("No Cuff-a-Cur machine nearby. Move closer to a punching machine."));
-            }
-            else
-            {
-                if (enabled)
-                {
-                    GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Cuff);
-                    GoldSaucerArcadeMachineHelper.DisableConflictingModules(GoldSaucerArcadeMachine.Cuff);
-                }
-
-                C.SetModuleEnabled(ModuleNames.CuffACur, enabled);
-                C.Save();
-            }
+            DuoLog.Warning(Loc.T("No Cuff-a-Cur machine nearby. Move closer to a punching machine."));
+            return;
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            Loc.T("Use \"Fixed match count\" below to stop after a set number of games."));
+        if (enabled)
+        {
+            GoldSaucerArcadeMachineHelper.DisableConflictingModules(GoldSaucerArcadeMachine.Cuff);
+        }
 
-        ImGui.Dummy(new(0, 4));
+        C.SetModuleEnabled(ModuleNames.CuffACur, enabled);
+        C.Save();
+    }
 
+    public static void DrawSettings() =>
         GoldSaucerRunSettingsUi.Draw(
             GoldSaucerArcadeMachine.Cuff,
             Loc.T("Runs automatically when enabled. Start the minigame at the Gold Saucer punching machine."));
-    }
 
     public static void DrawDebug()
     {

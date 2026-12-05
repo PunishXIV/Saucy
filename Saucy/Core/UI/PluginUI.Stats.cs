@@ -75,6 +75,11 @@ public partial class PluginUI
 
     private static void DrawTriadRows(Stats life, Stats sess)
     {
+        if (life.GamesPlayedWithSaucy > 0)
+        {
+            SaucyWidgets.ProgressBar(life.GamesWonWithSaucy / (float)life.GamesPlayedWithSaucy);
+        }
+
         using var table = ImRaii.Table("##stats_triad", 4, ImGuiTableFlags.NoBordersInBody | ImGuiTableFlags.SizingStretchProp);
         if (!table)
         {
@@ -190,11 +195,11 @@ public partial class PluginUI
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
         ImGui.TableNextColumn();
-        RightAlignCellText(Loc.T("Lifetime"), SaucyTheme.ColorOr(SaucyTheme.ColumnHeader, ImGuiCol.Text));
+        RightAlignCellText(Loc.T("Lifetime"), SaucyTheme.ColumnHeader);
         ImGui.TableNextColumn();
-        RightAlignCellText(Loc.T("Session"), SaucyTheme.ColorOr(SaucyTheme.ColumnHeader, ImGuiCol.Text));
+        RightAlignCellText(Loc.T("Session"), SaucyTheme.ColumnHeader);
         ImGui.TableNextColumn();
-        RightAlignCellText(Loc.T("Per Hour"), SaucyTheme.ColorOr(SaucyTheme.ColumnHeader, ImGuiCol.Text));
+        RightAlignCellText(Loc.T("Per Hour"), SaucyTheme.ColumnHeader);
         if (ImGui.IsItemHovered())
         {
             ImGui.SetTooltip(Loc.T("Session rate since the first counted game of this minigame."));
@@ -212,8 +217,8 @@ public partial class PluginUI
         ImGui.TextDisabled(label);
 
         var col = accent
-            ? SaucyTheme.ColorOr(SaucyTheme.BodyTextAccent, ImGuiCol.Text)
-            : SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.Text);
+            ? SaucyTheme.BodyTextAccent
+            : SaucyTheme.BodyText;
 
         ImGui.TableNextColumn();
         RightAlignCellText(life, col);

@@ -500,7 +500,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
             }
             else if (filterMode is >= 0 and not 0)
             {
-                ImGui.TextColored(SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.TextDisabled), Loc.T("(Collection filtering is active)"));
+                ImGui.TextColored(SaucyTheme.BodyText, Loc.T("(Collection filtering is active)"));
             }
         }
     }
@@ -544,13 +544,13 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
         if (!IsGameDataReady)
         {
-            ImGui.TextColored(SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.TextDisabled), Loc.T("Loading NPC data…"));
+            ImGui.TextColored(SaucyTheme.BodyText, Loc.T("Loading NPC data…"));
             return;
         }
 
         if (listNpcs.Count == 0)
         {
-            ImGui.TextColored(SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.TextDisabled),
+            ImGui.TextColored(SaucyTheme.BodyText,
                 GameNpcDB.Get().mapNpcs.Count == 0 ? Loc.T("No NPC data loaded.") : Loc.T("No NPCs available."));
             return;
         }
@@ -607,7 +607,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
         if (visibleCount == 0)
         {
-            ImGui.TextColored(SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.TextDisabled),
+            ImGui.TextColored(SaucyTheme.BodyText,
                 Loc.T("No NPCs match the current filters."));
         }
 
@@ -705,7 +705,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
         }
         else
         {
-            ImGui.TextColored(SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.TextDisabled), Loc.T("Not available"));
+            ImGui.TextColored(SaucyTheme.BodyText, Loc.T("Not available"));
         }
     }
 

@@ -23,6 +23,12 @@ internal static class GoldSaucerRunSettingsUi
 
     public static void Draw(GoldSaucerArcadeMachine machine, string moduleBlurb)
     {
+        SaucyTheme.DrawCard(Loc.T("Run mode"), null, () => DrawRunMode(machine, moduleBlurb));
+        SaucyTheme.DrawCard("AutoRetainer", Loc.T("Placed bell must be in range"), DrawAutoRetainerIntegration);
+    }
+
+    private static void DrawRunMode(GoldSaucerArcadeMachine machine, string moduleBlurb)
+    {
         ImGui.TextWrapped(moduleBlurb);
         ImGui.Dummy(new(0, 4));
 
@@ -72,9 +78,6 @@ internal static class GoldSaucerRunSettingsUi
 
         ImGui.Dummy(new(0, 4));
         DrawFakeBreakSettings(machine, settings);
-
-        ImGui.Dummy(new(0, 4));
-        SaucyTheme.DrawCard("AutoRetainer", Loc.T("Placed bell must be in range"), DrawAutoRetainerIntegration);
     }
 
     public static void DrawMgpStop(MgpStopSettings settings, string id)

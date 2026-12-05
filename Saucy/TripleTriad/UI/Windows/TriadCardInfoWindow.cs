@@ -123,8 +123,8 @@ public class TriadCardInfoWindow : Window, IDisposable
 
         if (selectedCard != null)
         {
-            var colorName = SaucyTheme.ColorOr(SaucyTheme.SectionTitle, ImGuiCol.Text);
-            var colorGray = SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.TextDisabled);
+            var colorName = SaucyTheme.SectionTitle;
+            var colorGray = SaucyTheme.BodyText;
 
             using var windowBg = ImRaii.PushColor(ImGuiCol.WindowBg, ImGui.GetColorU32(ImGuiCol.PopupBg));
             ImGui.TextColored(colorGray, CardUtils.GetOrderDesc(selectedCard));

@@ -63,7 +63,7 @@ public class Configuration : IPluginConfiguration
 
     public GoldSaucerArcadeRunSettings LimbArcadeRun { get; set; } = new();
 
-    public bool SaucyThemeEnabled { get; set; } = true;
+    public bool MenuCollapsed { get; set; }
 
     // null = follow the Dalamud UI language.
     public Localization.UiLanguage? UiLanguage { get; set; }

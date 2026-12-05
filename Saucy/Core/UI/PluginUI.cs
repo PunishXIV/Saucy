@@ -1,13 +1,16 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
+using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
 using PunishLib.ImGuiMethods;
+using Saucy.CuffACur;
 using Saucy.Framework;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using static ECommons.GenericHelpers;
 namespace Saucy;
@@ -18,36 +21,66 @@ public unsafe partial class PluginUI : Window
 
     private const string KagekazuKofiUrl = "https://ko-fi.com/kagekazu";
 
-    private static readonly string[] SidebarLabels =
+    private const float NarrowWidth = 480f;
+
+    private static readonly Page[] Pages =
     [
-        ModuleDisplayNames.OutOnALimb,
-        ModuleDisplayNames.CuffACur,
-        ModuleDisplayNames.SliceIsRight,
-        ModuleDisplayNames.WindBlows,
-        ModuleDisplayNames.AirForceOne,
-        ModuleDisplayNames.TripleTriad,
-        ModuleDisplayNames.KeyboundBrawler,
-        ModuleDisplayNames.MiniCactpot,
-        ModuleDisplayNames.JumboCactpot,
-        ModuleDisplayNames.GateRunner,
-        "Timeline",
-        "Stats",
-        "About",
-        "Debug",
-        "Saucy theme",
-        "MACHINES",
-        "GATES",
-        "OTHER GAMES"
+        new(NavItem.Home, "", "Home", FontAwesomeIcon.Home),
+
+        new(NavItem.OutOnALimb, "MACHINES", ModuleDisplayNames.OutOnALimb, FontAwesomeIcon.Tree, "swing the hatchet",
+            new(static () => C.IsModuleEnabled(ModuleNames.OutOnALimb), static on => P.LimbManager.SetEnabled(on),
+                static () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Limb),
+                "Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them.")),
+        new(NavItem.CuffACur, "MACHINES", ModuleDisplayNames.CuffACur, FontAwesomeIcon.HandRock, "punch the cactuar",
+            new(static () => CuffACurAutomation.IsEnabled, CuffACurAutomation.SetEnabled,
+                static () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Cuff),
+                "Use \"Fixed match count\" below to stop after a set number of games.")),
+
+        new(NavItem.Timeline, "GATES", "Timeline", FontAwesomeIcon.Clock, "predicted Gold Saucer GATE schedule"),
+        new(NavItem.GateRunner, "GATES", ModuleDisplayNames.GateRunner, FontAwesomeIcon.Route, "travel to and play supported GATEs",
+            new(static () => GoldSaucerGateRunner.IsRunning, static on =>
+            {
+                if (on)
+                {
+                    GoldSaucerGateRunner.Start();
+                }
+                else
+                {
+                    GoldSaucerGateRunner.Stop();
+                }
+            })),
+        new(NavItem.SliceIsRight, "GATES", ModuleDisplayNames.SliceIsRight, FontAwesomeIcon.Khanda, "dodge the falling slices",
+            ModuleSwitch(ModuleNames.SliceIsRight)),
+        new(NavItem.AnyWayTheWindBlows, "GATES", ModuleDisplayNames.WindBlows, FontAwesomeIcon.Wind, "statistical safe spot",
+            ModuleSwitch(ModuleNames.AnyWayTheWindBlows)),
+        new(NavItem.AirForceOne, "GATES", ModuleDisplayNames.AirForceOne, FontAwesomeIcon.Crosshairs, "ride shooting minigame",
+            ModuleSwitch(ModuleNames.AirForceOne)),
+
+        new(NavItem.TripleTriad, "OTHER GAMES", ModuleDisplayNames.TripleTriad, FontAwesomeIcon.Clone, null,
+            new(static () => TriadRunSession.ModuleEnabled, TriadSettingsUi.SetEnabled, TriadSettingsUi.CommitDraftMatchCount,
+                "Accepts match invites, selects a deck, and plays through rematches. Turn on before or during match prep.")),
+        new(NavItem.KeyboundBrawler, "OTHER GAMES", ModuleDisplayNames.KeyboundBrawler, FontAwesomeIcon.Keyboard, "word action minigame",
+            ModuleSwitch(ModuleNames.KeyboundBrawler)),
+        new(NavItem.MiniCactpot, "OTHER GAMES", ModuleDisplayNames.MiniCactpot, FontAwesomeIcon.Th, "daily 3\u00d73 scratcher",
+            ModuleSwitch(ModuleNames.MiniCactpot)),
+        new(NavItem.JumboCactpot, "OTHER GAMES", ModuleDisplayNames.JumboCactpot, FontAwesomeIcon.TicketAlt, "weekly 4-digit raffle",
+            ModuleSwitch(ModuleNames.JumboCactpot)),
+
+        new(NavItem.Stats, "SAUCY", "Stats", FontAwesomeIcon.ChartBar),
+        new(NavItem.Settings, "SAUCY", "Settings", FontAwesomeIcon.Cog),
+        new(NavItem.About, "SAUCY", "About", FontAwesomeIcon.InfoCircle),
+        new(NavItem.Debug, "SAUCY", "Debug", FontAwesomeIcon.Bug)
     ];
 
     private static int _lastMgp = -1;
     private static long _lastMgpIncreaseMs;
-    private NavItem _selectedNav = NavItem.TripleTriad;
+    private BannerInfo _banner;
+    private NavItem _selectedNav = NavItem.Home;
     private SaucyTheme.ThemeScope? _themeScope;
 
-    public PluginUI() : base("Saucy###Saucy")
+    public PluginUI() : base("Saucy###SaucyWindow")
     {
-        Size = new Vector2(310, 440);
+        Size = new Vector2(620, 610);
         SizeCondition = ImGuiCond.FirstUseEver;
         SizeConstraints = new WindowSizeConstraints
         {
@@ -85,32 +118,23 @@ public unsafe partial class PluginUI : Window
         }
         else if (_selectedNav == NavItem.Debug)
         {
-            _selectedNav = NavItem.TripleTriad;
+            _selectedNav = NavItem.Home;
         }
     }
 
-    private static float CalcSidebarWidth()
-    {
-        var style = ImGui.GetStyle();
-        var maxLabel = 0f;
-        foreach (var s in SidebarLabels)
+    private static GameSwitch ModuleSwitch(string moduleName) =>
+        new(() => C.IsModuleEnabled(moduleName), on =>
         {
-            var w = ImGui.CalcTextSize(Loc.T(s)).X;
-            if (w > maxLabel)
-            {
-                maxLabel = w;
-            }
-        }
-        var checkboxExtra = ImGui.GetFrameHeight() + style.ItemInnerSpacing.X;
-        return maxLabel + checkboxExtra + style.WindowPadding.X * 2f + style.FramePadding.X * 2f;
-    }
+            C.SetModuleEnabled(moduleName, on);
+            C.Save();
+        });
 
     public override void PreDraw()
     {
         _themeScope?.Dispose();
         _themeScope = SaucyTheme.PushScope();
 
-        var info = BuildBannerInfo();
+        var info = _banner = BuildBannerInfo();
 
         if (_lastMgp >= 0 && info.Mgp > _lastMgp)
         {
@@ -121,10 +145,7 @@ public unsafe partial class PluginUI : Window
         var showDelta = info.SessionDelta > 0
                         && Environment.TickCount64 - _lastMgpIncreaseMs < DeltaVisibleMs;
         var delta = showDelta ? $"  +{info.SessionDelta:N0}" : "";
-        var status = info.ModuleStatus == ModuleDisplayNames.Idle
-            ? Loc.T(ModuleDisplayNames.Idle)
-            : Loc.T("Enabled: {0}", Loc.T(info.ModuleStatus));
-        WindowName = $"Saucy  \u2022  {status}  \u2022  MGP {info.Mgp:N0}{delta}###Saucy";
+        WindowName = $"Saucy  \u2022  {FormatStatus(info)}  \u2022  MGP {info.Mgp:N0}{delta}###SaucyWindow";
     }
 
     public override void PostDraw()
@@ -135,80 +156,119 @@ public unsafe partial class PluginUI : Window
 
     public override void Draw()
     {
-        var sidebarW = CalcSidebarWidth();
-        var availY = ImGui.GetContentRegionAvail().Y;
+        var avail = ImGui.GetContentRegionAvail();
+        var scale = ImGuiHelpers.GlobalScale;
+        var narrow = avail.X < NarrowWidth * scale;
+        var iconsOnly = narrow || C.MenuCollapsed;
 
-        using (var sidebar = ImRaii.Child("##Sidebar", new(sidebarW, availY), true))
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, SaucyTheme.MenuBg))
+        using (var menu = ImRaii.Child("##Menu", new((iconsOnly ? 46f : 168f) * scale, avail.Y), true, ImGuiWindowFlags.NoScrollbar))
         {
-            if (sidebar)
+            if (menu)
             {
-                DrawSidebar();
+                DrawMenu(iconsOnly, narrow);
             }
         }
 
         ImGui.SameLine();
 
-        using (var panel = ImRaii.Child("##Panel", new(0, availY), false))
+        using (var panel = ImRaii.Child("##Panel", new(0, avail.Y), false))
         {
             if (panel)
             {
-                DrawPanel();
+                var page = Pages.First(x => x.Item == _selectedNav);
+                DrawPageHeader(page);
+                using var body = ImRaii.Child($"##Page{page.Item}", Vector2.Zero, false);
+                if (body)
+                {
+                    DrawPanel();
+                }
             }
         }
 
         DrawTitleBarVersion(TitleBarButtons.Count, AllowPinning || AllowClickthrough);
     }
 
-    private void DrawSidebar()
+    private void DrawMenu(bool iconsOnly, bool narrow)
     {
-        DrawSidebarHeader(Loc.T("MACHINES"));
-        NavSelectable(Loc.T("Out on a Limb"), NavItem.OutOnALimb);
-        NavSelectable(Loc.T("Cuff-a-Cur"), NavItem.CuffACur);
-
-        ImGui.Dummy(new(0, 6));
-        DrawSidebarHeader(Loc.T("GATES"));
-        NavSelectable(Loc.T("Timeline"), NavItem.Timeline);
-        NavSelectable(Loc.T(ModuleDisplayNames.GateRunner), NavItem.GateRunner);
-        NavSelectable(Loc.T("Slice is Right"), NavItem.SliceIsRight);
-        NavSelectable(Loc.T("Wind Blows"), NavItem.AnyWayTheWindBlows);
-        NavSelectable(Loc.T("Air Force One"), NavItem.AirForceOne);
-
-        ImGui.Dummy(new(0, 6));
-        DrawSidebarHeader(Loc.T("OTHER GAMES"));
-        NavSelectable(Loc.T("Triple Triad"), NavItem.TripleTriad);
-        NavSelectable(Loc.T(ModuleDisplayNames.KeyboundBrawler), NavItem.KeyboundBrawler);
-        NavSelectable(Loc.T("Mini-Cactpot"), NavItem.MiniCactpot);
-        NavSelectable(Loc.T("Jumbo Cactpot"), NavItem.JumboCactpot);
-
-        ImGui.Dummy(new(0, 6));
-        ImGui.Separator();
-        NavSelectable(Loc.T("Stats"), NavItem.Stats);
-        NavSelectable(Loc.T("About"), NavItem.About);
-        if (C.ShowDebugUi)
+        using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(4f, 2f) * ImGuiHelpers.GlobalScale);
+        var group = "";
+        foreach (var page in Pages)
         {
-            NavSelectable(Loc.T("Debug"), NavItem.Debug);
+            if (page.Item == NavItem.Debug && !C.ShowDebugUi)
+            {
+                continue;
+            }
+
+            if (page.Group != group)
+            {
+                group = page.Group;
+                ImGui.Dummy(new(0, 4));
+                if (iconsOnly)
+                {
+                    ImGui.Separator();
+                }
+                else
+                {
+                    SaucyTheme.TextMuted(Loc.T(group));
+                }
+            }
+
+            if (SaucyWidgets.MenuRow($"##Menu{page.Item}", page.Icon, Loc.T(page.Label), _selectedNav == page.Item, iconsOnly,
+                    page.Switch?.IsOn() == true))
+            {
+                _selectedNav = page.Item;
+            }
         }
 
-        var style = ImGui.GetStyle();
-        var checkboxH = ImGui.GetFrameHeight();
-        var creditH = ImGui.GetTextLineHeight();
-        var bottomBlockH = style.ItemSpacing.Y + 1f + style.ItemSpacing.Y + checkboxH + style.ItemSpacing.Y
-                           + checkboxH + style.ItemSpacing.Y + creditH;
-        var targetY = ImGui.GetWindowHeight() - style.WindowPadding.Y - bottomBlockH;
-        if (targetY > ImGui.GetCursorPosY())
+        if (narrow)
         {
-            ImGui.SetCursorPosY(targetY);
+            return;
         }
 
         ImGui.Separator();
-        DrawLanguageSelector();
-        var on = C.SaucyThemeEnabled;
-        if (ImGui.Checkbox($"{Loc.T("Saucy theme")}###SaucyTheme", ref on))
+        if (SaucyWidgets.MenuRow("##MenuCollapse",
+                C.MenuCollapsed ? FontAwesomeIcon.AngleDoubleRight : FontAwesomeIcon.AngleDoubleLeft,
+                Loc.T(C.MenuCollapsed ? "Expand menu" : "Collapse menu"), false, iconsOnly))
         {
-            C.SaucyThemeEnabled = on;
+            C.MenuCollapsed = !C.MenuCollapsed;
             C.Save();
         }
-        ImGui.TextDisabled(Loc.T("Designed by Wah"));
+    }
+
+    private static void DrawPageHeader(Page page)
+    {
+        ImGui.SetWindowFontScale(1.25f);
+        ImGui.TextColored(SaucyTheme.SectionTitle, Loc.T(page.Label));
+        ImGui.SetWindowFontScale(1f);
+
+        if (page.Switch is { } gameSwitch)
+        {
+            ImGui.SameLine();
+            var on = gameSwitch.IsOn();
+            if (SaucyWidgets.Toggle($"##Switch{page.Item}", ref on))
+            {
+                if (on)
+                {
+                    gameSwitch.CommitDraft?.Invoke();
+                }
+
+                gameSwitch.Set(on);
+            }
+
+            if (gameSwitch.Help != null)
+            {
+                ImGui.SameLine();
+                ImGuiComponents.HelpMarker(Loc.T(gameSwitch.Help));
+            }
+        }
+
+        if (page.Subtitle != null)
+        {
+            SaucyTheme.TextMuted(Loc.T(page.Subtitle));
+        }
+
+        ImGui.Spacing();
     }
 
     private static void DrawLanguageSelector()
@@ -240,20 +300,12 @@ public unsafe partial class PluginUI : Window
         }
     }
 
-    private void NavSelectable(string label, NavItem item)
-    {
-        if (ImGui.Selectable(label, _selectedNav == item))
-        {
-            _selectedNav = item;
-        }
-    }
-
-    private static void DrawSidebarHeader(string label) => ImGui.TextColored(SaucyTheme.ColorOr(SaucyTheme.SectionTitle, ImGuiCol.TextDisabled), label);
-
     private void DrawPanel()
     {
         switch (_selectedNav)
         {
+            case NavItem.Home: DrawHomePanel(); break;
+            case NavItem.Settings: DrawSettingsPanel(); break;
             case NavItem.TripleTriad: DrawTriadPanel(); break;
             case NavItem.KeyboundBrawler: DrawKeyboundBrawlerPanel(); break;
             case NavItem.CuffACur: DrawCuffPanel(); break;
@@ -273,14 +325,10 @@ public unsafe partial class PluginUI : Window
 
     private static void DrawTriadPanel()
     {
-        DrawPanelHeader(Loc.T("Triple Triad"));
         ImGuiEx.EzTabBar("###Triad",
-            ($"{Loc.T("Main")}###SaucyTriadMain", TriadSettingsUi.Draw, null, false),
-            ($"{Loc.T("Cache")}###SaucyTriadCache", TriadCacheSettingsUi.Draw, null, false));
+            ($"{Loc.T("Play")}###SaucyTriadPlay", TriadSettingsUi.DrawPlay, null, false),
+            ($"{Loc.T("Deck")}###SaucyTriadDeck", TriadSettingsUi.DrawDeck, null, false));
     }
-
-    private static void DrawPanelHeader(string title, string? subtitle = null) =>
-        SaucyTheme.DrawPanelHeader(title, subtitle);
 
     private void DrawDebugTab()
     {
@@ -326,8 +374,20 @@ public unsafe partial class PluginUI : Window
 
     }
 
+    private sealed record GameSwitch(Func<bool> IsOn, Action<bool> Set, Action? CommitDraft = null, string? Help = null);
+
+    private sealed record Page(
+        NavItem Item,
+        string Group,
+        string Label,
+        FontAwesomeIcon Icon,
+        string? Subtitle = null,
+        GameSwitch? Switch = null);
+
     private enum NavItem
     {
+        Home,
+        Settings,
         TripleTriad,
         KeyboundBrawler,
         CuffACur,
@@ -378,10 +438,7 @@ public unsafe partial class PluginUI : Window
             titleBarMaxX - padRight - textSize.X,
             windowPos.Y + style.FramePadding.Y);
 
-        var color = ImGui.ColorConvertFloat4ToU32(
-            SaucyTheme.Enabled
-                ? SaucyTheme.ColorOr(SaucyTheme.BodyText, ImGuiCol.TextDisabled) with { W = 0.72f }
-                : style.Colors[(int)ImGuiCol.TextDisabled]);
+        var color = ImGui.GetColorU32(SaucyTheme.BodyText with { W = 0.72f });
 
         var drawList = ImGui.GetWindowDrawList();
         var clipMax = windowPos + windowSize;

@@ -12,34 +12,21 @@ namespace Saucy.OutOnALimb;
 
 public unsafe partial class LimbManager
 {
+    public void SetEnabled(bool enabled)
+    {
+        if (enabled && !IsAnyLimbMachineInRange())
+        {
+            DuoLog.Warning(Loc.T("No Out on a Limb machine nearby. Move closer to the machine."));
+            return;
+        }
+
+        ToggleModule(enabled);
+        C.Save();
+    }
+
     public void DrawSettings()
     {
         var save = false;
-
-        var enabled = C.IsModuleEnabled(ModuleNames.OutOnALimb);
-        if (ImGui.Checkbox(Loc.T("Enable"), ref enabled))
-        {
-            if (enabled && !IsAnyLimbMachineInRange())
-            {
-                DuoLog.Warning(Loc.T("No Out on a Limb machine nearby. Move closer to the machine."));
-            }
-            else
-            {
-                if (enabled)
-                {
-                    GoldSaucerRunSettingsUi.CommitDraftMatchCount(Machine);
-                }
-
-                ToggleModule(enabled);
-                save |= true;
-            }
-        }
-
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            Loc.T("Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them."));
-
-        ImGui.Dummy(new(0, 4));
 
         GoldSaucerRunSettingsUi.Draw(
             GoldSaucerArcadeMachine.Limb,

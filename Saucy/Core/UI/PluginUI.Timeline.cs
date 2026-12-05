@@ -10,26 +10,12 @@ public unsafe partial class PluginUI
 
     private void DrawTimelinePanel()
     {
-        DrawPanelHeader(Loc.T("Timeline"), Loc.T("predicted Gold Saucer GATE schedule"));
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         var pinned = GoldSaucerGateTimeline.Current(now);
 
-        SaucyTheme.DrawCard(pinned.State == TimelineState.Coming ? Loc.T("Coming up") : Loc.T("Now"), null, () =>
-        {
-            ImGui.TextWrapped(pinned.Gate.Name.Localized);
-            ImGui.TextWrapped(pinned.Gate.Variant.Localized);
-            ImGui.TextDisabled(FormatTimelineStart(pinned.Gate.Slot, now));
-            var remaining = Math.Max(0, pinned.EndsAt - now);
-            var countdown = $"{remaining / 60}:{remaining % 60:D2}";
-            ImGui.TextUnformatted(pinned.State switch
-            {
-                TimelineState.Entry => Loc.T("Entry closes in {0}", countdown),
-                TimelineState.InProgress => Loc.T("Ends in {0}", countdown),
-                _ => Loc.T("Starts in {0}", countdown)
-            });
-        });
+        DrawGateCard();
 
-        ImGuiLayout.DrawCollapsingSection(Loc.T("Options"), "SaucyTimelineOptions", ImGuiTreeNodeFlags.DefaultOpen, () =>
+        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
         {
             for (var i = 0; i < GoldSaucerGateTimeline.Names.Length; i++)
             {
@@ -50,8 +36,36 @@ public unsafe partial class PluginUI
             }
         });
 
-        ImGui.Separator();
-        ImGui.TextUnformatted(Loc.T("Upcoming"));
+        SaucyTheme.DrawCard(Loc.T("Upcoming"), null, () => DrawUpcomingGates(pinned, now));
+    }
+
+    private static void DrawGateCard()
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var pinned = GoldSaucerGateTimeline.Current(now);
+        SaucyTheme.DrawCard(pinned.State == TimelineState.Coming ? Loc.T("Coming up") : Loc.T("Now"), null, () =>
+        {
+            ImGui.TextWrapped($"{pinned.Gate.Name.Localized} \u2022 {pinned.Gate.Variant.Localized}");
+            var remaining = Math.Max(0, pinned.EndsAt - now);
+            var countdown = $"{remaining / 60}:{remaining % 60:D2}";
+            ImGui.TextDisabled($"{FormatTimelineStart(pinned.Gate.Slot, now)} \u2022 " + pinned.State switch
+            {
+                TimelineState.Entry => Loc.T("Entry closes in {0}", countdown),
+                TimelineState.InProgress => Loc.T("Ends in {0}", countdown),
+                _ => Loc.T("Starts in {0}", countdown)
+            });
+            var total = pinned.State switch
+            {
+                TimelineState.Entry => pinned.Gate.EntrySeconds,
+                TimelineState.InProgress => pinned.Gate.InProgressSeconds,
+                _ => GoldSaucerGateTimeline.SlotSeconds
+            };
+            SaucyWidgets.ProgressBar(1f - (float)remaining / total);
+        });
+    }
+
+    private void DrawUpcomingGates(TimelinePinned pinned, long now)
+    {
         if ((C.GoldSaucerGates.TimelineGateFilter & GoldSaucerGateTimeline.AllGateMask) == 0)
         {
             ImGui.TextDisabled(Loc.T("Select at least one GATE above."));

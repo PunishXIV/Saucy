@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Utility.Raii;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
@@ -12,7 +11,6 @@ public unsafe partial class PluginUI
 {
     private void DrawCuffPanel()
     {
-        DrawPanelHeader(Loc.T("Cuff-a-Cur"), Loc.T("punch the cactuar"));
         if (C.ShowDebugUi)
         {
             ImGuiEx.EzTabBar("###Cuff",
@@ -27,7 +25,6 @@ public unsafe partial class PluginUI
 
     private void DrawLimbPanel()
     {
-        DrawPanelHeader(Loc.T("Out on a Limb"), Loc.T("swing the hatchet"));
         if (C.ShowDebugUi)
         {
             ImGuiEx.EzTabBar("###Limb",
@@ -42,19 +39,9 @@ public unsafe partial class PluginUI
 
     private static void DrawSliceIsRightPanel()
     {
-        DrawPanelHeader(Loc.T("Slice is Right"), Loc.T("dodge the falling slices"));
-        var enabled = C.IsModuleEnabled(ModuleNames.SliceIsRight);
-        if (ImGui.Checkbox($"{Loc.T("Enable")}###SaucySliceEnable", ref enabled))
+        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
         {
-            C.SetModuleEnabled(ModuleNames.SliceIsRight, enabled);
-            C.Save();
-        }
-
-        ImGui.TextWrapped(Loc.T("Draws slice and AoE markers during the GATE."));
-
-        if (enabled)
-        {
-            using var indent = ImRaii.PushIndent();
+            ImGui.TextWrapped(Loc.T("Draws slice and AoE markers during the GATE."));
             var autoMove = C.GoldSaucerGates.SliceIsRightAutoMovement;
             if (ImGui.Checkbox($"{Loc.T("Automatic movement (Boss Mod VBM AI)")}###SaucySliceAuto", ref autoMove))
             {
@@ -64,17 +51,17 @@ public unsafe partial class PluginUI
 
             if (autoMove)
             {
-                SaucyTheme.TextMuted(Loc.T("Activates the VBM AI preset so Boss Mod's Slice is Right module can path you out of hazards."));
+                ImGui.TextWrapped(Loc.T("Activates the VBM AI preset so Boss Mod's Slice is Right module can path you out of hazards."));
             }
-        }
+        });
 
-        ImGui.Dummy(new(0, 4));
         SaucyTheme.DrawCard(Loc.T("Dependencies"), Loc.T("Optional integrations"), DrawSliceIsRightDependencies);
     }
 
-    private static void DrawGateRunnerPanel()
+    private static void DrawGateRunnerPanel() => SaucyTheme.DrawCard(Loc.T("Options"), null, DrawGateRunnerPanelBody);
+
+    private static void DrawGateRunnerPanelBody()
     {
-        DrawPanelHeader(Loc.T(ModuleDisplayNames.GateRunner), Loc.T("travel to and play supported GATEs"));
         ImGui.TextWrapped(Loc.T(
             "Cycles through enabled GATEs: Air Force One, Slice is Right, and Any Way the Wind Blows. " +
             "Requires vnavmesh. Slice also needs Boss Mod and automatic movement. Wind needs automatic movement."));
@@ -98,36 +85,14 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
-        if (GoldSaucerGateRunner.IsRunning)
-        {
-            if (ImGui.Button($"{Loc.T("Stop runner")}###SaucyGateRunnerStop"))
-            {
-                GoldSaucerGateRunner.Stop();
-            }
-        }
-        else if (ImGui.Button($"{Loc.T("Start runner")}###SaucyGateRunnerStart"))
-        {
-            GoldSaucerGateRunner.Start();
-        }
-
         ImGui.TextDisabled(GoldSaucerGateRunner.Status);
     }
 
     private static void DrawWindBlowsPanel()
     {
-        DrawPanelHeader(Loc.T("Any Way the Wind Blows"), Loc.T("statistical safe spot"));
-        var enabled = C.IsModuleEnabled(ModuleNames.AnyWayTheWindBlows);
-        if (ImGui.Checkbox($"{Loc.T("Enable")}###SaucyWindEnable", ref enabled))
+        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
         {
-            C.SetModuleEnabled(ModuleNames.AnyWayTheWindBlows, enabled);
-            C.Save();
-        }
-
-        ImGui.TextWrapped(Loc.T("Shows the statistical safe spot during the GATE."));
-
-        if (enabled)
-        {
-            using var indent = ImRaii.PushIndent();
+            ImGui.TextWrapped(Loc.T("Shows the statistical safe spot during the GATE."));
             var autoMove = C.GoldSaucerGates.WindBlowsAutoMovement;
             if (ImGui.Checkbox($"{Loc.T("Automatic movement (vnavmesh)")}###SaucyWindAuto", ref autoMove))
             {
@@ -137,30 +102,21 @@ public unsafe partial class PluginUI
 
             if (autoMove)
             {
-                SaucyTheme.TextMuted(Loc.T("Pathfinds you onto the safe spot while you are off it."));
+                ImGui.TextWrapped(Loc.T("Pathfinds you onto the safe spot while you are off it."));
             }
-        }
+        });
 
-        ImGui.Dummy(new(0, 4));
         SaucyTheme.DrawCard(Loc.T("Dependencies"), Loc.T("Optional integrations"), DrawWindBlowsDependencies);
     }
 
-    private static void DrawAirForcePanel()
-    {
-        DrawPanelHeader(Loc.T("Air Force One"), Loc.T("ride shooting minigame"));
-        DrawAirForceMain();
-    }
+    private static void DrawAirForcePanel() =>
+        SaucyTheme.DrawCard(Loc.T("Options"), null, static () => ImGui.TextWrapped(
+            Loc.T("Runs automatically when enabled. Plays the Air Force One ride-shooting minigame for you.")));
 
-    private static void DrawKeyboundBrawlerPanel()
-    {
-        DrawPanelHeader(Loc.T(ModuleDisplayNames.KeyboundBrawler), Loc.T("word action minigame"));
-        var enabled = C.IsModuleEnabled(ModuleNames.KeyboundBrawler);
-        if (ImGui.Checkbox($"{Loc.T("Enable")}###SaucyBrawlerEnable", ref enabled))
-        {
-            C.SetModuleEnabled(ModuleNames.KeyboundBrawler, enabled);
-            C.Save();
-        }
+    private static void DrawKeyboundBrawlerPanel() => SaucyTheme.DrawCard(Loc.T("Options"), null, DrawKeyboundBrawlerPanelBody);
 
+    private static void DrawKeyboundBrawlerPanelBody()
+    {
         var openAutomatically = C.KeyboundBrawlerOpenAutomatically;
         if (ImGui.Checkbox($"{Loc.T("Open window when a match starts")}###SaucyBrawlerAutoOpen", ref openAutomatically))
         {
@@ -266,63 +222,14 @@ public unsafe partial class PluginUI
         ImGui.TextDisabled(Loc.T("Matches left this session: {0}", KeyboundBrawlerAutomation.RemainingMatches));
     }
 
-    private static void DrawAirForceMain()
+    private static void DrawMiniCactpotPanel() =>
+        SaucyTheme.DrawCard(Loc.T("Options"), null, static () => ImGui.TextWrapped(
+            Loc.T("Plays Mini Cactpot automatically when you open the daily scratcher at the Gold Saucer.")));
+
+    private static void DrawJumboCactpotPanel() => SaucyTheme.DrawCard(Loc.T("Options"), null, DrawJumboCactpotPanelBody);
+
+    private static void DrawJumboCactpotPanelBody()
     {
-        var enabled = C.IsModuleEnabled(ModuleNames.AirForceOne);
-        if (ImGui.Checkbox($"{Loc.T("Enable")}###SaucyAirForceEnable", ref enabled))
-        {
-            C.SetModuleEnabled(ModuleNames.AirForceOne, enabled);
-            C.Save();
-        }
-
-        ImGui.TextWrapped(Loc.T("Runs automatically when enabled. Plays the Air Force One ride-shooting minigame for you."));
-    }
-
-    private static void DrawMiniCactpotPanel()
-    {
-        DrawPanelHeader(Loc.T("Mini-Cactpot"), Loc.T("daily 3\u00d73 scratcher"));
-        var enabled = C.IsModuleEnabled(ModuleNames.MiniCactpot);
-        if (ImGui.Checkbox($"{Loc.T("Enable")}###SaucyMiniEnable", ref enabled))
-        {
-            C.SetModuleEnabled(ModuleNames.MiniCactpot, enabled);
-            C.Save();
-            if (ModuleManager.GetModule<MiniCactpot.MiniCactpot>() is { } miniCactpot)
-            {
-                if (enabled && !miniCactpot.IsEnabled)
-                {
-                    miniCactpot.EnableInternal();
-                }
-                else if (!enabled && miniCactpot.IsEnabled)
-                {
-                    miniCactpot.DisableInternal();
-                }
-            }
-        }
-
-        ImGui.TextWrapped(Loc.T("Plays Mini Cactpot automatically when you open the daily scratcher at the Gold Saucer."));
-    }
-
-    private static void DrawJumboCactpotPanel()
-    {
-        DrawPanelHeader(Loc.T("Jumbo Cactpot"), Loc.T("weekly 4-digit raffle"));
-        var enabled = C.IsModuleEnabled(ModuleNames.JumboCactpot);
-        if (ImGui.Checkbox($"{Loc.T("Enable")}###SaucyJumboEnable", ref enabled))
-        {
-            C.SetModuleEnabled(ModuleNames.JumboCactpot, enabled);
-            C.Save();
-            if (ModuleManager.GetModule<JumboCactpot.JumboCactpot>() is { } jumboCactpot)
-            {
-                if (enabled && !jumboCactpot.IsEnabled)
-                {
-                    jumboCactpot.EnableInternal();
-                }
-                else if (!enabled && jumboCactpot.IsEnabled)
-                {
-                    jumboCactpot.DisableInternal();
-                }
-            }
-        }
-
         ImGui.TextWrapped(Loc.T(
             "Collect prizes at the Cactpot cashier yourself. Saucy then paths you to the Jumbo " +
             "broker and handles ticket purchase dialogue and confirms."));
