@@ -136,7 +136,9 @@ public class Configuration : IPluginConfiguration
         }
         else
         {
-            EnabledModules.Remove(moduleName);
+            while (EnabledModules.Remove(moduleName))
+            {
+            }
         }
     }
 
