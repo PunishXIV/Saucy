@@ -18,8 +18,6 @@ internal static class TriadZh
         // --- TriadSettingsUi: card sections ---
         ["Deck"] = "卡组",
         ["Run mode"] = "运行模式",
-        ["Travel"] = "前往",
-        ["Map navigation"] = "地图导航",
         ["Notifications"] = "通知",
         ["Dependencies"] = "依赖插件",
         ["Optional integrations"] = "可选集成",
@@ -82,14 +80,9 @@ internal static class TriadZh
 
         // --- TriadSettingsUi: dependencies & travel ---
         ["Optional plugins for pathing to NPCs on the map, teleporting when needed, and starting unlock quests from Saucy."] = "可选插件：用于在地图上寻路至 NPC、按需传送，以及从 Saucy 启动解锁任务。",
-        ["Walk to Triple Triad NPCs from Saucy map links after you arrive in the zone."] = "抵达区域后，通过 Saucy 的地图链接步行前往九宫幻卡 NPC。",
-        ["Teleport to the nearest aetheryte before pathing when the NPC is far away or in another zone."] = "当 NPC 较远或位于其他区域时，先传送到最近的以太之光再寻路。",
+        ["Travels to Triple Triad NPCs from Saucy map links, including teleports. Needs vnavmesh."] = "通过 Saucy 的地图链接前往九宫幻卡 NPC，包括传送。需要 vnavmesh。",
+        ["Finds the walking paths MappingTheRealm uses."] = "为 MappingTheRealm 计算步行路线。",
         ["Start Triple Triad unlock quests from Saucy card and NPC search."] = "从 Saucy 的卡牌和 NPC 搜索中启动九宫幻卡解锁任务。",
-        ["Mount used before vnavmesh pathing to Triple Triad NPCs."] = "使用 vnavmesh 寻路前往九宫幻卡 NPC 之前召唤的坐骑。",
-        ["Mount roulette"] = "随机坐骑",
-        ["Mount #{0} (unavailable)"] = "坐骑 #{0}（不可用）",
-        ["{0} (unavailable)"] = "{0}（不可用）",
-        ["Default uses the game's Mount Roulette general action. Pick a mount to always summon that one before map navigation."] = "默认使用游戏的随机坐骑通用技能。选择一个坐骑后，地图导航前将始终召唤它。",
 
         // --- TriadSettingsUi: optimizer status ---
         ["Building deck for {0}…"] = "正在为 {0} 构建卡组…",
@@ -146,14 +139,12 @@ internal static class TriadZh
 
         // --- TriadNpcMapUi ---
         ["The Battlehall is a Duty Finder instance.\nSaucy cannot path there."] = "幻卡对战室是任务搜索器副本区域。\nSaucy 无法寻路前往。",
-        ["Install vnavmesh to walk to this NPC."] = "安装 vnavmesh 以步行前往此 NPC。",
+        ["Install or update MappingTheRealm to travel to this NPC."] = "安装或更新 MappingTheRealm 以前往此 NPC。",
         ["Left-click: path there and farm missing cards."] = "左键：寻路前往并收集缺少的卡牌。",
         ["Right-click: path there and farm MGP."] = "右键：寻路前往并刷 MGP。",
         ["Enables Triple Triad automation on arrival."] = "抵达后自动启用九宫幻卡自动化。",
         ["Left-click uses MGP farm if you already have every card from this NPC."] = "若已拥有该 NPC 的全部卡牌，左键将改为刷 MGP。",
         ["Left-click with missing cards builds an optimized deck even if that option is off."] = "缺少卡牌时左键会构建优化卡组，即使该选项已关闭。",
-        ["Click to path with vnavmesh."] = "点击以使用 vnavmesh 寻路。",
-        ["Uses Lifestream for travel (aetheryte or aethernet shard)."] = "使用 Lifestream 移动（以太之光或传送网水晶）。",
 
         // --- TriadNpcQuestUi ---
         ["Quest #{0}"] = "任务 #{0}",
@@ -215,13 +206,5 @@ internal static class TriadZh
         // Own key rather than Loc.T("{0},", …): a punctuation-only format is not something a
         // translator can act on, and CJK wants the full-width comma.
         ["NPC stats,"] = "NPC 统计，",
-
-        // Multi-area route tooltips. Proper nouns with no official CN name stay English.
-        ["Uses the Doman Enclave aetheryte when unlocked, otherwise Yanxia Namai and the enclave entrance."] =
-            "解锁后使用多玛飞地的以太之光，否则经由延夏的纳玛伊村与飞地入口前往。",
-        ["Foundation aetheryte, aethernet to The Last Vigil, then enter the manor."] =
-            "先到基础层以太之光，经都市传送网前往 The Last Vigil，然后进入宅邸。",
-        ["Lower Jeuno routes via Mamook and the Yak T'el portal."] =
-            "Lower Jeuno 路线经由 Mamook 与 Yak T'el 的传送门。"
     };
 }

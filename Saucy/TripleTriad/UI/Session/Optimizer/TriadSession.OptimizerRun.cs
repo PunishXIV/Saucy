@@ -141,7 +141,7 @@ public partial class TriadSession
             return;
         }
 
-        if (TriadMapNavigation.IsExecutingMultiAreaRoute)
+        if (TriadMapNavigation.IsTravelingToNpcTerritory)
         {
             AnnounceOptimizerSkipOnce($"{optimizerKey}:route",
                 LocText.Of("[Saucy] Waiting for zone route before building deck…"));

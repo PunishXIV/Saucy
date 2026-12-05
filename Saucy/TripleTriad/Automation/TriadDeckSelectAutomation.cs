@@ -12,18 +12,12 @@ internal static unsafe partial class TriadDeckSelectAutomation
     private const int DeckSelectBoardVisibleMaxFrames = 60;
     private const int DeckSelectBoardDismissDelayFrames = 15;
     private const int DeckSelectPostOptimizerCooldownFrames = TriadSession.DeckSelectPostProfileWriteFrames;
-    private const int DeckSelectRecommendedSettleFrames = 15;
     private const int MaxDeckSelectMethods = 5;
-    private const int MaxDeckSelectNodeScan = 48;
+    private const uint RecommendedDeckButtonId = 3;
 
     private static readonly uint[] DeckSelectConfirmButtonIds =
     [
         5, 1
-    ];
-
-    private static readonly uint[] DeckSelectRecommendedButtonIds =
-    [
-        0, 2, 4
     ];
 
     private static readonly HashSet<int> AttemptedDeckIndices = [];

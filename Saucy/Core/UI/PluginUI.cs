@@ -16,7 +16,6 @@ public unsafe partial class PluginUI : Window
 {
     private const long DeltaVisibleMs = 30_000;
 
-    private const uint MgpItemId = 29;
     private const string KagekazuKofiUrl = "https://ko-fi.com/kagekazu";
 
     private static readonly string[] SidebarLabels =
@@ -325,7 +324,6 @@ public unsafe partial class PluginUI : Window
             }
         });
 
-        DrawJumboCactpotDebugPanel();
     }
 
     private enum NavItem

@@ -6,8 +6,8 @@ namespace Saucy.IPC;
 
 internal static class IPCNames
 {
-    public const string Lifestream = "Lifestream";
     public const string BossMod = "BossMod";
+    public const string MappingTheRealm = "MappingTheRealm";
     public const string Vnavmesh = "vnavmesh";
     public const string Questionable = "Questionable";
     public const string AutoRetainer = "AutoRetainer";
@@ -19,7 +19,7 @@ internal static class SubscriptionManager
     [
         new(typeof(AutoRetainerIpc), IPCNames.AutoRetainer),
         new(typeof(BossMod), IPCNames.BossMod),
-        new(typeof(Lifestream), IPCNames.Lifestream),
+        new(typeof(MappingTheRealm), IPCNames.MappingTheRealm),
         new(typeof(Questionable), IPCNames.Questionable),
         new(typeof(Vnavmesh), IPCNames.Vnavmesh),
     ];

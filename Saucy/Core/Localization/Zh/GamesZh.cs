@@ -111,6 +111,8 @@ internal static class GamesZh
         // Keybound Brawler
         ["word action minigame"] = "文字战斗小游戏",
         ["Enable auto-queue"] = "启用自动排队",
+        ["Open window when a match starts"] = "比赛开始时打开窗口",
+        ["Typing \"{0}\" takes {1:0.0} to {2:0.0} seconds."] = "输入“{0}”需要 {1:0.0} 到 {2:0.0} 秒。",
         ["Delay before next queue (seconds)"] = "下一次排队前等待时间（秒）",
         ["Minimum typing time per character (ms)"] = "每字符最短输入时间（毫秒）",
         ["Maximum typing time per character (ms)"] = "每字符最长输入时间（毫秒）",
@@ -129,7 +131,5 @@ internal static class GamesZh
         ["Ticket 2 (150 MGP)"] = "第 2 张（150 MGP）",
         ["Ticket 3 (200 MGP)"] = "第 3 张（200 MGP）",
         ["Leave a ticket blank to randomize that purchase."] = "留空则该张彩票随机选号。",
-        ["Jumbo Cactpot input"] = "仙人彩输入",
-        ["Open the Jumbo ticket purchase window to inspect addon nodes."] = "打开仙人彩购票窗口以检查 addon 节点。"
     };
 }

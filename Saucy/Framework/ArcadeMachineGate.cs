@@ -1,5 +1,6 @@
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.Throttlers;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using System;
 namespace Saucy.Framework;
@@ -55,6 +56,9 @@ public static unsafe class ArcadeMachineGate
                 break;
         }
     }
+
+    public static bool IsUsingMachine() =>
+        ObjectHelper.GetActiveEventId(EventHandlerContent.GoldSaucerArcadeMachine) != 0;
 
     public static bool HasVisibleArcadeStartMenu() =>
         SelectStringHelper.TryGetArcadeMenu(out var menu) &&

@@ -8,8 +8,6 @@ internal static class Vnavmesh
 {
     public const float NpcCloseRange = 3f;
 
-    public const float AetheryteCloseRange = 8.5f;
-
     // vnav often stops a few tenths outside the requested radius; without this slack callers re-path every tick.
     public const float ArrivalSlack = 0.5f;
 
@@ -131,21 +129,6 @@ internal static class Vnavmesh
         return closeRange > 0f
             ? TryPathfindAndMoveCloseTo(destination, fly, closeRange)
             : TryPathfindAndMoveTo(destination, fly);
-    }
-
-    public static bool TickArrival(Vector3 destination, float closeRange)
-    {
-        if (!IsWithinHorizontalRange(destination, closeRange + ArrivalSlack))
-        {
-            return false;
-        }
-
-        if (IsPathRunning())
-        {
-            StopPath();
-        }
-
-        return true;
     }
 
     public static bool IsWithinHorizontalRange(Vector3 destination, float range)

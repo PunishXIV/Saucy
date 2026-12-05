@@ -97,10 +97,6 @@ internal static unsafe partial class TriadDeckSelectAutomation
                     profileDeckId == TriadRun.OptimizedDeckSlotId)
                 {
                     selectionClosed = TryFireDeckSelectConfirmCallback(addon, profileDeckId);
-                    if (!selectionClosed)
-                    {
-                        TryFireDeckCallback(addon, 0, profileDeckId);
-                    }
                 }
                 else
                 {
@@ -109,13 +105,9 @@ internal static unsafe partial class TriadDeckSelectAutomation
 
                 break;
             case 1:
-                TryFireDeckCallback(addon, 1, profileDeckId);
-                break;
             case 2:
-                TryFireDeckCallback(addon, 0, profileDeckId);
-                break;
             case 3:
-                TryFireDeckCallback(addon, 2, profileDeckId);
+                TryFireDeckCallback(addon, profileDeckId);
                 break;
             case 4:
                 selectionClosed = TryClickConfirmButton(addon);

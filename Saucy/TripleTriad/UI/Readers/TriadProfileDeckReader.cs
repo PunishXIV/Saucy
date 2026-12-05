@@ -92,22 +92,17 @@ public unsafe class TriadProfileDeckReader
                 return false;
             }
 
-            var deckPtr = gsModule->GetDeck(deckIdx);
-            if (deckPtr is null)
-            {
-                return false;
-            }
-
             for (var idx = 0; idx < 5; idx++)
             {
-                deckPtr->Cards[idx] = cardIds[idx];
+                gsModule->SetDeckCard(deckIdx, idx, cardIds[idx]);
             }
 
             if (!string.IsNullOrWhiteSpace(deckName))
             {
-                WriteDeckName(deckPtr, deckName.Trim());
+                gsModule->SetDeckName(deckIdx, deckName.Trim());
             }
 
+            gsModule->SaveFile(false);
             return true;
         }
         catch (Exception ex)
@@ -115,23 +110,6 @@ public unsafe class TriadProfileDeckReader
             Svc.Log.Error(ex, "Failed to write GS profile deck {0}", deckIdx);
             HasErrors = true;
             return false;
-        }
-    }
-
-    private static void WriteDeckName(TripleTriadDeck* deckPtr, string deckName)
-    {
-        Span<byte> nameBytes = stackalloc byte[48];
-        nameBytes.Clear();
-        var encoded = Encoding.UTF8.GetBytes(deckName);
-        var copyLen = Math.Min(encoded.Length, 47);
-        if (copyLen > 0)
-        {
-            encoded.AsSpan(0, copyLen).CopyTo(nameBytes);
-        }
-
-        for (var idx = 0; idx < 48; idx++)
-        {
-            deckPtr->Name[idx] = nameBytes[idx];
         }
     }
 

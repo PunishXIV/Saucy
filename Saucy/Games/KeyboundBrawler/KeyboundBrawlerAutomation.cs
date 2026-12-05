@@ -4,10 +4,10 @@ using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Enums;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.System.String;
-using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using FFXIVClientStructs.STD;
@@ -16,6 +16,7 @@ using Saucy.IPC;
 using System;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using Item = Lumina.Excel.Sheets.Item;
 
 namespace Saucy.KeyboundBrawler;
 
@@ -38,9 +39,8 @@ public sealed class KeyboundBrawlerModule : Module
 internal static unsafe class KeyboundBrawlerAutomation
 {
     private const  string UseWordActionSignature   = "48 89 5C 24 18 56 57 41 56 48 83 EC 40 48 8B 1D ?? ?? ?? ?? 4C 8B F2 48 8B F1";
-    private const  uint   MgpItemId                = 29;
     internal const uint   MgcItemId                = 52322;
-    internal const int    MgcCap                   = 10000;
+    internal static int   MgcCap => (int)Svc.Data.GetExcelSheet<Item>().GetRow(MgcItemId).StackSize;
     private const  uint   QueueNpcBaseId           = 1058751;
     private const  uint   QueueAcceptButtonId      = 9;
     private const  uint   ResultCloseButtonId      = 48;
@@ -122,7 +122,7 @@ internal static unsafe class KeyboundBrawlerAutomation
 
         if (inDuty && lastMgp < 0 && inventory != null)
         {
-            lastMgp = inventory->GetInventoryItemCount(MgpItemId, false, false, false);
+            lastMgp = (int)inventory->GetGoldSaucerCoin();
             lastMgc = inventory->GetInventoryItemCount(MgcItemId, false, false, false);
         }
 
@@ -152,7 +152,7 @@ internal static unsafe class KeyboundBrawlerAutomation
             return;
         }
 
-        var mgp = inventory->GetInventoryItemCount(MgpItemId, false, false, false);
+        var mgp = (int)inventory->GetGoldSaucerCoin();
         var mgc = inventory->GetInventoryItemCount(MgcItemId, false, false, false);
         var gainedMgp = lastMgp < 0
                                 ? 0
@@ -229,7 +229,7 @@ internal static unsafe class KeyboundBrawlerAutomation
         var agentModule = AgentModule.Instance();
         var hud = agentModule == null
                           ? null
-                          : agentModule->GetAgentByInternalId((AgentId)397);
+                          : agentModule->GetAgentByInternalId(AgentId.KTGHud);
         if (hud == null)
         {
             pendingEntityId = 0;
@@ -399,14 +399,11 @@ internal static unsafe class KeyboundBrawlerAutomation
     {
         var result = (AtkUnitBase*)Svc.GameGui.GetAddonByName("KTGResult")
                                       .Address;
-        if (result != null && result->IsReady && result->IsVisible && AgentHelper.IsAddonOwnedBy(result, AgentId.KTGResult))
+        if (KeyboundBrawlerAutoQueue &&
+            result != null && result->IsReady && result->IsVisible && AgentHelper.IsAddonOwnedBy(result, AgentId.KTGResult))
         {
-            if (KeyboundBrawlerAutoQueue)
-            {
-                queueFlowActive = true;
-                YesAlready.SyncForGameActivity(true);
-            }
-
+            queueFlowActive = true;
+            YesAlready.SyncForGameActivity(true);
             BrawlerStatus = AddonButton.TryClick(result, ResultCloseButtonId)
                                   ? "Closing Brawler result"
                                   : "Waiting for result close button";
@@ -446,7 +443,9 @@ internal static unsafe class KeyboundBrawlerAutomation
         var now = Environment.TickCount64;
         if (queueRequested)
         {
-            if (SelectYesnoHelper.TryGetVisible(out var yesno) &&
+            if (!DutyConfirmHelper.IsQueued() &&
+                Svc.Targets.Target?.BaseId == QueueNpcBaseId &&
+                SelectYesnoHelper.TryGetVisible(out var yesno) &&
                 !SelectYesnoHelper.IsBlockedSystemPrompt(yesno) &&
                 SelectYesnoHelper.HasYesnoButtons(yesno))
             {
@@ -663,7 +662,7 @@ internal static unsafe class KeyboundBrawlerAutomation
         var director = framework == null
                                ? null
                                : framework->GetInstanceContentDirector();
-        return director != null && *((byte*)director + 0xDCE) == 23
+        return director != null && director->InstanceContentType == InstanceContentType.KeyboundBrawler
                        ? (nint)director
                        : 0;
     }

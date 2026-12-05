@@ -4,9 +4,9 @@ using ECommons.Configuration;
 using ECommons.SimpleGui;
 using NAudio.Wave;
 using PunishLib;
-using Saucy.CuffACur;
 using Saucy.Framework;
 using Saucy.IPC;
+using Saucy.KeyboundBrawler;
 using Saucy.OutOnALimb;
 using System;
 using System.Collections.Specialized;
@@ -105,6 +105,12 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         C.SetModuleEnabled(ModuleNames.CuffACur, false);
         C.Save();
         PrepareTriadSessionForPluginLoad();
+#if DEBUG
+        if (!TriadRulesSelfCheck.Passes())
+        {
+            Svc.Log.Error("Triple Triad rules self-check failed");
+        }
+#endif
         P = this;
         ArcadeMachineSession.WireCompleteShutdown(
             GoldSaucerArcadeMachine.Cuff,
@@ -142,7 +148,6 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         uiReaderGamesResults = new();
         uiReaderGamesResults.OnCuffUpdated += CheckCuffResults;
         uiReaderGamesResults.OnLimbUpdated += CheckLimbResults;
-        uiReaderGamesResults.OnAirForceUpdated += CheckAirForceResults;
 
         uiReaderScheduler = new(Svc.GameGui);
         uiReaderScheduler.AddObservedAddon(uiReaderGame);
@@ -181,7 +186,6 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             TriadMapNavigation.CancelActiveNavigation();
             _triadCollectionHost = null;
             lock (_lockObj) { DisposeAudio(); }
-            CuffACurAutomation.FuncHook?.Dispose();
             ModuleManager.Dispose();
         }
 
@@ -222,7 +226,12 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         if (args.Length >= 1 && args[0].Equals("stop", StringComparison.OrdinalIgnoreCase))
         {
             GoldSaucerGateRunner.Stop();
-            TriadRunSession.StopAllAutomation();
+            TriadRunSession.StopAllAutomation(announce: false);
+            C.SetModuleEnabled(ModuleNames.CuffACur, false);
+            C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
+            KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
+            C.Save();
+            Svc.Chat.Print(Loc.T("[Saucy] Stopped all navigation and automation."));
             return;
         }
 
@@ -321,6 +330,5 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
         uiReaderGamesResults.OnCuffUpdated = null;
         uiReaderGamesResults.OnLimbUpdated = null;
-        uiReaderGamesResults.OnAirForceUpdated = null;
     }
 }

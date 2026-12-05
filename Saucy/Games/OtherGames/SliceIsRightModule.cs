@@ -22,9 +22,6 @@ public unsafe class SliceIsRight : Module
     private const uint GimmickDoubleRect = 2010778;
     private const uint GimmickCircle = 2010779;
 
-    private const uint HelperSingleRectOid = 0x1EAE99;
-    private const uint HelperDoubleRectOid = 0x1EAE9A;
-    private const uint HelperCircleOid = 0x1EAE9B;
 
     private static uint colourBlue;
     private static uint colourGreen;
@@ -108,30 +105,20 @@ public unsafe class SliceIsRight : Module
             return false;
         }
 
-        if (gameObject.ObjectKind == ObjectKind.EventObj)
+        if (gameObject.BaseId is >= GimmickSingleRect and <= GimmickCircle)
         {
-            if (gameObject.BaseId is >= GimmickSingleRect and <= GimmickCircle)
-            {
-                helperType = gameObject.BaseId;
-                return true;
-            }
-
-            var gimmickId = ((GameObject*)gameObject.Address)->GimmickId;
-            if (gimmickId is >= GimmickSingleRect and <= GimmickCircle)
-            {
-                helperType = gimmickId;
-                return true;
-            }
+            helperType = gameObject.BaseId;
+            return true;
         }
 
-        helperType = gameObject.BaseId switch
+        if (gameObject.ObjectKind == ObjectKind.EventObj &&
+            ((GameObject*)gameObject.Address)->GimmickId is var gimmickId and >= GimmickSingleRect and <= GimmickCircle)
         {
-            HelperSingleRectOid or GimmickSingleRect => GimmickSingleRect,
-            HelperDoubleRectOid or GimmickDoubleRect => GimmickDoubleRect,
-            HelperCircleOid or GimmickCircle => GimmickCircle,
-            var _ => 0
-        };
-        return helperType != 0;
+            helperType = gimmickId;
+            return true;
+        }
+
+        return false;
     }
 
     private static void RenderObject(ImDrawListPtr drawList, IGameObject gameObject, uint helperType, float? radius = null)

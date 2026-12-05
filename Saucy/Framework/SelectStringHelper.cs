@@ -3,8 +3,10 @@ using ECommons.Throttlers;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using static ECommons.GenericHelpers;
 
 namespace Saucy.Framework;
@@ -22,6 +24,10 @@ public static unsafe class SelectStringHelper
     public const int NoEntryIndex = 1;
 
     private static readonly uint[] TriadListEntryIconIds = [60091u, 61721u, 61723u];
+
+    private static readonly uint[] TriadMenuAddonRows = [9184, 9529]; // Triple Triad Challenge, Triple Triad
+
+    private static string[]? triadMenuTexts;
 
     public static bool IsNpcListMenuVisible() =>
         TryGetVisibleSelectString(out var _) || TryGetVisibleSelectIconString(out var _);
@@ -400,12 +406,8 @@ public static unsafe class SelectStringHelper
             return false;
         }
 
-        return text.Contains("Triple Triad", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("Triple-Triad", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("triad", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("triade", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("triplo", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("トリプル", StringComparison.OrdinalIgnoreCase);
+        triadMenuTexts ??= [.. TriadMenuAddonRows.Select(row => Svc.Data.GetExcelSheet<Addon>().GetRow(row).Text.ExtractText())];
+        return triadMenuTexts.Any(entry => text.Contains(entry, StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool IsTriadListEntryIcon(uint iconId) =>

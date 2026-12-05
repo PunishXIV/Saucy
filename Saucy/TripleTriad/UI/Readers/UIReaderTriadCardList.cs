@@ -14,11 +14,15 @@ public unsafe class UIReaderTriadCardList : IUIReader
         NodesNotReady
     }
 
+    // ClientStructs' SelectedCardIndex is a different field; using it always selects the first card.
+    private const int SelectedCellOffset = 0x534;
+    private const int FirstCardIdValueIndex = 14;
+    private const int CardCellValueCount = 17;
+
     private nint cachedAddonAgentPtr;
     private bool inAddonUpdate;
 
     public UIStateTriadCardList cachedState = new();
-    private int lastNotifiedCardId = -1;
     public Action<UIStateTriadCardList>? OnUIStateChanged;
     public Action<bool>? OnVisibilityChanged;
     private int pendingNavAttempts;
@@ -102,7 +106,7 @@ public unsafe class UIReaderTriadCardList : IUIReader
             GUINodeUtils.GetNodePosAndSize(&descNode->AtkResNode);
 
         var newPageIndex = (byte)addon->SelectedPage;
-        var newCardIndex = (byte)SanitizeCellIndex(addon->SelectedCardIndex);
+        var newCardIndex = (byte)ReadSelectedCell(addon);
         var newFilterMode = ToCollectionFilter(CardListFilterMode.All);
 
         AgentGoldSaucer* agent = null;
@@ -112,9 +116,7 @@ public unsafe class UIReaderTriadCardList : IUIReader
             newFilterMode = ToCollectionFilter(agent->CardListFilterMode);
         }
 
-        var displayCardId = TriadCardListSelectionReader.TryParseCardIdFromDisplayLabel(addon);
-        var gameSelectedCardId = TriadCardListSelectionReader.ReadSelectedCardId(addon, newFilterMode, agent, displayCardId);
-        var newSelectionMasked = TriadCardListSelectionReader.IsMaskedUnownedSelection(addon, displayCardId);
+        var gameSelectedCardId = ReadSelectedCardId(addon);
         var selectedCardId = gameSelectedCardId;
 
         if (pendingNavPage >= 0 && pendingNavCardId > 0)
@@ -126,57 +128,29 @@ public unsafe class UIReaderTriadCardList : IUIReader
 
             var atPendingCell = newPageIndex == pendingNavPage && newCardIndex == pendingNavCell;
 
-            if (IsPendingNavigationComplete(addon))
-            {
-                ClearPendingNavigation();
-            }
-            else if (newPageIndex == pendingNavPage &&
-                     (displayCardId == pendingNavCardId ||
-                      TriadCardListSelectionReader.IconMatchesCard(addon->CardIconId, pendingNavCardId)))
+            if (newPageIndex == pendingNavPage && gameSelectedCardId == pendingNavCardId)
             {
                 ClearPendingNavigation();
             }
             else if (gameSelectedCardId == pendingNavSourceCardId && !atPendingCell)
             {
                 selectedCardId = pendingNavCardId;
-                if (IsCardUnowned(pendingNavCardId))
-                {
-                    newSelectionMasked = true;
-                }
             }
         }
 
         var selectionChanged = cachedState.pageIndex != newPageIndex ||
                                cachedState.cardIndex != newCardIndex ||
                                cachedState.filterMode != newFilterMode ||
-                               cachedState.selectionMasked != newSelectionMasked ||
-                               cachedState.iconId != addon->CardIconId ||
-                               cachedState.numU != addon->NumSideU ||
-                               cachedState.numL != addon->NumSideL ||
-                               cachedState.numD != addon->NumSideD ||
-                               cachedState.numR != addon->NumSideR ||
-                               cachedState.rarity != addon->CardRarity ||
-                               cachedState.type != (byte)addon->CardType ||
                                cachedState.selectedCardId != selectedCardId;
 
-        cachedState.numU = addon->NumSideU;
-        cachedState.numL = addon->NumSideL;
-        cachedState.numD = addon->NumSideD;
-        cachedState.numR = addon->NumSideR;
-        cachedState.rarity = addon->CardRarity;
-        cachedState.type = (byte)addon->CardType;
-        cachedState.iconId = addon->CardIconId;
         cachedState.pageIndex = newPageIndex;
         cachedState.cardIndex = newCardIndex;
         cachedState.filterMode = newFilterMode;
         cachedState.isDeckEditMode = IsDeckEditScreenOpen();
         cachedState.selectedCardId = selectedCardId;
-        cachedState.selectionMasked = newSelectionMasked;
 
-        var resolvedId = cachedState.ResolveCardId(new());
-        if (selectionChanged || resolvedId != lastNotifiedCardId)
+        if (selectionChanged)
         {
-            lastNotifiedCardId = resolvedId;
             OnUIStateChanged?.Invoke(cachedState);
         }
 
@@ -194,36 +168,8 @@ public unsafe class UIReaderTriadCardList : IUIReader
         }
     }
 
-    public TriadCard? ResolveSelectedCard()
-    {
-        if (cachedState.selectedCardId > 0)
-        {
-            var card = TriadCardDB.Get().FindById(cachedState.selectedCardId);
-            if (card != null)
-            {
-                return card;
-            }
-        }
-
-        if (cachedState.IsMaskedSelection())
-        {
-            return cachedState.ToTriadCardFromGrid(new());
-        }
-
-        var fromGrid = cachedState.ToTriadCardFromGrid(new());
-        if (fromGrid != null)
-        {
-            return fromGrid;
-        }
-
-        var fromIcon = TriadCardDB.Get().TryGetCardIdFromIconId(cachedState.iconId);
-        if (fromIcon >= 0)
-        {
-            return TriadCardDB.Get().FindById(fromIcon);
-        }
-
-        return cachedState.ToTriadCard(new());
-    }
+    public TriadCard? ResolveSelectedCard() =>
+        cachedState.selectedCardId > 0 ? TriadCardDB.Get().FindById(cachedState.selectedCardId) : null;
 
     public bool SetPageAndGridView(int pageIndex, int cellIndex, int cardId = 0)
     {
@@ -237,9 +183,7 @@ public unsafe class UIReaderTriadCardList : IUIReader
 
         var addon = (AddonGSInfoCardList*)addonPtr;
         var agent = (AgentGoldSaucer*)cachedAddonAgentPtr;
-        var filterMode = ToCollectionFilter(agent->CardListFilterMode);
-        var displayCardId = TriadCardListSelectionReader.TryParseCardIdFromDisplayLabel(addon);
-        pendingNavSourceCardId = TriadCardListSelectionReader.ReadSelectedCardId(addon, filterMode, agent, displayCardId);
+        pendingNavSourceCardId = ReadSelectedCardId(addon);
 
         pendingNavCardId = cardId;
         pendingNavAttempts = 180;
@@ -253,7 +197,6 @@ public unsafe class UIReaderTriadCardList : IUIReader
             if (cardId > 0)
             {
                 cachedState.selectedCardId = cardId;
-                cachedState.selectionMasked = IsCardUnowned(cardId);
                 OnUIStateChanged?.Invoke(cachedState);
             }
 
@@ -269,28 +212,12 @@ public unsafe class UIReaderTriadCardList : IUIReader
         if (cardId > 0)
         {
             cachedState.selectedCardId = cardId;
-            cachedState.selectionMasked = IsCardUnowned(cardId);
         }
 
         OnUIStateChanged?.Invoke(cachedState);
 
         TickPendingCardNavigation(addonPtr);
         return true;
-    }
-
-    private static bool IsCardUnowned(int cardId)
-    {
-        if (cardId <= 0)
-        {
-            return false;
-        }
-
-        if (TriadMemoryReads.IsAvailable)
-        {
-            return !TriadMemoryReads.TryIsCardOwned(cardId);
-        }
-
-        return !GameCardDB.Get().ownedCardIds.Contains(cardId);
     }
 
     private void ClearPendingNavigation()
@@ -355,7 +282,6 @@ public unsafe class UIReaderTriadCardList : IUIReader
             return;
         }
 
-        addon->SelectedCardIndex = pendingNavCell;
         if (!TryClickCardCell(addonPtr, pendingNavCell))
         {
             return;
@@ -371,48 +297,21 @@ public unsafe class UIReaderTriadCardList : IUIReader
 
     private bool IsPendingNavigationComplete(AddonGSInfoCardList* addon)
     {
-        if (addon->SelectedPage != pendingNavPage || SanitizeCellIndex(addon->SelectedCardIndex) != pendingNavCell)
+        if (addon->SelectedPage != pendingNavPage || ReadSelectedCell(addon) != pendingNavCell)
         {
             return false;
         }
 
-        if (pendingNavCardId <= 0)
-        {
-            return true;
-        }
-
-        var fromDisplay = TriadCardListSelectionReader.TryParseCardIdFromDisplayLabel(addon);
-        if (fromDisplay == pendingNavCardId)
-        {
-            return true;
-        }
-
-        if (TriadCardListSelectionReader.IconMatchesCard(addon->CardIconId, pendingNavCardId))
-        {
-            return AddonStatsMatchCard(addon, pendingNavCardId);
-        }
-
-        return false;
+        return pendingNavCardId <= 0 || ReadSelectedCardId(addon) == pendingNavCardId;
     }
 
-    private static bool AddonStatsMatchCard(AddonGSInfoCardList* addon, int cardId)
+    private static int ReadSelectedCell(AddonGSInfoCardList* addon) =>
+        SanitizeCellIndex(*(int*)((byte*)addon + SelectedCellOffset));
+
+    private static int ReadSelectedCardId(AddonGSInfoCardList* addon)
     {
-        var hasSideStats = addon->NumSideU != 0 || addon->NumSideL != 0 || addon->NumSideD != 0 || addon->NumSideR != 0;
-        if (!hasSideStats)
-        {
-            return true;
-        }
-
-        var expectedCard = TriadCardDB.Get().FindById(cardId);
-        if (expectedCard == null || expectedCard.Sides == null || expectedCard.Sides.Length < 4)
-        {
-            return true;
-        }
-
-        return addon->NumSideU == expectedCard.Sides[0] &&
-               addon->NumSideL == expectedCard.Sides[1] &&
-               addon->NumSideD == expectedCard.Sides[2] &&
-               addon->NumSideR == expectedCard.Sides[3];
+        var valueIndex = (CardCellValueCount * ReadSelectedCell(addon)) + FirstCardIdValueIndex;
+        return valueIndex < addon->AtkUnitBase.AtkValuesCount ? addon->AtkUnitBase.AtkValues[valueIndex].Int : -1;
     }
 
     private static nint ResolveAddonPtr()

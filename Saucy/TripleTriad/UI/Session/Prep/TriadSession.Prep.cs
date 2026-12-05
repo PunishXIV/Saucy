@@ -163,7 +163,7 @@ public partial class TriadSession
         }
 
         var deferHeavyWork =
-            (TriadMapNavigation.IsNavigationActive && !TriadMapNavigation.IsInNavigationTargetTerritory()) ||
+            TriadMapNavigation.IsTravelingToNpcTerritory ||
             Vnavmesh.ShouldDeferDeckOptimizerWork();
 
         if (shouldManageDeck &&

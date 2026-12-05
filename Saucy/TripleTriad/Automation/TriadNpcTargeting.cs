@@ -1,8 +1,10 @@
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.GameHelpers;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using Saucy.Framework;
 using System;
+using System.Linq;
 using System.Numerics;
 namespace Saucy.TripleTriad;
 
@@ -22,8 +24,25 @@ public enum TriadNavigationGoal
 
 internal static class TriadTargetNpc
 {
+    public static TriadNpc? FromActiveMatch()
+    {
+        var triadId = ObjectHelper.GetActiveEventId(EventHandlerContent.TripleTriad);
+        if (triadId == 0)
+        {
+            return null;
+        }
+
+        var npcInfo = GameNpcDB.Get().mapNpcs.Values.FirstOrDefault(npc => npc.triadId == (int)triadId);
+        return npcInfo == null ? null : TriadNpcDB.Get().FindByID(npcInfo.npcId);
+    }
+
     public static TriadNpc? FromWorldTarget()
     {
+        if (FromActiveMatch() is { } opponent)
+        {
+            return opponent;
+        }
+
         var id = Svc.Targets.Target?.BaseId ?? 0;
         var npc = TriadNpcDB.Get().FindByBaseID(id);
         return npc;

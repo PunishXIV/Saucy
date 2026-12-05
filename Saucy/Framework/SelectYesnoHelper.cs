@@ -1,10 +1,10 @@
-using ECommons.Automation;
-using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Excel.Sheets;
+using Lumina.Text.ReadOnly;
 using System;
-using System.Collections.Generic;
-using System.Text.RegularExpressions;
+using System.Linq;
+using System.Text;
 using static ECommons.GenericHelpers;
 using AgentId = FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentId;
 
@@ -14,37 +14,9 @@ public static unsafe class SelectYesnoHelper
 {
     public const uint PromptTextNodeId = 2;
 
-    public const uint YesButtonNodeId = 8;
-
-    public const uint NoButtonNodeId = 11;
-
-    public const uint TicketPurchaseYesButtonNodeId = 11;
-
-    public const uint TicketPurchaseNoButtonNodeId = 12;
-
-    public const uint AlternateYesButtonNodeId = 13;
-
-    public const uint AlternateNoButtonNodeId = 10;
-
-    private static readonly uint[] YesButtonNodeCandidates =
-    [
-        TicketPurchaseYesButtonNodeId,
-        AlternateYesButtonNodeId,
-        YesButtonNodeId,
-    ];
-
-    private static readonly (uint Yes, uint No)[] YesNoButtonNodeLayouts =
-    [
-        (TicketPurchaseYesButtonNodeId, TicketPurchaseNoButtonNodeId),
-        (AlternateYesButtonNodeId, AlternateNoButtonNodeId),
-        (YesButtonNodeId, NoButtonNodeId),
-    ];
-
-    private const uint MaxScannedPayoutTextNodeId = 32;
+    private const uint DoubleDownAddonRow = 9329;
 
     private static DateTime? armedUntilUtc;
-
-    private static readonly Regex DigitGroupRegex = new(@"[0-9][0-9,]*", RegexOptions.Compiled);
 
     private static readonly string[] BlockedSystemPromptMarkers =
     [
@@ -78,6 +50,19 @@ public static unsafe class SelectYesnoHelper
         "libération",
         "freigabe"
     ];
+
+    private static readonly uint[] BlockedPromptAddonRows =
+    [
+        108, 109, 473, 607, 2545, // abandon
+        110, 153, 4357, // discard, delete
+        117, 118, 194, 1800, 3217, // return, teleport
+        120, 123, 134, 137, 8538, // party, linkshell, alliance
+        397, 398, 399, 3407, 4477, 1839 // sell, desynthesize
+    ];
+
+    private static string[][]? blockedPromptFragments;
+
+    private static string[]? doubleDownFragments;
 
     public static bool IsArmed => armedUntilUtc != null && DateTime.UtcNow < armedUntilUtc;
 
@@ -117,7 +102,7 @@ public static unsafe class SelectYesnoHelper
             return false;
         }
 
-        return PressCallback(yesno, 0, static master => master.Yes());
+        return TryClickButton(yesno, yesno->YesButton, forceEnable: true);
     }
 
     public static bool PressNo(AddonSelectYesno* yesno = null)
@@ -127,14 +112,47 @@ public static unsafe class SelectYesnoHelper
             return false;
         }
 
-        return PressCallback(yesno, 1, static master => master.No());
+        return TryClickButton(yesno, yesno->NoButton, forceEnable: false);
     }
 
     public static bool IsBlockedSystemPrompt(AddonSelectYesno* yesno)
     {
         var prompt = GetPromptText(yesno);
-        return !string.IsNullOrWhiteSpace(prompt) && PromptContainsAny(prompt, BlockedSystemPromptMarkers);
+        return !string.IsNullOrWhiteSpace(prompt) &&
+               (PromptContainsAny(prompt, BlockedSystemPromptMarkers) || MatchesBlockedGamePrompt(prompt));
     }
+
+    private static bool MatchesBlockedGamePrompt(string prompt)
+    {
+        blockedPromptFragments ??= LoadBlockedPromptFragments();
+        var text = RemoveWhitespace(prompt);
+        return blockedPromptFragments.Any(fragments => ContainsAllFragments(text, fragments));
+    }
+
+    private static string RemoveWhitespace(string text) =>
+        string.Concat(text.Where(character => !char.IsWhiteSpace(character)));
+
+    private static bool ContainsAllFragments(string prompt, string[] fragments) =>
+        fragments.All(fragment => prompt.Contains(fragment, StringComparison.OrdinalIgnoreCase));
+
+    private static string[][] LoadBlockedPromptFragments()
+    {
+        var sheet = Svc.Data.GetExcelSheet<Addon>();
+        return
+        [
+            .. BlockedPromptAddonRows
+                .Select(rowId => GetLiteralFragments(sheet.GetRow(rowId).Text))
+                .Where(fragments => fragments.Length > 0)
+        ];
+    }
+
+    private static string[] GetLiteralFragments(ReadOnlySeString text) =>
+    [
+        .. text
+            .Where(payload => payload.Type == ReadOnlySePayloadType.Text)
+            .Select(payload => RemoveWhitespace(Encoding.UTF8.GetString(payload.Body.Span)))
+            .Where(fragment => fragment.Count(char.IsLetter) >= 2)
+    ];
 
     public static bool IsArcadeYesno(AddonSelectYesno* yesno) =>
         yesno is not null && IsArcadeAddon(&yesno->AtkUnitBase) && HasYesnoButtons(yesno);
@@ -150,64 +168,7 @@ public static unsafe class SelectYesnoHelper
         HasYesnoButtons(yesno) &&
         !IsBlockedSystemPrompt(yesno) &&
         !IsTriadYesno(yesno) &&
-        !IsTriadYesNoPrompt(yesno) &&
-        !IsCuffPlayRoundPrompt(yesno) &&
         !IsArcadeDoubleDownYesno(yesno);
-
-    private static bool IsCuffPlayRoundPrompt(AddonSelectYesno* yesno)
-    {
-        if (yesno is null || IsBlockedSystemPrompt(yesno) || IsTriadYesNoPrompt(yesno))
-        {
-            return false;
-        }
-
-        var text = GetPromptText(yesno);
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return false;
-        }
-
-        if (!text.Contains("Cuff", StringComparison.OrdinalIgnoreCase))
-        {
-            return false;
-        }
-
-        if (text.Contains("payout", StringComparison.OrdinalIgnoreCase) ||
-            text.Contains("réussite", StringComparison.OrdinalIgnoreCase) ||
-            text.Contains("Gewinn", StringComparison.OrdinalIgnoreCase))
-        {
-            return false;
-        }
-
-        return text.Contains("Play", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("round", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("jouer", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("spielen", StringComparison.OrdinalIgnoreCase) ||
-               text.Contains("プレイ", StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static bool IsTriadYesNoPrompt(AddonSelectYesno* yesno)
-    {
-        if (IsBlockedSystemPrompt(yesno) || IsArcadeDoubleDownYesno(yesno))
-        {
-            return false;
-        }
-
-        var text = NormalizePrompt(GetPromptText(yesno));
-        if (string.IsNullOrEmpty(text))
-        {
-            return false;
-        }
-
-        return PromptContainsAny(text,
-        [
-            "triad",
-            "triade",
-            "triplo",
-            "トリプル",
-            "三重幻卡"
-        ]);
-    }
 
     private static bool PromptContainsAny(string prompt, string[] markers)
     {
@@ -241,13 +202,18 @@ public static unsafe class SelectYesnoHelper
     }
 
     public static bool HasYesnoButtons(AddonSelectYesno* yesno) =>
-        yesno is not null && (TryResolveYesNoButtons(yesno, out _, out _) || TryResolveYesButton(yesno, out _));
+        yesno is not null && IsVisibleButton(yesno->YesButton);
 
-    public static bool IsArcadeDoubleDownYesno(AddonSelectYesno* yesno) =>
-        yesno is not null &&
-        IsArcadeYesno(yesno) &&
-        HasVisiblePayoutAmount(yesno) &&
-        IsOutOnALimbDoubleDownContext();
+    public static bool IsArcadeDoubleDownYesno(AddonSelectYesno* yesno)
+    {
+        if (!IsArcadeYesno(yesno))
+        {
+            return false;
+        }
+
+        doubleDownFragments ??= GetLiteralFragments(Svc.Data.GetExcelSheet<Addon>().GetRow(DoubleDownAddonRow).Text);
+        return ContainsAllFragments(RemoveWhitespace(GetPromptText(yesno)), doubleDownFragments);
+    }
 
     public static bool IsArcadeAddon(AtkUnitBase* addon) =>
         AgentHelper.IsAddonOwnedBy(addon, AgentId.GoldSaucerMiniGame);
@@ -268,74 +234,6 @@ public static unsafe class SelectYesnoHelper
 
     public static bool IsTriadAddon(AtkUnitBase* addon) =>
         AgentHelper.IsAddonOwnedBy(addon, AgentId.TripleTriad);
-
-    private static bool IsModuleManagedYesno(AddonSelectYesno* yesno)
-    {
-        if (yesno is null || !HasYesnoButtons(yesno))
-        {
-            return false;
-        }
-
-        var addon = &yesno->AtkUnitBase;
-        return IsTriadAddon(addon) ||
-               IsArcadeAddon(addon) ||
-               IsLotteryDailyAddon(addon) ||
-               IsLotteryWeeklyAddon(addon);
-    }
-
-    public static bool IsRouteSafeYesno(AddonSelectYesno* yesno) =>
-        yesno is not null &&
-        HasYesnoButtons(yesno) &&
-        !IsBlockedSystemPrompt(yesno) &&
-        !IsModuleManagedYesno(yesno);
-
-    private static bool IsOutOnALimbDoubleDownContext() =>
-        TryGetAddonByName<AtkUnitBase>("MiniGameBotanist", out var addon) && IsAddonReady(addon);
-
-    private static bool HasVisiblePayoutAmount(AddonSelectYesno* yesno)
-    {
-        var numericValues = new List<int>();
-        TryCollectDigitGroupsFromTextNode(yesno->AtkTextNode298, numericValues);
-        TryCollectDigitGroupsFromTextNode(yesno->PromptText, numericValues);
-
-        for (uint nodeId = 1; nodeId <= MaxScannedPayoutTextNodeId; nodeId++)
-        {
-            TryCollectDigitGroupsFromTextNode(yesno->AtkUnitBase.GetTextNodeById(nodeId), numericValues);
-        }
-
-        foreach (var value in numericValues)
-        {
-            if (value is >= 10 and <= 9999)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static void TryCollectDigitGroupsFromTextNode(AtkTextNode* textNode, List<int> values)
-    {
-        if (textNode is null || !((AtkResNode*)textNode)->IsVisible())
-        {
-            return;
-        }
-
-        var text = textNode->NodeText.ToString();
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return;
-        }
-
-        foreach (Match match in DigitGroupRegex.Matches(text))
-        {
-            var digits = match.Value.Replace(",", string.Empty);
-            if (int.TryParse(digits, out var value) && value > 0)
-            {
-                values.Add(value);
-            }
-        }
-    }
 
     public static bool TryPressArmedYes()
     {
@@ -364,9 +262,6 @@ public static unsafe class SelectYesnoHelper
         return TryGetVisible(out resolved);
     }
 
-    private static string NormalizePrompt(string text) =>
-        text.Replace(" ", string.Empty).Replace("\u00A0", string.Empty);
-
     private static string GetPromptText(AddonSelectYesno* yesno)
     {
         if (yesno->PromptText != null)
@@ -383,205 +278,12 @@ public static unsafe class SelectYesnoHelper
         return textNode->NodeText.ToString();
     }
 
-    private static bool TryGetVisibleButtonByNodeId(AddonSelectYesno* yesno, uint nodeId, out AtkComponentButton* button)
+    private static bool IsVisibleButton(AtkComponentButton* button) =>
+        button is not null && button->AtkResNode is not null && button->AtkResNode->IsVisible();
+
+    private static bool TryClickButton(AddonSelectYesno* yesno, AtkComponentButton* button, bool forceEnable)
     {
-        button = null;
-        if (yesno is null)
-        {
-            return false;
-        }
-
-        button = yesno->AtkUnitBase.GetComponentButtonById(nodeId);
-        if (button is null || button->AtkResNode is null)
-        {
-            return false;
-        }
-
-        return button->AtkResNode->IsVisible();
-    }
-
-    private static bool PressCallback(AddonSelectYesno* yesno, int callbackId, Action<AddonMaster.SelectYesno> fallback)
-    {
-        var wantsYes = callbackId == 0;
-        if (wantsYes && TryResolveYesButton(yesno, out var yesButton) &&
-            TryClickStructButton(yesno, yesButton, forceEnable: true))
-        {
-            return true;
-        }
-
-        if (TryResolveYesNoButtons(yesno, out yesButton, out var noButton))
-        {
-            var targetButton = wantsYes ? yesButton : noButton;
-            if (targetButton is not null &&
-                TryClickStructButton(yesno, targetButton, forceEnable: wantsYes))
-            {
-                return true;
-            }
-        }
-
-        try
-        {
-            fallback(new(yesno));
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Verbose(ex, $"[SelectYesno] AddonMaster fallback failed for callback {callbackId}");
-        }
-
-        if (wantsYes)
-        {
-            foreach (var nodeId in YesButtonNodeCandidates)
-            {
-                if (TryGetVisibleButtonByNodeId(yesno, nodeId, out var button) &&
-                    TryClickButton(yesno, button, forceEnable: true))
-                {
-                    return true;
-                }
-            }
-        }
-
-        try
-        {
-            Callback.Fire(&yesno->AtkUnitBase, true, callbackId);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Verbose(ex, $"[SelectYesno] Callback.Fire({callbackId}) failed");
-        }
-
-        try
-        {
-            yesno->FireCallbackInt(callbackId);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Verbose(ex, $"[SelectYesno] FireCallbackInt({callbackId}) failed");
-        }
-
-        return false;
-    }
-
-    private static bool TryResolveYesButton(AddonSelectYesno* yesno, out AtkComponentButton* yesButton)
-    {
-        yesButton = null;
-        if (yesno is null)
-        {
-            return false;
-        }
-
-        if (HasVisibleStructButton(yesno->YesButton, out yesButton))
-        {
-            return true;
-        }
-
-        foreach (var nodeId in YesButtonNodeCandidates)
-        {
-            if (nodeId == YesButtonNodeId && IsComponentNodeVisible(yesno, TicketPurchaseNoButtonNodeId))
-            {
-                continue;
-            }
-
-            if (TryGetVisibleButtonByNodeId(yesno, nodeId, out yesButton))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool TryResolveYesNoButtons(
-        AddonSelectYesno* yesno,
-        out AtkComponentButton* yesButton,
-        out AtkComponentButton* noButton)
-    {
-        yesButton = null;
-        noButton = null;
-        if (yesno is null)
-        {
-            return false;
-        }
-
-        if (HasVisibleStructButton(yesno->YesButton, out yesButton) &&
-            HasVisibleStructButton(yesno->NoButton, out noButton))
-        {
-            return true;
-        }
-
-        if (TryGetVisibleButtonByNodeId(yesno, TicketPurchaseYesButtonNodeId, out yesButton) &&
-            IsComponentNodeVisible(yesno, TicketPurchaseNoButtonNodeId))
-        {
-            TryGetVisibleButtonByNodeId(yesno, TicketPurchaseNoButtonNodeId, out noButton);
-            return true;
-        }
-
-        foreach (var (yesNodeId, noNodeId) in YesNoButtonNodeLayouts)
-        {
-            if (yesNodeId == YesButtonNodeId &&
-                noNodeId == NoButtonNodeId &&
-                IsComponentNodeVisible(yesno, TicketPurchaseNoButtonNodeId))
-            {
-                continue;
-            }
-
-            if (!TryGetVisibleButtonByNodeId(yesno, yesNodeId, out yesButton))
-            {
-                continue;
-            }
-
-            if (noNodeId == TicketPurchaseNoButtonNodeId)
-            {
-                if (IsComponentNodeVisible(yesno, noNodeId))
-                {
-                    TryGetVisibleButtonByNodeId(yesno, noNodeId, out noButton);
-                    return true;
-                }
-
-                continue;
-            }
-
-            if (TryGetVisibleButtonByNodeId(yesno, noNodeId, out noButton))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool IsComponentNodeVisible(AddonSelectYesno* yesno, uint nodeId)
-    {
-        var componentNode = yesno->AtkUnitBase.GetComponentNodeById(nodeId);
-        if (componentNode is null)
-        {
-            return false;
-        }
-
-        return ((AtkResNode*)componentNode)->IsVisible();
-    }
-
-    private static bool HasVisibleStructButton(AtkComponentButton* button, out AtkComponentButton* resolved)
-    {
-        resolved = button;
-        if (button is null || button->AtkResNode is null)
-        {
-            resolved = null;
-            return false;
-        }
-
-        return button->AtkResNode->IsVisible();
-    }
-
-    private static bool TryClickStructButton(AddonSelectYesno* yesno, AtkComponentButton* button, bool forceEnable = false) =>
-        HasVisibleStructButton(button, out var resolved) &&
-        TryClickButton(yesno, resolved, forceEnable);
-
-    private static bool TryClickButton(AddonSelectYesno* yesno, AtkComponentButton* button, bool forceEnable = false)
-    {
-        if (button is null)
+        if (!IsVisibleButton(button))
         {
             return false;
         }

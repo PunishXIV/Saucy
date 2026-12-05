@@ -25,6 +25,14 @@ public unsafe partial class LimbManager
         ObjectHelper.HasInitiatedArcadeMenu(ArcadeMachineScopes.Limb) ||
         (ArcadeMachineGate.IsInFlow(ArcadeMachineScopes.Limb) && ArcadeMachineGate.HasVisibleArcadeStartMenu());
 
+    private bool IsInTargetZone(AtkUnitBase* addon) =>
+        *(int*)((byte*)addon + HitZoneOffset) == Cfg.LimbDifficulty switch
+        {
+            LimbDifficulty.Titan => 2,
+            LimbDifficulty.Morbol => 1,
+            var _ => 0
+        };
+
     private void RunLimbMinigame()
     {
         ArcadeMachineGate.RefreshFlow(
@@ -49,10 +57,7 @@ public unsafe partial class LimbManager
         {
             if (TryGetAddonByName<AtkUnitBase>("MiniGameAimg", out var addon) && IsAddonReady(addon))
             {
-                var reference = addon->GetNodeById(NodeIDs[Cfg.LimbDifficulty]);
-                var cursor = addon->GetNodeById(39);
-                var iCursor = 400 - cursor->Height;
-                if (iCursor > reference->Y && iCursor < reference->Y + Heights[Cfg.LimbDifficulty])
+                if (IsInTargetZone(addon))
                 {
                     SafeClickButtonAimg();
                 }

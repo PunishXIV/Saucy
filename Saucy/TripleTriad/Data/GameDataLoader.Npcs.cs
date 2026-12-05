@@ -252,6 +252,7 @@ public partial class GameDataLoader
                         npcCache.mapRawCoords = [row.X, row.Y, row.Z];
                         npcCache.mapId = row.Map.RowId;
                         npcCache.territoryId = row.Territory.RowId;
+                        npcCache.levelTerritoryId = row.Territory.RowId;
                     }
                 }
             }
@@ -401,7 +402,7 @@ public partial class GameDataLoader
             }
 
             gameNpcOb.matchFee = kvp.Value.matchFee;
-            gameNpcOb.TerritoryId = kvp.Value.territoryId;
+            gameNpcOb.TerritoryId = kvp.Value.levelTerritoryId;
             if (kvp.Value.mapCoords != null)
             {
                 gameNpcOb.Location = new(kvp.Value.territoryId, kvp.Value.mapId, kvp.Value.mapCoords[0], kvp.Value.mapCoords[1]);
@@ -541,6 +542,7 @@ public partial class GameDataLoader
         public List<int> rewardCardIds = [];
 
         public uint[]? rewardItems;
+        public uint levelTerritoryId;
         public uint territoryId;
         public uint triadId;
     }

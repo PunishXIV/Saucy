@@ -38,9 +38,7 @@ public partial class TriadSession
             return;
         }
 
-        if (TriadMapNavigation.IsExecutingMultiAreaRoute ||
-            (TriadMapNavigation.IsNavigationActive &&
-             !TriadMapNavigation.IsInNavigationTargetTerritory()) ||
+        if (TriadMapNavigation.IsTravelingToNpcTerritory ||
             Vnavmesh.ShouldDeferDeckOptimizerWork())
         {
             return;

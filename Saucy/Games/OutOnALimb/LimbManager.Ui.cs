@@ -123,16 +123,10 @@ public unsafe partial class LimbManager
         {
             if (TryGetAddonByName<AtkUnitBase>("MiniGameAimg", out var addon) && IsAddonReady(addon))
             {
-                var reference = addon->GetNodeById(NodeIDs[Cfg.LimbDifficulty]);
-                var cursor = addon->GetNodeById(39);
-                var iCursor = 400 - cursor->Height;
-                if (iCursor > reference->Y && iCursor < reference->Y + Heights[Cfg.LimbDifficulty])
+                if (IsInTargetZone(addon))
                 {
                     ImGuiEx.Text("Cursor in target zone");
                 }
-
-                ImGuiEx.Text($"Reference: {reference->Y}");
-                ImGuiEx.Text($"Cursor: {cursor->Height}");
             }
         }
         {

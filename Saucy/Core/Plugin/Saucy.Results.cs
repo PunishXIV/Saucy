@@ -1,4 +1,3 @@
-using Saucy.AirForce;
 using Saucy.Framework;
 using System;
 namespace Saucy;
@@ -20,25 +19,6 @@ public sealed partial class Saucy
             C.Save();
             TryDismissGoldSaucerReward();
         }
-    }
-
-    private void CheckAirForceResults(UIStateAirForceResults results)
-    {
-        if (!C.IsModuleEnabled(ModuleNames.AirForceOne) || !AirForceAutomation.ShouldTrackReward)
-        {
-            return;
-        }
-
-        StatsSessionClock.MarkAirForceActive();
-        C.UpdateStats(stats =>
-        {
-            stats.AirForceMGP += StatsBonusHelper.ApplyMgpBonus(results.numMGP);
-            stats.AirForceGamesPlayed++;
-        });
-
-        AirForceAutomation.ConsumeRewardTracking();
-        uiReaderGamesResults.SetIsResultsUI(false);
-        C.Save();
     }
 
     private void CheckCuffResults(UIStateCuffResults obj)

@@ -51,11 +51,11 @@ internal static class TriadNpcMapUi
 
         if (rightClick)
         {
-            TriadMapNavigation.HandleMapClick(location, npc, goal: TriadNavigationGoal.FarmMgp);
+            TriadMapNavigation.HandleMapClick(location, npc, TriadNavigationGoal.FarmMgp);
         }
         else if (leftClick)
         {
-            TriadMapNavigation.HandleMapClick(location, npc, goal: TriadNavigationGoal.FarmCards);
+            TriadMapNavigation.HandleMapClick(location, npc, TriadNavigationGoal.FarmCards);
         }
     }
 
@@ -85,34 +85,21 @@ internal static class TriadNpcMapUi
             return $"{showOnMapTooltip}\n{unlockLine}";
         }
 
-        if (!Vnavmesh.IsInstalled)
+        if (!MappingTheRealm.IsInstalled)
         {
-            return $"{showOnMapTooltip}\n{Loc.T("Install vnavmesh to walk to this NPC.")}";
+            return $"{showOnMapTooltip}\n{Loc.T("Install or update MappingTheRealm to travel to this NPC.")}";
+        }
+
+        if (npc == null)
+        {
+            return showOnMapTooltip;
         }
 
         var lines = $"{showOnMapTooltip}\n{Loc.T("Left-click: path there and farm missing cards.")}";
-        if (npc != null)
-        {
-            lines += "\n" + Loc.T("Right-click: path there and farm MGP.");
-            lines += "\n" + Loc.T("Enables Triple Triad automation on arrival.");
-            lines += "\n" + Loc.T("Left-click uses MGP farm if you already have every card from this NPC.");
-            lines += "\n" + Loc.T("Left-click with missing cards builds an optimized deck even if that option is off.");
-        }
-        else
-        {
-            lines = $"{showOnMapTooltip}\n{Loc.T("Click to path with vnavmesh.")}";
-        }
-
-        if (Lifestream.IsInstalled)
-        {
-            lines += "\n" + Loc.T("Uses Lifestream for travel (aetheryte or aethernet shard).");
-            var route = MultiAreaRouteRegistry.FindRoute(location);
-            if (route?.TooltipHint != null)
-            {
-                lines += $"\n{Loc.T(route.TooltipHint)}";
-            }
-        }
-
+        lines += "\n" + Loc.T("Right-click: path there and farm MGP.");
+        lines += "\n" + Loc.T("Enables Triple Triad automation on arrival.");
+        lines += "\n" + Loc.T("Left-click uses MGP farm if you already have every card from this NPC.");
+        lines += "\n" + Loc.T("Left-click with missing cards builds an optimized deck even if that option is off.");
         return lines;
     }
 }

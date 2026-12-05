@@ -2,13 +2,10 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
-using Saucy.AirForce;
 using Saucy.CuffACur;
 using Saucy.JumboCactpot;
 using Saucy.KeyboundBrawler;
 using System;
-using System.Collections.Generic;
-using static ECommons.GenericHelpers;
 namespace Saucy;
 
 public unsafe partial class PluginUI
@@ -164,11 +161,22 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
-        if (enabled) ImGui.TextDisabled(Loc.T(KeyboundBrawlerAutomation.BrawlerStatus));
+        var openAutomatically = C.KeyboundBrawlerOpenAutomatically;
+        if (ImGui.Checkbox($"{Loc.T("Open window when a match starts")}###SaucyBrawlerAutoOpen", ref openAutomatically))
+        {
+            C.KeyboundBrawlerOpenAutomatically = openAutomatically;
+            C.Save();
+        }
+
         var autoQueue = KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue;
         if (ImGui.Checkbox($"{Loc.T("Enable auto-queue")}###SaucyBrawlerAutoQueue", ref autoQueue))
         {
             KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = autoQueue;
+        }
+
+        if (autoQueue)
+        {
+            ImGui.TextDisabled(Loc.T(KeyboundBrawlerAutomation.BrawlerStatus));
         }
 
         DrawKeyboundBrawlerStopConditions();
@@ -209,7 +217,12 @@ public unsafe partial class PluginUI
             ImGui.TextDisabled(Loc.T("This game version is not supported by the current action signature."));
         }
 
-        ImGui.TextDisabled(Loc.T("With your current settings, typing out the phrase \"An Unforgettable Night\" will take between {0} and {1} seconds.", (C.KeyboundBrawlerMinMsPerCharacter*22)/1000, (C.KeyboundBrawlerMaxMsPerCharacter*22)/1000));
+        const string phrase = "An Unforgettable Night";
+        ImGui.TextDisabled(Loc.T(
+            "Typing \"{0}\" takes {1:0.0} to {2:0.0} seconds.",
+            phrase,
+            C.KeyboundBrawlerMinMsPerCharacter * phrase.Length / 1000f,
+            C.KeyboundBrawlerMaxMsPerCharacter * phrase.Length / 1000f));
     }
 
     private static void DrawKeyboundBrawlerStopConditions()
@@ -220,8 +233,13 @@ public unsafe partial class PluginUI
             C.KeyboundBrawlerStopAtMgcCap = stopAtCap;
             C.Save();
         }
-        ImGui.SameLine();
-        ImGui.TextDisabled($"({InventoryManager.Instance()->GetInventoryItemCount(KeyboundBrawlerAutomation.MgcItemId, false, false, false)})");
+
+        var inventory = InventoryManager.Instance();
+        if (inventory != null)
+        {
+            ImGui.SameLine();
+            ImGui.TextDisabled($"({inventory->GetInventoryItemCount(KeyboundBrawlerAutomation.MgcItemId, false, false, false)})");
+        }
 
         var playXTimes = C.KeyboundBrawlerPlayXTimes;
         if (ImGui.Checkbox($"{Loc.T("Fixed match count")}###SaucyBrawlerFixedCount", ref playXTimes))
@@ -254,11 +272,6 @@ public unsafe partial class PluginUI
         if (ImGui.Checkbox($"{Loc.T("Enable")}###SaucyAirForceEnable", ref enabled))
         {
             C.SetModuleEnabled(ModuleNames.AirForceOne, enabled);
-            if (!enabled)
-            {
-                AirForceAutomation.ClearRewardTracking();
-            }
-
             C.Save();
         }
 
@@ -395,38 +408,10 @@ public unsafe partial class PluginUI
         return true;
     }
 
-    private static void DrawJumboCactpotDebugPanel()
-    {
-        ImGuiLayout.DrawCollapsingSection(Loc.T("Jumbo Cactpot input"), "SaucyJumboInputDebug", ImGuiTreeNodeFlags.DefaultOpen, () =>
-        {
-            if (!TryGetAddonByName<FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase>(
-                    "LotteryWeeklyInput",
-                    out var addon) ||
-                !IsAddonReady(addon) ||
-                !addon->IsVisible)
-            {
-                ImGui.TextDisabled(Loc.T("Open the Jumbo ticket purchase window to inspect addon nodes."));
-                return;
-            }
-
-            var lines = new List<string>();
-            LotteryWeeklyInputHelper.CollectDebugLines(addon, lines);
-            var listHeight = Math.Clamp(lines.Count * ImGui.GetTextLineHeightWithSpacing() + 8f, 60f, 260f);
-            using var scroll = ImRaii.Child("##JumboInputDebug", new(0, listHeight), true);
-            if (scroll)
-            {
-                foreach (var line in lines)
-                {
-                    ImGui.TextUnformatted(line);
-                }
-            }
-        });
-    }
-
     private static BannerInfo BuildBannerInfo()
     {
         var im = InventoryManager.Instance();
-        var mgp = im != null ? im->GetInventoryItemCount(MgpItemId, false, false, false) : 0;
+        var mgp = im != null ? (int)im->GetGoldSaucerCoin() : 0;
 
         string status;
         if (GoldSaucerGateRunner.IsRunning)

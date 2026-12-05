@@ -5,44 +5,28 @@ using Saucy.Framework;
 using Saucy.IPC;
 using System;
 using System.Numerics;
+using System.Threading.Tasks;
 namespace Saucy.TripleTriad;
 
 internal static unsafe partial class TriadMapNavigation
 {
     private const float NpcInteractionRange = 6f;
 
-    private const float NpcPathArrivalRange = 3f;
-
     private const float NpcMinStandoffDistance = 2.75f;
-    private const float NpcBackoffDistance = 4.5f;
+    private const float NpcStopDistance = 4.5f;
     private static readonly TimeSpan DefaultNavigationTimeout = TimeSpan.FromSeconds(90);
-    private static readonly TimeSpan NavMeshBuildWaitTimeout = TimeSpan.FromMinutes(5);
-    private static readonly TimeSpan PathfindStartTimeout = TimeSpan.FromSeconds(30);
-    private static readonly TimeSpan MountBeforeNavTimeout = TimeSpan.FromSeconds(15);
-    private static readonly TimeSpan AethernetStartupTimeout = TimeSpan.FromSeconds(15);
-    private static readonly TimeSpan AethernetSettleDelay = TimeSpan.FromSeconds(1.5);
-    private static readonly float AethernetMinMoveDistance = 3f;
-    private static readonly float AethernetNearShardDistance = 8f;
+    private static readonly TimeSpan RouteStartTimeout = TimeSpan.FromSeconds(10);
 
     private static PendingNavigation? _pending;
-    private static TriadNavigationGoal _activeNavigationGoal = TriadNavigationGoal.FarmCards;
     private static bool _frameworkSubscribed;
 
     public static bool IsNavigationActive => _pending != null;
 
-    public static bool IsExecutingMultiAreaRoute
-        => _pending?.Phase == NavigationPhase.ExecutingRoute;
+    public static bool IsTravelingToNpcTerritory =>
+        _pending is { Phase: NavigationPhase.Traveling } &&
+        Svc.ClientState.TerritoryType != _pending.TargetTerritoryId;
 
-    public static bool IsInNavigationTargetTerritory() =>
-        _pending == null ||
-        _pending.TargetTerritoryId == 0 ||
-        IsInTargetTerritory(_pending.TargetTerritoryId);
-
-    public static void HandleMapClick(
-        MapLinkPayload location,
-        TriadNpc? npc = null,
-        bool fly = true,
-        TriadNavigationGoal goal = TriadNavigationGoal.FarmCards)
+    public static void HandleMapClick(MapLinkPayload location, TriadNpc? npc, TriadNavigationGoal goal)
     {
         if (TryRejectLockedNpcOnClick(npc))
         {
@@ -56,27 +40,64 @@ internal static unsafe partial class TriadMapNavigation
         }
 
         if (npc != null &&
-            IsNavigationActive &&
-            _pending?.Npc?.Id == npc.Id &&
-            _pending?.NavigationGoal == goal)
+            _pending?.Npc.Id == npc.Id &&
+            _pending.NavigationGoal == goal)
         {
             return;
         }
 
-        _activeNavigationGoal = goal;
-
-        if (!TryBeginNavigation(location, fly, npc))
+        if (npc == null || !TryBeginNavigation(npc, goal))
         {
             Svc.GameGui.OpenMapWithMapLink(location);
             return;
         }
 
-        if (npc != null)
-        {
-            TriadRunSession.PrepareNavigationRunMode(npc, goal);
-            TriadRun.OnNpcSelected(npc, [], true, true);
-        }
+        TriadRunSession.PrepareNavigationRunMode(npc, goal);
+        TriadRun.OnNpcSelected(npc, [], true, true);
     }
+
+    private static bool TryBeginNavigation(TriadNpc npc, TriadNavigationGoal goal)
+    {
+        if (!MappingTheRealm.IsInstalled)
+        {
+            Svc.Chat.Print(Loc.T("[Saucy] Install or update MappingTheRealm to travel to NPCs from Saucy."));
+            return false;
+        }
+
+        if (!GameNpcDB.Get().mapNpcs.TryGetValue(npc.Id, out var info))
+        {
+            return false;
+        }
+
+        ClearPending();
+
+        var (territoryId, baseId, position) = ResolveTravelTarget(info);
+        _pending = new()
+        {
+            Npc = npc,
+            NavigationGoal = goal,
+            TargetTerritoryId = territoryId,
+            TargetBaseId = baseId,
+            Destination = position,
+            StartedUtc = DateTime.UtcNow,
+            PhaseStartedUtc = DateTime.UtcNow
+        };
+
+        if (!MappingTheRealm.IsPathing() && IsPlayerWithinNpcInteractionRange(_pending))
+        {
+            _pending.Phase = NavigationPhase.AtNpc;
+        }
+
+        EnsureFrameworkSubscription();
+        return true;
+    }
+
+    private static (uint TerritoryId, uint BaseId, Vector3 Position) ResolveTravelTarget(GameNpcInfo info) =>
+        info.ENpcBaseId switch
+        {
+            1021294 => (759, 1024797, new(20.7f, 0f, -42.4f)), // Kiuka, rebuilt Doman Enclave
+            _ => (info.TerritoryId, info.ENpcBaseId, info.WorldPosition ?? Vector3.Zero)
+        };
 
     private static bool TryRejectLockedNpcOnClick(TriadNpc? npc) =>
         TriadNpcUnlockHelper.TryRejectForClick(npc, out var _);
@@ -97,13 +118,6 @@ internal static unsafe partial class TriadMapNavigation
     {
         TriadRunSession.ClearNavigationDeckBuildOverride();
 
-        if (_pending?.RouteExecution != null)
-        {
-            _pending.RouteExecution.Failed = true;
-        }
-
-        StopVnavIfRunning();
-        Lifestream.TryAbort();
         ClearPending();
     }
 
@@ -126,29 +140,15 @@ internal static unsafe partial class TriadMapNavigation
             return;
         }
 
-        if (pending.Npc != null)
-        {
-            TriadRun.EnsureNavigationDeckOptimizerStarted(pending.Npc);
-        }
+        TriadRun.EnsureNavigationDeckOptimizerStarted(pending.Npc);
 
-        var timeout = pending.RouteExecution?.Route.Timeout ?? DefaultNavigationTimeout;
-        var shouldWaitForDeckOptimizer =
-            pending.Phase is NavigationPhase.MovingToNpc or NavigationPhase.StartingTriadMatch;
-        var waitingForDeckOptimizer =
-            shouldWaitForDeckOptimizer &&
-            pending.Npc != null &&
-            TriadRun.IsNavigationBlockedWaitingForOptimizer(pending.Npc);
-        var waitingForNavMesh =
-            pending.Phase == NavigationPhase.WaitingForNavReady && !Vnavmesh.IsNavReady();
-        var waitingNearNpc =
-            pending.Npc != null &&
-            pending.Phase is NavigationPhase.MovingToNpc or NavigationPhase.StartingTriadMatch &&
-            IsPlayerWithinNpcInteractionRange(pending);
-        if (waitingForDeckOptimizer || waitingForNavMesh || waitingNearNpc)
+        if (pending.Phase == NavigationPhase.Traveling ||
+            TriadRun.IsNavigationBlockedWaitingForOptimizer(pending.Npc) ||
+            IsPlayerWithinNpcInteractionRange(pending))
         {
             pending.StartedUtc = DateTime.UtcNow;
         }
-        else if (DateTime.UtcNow - pending.StartedUtc > timeout)
+        else if (DateTime.UtcNow - pending.StartedUtc > DefaultNavigationTimeout)
         {
             Svc.Chat.PrintError(Loc.T("[Saucy] Navigation timed out."));
             ClearPending();
@@ -157,91 +157,12 @@ internal static unsafe partial class TriadMapNavigation
 
         switch (pending.Phase)
         {
-            case NavigationPhase.WaitingForLifestream:
-                SuppressVnavDuringLifestream();
-                if (!IsLifestreamTravelComplete(pending))
-                {
-                    return;
-                }
-
-                if (pending.RouteExecution != null)
-                {
-                    pending.Phase = NavigationPhase.ExecutingRoute;
-                    pending.PhaseStartedUtc = DateTime.UtcNow;
-                    return;
-                }
-
-                if (TryBeginPendingAethernet(pending))
-                {
-                    return;
-                }
-
-                if (!IsInTargetTerritory(pending.TargetTerritoryId))
-                {
-                    return;
-                }
-
-                RefreshPendingDestination(pending);
-                if (TryBeginMovingToNpcIfAlreadyNearby(pending))
-                {
-                    return;
-                }
-
-                pending.Phase = NavigationPhase.WaitingForNavReady;
-                pending.PhaseStartedUtc = DateTime.UtcNow;
-                pending.AttemptMountBeforeNav = true;
+            case NavigationPhase.Traveling:
+                TickTraveling(pending);
                 return;
 
-            case NavigationPhase.ExecutingRoute:
-                if (pending.RouteExecution == null)
-                {
-                    ClearPending();
-                    return;
-                }
-
-                if (pending.RouteExecution.Failed)
-                {
-                    ClearPending();
-                    return;
-                }
-
-                if (MultiAreaRouteExecutor.Tick(pending.RouteExecution))
-                {
-                    ContinueAfterZoneArrival(pending);
-                }
-
-                return;
-
-            case NavigationPhase.WaitingForAethernet:
-                SuppressVnavDuringLifestream();
-                if (!IsLifestreamTravelComplete(pending))
-                {
-                    return;
-                }
-
-                pending.PendingAethernetShardId = 0;
-                pending.PendingAethernetShardName = null;
-                RefreshPendingDestination(pending);
-                if (TryBeginMovingToNpcIfAlreadyNearby(pending))
-                {
-                    return;
-                }
-
-                pending.Phase = NavigationPhase.WaitingForNavReady;
-                pending.PhaseStartedUtc = DateTime.UtcNow;
-                pending.AttemptMountBeforeNav = true;
-                return;
-
-            case NavigationPhase.ApproachingAethernetHub:
-                TickApproachingAethernetHub(pending);
-                return;
-
-            case NavigationPhase.WaitingForNavReady:
-                TickWaitingForNavReady(pending);
-                return;
-
-            case NavigationPhase.MovingToNpc:
-                TickMovingToNpc(pending);
+            case NavigationPhase.AtNpc:
+                TickAtNpc(pending);
                 return;
 
             case NavigationPhase.StartingTriadMatch:
@@ -249,51 +170,46 @@ internal static unsafe partial class TriadMapNavigation
                 return;
         }
     }
-    private static void BeginPending(
-        MapLinkPayload location,
-        Vector3 destination,
-        bool fly,
-        uint targetTerritoryId,
-        TriadNpc? npc = null,
-        MultiAreaRouteExecutor.RouteExecution? routeExecution = null,
-        uint aethernetShardId = 0,
-        string? aethernetShardName = null,
-        uint activeAethernetShardId = 0,
-        uint hubAetheryteId = 0,
-        uint expectedPostTeleportTerritoryId = 0,
-        NavigationPhase startingPhase = NavigationPhase.WaitingForLifestream)
+
+    private static void TickTraveling(PendingNavigation pending)
     {
-        if (startingPhase is NavigationPhase.WaitingForLifestream or NavigationPhase.WaitingForAethernet)
+        if (pending.Route == null)
         {
-            StopVnavIfRunning();
+            // MTR refuses a new route until the one just stopped has ended.
+            if (MappingTheRealm.IsPathing())
+            {
+                if (DateTime.UtcNow - pending.PhaseStartedUtc > RouteStartTimeout)
+                {
+                    Svc.Chat.PrintError(Loc.T("[Saucy] MappingTheRealm is busy. Try again in a moment."));
+                    ClearPending();
+                }
+
+                return;
+            }
+
+            pending.Route = MappingTheRealm.PathToInteractable(
+                pending.TargetTerritoryId, pending.Destination, pending.TargetBaseId, NpcStopDistance);
+            Svc.Chat.Print(Loc.T("[Saucy] Moving to {0}...", pending.Npc.Name));
+            return;
         }
 
-        _pending = new()
+        if (!pending.Route.IsCompleted)
         {
-            Location = location,
-            Destination = destination,
-            Fly = fly,
-            Npc = npc,
-            NavigationGoal = _activeNavigationGoal,
-            TargetTerritoryId = targetTerritoryId,
-            RouteExecution = routeExecution,
-            PendingAethernetShardId = aethernetShardId,
-            PendingAethernetShardName = aethernetShardName,
-            ActiveAethernetShardId = activeAethernetShardId,
-            HubAetheryteId = hubAetheryteId,
-            ExpectedPostTeleportTerritoryId = expectedPostTeleportTerritoryId,
-            AethernetStartPosition = activeAethernetShardId != 0 ? Player.Position : null,
-            AethernetShardPosition = activeAethernetShardId != 0
-                ? AetheryteHelper.GetAethernetShardWorldPosition(activeAethernetShardId)
-                : null,
-            Phase = startingPhase,
-            StartedUtc = DateTime.UtcNow,
-            PhaseStartedUtc = DateTime.UtcNow,
-            AethernetSeenBusy = false,
-            AethernetBusyClearedUtc = null
-        };
+            return;
+        }
 
-        EnsureFrameworkSubscription();
+        if (!pending.Route.IsCompletedSuccessfully && !IsPlayerWithinNpcInteractionRange(pending))
+        {
+            Svc.Chat.PrintError(pending.Route.IsCanceled
+                ? Loc.T("[Saucy] Travel to {0} was cancelled.", pending.Npc.Name)
+                : Loc.T("[Saucy] Could not travel to {0}: {1}", pending.Npc.Name,
+                    pending.Route.Exception!.GetBaseException().Message));
+            ClearPending();
+            return;
+        }
+
+        pending.Phase = NavigationPhase.AtNpc;
+        pending.PhaseStartedUtc = DateTime.UtcNow;
     }
 
     public static bool TryGetPendingNpc(out TriadNpc? npc)
@@ -355,9 +271,18 @@ internal static unsafe partial class TriadMapNavigation
     private static void ClearPending()
     {
         TriadRun.SyncDeckOptimizerBackgroundPause();
-        StopVnavIfRunning();
+        if (_pending?.Route is { IsCompleted: false })
+        {
+            MappingTheRealm.Stop();
+        }
+        else if (_pending is { Phase: not NavigationPhase.Traveling })
+        {
+            StopVnavIfRunning();
+        }
+
         _pending = null;
     }
+
     private static bool IsBetweenAreas() => Svc.Condition[ConditionFlag.BetweenAreas];
 
     private static bool CanBeginLocalNavigation() =>
@@ -399,43 +324,23 @@ internal static unsafe partial class TriadMapNavigation
 
     private enum NavigationPhase
     {
-        WaitingForLifestream,
-        ExecutingRoute,
-        WaitingForAethernet,
-        ApproachingAethernetHub,
-        WaitingForNavReady,
-        MovingToNpc,
+        Traveling,
+        AtNpc,
         StartingTriadMatch
     }
 
     private sealed class PendingNavigation
     {
-        public uint ActiveAethernetShardId;
-        public DateTime? AethernetBusyClearedUtc;
-        public bool AethernetSeenBusy;
-        public Vector3? AethernetShardPosition;
-        public Vector3? AethernetStartPosition;
         public bool AnnouncedTriadStart;
-        public bool ArrivedViaMultiAreaRoute;
-        public bool AttemptMountBeforeNav;
         public required Vector3 Destination;
-        public uint ExpectedPostTeleportTerritoryId;
-        public required bool Fly;
-        public uint HubAetheryteId;
-        public int LastAnnouncedBuildProgress = -1;
-        public required MapLinkPayload Location;
-        public TriadNavigationGoal NavigationGoal;
-        public bool NavMeshWaitAnnounced;
-        public bool NavMeshWasReady;
-        public TriadNpc? Npc;
+        public required TriadNavigationGoal NavigationGoal;
+        public required TriadNpc Npc;
         public int NpcInteractionAttempts;
-        public uint PendingAethernetShardId;
-        public string? PendingAethernetShardName;
         public NavigationPhase Phase;
         public DateTime PhaseStartedUtc;
-        public MultiAreaRouteExecutor.RouteExecution? RouteExecution;
+        public Task? Route;
         public DateTime StartedUtc;
+        public required uint TargetBaseId;
         public required uint TargetTerritoryId;
-        public int VnavRetryCount;
     }
 }

@@ -1,6 +1,5 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
-using Saucy.Localization;
 using Saucy.OutOnALimb;
 using System;
 
@@ -32,7 +31,6 @@ public class GoldSaucerArcadeRunSettings
 public class MgpStopSettings
 {
     public const int MaxMgp = 9999999;
-    private const uint MgpItemId = 29;
 
     public bool Enabled { get; set; }
 
@@ -46,7 +44,7 @@ public class MgpStopSettings
         }
 
         var inventory = InventoryManager.Instance();
-        return inventory != null && inventory->GetInventoryItemCount(MgpItemId, false, false, false) >= Target;
+        return inventory != null && inventory->GetGoldSaucerCoin() >= Target;
     }
 }
 

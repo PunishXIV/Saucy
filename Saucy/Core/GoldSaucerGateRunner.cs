@@ -258,7 +258,9 @@ internal static unsafe class GoldSaucerGateRunner
         var seconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         var slot = seconds / GoldSaucerGateTimeline.SlotSeconds * GoldSaucerGateTimeline.SlotSeconds;
         var current = GoldSaucerGateTimeline.Predict(slot);
+        var liveGate = GateDirector.GetCurrentGate();
         if (slot != handledSlot && IsSupported(current.Type) &&
+            (liveGate == Module.GateType.None || liveGate == current.Type) &&
             seconds - slot < current.EntrySeconds - EntryCloseMarginSeconds)
         {
             handledSlot = slot;
@@ -316,7 +318,7 @@ internal static unsafe class GoldSaucerGateRunner
     };
 
     private static bool IsArcadeMinigameActive() =>
-        CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame;
+        CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame || ArcadeMachineGate.IsUsingMachine();
 
     private static void StartActivity(DateTime now)
     {

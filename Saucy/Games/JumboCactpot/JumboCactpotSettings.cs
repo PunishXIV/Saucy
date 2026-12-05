@@ -52,13 +52,4 @@ public class JumboCactpotSettings
 
         return int.TryParse(text, out number) && number is >= 0 and <= 9999;
     }
-
-    public static void FormatTicketNumber(int number, Span<char> dest)
-    {
-        number = Math.Clamp(number, 0, 9999);
-        dest[0] = (char)('0' + number / 1000 % 10);
-        dest[1] = (char)('0' + number / 100 % 10);
-        dest[2] = (char)('0' + number / 10 % 10);
-        dest[3] = (char)('0' + number % 10);
-    }
 }

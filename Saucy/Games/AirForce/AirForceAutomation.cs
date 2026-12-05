@@ -22,11 +22,7 @@ public class AirForceOne : Framework.Module
         }
     }
 
-    public override void Disable()
-    {
-        Svc.Framework.Update -= OnFrameworkUpdate;
-        AirForceAutomation.ClearRewardTracking();
-    }
+    public override void Disable() => Svc.Framework.Update -= OnFrameworkUpdate;
 
     private static void OnFrameworkUpdate(IFramework _) => AirForceAutomation.OnUpdate();
 }
@@ -35,59 +31,27 @@ public static unsafe class AirForceAutomation
 {
     private const int MaxTargetWalk = 128;
     private const long MinShotIntervalMs = 500;
+    private const int ResultMgpValueIndex = 2;
 
     internal static FireCachedTargetDelegate? FireCachedTarget;
     private static long LastShotAt;
 
-    private static DateTime? rewardWindowUntilUtc;
-    private static bool wasInDuty;
-
-    public static bool ShouldTrackReward => rewardWindowUntilUtc != null && DateTime.UtcNow <= rewardWindowUntilUtc.Value;
-
-    public static void ClearRewardTracking()
-    {
-        rewardWindowUntilUtc = null;
-        wasInDuty = false;
-    }
-
-    public static void ConsumeRewardTracking() => rewardWindowUntilUtc = null;
-
     private static bool resultRecorded;
-    private static int lastResultMgp;
 
-    // Air Force One shows its own RideShootingResult window; the MGP is in the "Final Reward" text node
     private static void TrackResultScreen()
     {
         if (!GenericHelpers.TryGetAddonByName("RideShootingResult", out AtkUnitBase* result) || !result->IsReady())
         {
             resultRecorded = false;
-            lastResultMgp = 0;
             return;
         }
 
-        if (resultRecorded)
+        if (resultRecorded || result->AtkValuesCount <= ResultMgpValueIndex)
         {
             return;
         }
 
-        AtkResNode* n1 = result->UldManager.NodeListCount > 8 ? result->UldManager.NodeList[8] : null;
-        AtkComponentBase* c1 = n1 != null ? n1->GetComponent() : null;
-        AtkResNode* n2 = c1 != null && c1->UldManager.NodeListCount > 3 ? c1->UldManager.NodeList[3] : null;
-        AtkComponentBase* c2 = n2 != null ? n2->GetComponent() : null;
-        AtkResNode* text = c2 != null && c2->UldManager.NodeListCount > 1 ? c2->UldManager.NodeList[1] : null;
-
-        if (!GoldSaucerRewardMgpParser.TryParseMgpDigits(GUINodeUtils.GetNodeText(text), out var mgp))
-        {
-            return;
-        }
-
-        // only count once the number stops changing between frames (in case it counts up)
-        if (mgp != lastResultMgp)
-        {
-            lastResultMgp = mgp;
-            return;
-        }
-
+        var mgp = (int)result->AtkValues[ResultMgpValueIndex].UInt;
         resultRecorded = true;
         StatsSessionClock.MarkAirForceActive();
         C.UpdateStats(stats =>
@@ -103,7 +67,6 @@ public static unsafe class AirForceAutomation
     {
         if (!C.IsModuleEnabled(ModuleNames.AirForceOne))
         {
-            ClearRewardTracking();
             return;
         }
         TrackResultScreen();
@@ -114,9 +77,6 @@ public static unsafe class AirForceAutomation
 
         if (inDuty)
         {
-            wasInDuty = true;
-            rewardWindowUntilUtc = null;
-
             var now = Environment.TickCount64;
             if (now - LastShotAt < MinShotIntervalMs)
             {
@@ -150,14 +110,6 @@ public static unsafe class AirForceAutomation
             FireCachedTarget?.Invoke(context);
 
             LastShotAt = now;
-
-            return;
-        }
-
-        if (wasInDuty)
-        {
-            wasInDuty = false;
-            rewardWindowUntilUtc = DateTime.UtcNow.AddMinutes(2);
         }
     }
 
@@ -170,6 +122,7 @@ public static unsafe class AirForceAutomation
         }
 
         nint best = 0;
+        short bestScore = 0;
 
         var node = *(nint*)(sentinel + 0x00);
         for (var i = 0; i < MaxTargetWalk && node != 0 && node != sentinel; i++, node = *(nint*)(node + 0x00))
@@ -190,12 +143,13 @@ public static unsafe class AirForceAutomation
             }
 
             var score = *(short*)(targetType + 0x04);
-            if (score < 0)
+            if (score < bestScore)
             {
                 continue;
             }
 
             best = target;
+            bestScore = score;
         }
 
         return best;

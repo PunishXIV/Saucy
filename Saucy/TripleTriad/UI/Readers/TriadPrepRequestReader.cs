@@ -26,7 +26,7 @@ internal static unsafe class TriadPrepRequestReader
 
         if (string.IsNullOrWhiteSpace(state.npc))
         {
-            state.npc = TryFindNpcName(baseNode) ?? string.Empty;
+            state.npc = TriadTargetNpc.FromActiveMatch()?.Name ?? string.Empty;
         }
     }
 
@@ -54,62 +54,5 @@ internal static unsafe class TriadPrepRequestReader
 
         var nodeNpc = GUINodeUtils.PickNode(nodeArrL0, NpcNameIndex, nodeArrL0.Length);
         state.npc = GUINodeUtils.GetNodeText(GUINodeUtils.GetChildNode(nodeNpc)) ?? "";
-    }
-
-    private static string? TryFindNpcName(AtkUnitBase* baseNode)
-    {
-        var parseCtx = new GameUIParser();
-
-        for (var i = 0; i < baseNode->UldManager.NodeListCount; i++)
-        {
-            if (TryParseNpcLabel(parseCtx, GUINodeUtils.GetNodeText(baseNode->UldManager.NodeList[i]), out var npcName))
-            {
-                return npcName;
-            }
-        }
-
-        foreach (var node in GUINodeUtils.GetAllChildNodes(baseNode->RootNode) ?? [])
-        {
-            if (node is null)
-            {
-                continue;
-            }
-
-            if (TryParseNpcLabel(parseCtx, GUINodeUtils.GetNodeText(node), out var npcName))
-            {
-                return npcName;
-            }
-        }
-
-        return null;
-    }
-
-    private static bool TryParseNpcLabel(GameUIParser parseCtx, string? text, out string? npcName)
-    {
-        npcName = null;
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return false;
-        }
-
-        text = text.Trim();
-        if (text.Length < 3)
-        {
-            return false;
-        }
-
-        if (int.TryParse(text, out var _) || parseCtx.ParseModifier(text, false) != null)
-        {
-            return false;
-        }
-
-        if (parseCtx.ParseNpc(text, false) != null ||
-            parseCtx.ParseNpcNameStart(text, false) != null)
-        {
-            npcName = text;
-            return true;
-        }
-
-        return false;
     }
 }

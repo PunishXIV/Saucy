@@ -15,7 +15,7 @@ internal static class JumboCactpotBrokerPath
     private const float BrokerInteractRange = 3f;
 
     private static bool requested;
-    private static uint? activePathTargetBaseId;
+    private static bool ownsPath;
 
     internal static bool IsComplete { get; private set; }
 
@@ -25,11 +25,7 @@ internal static class JumboCactpotBrokerPath
     {
         requested = false;
         IsComplete = false;
-        activePathTargetBaseId = null;
-        if (Vnavmesh.IsInstalled)
-        {
-            Vnavmesh.StopPath();
-        }
+        ReleasePath();
     }
 
     internal static void Request()
@@ -85,10 +81,9 @@ internal static class JumboCactpotBrokerPath
 
         if (CanInteractWithBroker(npc))
         {
-            activePathTargetBaseId = null;
+            ReleasePath();
             if (Vnavmesh.IsPathRunning())
             {
-                Vnavmesh.StopPath();
                 return;
             }
 
@@ -101,14 +96,9 @@ internal static class JumboCactpotBrokerPath
             return;
         }
 
-        if (Vnavmesh.IsMoving() && activePathTargetBaseId == CactpotNpcs.JumboBrokerBaseId)
-        {
-            return;
-        }
-
         if (Vnavmesh.IsMoving())
         {
-            Vnavmesh.StopPath();
+            return;
         }
 
         if (!Vnavmesh.CanStartPathfind())
@@ -119,7 +109,7 @@ internal static class JumboCactpotBrokerPath
 
         if (ObjectHelper.TryMoveToBaseId(CactpotNpcs.JumboBrokerBaseId, BrokerPathCloseRange))
         {
-            activePathTargetBaseId = CactpotNpcs.JumboBrokerBaseId;
+            ownsPath = true;
         }
     }
 
@@ -129,13 +119,19 @@ internal static class JumboCactpotBrokerPath
 
     private static void Finish()
     {
-        activePathTargetBaseId = null;
         requested = false;
         IsComplete = true;
-        if (Vnavmesh.IsMoving())
+        ReleasePath();
+    }
+
+    private static void ReleasePath()
+    {
+        if (ownsPath)
         {
             Vnavmesh.StopPath();
         }
+
+        ownsPath = false;
     }
 
     private static bool IsBrokerFlowActive() =>

@@ -32,16 +32,14 @@ internal static class PluginDependenciesUi
             [],
             () => BossMod.IsInstalled);
 
-    public static DependencyEntry LifestreamPlugin(string description) =>
+    public static DependencyEntry MappingTheRealmPlugin(string description) =>
         new(
-            "Lifestream",
-            "Lifestream",
+            "MappingTheRealm",
+            IPCNames.MappingTheRealm,
             description,
-            "https://github.com/NightmareXIV/MyDalamudPlugins/raw/main/pluginmaster.json",
-            [
-                "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json"
-            ],
-            () => Lifestream.IsInstalled);
+            "https://puni.sh/api/repository/knightmore",
+            [],
+            () => MappingTheRealm.IsInstalled);
 
     public static DependencyEntry QuestionablePlugin(string description) =>
         new(

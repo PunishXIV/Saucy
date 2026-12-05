@@ -129,7 +129,7 @@ public sealed partial class Saucy
 
     private void UpdateTriadAutoOpen()
     {
-        if (!C.TriadOpenAutomatically)
+        if (!C.OpenAutomatically)
         {
             _autoOpenedForTriadFlow = false;
             return;
