@@ -12,6 +12,7 @@ internal static class GoldSaucerGameActivity
     {
         if (IsCuffSessionActive() ||
             IsLimbSessionActive() ||
+            IsMinerSessionActive() ||
             IsTriadSessionActive() ||
             IsMiniCactpotSessionActive() ||
             IsJumboCactpotSessionActive() ||
@@ -36,6 +37,9 @@ internal static class GoldSaucerGameActivity
 
     private static bool IsLimbSessionActive() =>
         IsArcadeMachineSessionActive(GoldSaucerArcadeMachine.Limb);
+
+    private static bool IsMinerSessionActive() =>
+        IsArcadeMachineSessionActive(GoldSaucerArcadeMachine.Miner);
 
     private static bool IsTriadSessionActive() =>
         TriadRunSession.ModuleEnabled &&

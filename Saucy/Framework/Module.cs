@@ -102,6 +102,7 @@ public class ModuleManager : IDisposable
             () => new OtherGames.AnyWayTheWindBlows(),
             () => new OutOnALimb.OutOnALimbModule(),
             () => new CuffACur.CuffACurModule(),
+            () => new FinerMiner.FinerMinerModule(),
             () => new AirForce.AirForceOne(),
             () => new KeyboundBrawler.KeyboundBrawlerModule(),
         ];

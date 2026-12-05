@@ -38,6 +38,10 @@ public class Stats
 
     public int MGPWon = 0;
 
+    public int MinerGamesPlayed = 0;
+
+    public int MinerMGP = 0;
+
     public Dictionary<string, int> NPCsPlayed = [];
 }
 
@@ -72,6 +76,7 @@ internal static class StatsSessionClock
     private static DateTime? triadSinceUtc;
     private static DateTime? cuffSinceUtc;
     private static DateTime? limbSinceUtc;
+    private static DateTime? minerSinceUtc;
     private static DateTime? airForceSinceUtc;
     private static DateTime? brawlerSinceUtc;
 
@@ -81,6 +86,8 @@ internal static class StatsSessionClock
 
     public static void MarkLimbActive() => Mark(ref limbSinceUtc);
 
+    public static void MarkMinerActive() => Mark(ref minerSinceUtc);
+
     public static void MarkAirForceActive() => Mark(ref airForceSinceUtc);
     public static void MarkBrawlerActive() => Mark(ref brawlerSinceUtc);
 
@@ -89,6 +96,7 @@ internal static class StatsSessionClock
         triadSinceUtc = null;
         cuffSinceUtc = null;
         limbSinceUtc = null;
+        minerSinceUtc = null;
         airForceSinceUtc = null;
         brawlerSinceUtc = null;
     }
@@ -98,6 +106,8 @@ internal static class StatsSessionClock
     public static double GetCuffElapsedHours() => GetElapsedHours(cuffSinceUtc);
 
     public static double GetLimbElapsedHours() => GetElapsedHours(limbSinceUtc);
+
+    public static double GetMinerElapsedHours() => GetElapsedHours(minerSinceUtc);
 
     public static double GetAirForceElapsedHours() => GetElapsedHours(airForceSinceUtc);
     public static double GetBrawlerElapsedHours() => GetElapsedHours(brawlerSinceUtc);

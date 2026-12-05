@@ -64,7 +64,8 @@ internal static unsafe class GoldSaucerGateRunner
         var activity = C.GoldSaucerGates.BetweenGates;
         if (TriadRunSession.ModuleEnabled ||
             activity != BetweenGatesActivity.OutOnALimb && GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb) ||
-            activity != BetweenGatesActivity.CuffACur && CuffACurAutomation.IsEnabled)
+            activity != BetweenGatesActivity.CuffACur && CuffACurAutomation.IsEnabled ||
+            GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner))
         {
             Svc.Chat.Print(Loc.T("[Saucy] Stop the other game automation before starting the GATE runner."));
             return false;
@@ -318,7 +319,8 @@ internal static unsafe class GoldSaucerGateRunner
     };
 
     private static bool IsArcadeMinigameActive() =>
-        CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame || ArcadeMachineGate.IsUsingMachine();
+        CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame || P.MinerManager.IsInActiveMinigame ||
+        ArcadeMachineGate.IsUsingMachine();
 
     private static void StartActivity(DateTime now)
     {

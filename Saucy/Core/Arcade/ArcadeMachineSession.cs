@@ -7,7 +7,7 @@ namespace Saucy;
 internal static unsafe class ArcadeMachineSession
 {
     private static readonly TimeSpan StaleInteractPendingTimeout = TimeSpan.FromSeconds(10);
-    private static readonly RunState[] States = [new(), new()];
+    private static readonly RunState[] States = [new(), new(), new()];
 
     public static void WireCompleteShutdown(GoldSaucerArcadeMachine machine, Action callback) =>
         GetState(machine).CompleteShutdown = callback;
@@ -157,6 +157,7 @@ internal static unsafe class ArcadeMachineSession
         {
             GoldSaucerArcadeMachine.Cuff => States[0],
             GoldSaucerArcadeMachine.Limb => States[1],
+            GoldSaucerArcadeMachine.Miner => States[2],
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 

@@ -4,6 +4,7 @@ using ECommons.Configuration;
 using ECommons.SimpleGui;
 using NAudio.Wave;
 using PunishLib;
+using Saucy.FinerMiner;
 using Saucy.Framework;
 using Saucy.IPC;
 using Saucy.KeyboundBrawler;
@@ -42,6 +43,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
     private TriadCollectionHost? _triadCollectionHost;
 
     public LimbManager LimbManager = null!;
+    public MinerManager MinerManager = null!;
 
     public async Task LoadAsync(CancellationToken cancellationToken)
     {
@@ -103,6 +105,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         TriadRunSession.ResetRunModeForPluginLoad();
         C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
         C.SetModuleEnabled(ModuleNames.CuffACur, false);
+        C.SetModuleEnabled(ModuleNames.FinerMiner, false);
         C.Save();
         PrepareTriadSessionForPluginLoad();
 #if DEBUG
@@ -118,6 +121,9 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         ArcadeMachineSession.WireCompleteShutdown(
             GoldSaucerArcadeMachine.Limb,
             () => P.DisableArcadeModule(ModuleNames.OutOnALimb));
+        ArcadeMachineSession.WireCompleteShutdown(
+            GoldSaucerArcadeMachine.Miner,
+            () => P.DisableArcadeModule(ModuleNames.FinerMiner));
 
         EzConfigGui.Init(_pluginUi);
         Svc.PluginInterface.UiBuilder.OpenMainUi += EzConfigGui.Open;
@@ -148,6 +154,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         uiReaderGamesResults = new();
         uiReaderGamesResults.OnCuffUpdated += CheckCuffResults;
         uiReaderGamesResults.OnLimbUpdated += CheckLimbResults;
+        uiReaderGamesResults.OnMinerUpdated += CheckMinerResults;
 
         uiReaderScheduler = new(Svc.GameGui);
         uiReaderScheduler.AddObservedAddon(uiReaderGame);
@@ -157,6 +164,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         uiReaderScheduler.AddObservedAddon(uiReaderGamesResults);
 
         LimbManager = new(C.LimbConfig);
+        MinerManager = new(C.MinerConfig);
         ModuleManager = new();
         C.EnabledModules.CollectionChanged += OnChange;
 
@@ -220,6 +228,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         TriadRunSession.StopAllAutomation(announce: false);
         C.SetModuleEnabled(ModuleNames.CuffACur, false);
         C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
+        C.SetModuleEnabled(ModuleNames.FinerMiner, false);
         KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
         C.Save();
         Svc.Chat.Print(Loc.T("[Saucy] Stopped all navigation and automation."));
@@ -335,5 +344,6 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
         uiReaderGamesResults.OnCuffUpdated = null;
         uiReaderGamesResults.OnLimbUpdated = null;
+        uiReaderGamesResults.OnMinerUpdated = null;
     }
 }

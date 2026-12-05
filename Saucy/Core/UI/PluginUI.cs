@@ -31,6 +31,10 @@ public unsafe partial class PluginUI : Window
             new(static () => C.IsModuleEnabled(ModuleNames.OutOnALimb), static on => P.LimbManager.SetEnabled(on),
                 static () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Limb),
                 "Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them.")),
+        new(NavItem.FinerMiner, "MACHINES", ModuleDisplayNames.FinerMiner, FontAwesomeIcon.Gem, "swing the pickaxe",
+            new(static () => C.IsModuleEnabled(ModuleNames.FinerMiner), static on => P.MinerManager.SetEnabled(on),
+                static () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Miner),
+                "Walk up to the Finer Miner machine, set how many games to play, and Saucy runs them.")),
         new(NavItem.CuffACur, "MACHINES", ModuleDisplayNames.CuffACur, FontAwesomeIcon.HandRock, "punch the cactuar",
             new(static () => CuffACurAutomation.IsEnabled, CuffACurAutomation.SetEnabled,
                 static () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Cuff),
@@ -310,6 +314,7 @@ public unsafe partial class PluginUI : Window
             case NavItem.KeyboundBrawler: DrawKeyboundBrawlerPanel(); break;
             case NavItem.CuffACur: DrawCuffPanel(); break;
             case NavItem.OutOnALimb: DrawLimbPanel(); break;
+            case NavItem.FinerMiner: DrawMinerPanel(); break;
             case NavItem.GateRunner: DrawGateRunnerPanel(); break;
             case NavItem.Timeline: DrawTimelinePanel(); break;
             case NavItem.SliceIsRight: DrawSliceIsRightPanel(); break;
@@ -392,6 +397,7 @@ public unsafe partial class PluginUI : Window
         KeyboundBrawler,
         CuffACur,
         OutOnALimb,
+        FinerMiner,
         GateRunner,
         Timeline,
         SliceIsRight,

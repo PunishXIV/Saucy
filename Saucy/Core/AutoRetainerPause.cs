@@ -271,10 +271,12 @@ internal static unsafe class AutoRetainerPause
 
     private static bool IsArcadeAutomationActive() =>
         CuffACurAutomation.IsEnabled ||
-        GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb);
+        GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb) ||
+        GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner);
 
     private static bool IsBlockingActiveGameplay() =>
-        CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame;
+        CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame ||
+        P.MinerManager.IsInActiveMinigame;
 
     private static IGameObject? FindNearbySummoningBell()
     {

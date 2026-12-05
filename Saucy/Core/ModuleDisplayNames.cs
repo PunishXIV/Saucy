@@ -15,6 +15,7 @@ public static class ModuleDisplayNames
 {
     public const string OutOnALimb = "Out on a Limb";
     public const string CuffACur = "Cuff-a-Cur";
+    public const string FinerMiner = "The Finer Miner";
     public const string SliceIsRight = "Slice is Right";
 
     /// <summary>Short form for the narrow sidebar; the banner uses <see cref="AnyWayTheWindBlows"/>.</summary>

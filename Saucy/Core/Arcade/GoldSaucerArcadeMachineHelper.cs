@@ -5,13 +5,15 @@ namespace Saucy;
 
 internal static class GoldSaucerArcadeMachineHelper
 {
-    internal static readonly GoldSaucerArcadeMachine[] All = [GoldSaucerArcadeMachine.Cuff, GoldSaucerArcadeMachine.Limb];
+    internal static readonly GoldSaucerArcadeMachine[] All =
+        [GoldSaucerArcadeMachine.Cuff, GoldSaucerArcadeMachine.Limb, GoldSaucerArcadeMachine.Miner];
 
     public static bool IsEnabled(GoldSaucerArcadeMachine machine) =>
         machine switch
         {
             GoldSaucerArcadeMachine.Cuff => C.IsModuleEnabled(ModuleNames.CuffACur),
             GoldSaucerArcadeMachine.Limb => C.IsModuleEnabled(ModuleNames.OutOnALimb),
+            GoldSaucerArcadeMachine.Miner => C.IsModuleEnabled(ModuleNames.FinerMiner),
             var _ => false
         };
 
@@ -33,6 +35,7 @@ internal static class GoldSaucerArcadeMachineHelper
         {
             GoldSaucerArcadeMachine.Cuff => ArcadeMachineScopes.Cuff,
             GoldSaucerArcadeMachine.Limb => ArcadeMachineScopes.Limb,
+            GoldSaucerArcadeMachine.Miner => ArcadeMachineScopes.Miner,
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
@@ -41,6 +44,7 @@ internal static class GoldSaucerArcadeMachineHelper
         {
             GoldSaucerArcadeMachine.Cuff => "Saucy.CuffACur.DeclineStart",
             GoldSaucerArcadeMachine.Limb => "Saucy.OutOnALimb.DeclineStart",
+            GoldSaucerArcadeMachine.Miner => "Saucy.FinerMiner.DeclineStart",
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
@@ -62,6 +66,13 @@ internal static class GoldSaucerArcadeMachineHelper
             disabled.Add(ModuleDisplayNames.OutOnALimb);
         }
 
+        if (keeping != GoldSaucerArcadeMachine.Miner &&
+            IsEnabled(GoldSaucerArcadeMachine.Miner))
+        {
+            C.SetModuleEnabled(ModuleNames.FinerMiner, false);
+            disabled.Add(ModuleDisplayNames.FinerMiner);
+        }
+
         if (keeping != null && TriadRunSession.ModuleEnabled)
         {
             TriadRunSession.ModuleEnabled = false;
@@ -77,15 +88,23 @@ internal static class GoldSaucerArcadeMachineHelper
         {
             GoldSaucerArcadeMachine.Cuff => ModuleDisplayNames.CuffACur,
             GoldSaucerArcadeMachine.Limb => ModuleDisplayNames.OutOnALimb,
+            GoldSaucerArcadeMachine.Miner => ModuleDisplayNames.FinerMiner,
             var _ => ModuleDisplayNames.TripleTriad
         };
 
         // Two whole sentences rather than joining a list: CJK wants 、 where English wants
         // " and ", and a punctuation-only key is not something a translator can act on.
-        // At most two modules can be disabled here — whichever of the three is being kept
-        // is skipped, and the Triple Triad branch only runs when an arcade machine is kept.
-        DuoLog.Warning(disabled.Count == 1
-            ? Loc.T("Disabled {0} to enable {1}.", Loc.T(disabled[0]), Loc.T(enabledLabel))
-            : Loc.T("Disabled {0} and {1} to enable {2}.", Loc.T(disabled[0]), Loc.T(disabled[1]), Loc.T(enabledLabel)));
+        // Enabling a machine disables the others first, so more than two entries only happens
+        // if modules were enabled behind this helper's back; the extras get their own line.
+        if (disabled.Count == 2)
+        {
+            DuoLog.Warning(Loc.T("Disabled {0} and {1} to enable {2}.", Loc.T(disabled[0]), Loc.T(disabled[1]), Loc.T(enabledLabel)));
+            return;
+        }
+
+        foreach (var name in disabled)
+        {
+            DuoLog.Warning(Loc.T("Disabled {0} to enable {1}.", Loc.T(name), Loc.T(enabledLabel)));
+        }
     }
 }

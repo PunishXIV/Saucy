@@ -1,6 +1,7 @@
 using Dalamud.Configuration;
 using ECommons.Configuration;
 using Newtonsoft.Json;
+using Saucy.FinerMiner;
 using Saucy.JumboCactpot;
 using Saucy.OutOnALimb;
 using System;
@@ -59,9 +60,13 @@ public class Configuration : IPluginConfiguration
 
     public LimbConfig LimbConfig { get; set; } = new();
 
+    public MinerConfig MinerConfig { get; set; } = new();
+
     public GoldSaucerArcadeRunSettings CuffArcadeRun { get; set; } = new();
 
     public GoldSaucerArcadeRunSettings LimbArcadeRun { get; set; } = new();
+
+    public GoldSaucerArcadeRunSettings MinerArcadeRun { get; set; } = new();
 
     public bool MenuCollapsed { get; set; }
 

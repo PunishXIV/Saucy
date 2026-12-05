@@ -35,8 +35,8 @@ public unsafe partial class LimbManager
         SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
         {
             ImGui.Checkbox(Loc.T("Stop at next double-down"), ref Exit);
-            ImGui.TextDisabled(Loc.T("Cashes out at the next double-down and disables automation after the reward."));
-            ImGui.TextDisabled(Loc.T("Duty Finder ready also cashes out but leaves automation enabled."));
+            SaucyTheme.TextDisabledWrapped(Loc.T("Cashes out at the next double-down and disables automation after the reward."));
+            SaucyTheme.TextDisabledWrapped(Loc.T("Duty Finder ready also cashes out but leaves automation enabled."));
         });
 
         SaucyTheme.DrawCard(Loc.T("Tuning"), null, () =>

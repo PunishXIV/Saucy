@@ -37,6 +37,20 @@ public unsafe partial class PluginUI
         }
     }
 
+    private void DrawMinerPanel()
+    {
+        if (C.ShowDebugUi)
+        {
+            ImGuiEx.EzTabBar("###Miner",
+                ($"{Loc.T("Main")}###SaucyMinerMain", P.MinerManager.DrawSettings, null, false),
+                ($"{Loc.T("Debug")}###SaucyMinerDebug", P.MinerManager.DrawDebug, null, false));
+        }
+        else
+        {
+            P.MinerManager.DrawSettings();
+        }
+    }
+
     private static void DrawSliceIsRightPanel()
     {
         SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
@@ -341,6 +355,10 @@ public unsafe partial class PluginUI
         {
             status = ModuleDisplayNames.OutOnALimb;
         }
+        else if (GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner))
+        {
+            status = ModuleDisplayNames.FinerMiner;
+        }
         else if (C.IsModuleEnabled(ModuleNames.SliceIsRight))
         {
             status = ModuleDisplayNames.SliceIsRight;
@@ -366,7 +384,7 @@ public unsafe partial class PluginUI
             status = ModuleDisplayNames.Idle;
         }
 
-        var sessionDelta = C.SessionStats.MGPWon + C.SessionStats.CuffMGP + C.SessionStats.LimbMGP +
+        var sessionDelta = C.SessionStats.MGPWon + C.SessionStats.CuffMGP + C.SessionStats.LimbMGP + C.SessionStats.MinerMGP +
                            C.SessionStats.AirForceMGP + C.SessionStats.BrawlerMGP;
 
         return new()

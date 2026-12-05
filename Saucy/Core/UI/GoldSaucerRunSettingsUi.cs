@@ -9,7 +9,7 @@ internal static class GoldSaucerRunSettingsUi
 {
     internal const float CompactCountInputWidth = 56f;
 
-    private static readonly int[] DraftMatchCounts = [1, 1];
+    private static readonly int[] DraftMatchCounts = [1, 1, 1];
 
     public static void CommitDraftMatchCount(GoldSaucerArcadeMachine machine)
     {
@@ -49,10 +49,10 @@ internal static class GoldSaucerRunSettingsUi
         {
             if (!settings.MgpStop.Enabled)
             {
-                ImGui.TextDisabled(Loc.T("No stop condition — runs until automation is disabled."));
+                SaucyTheme.TextDisabledWrapped(Loc.T("No stop condition — runs until automation is disabled."));
             }
 
-            ImGui.TextDisabled(Loc.T("Stops queuing new games while Duty Finder is ready."));
+            SaucyTheme.TextDisabledWrapped(Loc.T("Stops queuing new games while Duty Finder is ready."));
         }
         else
         {
@@ -71,7 +71,7 @@ internal static class GoldSaucerRunSettingsUi
             var remaining = GoldSaucerArcadeMachineHelper.IsEnabled(machine)
                 ? GoldSaucerArcadeRunSession.GetRemaining(machine)
                 : Math.Max(1, settings.MatchCount);
-            ImGui.TextDisabled(Loc.T("Matches left this session: {0}", remaining));
+            SaucyTheme.TextDisabledWrapped(Loc.T("Matches left this session: {0}", remaining));
         }
 
         DrawMgpStop(settings.MgpStop, $"GoldSaucer{(int)machine}");
@@ -128,15 +128,15 @@ internal static class GoldSaucerRunSettingsUi
 
         if (AutoRetainerPause.IsHandling)
         {
-            ImGui.TextDisabled(Loc.T("Waiting for AutoRetainer…"));
+            SaucyTheme.TextDisabledWrapped(Loc.T("Waiting for AutoRetainer…"));
         }
         else if (AutoRetainerPause.IsBlocking)
         {
-            ImGui.TextDisabled(Loc.T("Retainers ready — finishing current game…"));
+            SaucyTheme.TextDisabledWrapped(Loc.T("Retainers ready — finishing current game…"));
         }
         else if (!AutoRetainerPause.HasBellInRange())
         {
-            ImGui.TextDisabled(Loc.T("No placed summoning bell in range."));
+            SaucyTheme.TextDisabledWrapped(Loc.T("No placed summoning bell in range."));
         }
 
         ImGui.Dummy(new(0, 4));
@@ -197,7 +197,7 @@ internal static class GoldSaucerRunSettingsUi
 
         if (GoldSaucerArcadeFakeBreak.TryGetStatusLine(machine, out var status))
         {
-            ImGui.TextDisabled(status);
+            SaucyTheme.TextDisabledWrapped(status);
         }
 
         ImGui.SetNextItemWidth(120f);

@@ -15,6 +15,11 @@ public class UIStateLimbResults
     public int numMGP = -1;
 }
 
+public class UIStateMinerResults
+{
+    public int numMGP = -1;
+}
+
 public class UIReaderGamesResults : IUIReader
 {
     private const int MgpValueIndex = 1;
@@ -22,6 +27,7 @@ public class UIReaderGamesResults : IUIReader
     private bool needsNotify;
     public Action<UIStateCuffResults>? OnCuffUpdated;
     public Action<UIStateLimbResults>? OnLimbUpdated;
+    public Action<UIStateMinerResults>? OnMinerUpdated;
 
     public bool HasResultsUI { get; private set; }
 
@@ -85,6 +91,11 @@ public class UIReaderGamesResults : IUIReader
         if (GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb))
         {
             OnLimbUpdated?.Invoke(new() { numMGP = mgp });
+        }
+
+        if (GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner))
+        {
+            OnMinerUpdated?.Invoke(new() { numMGP = mgp });
         }
     }
 

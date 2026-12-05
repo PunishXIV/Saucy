@@ -1,5 +1,6 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
+using Saucy.FinerMiner;
 using Saucy.OutOnALimb;
 using System;
 
@@ -8,7 +9,8 @@ namespace Saucy;
 internal enum GoldSaucerArcadeMachine
 {
     Cuff,
-    Limb
+    Limb,
+    Miner
 }
 
 [Serializable]
@@ -60,6 +62,9 @@ internal static class GoldSaucerArcadeLifecycle
             case GoldSaucerArcadeMachine.Limb:
                 LimbManager.PrepareSession();
                 break;
+            case GoldSaucerArcadeMachine.Miner:
+                MinerManager.PrepareSession();
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(machine));
         }
@@ -77,6 +82,9 @@ internal static class GoldSaucerArcadeLifecycle
             case GoldSaucerArcadeMachine.Limb:
                 LimbManager.ResetSession();
                 break;
+            case GoldSaucerArcadeMachine.Miner:
+                MinerManager.ResetSession();
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(machine));
         }
@@ -85,13 +93,14 @@ internal static class GoldSaucerArcadeLifecycle
 
 internal static class GoldSaucerArcadeRunSession
 {
-    private static readonly MachineRunState[] States = [new(), new()];
+    private static readonly MachineRunState[] States = [new(), new(), new()];
 
     public static GoldSaucerArcadeRunSettings GetSettings(GoldSaucerArcadeMachine machine) =>
         machine switch
         {
             GoldSaucerArcadeMachine.Cuff => C.CuffArcadeRun,
             GoldSaucerArcadeMachine.Limb => C.LimbArcadeRun,
+            GoldSaucerArcadeMachine.Miner => C.MinerArcadeRun,
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
@@ -170,6 +179,7 @@ internal static class GoldSaucerArcadeRunSession
         {
             GoldSaucerArcadeMachine.Cuff => States[0],
             GoldSaucerArcadeMachine.Limb => States[1],
+            GoldSaucerArcadeMachine.Miner => States[2],
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
@@ -182,8 +192,8 @@ internal static class GoldSaucerArcadeRunSession
 
 internal static class GoldSaucerArcadeFakeBreak
 {
-    private static readonly DateTime?[] PlayWindowStartUtc = new DateTime?[2];
-    private static readonly DateTime?[] BreakEndsUtc = new DateTime?[2];
+    private static readonly DateTime?[] PlayWindowStartUtc = new DateTime?[3];
+    private static readonly DateTime?[] BreakEndsUtc = new DateTime?[3];
 
     public static void ResetPlayWindow(GoldSaucerArcadeMachine machine)
     {
@@ -268,6 +278,7 @@ internal static class GoldSaucerArcadeFakeBreak
         {
             GoldSaucerArcadeMachine.Cuff => 0,
             GoldSaucerArcadeMachine.Limb => 1,
+            GoldSaucerArcadeMachine.Miner => 2,
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 }

@@ -59,6 +59,12 @@ public sealed partial class Saucy
                 return;
             }
 
+            if (GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner))
+            {
+                P.MinerManager.RunModule();
+                return;
+            }
+
             TriadCardAutoRegister.Tick();
 
             if (TriadDialogueSkip.ShouldRun())
