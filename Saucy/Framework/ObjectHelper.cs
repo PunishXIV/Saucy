@@ -223,6 +223,9 @@ public static unsafe class ObjectHelper
 
     public static bool HasNamePlateIcon(IGameObject obj) => ((GameObject*)obj.Address)->NamePlateIconId != 0;
 
+    public static float GetMachineDistance(IGameObject obj) =>
+        IsInInteractRange(obj) ? 0f : GetHorizontalEdgeDistance(obj);
+
     public static bool IsInInteractRange(IGameObject obj)
     {
         var player = Svc.Objects.LocalPlayer;

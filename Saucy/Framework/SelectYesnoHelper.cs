@@ -14,7 +14,7 @@ public static unsafe class SelectYesnoHelper
 {
     public const uint PromptTextNodeId = 2;
 
-    private const uint DoubleDownAddonRow = 9329;
+    private static readonly uint[] DoubleDownAddonRows = [9329, 9333]; // Double down, timed double down
 
     private static DateTime? armedUntilUtc;
 
@@ -62,7 +62,7 @@ public static unsafe class SelectYesnoHelper
 
     private static string[][]? blockedPromptFragments;
 
-    private static string[]? doubleDownFragments;
+    private static string[][]? doubleDownFragments;
 
     public static bool IsArmed => armedUntilUtc != null && DateTime.UtcNow < armedUntilUtc;
 
@@ -102,7 +102,7 @@ public static unsafe class SelectYesnoHelper
             return false;
         }
 
-        return TryClickButton(yesno, yesno->YesButton, forceEnable: true);
+        return TryClickButton(yesno, yesno->YesButton, forceEnable: true) || TryFireCallback(yesno, 0);
     }
 
     public static bool PressNo(AddonSelectYesno* yesno = null)
@@ -112,7 +112,7 @@ public static unsafe class SelectYesnoHelper
             return false;
         }
 
-        return TryClickButton(yesno, yesno->NoButton, forceEnable: false);
+        return TryClickButton(yesno, yesno->NoButton, forceEnable: false) || TryFireCallback(yesno, 1);
     }
 
     public static bool IsBlockedSystemPrompt(AddonSelectYesno* yesno)
@@ -211,8 +211,9 @@ public static unsafe class SelectYesnoHelper
             return false;
         }
 
-        doubleDownFragments ??= GetLiteralFragments(Svc.Data.GetExcelSheet<Addon>().GetRow(DoubleDownAddonRow).Text);
-        return ContainsAllFragments(RemoveWhitespace(GetPromptText(yesno)), doubleDownFragments);
+        doubleDownFragments ??= [.. DoubleDownAddonRows.Select(row => GetLiteralFragments(Svc.Data.GetExcelSheet<Addon>().GetRow(row).Text))];
+        var prompt = RemoveWhitespace(GetPromptText(yesno));
+        return doubleDownFragments.Any(fragments => ContainsAllFragments(prompt, fragments));
     }
 
     public static bool IsArcadeAddon(AtkUnitBase* addon) =>
@@ -278,8 +279,20 @@ public static unsafe class SelectYesnoHelper
         return textNode->NodeText.ToString();
     }
 
+    // Hold-to-confirm buttons have no AtkResNode, only an owner node.
     private static bool IsVisibleButton(AtkComponentButton* button) =>
-        button is not null && button->AtkResNode is not null && button->AtkResNode->IsVisible();
+        button is not null && button->OwnerNode is not null && ((AtkResNode*)button->OwnerNode)->IsVisible();
+
+    private static bool TryFireCallback(AddonSelectYesno* yesno, int callbackId)
+    {
+        if (!IsVisibleButton(callbackId == 0 ? yesno->YesButton : yesno->NoButton))
+        {
+            return false;
+        }
+
+        yesno->FireCallbackInt(callbackId);
+        return true;
+    }
 
     private static bool TryClickButton(AddonSelectYesno* yesno, AtkComponentButton* button, bool forceEnable)
     {

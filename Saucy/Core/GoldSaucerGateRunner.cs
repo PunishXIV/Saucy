@@ -6,6 +6,7 @@ using Saucy.Framework;
 using Saucy.IPC;
 using System;
 using System.Numerics;
+using System.Threading.Tasks;
 namespace Saucy;
 
 internal static unsafe class GoldSaucerGateRunner
@@ -14,13 +15,14 @@ internal static unsafe class GoldSaucerGateRunner
     private const int EntryCloseMarginSeconds = 30;
     private const int PlayingSettleSeconds = 5;
     private const int PostConfirmWaitSeconds = 5;
-    private const uint SaucerLiftBaseId = 1011044;
-    private const uint ChocoboSquareLiftBaseId = 1010489;
+    private const uint SaucerTerritoryId = 144;
+    private const uint ChocoboSquareTerritoryId = 388;
+    private const uint AirForceOneNpcBaseId = 1031796;
+    private const uint EventSquareNpcBaseId = 1010476;
+    private static readonly TimeSpan RouteRetryDelay = TimeSpan.FromSeconds(5);
 
     private static readonly Vector3 CuffPosition = new(27.477905f, -5f, -49.841244f);
     private static readonly Vector3 LimbPosition = new(26.67197f, 0.009055138f, 22.626127f);
-    private static readonly Vector3 SaucerLiftPosition = new(-82.99288f, 0.044280052f, 28.661215f);
-    private static readonly Vector3 ChocoboSquareLiftPosition = new(3.0803523f, 0f, 10.296527f);
     private static readonly Vector3 AirForceOneNpcPosition = new(-55.109875f, 3.2676394f, -64.57151f);
     private static readonly Vector3 EventSquareNpcPosition = new(77.432045f, -5.000001f, -66.563446f);
 
@@ -31,8 +33,9 @@ internal static unsafe class GoldSaucerGateRunner
     private static long handledSlot = -1;
     private static string? ownedModule;
     private static DateTime deadlineUtc;
-    private static DateTime lastMoveUtc;
-    private static bool ownsPath;
+    private static Task? route;
+    private static string routeKey = string.Empty;
+    private static DateTime lastRouteEndUtc;
     private static DateTime enteredGateUtc;
     private static DateTime lastConfirmUtc;
 
@@ -42,7 +45,7 @@ internal static unsafe class GoldSaucerGateRunner
     {
         Phase.Waiting => Loc.T("Between GATEs"),
         Phase.Preparing => Loc.T("Finishing the current round"),
-        Phase.Lift or Phase.Travel or Phase.Joining => Loc.T("Travelling to GATE"),
+        Phase.Travel or Phase.Joining => Loc.T("Travelling to GATE"),
         Phase.Playing => Loc.T("Playing GATE"),
         Phase.Resume => Loc.T("Returning to between-GATE activity"),
         _ => Loc.T("Running")
@@ -55,9 +58,9 @@ internal static unsafe class GoldSaucerGateRunner
             return true;
         }
 
-        if ((!GateDirector.InSaucer && !GateDirector.InChocoboSquare) || !Vnavmesh.IsInstalled)
+        if ((!GateDirector.InSaucer && !GateDirector.InChocoboSquare) || !MappingTheRealm.IsInstalled)
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Start the GATE runner in the Gold Saucer with vnavmesh installed."));
+            Svc.Chat.Print(Loc.T("[Saucy] Start the GATE runner in the Gold Saucer with MappingTheRealm installed."));
             return false;
         }
 
@@ -97,7 +100,7 @@ internal static unsafe class GoldSaucerGateRunner
         }
 
         IsRunning = false;
-        ReleasePath();
+        StopRoute();
         StopActivity();
         Svc.Chat.Print(Loc.T("[Saucy] GATE runner stopped."));
     }
@@ -143,7 +146,7 @@ internal static unsafe class GoldSaucerGateRunner
             else
             {
                 Svc.Chat.Print(Loc.T("[Saucy] Could not enter this GATE. Waiting for the next one."));
-                ReleasePath();
+                StopRoute();
                 phase = Phase.Waiting;
             }
 
@@ -162,28 +165,11 @@ internal static unsafe class GoldSaucerGateRunner
 
                 StopActivity();
                 deadlineUtc = now.AddMinutes(2);
-                if (GateDirector.InChocoboSquare)
-                {
-                    phase = Phase.Lift;
-                    return;
-                }
-
                 phase = Phase.Travel;
                 goto case Phase.Travel;
 
-            case Phase.Lift:
-                if (GateDirector.InSaucer)
-                {
-                    phase = Phase.Travel;
-                    deadlineUtc = now.AddMinutes(2);
-                    return;
-                }
-
-                TakeLift(ChocoboSquareLiftPosition, ChocoboSquareLiftBaseId, now);
-                return;
-
             case Phase.Travel:
-                if (!MoveTo(GateNpcPosition(gate), 1.5f))
+                if (!TravelToGateNpc(gate))
                 {
                     return;
                 }
@@ -226,7 +212,7 @@ internal static unsafe class GoldSaucerGateRunner
                 {
                     phase = Phase.Resume;
                     deadlineUtc = now.AddSeconds(4);
-                    ReleasePath();
+                    StopRoute();
                     return;
                 }
 
@@ -268,7 +254,7 @@ internal static unsafe class GoldSaucerGateRunner
             gate = current.Type;
             phase = Phase.Preparing;
             deadlineUtc = now.AddMinutes(2);
-            ReleasePath();
+            StopRoute();
             Svc.Chat.Print(Loc.T("[Saucy] {0} GATE is starting. Travelling there after the current round.", current.Name.Localized));
             return;
         }
@@ -288,13 +274,9 @@ internal static unsafe class GoldSaucerGateRunner
                 return;
             }
 
-            if (GateDirector.InChocoboSquare)
+            if (nextIsSupported && nextIsClose)
             {
-                TakeLift(ChocoboSquareLiftPosition, ChocoboSquareLiftBaseId, now);
-            }
-            else if (nextIsSupported && nextIsClose)
-            {
-                MoveTo(GateNpcPosition(next.Type), 1.5f);
+                TravelToGateNpc(next.Type);
             }
 
             return;
@@ -332,29 +314,45 @@ internal static unsafe class GoldSaucerGateRunner
         switch (C.GoldSaucerGates.BetweenGates)
         {
             case BetweenGatesActivity.CuffACur:
-                if (GateDirector.InChocoboSquare)
+                if (IsMachineUsable(ArcadeMachineBaseIds.Cuff))
                 {
-                    TakeLift(ChocoboSquareLiftPosition, ChocoboSquareLiftBaseId, now);
-                }
-                else if (MoveTo(CuffPosition, 1.5f))
-                {
+                    StopRoute();
                     EnableActivity(ModuleNames.CuffACur);
+                }
+                else
+                {
+                    TravelTo(SaucerTerritoryId, CuffPosition, ArcadeMachineBaseIds.Cuff[0], 1f);
                 }
 
                 return;
 
             case BetweenGatesActivity.OutOnALimb:
-                if (GateDirector.InSaucer)
+                if (IsMachineUsable(ArcadeMachineBaseIds.Limb))
                 {
-                    TakeLift(SaucerLiftPosition, SaucerLiftBaseId, now);
-                }
-                else if (MoveTo(LimbPosition, 1.5f))
-                {
+                    StopRoute();
                     EnableActivity(ModuleNames.OutOnALimb);
+                }
+                else
+                {
+                    TravelTo(ChocoboSquareTerritoryId, LimbPosition, ArcadeMachineBaseIds.Limb[0], 1f);
                 }
 
                 return;
         }
+    }
+
+    // The games' own range checks are looser than the game's, so stopping MTR on them left you too far away.
+    private static bool IsMachineUsable(uint[] baseIds)
+    {
+        foreach (var obj in Svc.Objects)
+        {
+            if (Array.IndexOf(baseIds, obj.BaseId) >= 0 && ObjectHelper.IsInInteractRange(obj))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void EnableActivity(string moduleName)
@@ -374,18 +372,6 @@ internal static unsafe class GoldSaucerGateRunner
         ownedModule = null;
     }
 
-    private static void TakeLift(Vector3 liftPosition, uint liftBaseId, DateTime now)
-    {
-        var lift = ObjectHelper.FindNearestByBaseId(liftBaseId);
-        if (lift == null)
-        {
-            MoveTo(liftPosition, 1.5f);
-            return;
-        }
-
-        TalkTo(lift, "Saucy.GateRunner.Lift", now);
-    }
-
     private static void TalkTo(IGameObject npc, string interactKey, DateTime now)
     {
         if (TryConfirmYesno(npc, now) ||
@@ -399,11 +385,11 @@ internal static unsafe class GoldSaucerGateRunner
 
         if (!ObjectHelper.IsInInteractRange(npc))
         {
-            MoveTo(npc.Position, 2f);
+            TravelTo(SaucerTerritoryId, npc.Position, npc.BaseId, 3f);
             return;
         }
 
-        ReleasePath();
+        StopRoute();
         ObjectHelper.TryInteractWithObject(npc, interactKey);
     }
 
@@ -425,37 +411,53 @@ internal static unsafe class GoldSaucerGateRunner
         return true;
     }
 
-    private static bool MoveTo(Vector3 destination, float range)
+    private static bool TravelToGateNpc(Module.GateType type) =>
+        type == Module.GateType.AirForceOne
+            ? TravelTo(SaucerTerritoryId, AirForceOneNpcPosition, AirForceOneNpcBaseId, 3f)
+            : TravelTo(SaucerTerritoryId, EventSquareNpcPosition, EventSquareNpcBaseId, 3f);
+
+    private static bool TravelTo(uint territoryId, Vector3 position, uint baseId, float range)
     {
-        if (Vnavmesh.IsWithinHorizontalRange(destination, range + 0.1f))
+        var key = $"{territoryId}:{baseId}";
+        if (route != null && routeKey == key)
         {
-            ReleasePath();
+            if (!route.IsCompleted)
+            {
+                return false;
+            }
+
+            var arrived = route.IsCompletedSuccessfully;
+            route = null;
+            lastRouteEndUtc = DateTime.UtcNow;
+            return arrived;
+        }
+
+        StopRoute();
+        if (Svc.ClientState.TerritoryType == territoryId && Vnavmesh.IsWithinHorizontalRange(position, range))
+        {
             return true;
         }
 
-        if (Vnavmesh.IsMoving() || DateTime.UtcNow - lastMoveUtc < TimeSpan.FromSeconds(4))
+        if (MappingTheRealm.IsPathing() || DateTime.UtcNow - lastRouteEndUtc < RouteRetryDelay)
         {
             return false;
         }
 
-        lastMoveUtc = DateTime.UtcNow;
-        ownsPath = Vnavmesh.TryMoveTo(destination, false, range);
+        routeKey = key;
+        route = MappingTheRealm.PathToInteractable(territoryId, position, baseId, range);
         return false;
     }
 
-    private static void ReleasePath()
+    private static void StopRoute()
     {
-        if (!ownsPath)
+        if (route is { IsCompleted: false })
         {
-            return;
+            MappingTheRealm.Stop();
+            lastRouteEndUtc = DateTime.UtcNow;
         }
 
-        Vnavmesh.StopPath();
-        ownsPath = false;
+        route = null;
     }
-
-    private static Vector3 GateNpcPosition(Module.GateType type) =>
-        type == Module.GateType.AirForceOne ? AirForceOneNpcPosition : EventSquareNpcPosition;
 
     private static IGameObject? FindNearest(uint[] baseIds)
     {
@@ -476,7 +478,6 @@ internal static unsafe class GoldSaucerGateRunner
     {
         Waiting,
         Preparing,
-        Lift,
         Travel,
         Joining,
         Playing,

@@ -64,7 +64,7 @@ internal static class ChatZh
         ["\"{0}\""] = "“{0}”",
 
         // GATE runner
-        ["[Saucy] Start the GATE runner in the Gold Saucer with vnavmesh installed."] = "[Saucy] 请在金碟游乐场内并安装 vnavmesh 后再启动自动机遇任务。",
+        ["[Saucy] Start the GATE runner in the Gold Saucer with MappingTheRealm installed."] = "[Saucy] 请在金碟游乐场内并安装 MappingTheRealm 后再启动自动机遇任务。",
         ["[Saucy] Stop the other game automation before starting the GATE runner."] = "[Saucy] 启动自动机遇任务前，请先停止其他游戏的自动化。",
         ["[Saucy] Enable Air Force One or automatic movement for an enabled GATE before starting."] = "[Saucy] 启动前请启用空军装甲驾驶员，或为已启用的机遇任务开启自动移动。",
         ["[Saucy] GATE runner started."] = "[Saucy] 自动机遇任务已启动。",

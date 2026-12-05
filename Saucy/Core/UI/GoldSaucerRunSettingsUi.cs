@@ -115,7 +115,7 @@ internal static class GoldSaucerRunSettingsUi
 
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(Loc.T(
-            "Cuff-a-Cur and Out on a Limb only. When a placed summoning bell is in range " +
+            "When a placed summoning bell is in range " +
             "and AutoRetainer reports retainers ready, Saucy finishes the current game, opens the bell, " +
             "waits for AutoRetainer to finish, then resumes."));
 

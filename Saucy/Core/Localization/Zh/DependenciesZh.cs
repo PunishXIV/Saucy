@@ -23,7 +23,7 @@ internal static class DependenciesZh
         // AutoRetainer integration
         ["Placed bell must be in range"] = "需在已放置的传唤铃范围内",
         ["Pause when retainers are ready (bell nearby)"] = "雇员就绪时暂停（附近有传唤铃）",
-        ["Cuff-a-Cur and Out on a Limb only. When a placed summoning bell is in range and AutoRetainer reports retainers ready, Saucy finishes the current game, opens the bell, waits for AutoRetainer to finish, then resumes."] = "仅适用于重击伽美什与孤树无援。当已放置的传唤铃在范围内、且 AutoRetainer 报告雇员就绪时，Saucy 会先打完当前这一局，然后打开传唤铃，等待 AutoRetainer 完成后再继续。",
+        ["When a placed summoning bell is in range and AutoRetainer reports retainers ready, Saucy finishes the current game, opens the bell, waits for AutoRetainer to finish, then resumes."] = "当已放置的传唤铃在范围内、且 AutoRetainer 报告雇员就绪时，Saucy 会先打完当前这一局，然后打开传唤铃，等待 AutoRetainer 完成后再继续。",
         ["Waiting for AutoRetainer…"] = "正在等待 AutoRetainer…",
         ["Retainers ready — finishing current game…"] = "雇员已就绪——正在打完当前这一局…",
         ["No placed summoning bell in range."] = "范围内没有已放置的传唤铃。",

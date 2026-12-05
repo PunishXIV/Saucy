@@ -1,9 +1,13 @@
+using ECommons.GameHelpers;
 using Saucy.IPC;
+using System;
 using System.Numerics;
 namespace Saucy.OtherGames;
 
 internal static class WindBlowsGateMovement
 {
+    private const float StageHeightTolerance = 0.5f;
+
     private static bool _ownsPath;
 
     public static bool TryMoveTo(Vector3 destination, float closeRange = 0.25f)
@@ -19,12 +23,19 @@ internal static class WindBlowsGateMovement
             return true;
         }
 
+        // Pathfinding to the spot routes over the stage edge, so walk straight and only while on the stage.
+        if (MathF.Abs(Player.Position.Y - destination.Y) > StageHeightTolerance)
+        {
+            ReleaseIfOwned();
+            return false;
+        }
+
         if (Vnavmesh.IsMoving())
         {
             return _ownsPath;
         }
 
-        if (!Vnavmesh.TryMoveTo(destination, false))
+        if (!Vnavmesh.TryMoveStraightTo(destination))
         {
             return false;
         }

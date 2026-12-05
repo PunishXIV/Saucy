@@ -78,7 +78,7 @@ public unsafe partial class PluginUI
     {
         ImGui.TextWrapped(Loc.T(
             "Cycles through enabled GATEs: Air Force One, Slice is Right, and Any Way the Wind Blows. " +
-            "Requires vnavmesh. Slice also needs Boss Mod and automatic movement. Wind needs automatic movement."));
+            "Requires MappingTheRealm. Slice also needs Boss Mod and automatic movement. Wind needs automatic movement."));
 
         var activity = C.GoldSaucerGates.BetweenGates;
         if (ImGui.RadioButton($"{Loc.T("Cuff-a-Cur between GATEs")}###SaucyGateRunnerCuff", activity == BetweenGatesActivity.CuffACur))

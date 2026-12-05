@@ -82,7 +82,8 @@ public unsafe partial class LimbManager
                     if (OldState != 3)
                     {
                         PreviousHealth = GetHealth(addon);
-                        if (reader.SwingsLeft == 10)
+                        // A reload mid-tree leaves the results empty, and the search throws on an empty list.
+                        if (reader.SwingsLeft == 10 || Results.Count == 0)
                         {
                             PluginLog.Debug("Out on a limb - GAME RESET");
                             Reset();
@@ -233,6 +234,23 @@ public unsafe partial class LimbManager
 
     private int GetNextTargetCursorPos()
     {
+        foreach (var x in Results)
+        {
+            if (x.Power == HitPower.Maximum)
+            {
+                return x.Position;
+            }
+        }
+
+        // A strong hit is only near the sweet spot, so repeating it never hits the jackpot.
+        foreach (var strong in Results.Where(x => x.Power == HitPower.Strong).ToArray())
+        {
+            if (TryGetProbeNear(strong.Position, out var probe))
+            {
+                return probe;
+            }
+        }
+
         for (var i = MinIndex; i < Results.Count; i++)
         {
             var current = Results[i];
@@ -294,6 +312,49 @@ public unsafe partial class LimbManager
         var res = unobserveds[Random.Shared.Next(unobserveds.Length)].Position;
         PluginLog.Debug($"Returning random unobserved point {res}");
         return res;
+    }
+
+    private bool TryGetProbeNear(int position, out int probe)
+    {
+        for (var offset = Math.Max(Cfg.Step, 2) / 2; offset >= 1; offset /= 2)
+        {
+            foreach (var candidate in new[] { position - offset, position + offset })
+            {
+                if (candidate is < 0 or > 100)
+                {
+                    continue;
+                }
+
+                var existing = Results.FirstOrDefault(x => x.Position == candidate);
+                if (existing == null)
+                {
+                    var index = Results.FindIndex(x => x.Position > candidate);
+                    if (index < 0)
+                    {
+                        Results.Add(new(candidate, HitPower.Unobserved));
+                    }
+                    else
+                    {
+                        Results.Insert(index, new(candidate, HitPower.Unobserved));
+                        if (index <= MinIndex)
+                        {
+                            MinIndex++;
+                        }
+                    }
+                }
+                else if (existing.Power != HitPower.Unobserved)
+                {
+                    continue;
+                }
+
+                PluginLog.Debug($"Probing {candidate} near strong hit at {position}");
+                probe = candidate;
+                return true;
+            }
+        }
+
+        probe = 0;
+        return false;
     }
 
     private HitResult GetClosestResultPoint(int point) => Results.OrderBy(x => Math.Abs(point - x.Position))

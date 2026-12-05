@@ -221,7 +221,7 @@ public unsafe class CuffACurAutomation
     private static IGameObject? FindNearestCuffMachine() =>
         ObjectHelper.FindNearest(
             ArcadeMachineScopes.Cuff,
-            ObjectHelper.GetHorizontalEdgeDistance,
+            ObjectHelper.GetMachineDistance,
             static obj => obj.BaseId == ArcadeMachineBaseIds.Cuff[0] ? 1f : 4f);
 
     public static bool IsAnyCuffMachineInRange()
@@ -234,7 +234,7 @@ public unsafe class CuffACurAutomation
             }
 
             var maxDistance = obj.BaseId == ArcadeMachineBaseIds.Cuff[0] ? 1f : 4f;
-            if (ObjectHelper.GetHorizontalEdgeDistance(obj) <= maxDistance)
+            if (ObjectHelper.GetMachineDistance(obj) <= maxDistance)
             {
                 return true;
             }

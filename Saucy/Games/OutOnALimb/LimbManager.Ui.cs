@@ -55,8 +55,8 @@ public unsafe partial class LimbManager
 
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
-                Loc.T("Spacing between probed cursor positions when searching for the sweet spot. " +
-                      "Smaller = more precise but slower; the default works for most setups."));
+                Loc.T("Spacing of the first swings when searching for the sweet spot. " +
+                      "After a close hit, Saucy narrows in on its own. The default works for most setups."));
 
             ImGui.SetNextItemWidth(120f);
             save |= ImGui.DragInt(Loc.T("Min seconds for another round"), ref Cfg.MinSecondsForAnotherRound, 0.5f);

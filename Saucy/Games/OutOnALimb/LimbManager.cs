@@ -128,7 +128,7 @@ public unsafe partial class LimbManager(LimbConfig cfg)
     private static IGameObject? FindNearestLimbMachine() =>
         ObjectHelper.FindNearest(
             ArcadeMachineScopes.Limb,
-            ObjectHelper.GetHorizontalEdgeDistance,
+            ObjectHelper.GetMachineDistance,
             static obj => obj.BaseId == ArcadeMachineBaseIds.Limb[0] ? 2.5f : 4f);
 
     public static bool IsAnyLimbMachineInRange()
@@ -141,7 +141,7 @@ public unsafe partial class LimbManager(LimbConfig cfg)
             }
 
             var maxDistance = obj.BaseId == ArcadeMachineBaseIds.Limb[0] ? 2.5f : 4f;
-            if (ObjectHelper.GetHorizontalEdgeDistance(obj) <= maxDistance)
+            if (ObjectHelper.GetMachineDistance(obj) <= maxDistance)
             {
                 return true;
             }
