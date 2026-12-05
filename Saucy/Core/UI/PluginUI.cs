@@ -210,7 +210,7 @@ public unsafe partial class PluginUI : Window
                 }
                 else
                 {
-                    SaucyTheme.TextMuted(Loc.T(group));
+                    ImGui.TextColored(SaucyTheme.ColumnHeader, Loc.T(group));
                 }
             }
 

@@ -37,6 +37,7 @@ internal static class SaucyTheme
     private static readonly Vector4 HighlightActive = Rgb(0xB8, 0x5C, 0xCC);
 
     private static readonly Vector4 Accent = Rgb(0xE5, 0xB8, 0x4B);
+    private static readonly Vector4 AccentSoft = Rgb(0xE5, 0xB8, 0x4B, 0.5f);
     private static readonly Vector4 AccentBright = Rgb(0xFF, 0xD9, 0x68);
 
     private static readonly Vector4 Signal = Rgb(0xFF, 0x4B, 0x9E);
@@ -91,7 +92,7 @@ internal static class SaucyTheme
         PushColor(ImGuiCol.WindowBg, BgDarkest);
         PushColor(ImGuiCol.ChildBg, None);
         PushColor(ImGuiCol.PopupBg, BgDarkest);
-        PushColor(ImGuiCol.Border, BgInputHover);
+        PushColor(ImGuiCol.Border, AccentSoft);
         PushColor(ImGuiCol.BorderShadow, None);
 
         PushColor(ImGuiCol.FrameBg, BgInput);
@@ -119,7 +120,7 @@ internal static class SaucyTheme
         PushColor(ImGuiCol.HeaderHovered, HighlightHover);
         PushColor(ImGuiCol.HeaderActive, HighlightActive);
 
-        PushColor(ImGuiCol.Separator, BgInputHover);
+        PushColor(ImGuiCol.Separator, AccentSoft);
         PushColor(ImGuiCol.SeparatorHovered, Accent);
         PushColor(ImGuiCol.SeparatorActive, AccentBright);
 
@@ -198,7 +199,7 @@ internal static class SaucyTheme
             var end = new Vector2(start.X + width, ImGui.GetCursorScreenPos().Y - ImGui.GetStyle().ItemSpacing.Y);
             drawList.ChannelsSetCurrent(0);
             drawList.AddRectFilled(start, end, ImGui.GetColorU32(BgPanel), CardRound * scale);
-            drawList.AddRect(start, end, ImGui.GetColorU32(BgInputHover), CardRound * scale);
+            drawList.AddRect(start, end, ImGui.GetColorU32(AccentSoft), CardRound * scale);
             drawList.ChannelsMerge();
         }
 
