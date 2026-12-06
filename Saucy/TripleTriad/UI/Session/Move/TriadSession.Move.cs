@@ -129,7 +129,7 @@ public partial class TriadSession
         stateOb != null &&
         !stateOb.isPvP &&
         TriadTurnState.CanBlueAct(stateOb.move, stateOb.isPlayerTurn) &&
-        !(TriadTurnState.IsBoardPickPhase(stateOb.move) && stateOb.turnBannerVisible);
+        !(TriadTurnState.IsBoardPickPhase(stateOb.move) && stateOb.animationPending);
 
     private void ClearMove()
     {

@@ -25,7 +25,7 @@ public sealed partial class Saucy
         await Svc.Framework.RunOnTick(TriadRunSession.SelectYesLogout, TimeSpan.FromMilliseconds(3500));
     }
 
-    private void PlaySound()
+    internal void PlaySound()
     {
         lock (_lockObj)
         {

@@ -37,7 +37,7 @@ internal static unsafe class TriadBoardAutomation
 
         var canPlace = state != null &&
                        TriadTurnState.CanBlueAct(turnState, state.isPlayerTurn) &&
-                       !(TriadTurnState.IsBoardPickPhase(turnState) && state.turnBannerVisible);
+                       !(TriadTurnState.IsBoardPickPhase(turnState) && state.animationPending);
 
         if (canPlace &&
             TriadRun.hasMove &&

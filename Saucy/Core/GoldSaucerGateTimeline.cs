@@ -173,6 +173,10 @@ internal static class GoldSaucerGateTimeline
         lastNotifiedSlot = pinned.Gate.Slot;
         Svc.Chat.Print(Loc.T("[Saucy] {0} entry is open for {1} minutes. {2}.",
                              pinned.Gate.Name.Localized, pinned.Gate.EntrySeconds / 60, pinned.Gate.Variant.Localized));
+        if (C.GoldSaucerGates.TimelineNotifySound)
+        {
+            P.PlaySound();
+        }
     }
 
     private static uint Next(ref uint x, ref uint y, ref uint z, ref uint w)

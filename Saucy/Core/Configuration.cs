@@ -175,4 +175,6 @@ public class GoldSaucerGateSettings
     public int TimelineGateFilter { get; set; } = GoldSaucerGateTimeline.AllGateMask;
 
     public bool TimelineNotifyOnEntry { get; set; }
+
+    public bool TimelineNotifySound { get; set; }
 }

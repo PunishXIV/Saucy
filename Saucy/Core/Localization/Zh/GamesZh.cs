@@ -88,6 +88,7 @@ internal static class GamesZh
         ["Ends in {0}"] = "结束还剩 {0}",
         ["Starts in {0}"] = "开始还剩 {0}",
         ["Notify in chat when entry opens"] = "开放报名时在聊天栏提醒",
+        ["Also play a sound"] = "同时播放提示音",
         ["Upcoming"] = "接下来",
         ["Select at least one GATE above."] = "请在上方至少选择一个机遇任务。",
         ["Show {0} more"] = "再显示 {0} 条",

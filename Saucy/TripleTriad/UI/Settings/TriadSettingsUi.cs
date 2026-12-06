@@ -508,7 +508,7 @@ internal static class TriadSettingsUi
         }
     }
 
-    private static void DrawSoundPicker()
+    internal static void DrawSoundPicker()
     {
         ImGui.SetNextItemWidth(140f * ImGuiHelpers.GlobalScale);
         using var soundCombo = ImRaii.Combo("###SelectSound", C.SelectedSound);

@@ -1,4 +1,5 @@
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Utility.Raii;
 using System;
 namespace Saucy;
 
@@ -33,6 +34,22 @@ public unsafe partial class PluginUI
             {
                 C.GoldSaucerGates.TimelineNotifyOnEntry = notify;
                 C.Save();
+            }
+
+            if (notify)
+            {
+                using var _ = ImRaii.PushIndent();
+                var sound = C.GoldSaucerGates.TimelineNotifySound;
+                if (ImGui.Checkbox($"{Loc.T("Also play a sound")}###SaucyTimelineSound", ref sound))
+                {
+                    C.GoldSaucerGates.TimelineNotifySound = sound;
+                    C.Save();
+                }
+
+                if (sound)
+                {
+                    TriadSettingsUi.DrawSoundPicker();
+                }
             }
         });
 

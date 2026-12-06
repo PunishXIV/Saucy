@@ -70,7 +70,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
     public UIStateTriadCard[] redDeck = new UIStateTriadCard[5];
     public List<string> redPlayerDesc = [];
     public List<string> rules = [];
-    public bool turnBannerVisible;
+    public bool animationPending;
 
     public bool Equals(UIStateTriadGame? other)
     {
@@ -79,7 +79,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
             return false;
         }
 
-        if (move != other.move || isPlayerTurn != other.isPlayerTurn || turnBannerVisible != other.turnBannerVisible)
+        if (move != other.move || isPlayerTurn != other.isPlayerTurn || animationPending != other.animationPending)
         {
             return false;
         }
@@ -220,7 +220,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
             return TriadBoardScanner.ETurnState.Waiting;
         }
 
-        if (TriadTurnState.IsBoardPickPhase(move) && turnBannerVisible)
+        if (TriadTurnState.IsBoardPickPhase(move) && animationPending)
         {
             return TriadBoardScanner.ETurnState.Waiting;
         }
