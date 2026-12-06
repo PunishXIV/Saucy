@@ -78,6 +78,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
     public List<string> redPlayerDesc = [];
     public List<string> rules = [];
     public bool animationPending;
+    public int forcedSlot = -1;
 
     public bool Equals(UIStateTriadGame? other)
     {
@@ -86,7 +87,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
             return false;
         }
 
-        if (move != other.move || isPlayerTurn != other.isPlayerTurn || animationPending != other.animationPending)
+        if (move != other.move || isPlayerTurn != other.isPlayerTurn || animationPending != other.animationPending || forcedSlot != other.forcedSlot)
         {
             return false;
         }
@@ -200,7 +201,11 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
                 ETriadCardOwner.Unknown;
         }
 
-        if (TriadTurnState.IsForcedCardPickPhase(move))
+        if (TriadTurnState.IsForcedCardPickPhase(move) && forcedSlot is >= 0 and < 5 && blueDeck[forcedSlot].isPresent)
+        {
+            screenOb.forcedBlueCard = blueDeck[forcedSlot].ToTriadCard(ctx, markFailed);
+        }
+        else if (TriadTurnState.IsForcedCardPickPhase(move))
         {
             for (var idx = 0; idx < blueDeck.Length; idx++)
             {

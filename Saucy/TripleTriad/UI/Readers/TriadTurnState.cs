@@ -18,6 +18,20 @@ internal static class TriadTurnState
         return value.Type == AtkValueType.Int && value.Int == 1;
     }
 
+    private const int ForcedCardOpcode = 6;
+    private const int CommandArgAtkValueIndex = 25;
+
+    public static unsafe int ReadForcedSlot(AtkUnitBase* unit)
+    {
+        if (unit is null || unit->AtkValuesCount <= CommandArgAtkValueIndex ||
+            unit->AtkValues[PlayerTurnAtkValueIndex].Int != ForcedCardOpcode)
+        {
+            return -1;
+        }
+
+        return unit->AtkValues[CommandArgAtkValueIndex].Int;
+    }
+
     public static unsafe bool IsAnimationPending(AddonTripleTriad* addon) => ((byte*)addon)[AnimationPendingOffset] != 0;
 
     public static bool IsBoardPickPhase(byte turnState) => turnState == (byte)TurnState.NormalMove;

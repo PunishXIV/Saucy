@@ -110,6 +110,7 @@ public class UIReaderTriadGame : IUIReader
         }
 
         ReadCardIds(newState);
+        newState.forcedSlot = TriadTurnState.ReadForcedSlot(&addon->AtkUnitBase);
         return newState;
     }
 
