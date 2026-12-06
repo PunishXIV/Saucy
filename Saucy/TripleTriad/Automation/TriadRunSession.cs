@@ -271,6 +271,7 @@ internal static class TriadRunSession
         }
 
         var playCount = SessionInitialPlayCount > 0 ? SessionInitialPlayCount : 1;
+        PluginLog.Debug($"[TriadCount] match prep reset the count to {playCount} (left={NumberOfTimes}, done={MatchesCompletedThisSession})");
         SessionInitialPlayCount = playCount;
         NumberOfTimes = playCount;
         MatchesCompletedThisSession = 0;

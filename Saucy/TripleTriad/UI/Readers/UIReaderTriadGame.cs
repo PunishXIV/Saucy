@@ -1,3 +1,4 @@
+using Dalamud.Memory;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using System;
@@ -95,7 +96,7 @@ public class UIReaderTriadGame : IUIReader
         {
             newState.redPlayerDesc = CollectVisibleNpcCandidateText(addon->AtkUnitBase.RootNode);
         }
-        newState.rules = GetUIDescriptionRules(nodeArrL0);
+        newState.rules = ReadRules(&addon->AtkUnitBase);
         newState.isPvP = GetUIStatePvP(nodeArrL0) && newState.redPlayerDesc.Count == 0;
 
         for (var idx = 0; idx < 5; idx++)
@@ -112,6 +113,27 @@ public class UIReaderTriadGame : IUIReader
         ReadCardIds(newState);
         newState.forcedSlot = TriadTurnState.ReadForcedSlot(&addon->AtkUnitBase);
         return newState;
+    }
+
+    private const int FirstRuleAtkValueIndex = 6;
+
+    private static unsafe List<string> ReadRules(AtkUnitBase* unit)
+    {
+        var rules = new List<string>();
+        for (var idx = 0; idx < 4 && FirstRuleAtkValueIndex + idx < unit->AtkValuesCount; idx++)
+        {
+            var value = unit->AtkValues[FirstRuleAtkValueIndex + idx];
+            if (value.Type is AtkValueType.String or AtkValueType.ManagedString or AtkValueType.ConstString && value.String.Value != null)
+            {
+                var rule = MemoryHelper.ReadSeStringNullTerminated((nint)value.String.Value).TextValue;
+                if (!string.IsNullOrEmpty(rule))
+                {
+                    rules.Add(rule);
+                }
+            }
+        }
+
+        return rules;
     }
 
     private const int TripleTriadNumberArray = 79;
@@ -226,38 +248,6 @@ public class UIReaderTriadGame : IUIReader
         {
             CollectVisibleTextNodes(child, output, depth + 1);
         }
-    }
-
-    private unsafe List<string> GetUIDescriptionRules(AtkResNode*[]? level0)
-    {
-        var listRuleDesc = new List<string>();
-
-        var nodeRule0 = GUINodeUtils.PickNode(level0, 4, 12);
-        var nodeArrRule = GUINodeUtils.GetImmediateChildNodes(nodeRule0);
-        if (nodeArrRule is { Length: 5 })
-        {
-            for (var idx = 0; idx < 4; idx++)
-            {
-                var text = GUINodeUtils.GetNodeText(nodeArrRule[4 - idx]);
-                if (!string.IsNullOrEmpty(text))
-                {
-                    listRuleDesc.Add(text);
-                }
-            }
-        }
-        else if (nodeArrRule is not null)
-        {
-            foreach (var node in nodeArrRule)
-            {
-                var text = GUINodeUtils.GetNodeText(node);
-                if (!string.IsNullOrEmpty(text))
-                {
-                    listRuleDesc.Add(text);
-                }
-            }
-        }
-
-        return listRuleDesc;
     }
 
     private unsafe bool GetUIStatePvP(AtkResNode*[]? level0)

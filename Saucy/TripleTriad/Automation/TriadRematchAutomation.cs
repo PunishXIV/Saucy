@@ -134,6 +134,8 @@ internal static unsafe class TriadRematchAutomation
             }
         }
 
+        PluginLog.Debug($"[TriadCount] result counted: playX={TriadRunSession.PlayXTimes} left={TriadRunSession.NumberOfTimes} " +
+                        $"done={TriadRunSession.MatchesCompletedThisSession}/{TriadRunSession.SessionInitialPlayCount} continue={TriadRunSession.ShouldContinue()}");
         if (TriadRunSession.ShouldContinue())
         {
             RequestRematch();
