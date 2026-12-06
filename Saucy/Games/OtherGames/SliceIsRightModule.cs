@@ -22,7 +22,6 @@ public unsafe class SliceIsRight : Module
     private const uint GimmickDoubleRect = 2010778;
     private const uint GimmickCircle = 2010779;
 
-
     private static uint colourBlue;
     private static uint colourGreen;
     private static uint colourRed;

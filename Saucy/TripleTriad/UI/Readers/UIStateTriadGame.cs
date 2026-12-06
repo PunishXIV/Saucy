@@ -4,6 +4,7 @@ namespace Saucy.TripleTriad.UI;
 
 public class UIStateTriadCard : IEquatable<UIStateTriadCard>
 {
+    public int cardId;
     public bool isLocked;
     public bool isPresent;
     public byte numD;
@@ -22,6 +23,7 @@ public class UIStateTriadCard : IEquatable<UIStateTriadCard>
         (isPresent == other.isPresent) &&
         (isLocked == other.isLocked) &&
         (owner == other.owner) &&
+        (cardId == other.cardId) &&
         (texturePath == other.texturePath);
 
     public override string ToString()
@@ -50,6 +52,11 @@ public class UIStateTriadCard : IEquatable<UIStateTriadCard>
         if (IsHidden)
         {
             return ctx.cards.hiddenCard;
+        }
+
+        if (cardId > 0 && ctx.cards.FindById(cardId) is { } card)
+        {
+            return card;
         }
 
         var cardType = GameDataLoader.ConvertToTriadType(type);

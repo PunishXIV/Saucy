@@ -109,15 +109,13 @@ public class UIReaderTriadGame : IUIReader
             newState.board[idx] = GetCardData(addon->Board[idx]);
         }
 
-        LogClientCards(newState);
+        ReadCardIds(newState);
         return newState;
     }
 
     private const int TripleTriadNumberArray = 79;
-    private static string lastClientCardsLog = string.Empty;
 
-    // shortcut: log-only comparison of NumberArray 79 card ids with the texture-path parse, until a live match shows they agree.
-    private static unsafe void LogClientCards(UIStateTriadGame state)
+    private static unsafe void ReadCardIds(UIStateTriadGame state)
     {
         var data = AtkStage.Instance()->GetNumberArrayData((NumberArrayType)TripleTriadNumberArray);
         if (data == null || data->AtkArrayData.Size < 1 + 6 * 19)
@@ -125,29 +123,12 @@ public class UIReaderTriadGame : IUIReader
             return;
         }
 
-        var parts = new List<string>();
         for (var slot = 0; slot < 19; slot++)
         {
             var card = slot < 5 ? state.blueDeck[slot] : slot < 10 ? state.redDeck[slot - 5] : state.board[slot - 10];
-            var values = data->IntArray + 1 + 6 * slot;
-            var sides = (uint)values[3];
-            var parsedId = card.isPresent ? TriadCardDB.Get().FindByTexture(card.texturePath ?? string.Empty)?.Id ?? -1 : -2;
-            var clientId = values[1] & 0xFFFF;
-            var mismatch = card.isPresent && !card.IsHidden && parsedId != clientId ? " MISMATCH" : string.Empty;
-            parts.Add($"{(slot < 5 ? "b" : slot < 10 ? "r" : "x")}{(slot < 10 ? slot % 5 : slot - 10)}: " +
-                      $"client id={clientId} own={values[0]} rar={values[2]} type={values[4]} " +
-                      $"sides={sides & 0xFF}-{(sides >> 24) & 0xFF}-{(sides >> 8) & 0xFF}-{(sides >> 16) & 0xFF} mod={values[5]} | " +
-                      $"saucy id={parsedId} own={card.owner} rar={card.rarity} type={card.type} sides={card.numU}-{card.numL}-{card.numD}-{card.numR} hidden={card.IsHidden}{mismatch}");
+            var id = data->IntArray[2 + 6 * slot] & 0xFFFF;
+            card.cardId = card.isPresent && !card.IsHidden && id != 0xFFFF ? id : 0;
         }
-
-        var line = string.Join("\n  ", parts);
-        if (line == lastClientCardsLog)
-        {
-            return;
-        }
-
-        lastClientCardsLog = line;
-        PluginLog.Debug($"[TriadCards]\n  {line}");
     }
 
     public event Action<UIStateTriadGame?>? OnUIStateChanged;
