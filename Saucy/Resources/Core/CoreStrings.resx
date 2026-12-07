@@ -191,4 +191,10 @@
   <data name="SetDalamudSLanguageToX" xml:space="preserve">
     <value>Set Dalamud's own language to {0} (or use Automatic) to show these characters.</value>
   </data>
+  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
+    <value>/saucy jumbo go → travel to the Jumbo Cactpot broker</value>
+  </data>
+  <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>/saucy brawler go → travel to the Keybound Brawler entry NPC</value>
+  </data>
 </root>

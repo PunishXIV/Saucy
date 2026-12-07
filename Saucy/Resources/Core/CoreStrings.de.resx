@@ -191,4 +191,10 @@
   <data name="SetDalamudSLanguageToX" xml:space="preserve">
     <value>Stelle Dalamuds eigene Sprache auf {0} (oder nutze Automatisch), um diese Zeichen anzuzeigen.</value>
   </data>
+  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
+    <value>/saucy jumbo go → zum Jumbo-Glückskaktor-Verkäufer reisen</value>
+  </data>
+  <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>/saucy brawler go → zum Anmelde-NPC des Tastenschlägers reisen</value>
+  </data>
 </root>

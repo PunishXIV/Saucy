@@ -365,4 +365,13 @@
   <data name="WordActionMinigame" xml:space="preserve">
     <value>mini-jeu d’action avec des mots</value>
   </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>Visite d'une sonnette</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>Aller à une sonnette entre les JACTA quand les servants sont prêts</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>Nécessite AutoRetainer. Seulement si la prochaine JACTA est dans au moins 10 minutes : la partie en cours se termine, MappingTheRealm vous mène à la sonnette de ville la plus proche, AutoRetainer gère vos servants, puis retour au Gold Saucer.</value>
+  </data>
 </root>

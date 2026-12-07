@@ -116,9 +116,6 @@
   <data name="NavigationTimedOut" xml:space="preserve">
     <value>[Saucy] 移動がタイムアウトしました。</value>
   </data>
-  <data name="PausingArcadeAutomationRetainersReadyAtNearbyBell" xml:space="preserve">
-    <value>[Saucy] 近くの呼び鈴でリテイナーが準備完了したため、アーケード自動化を一時停止します。</value>
-  </data>
   <data name="QuestX" xml:space="preserve">
     <value>クエスト #{0}</value>
   </data>
@@ -197,5 +194,20 @@
   </data>
   <data name="GateSkipAutoMovementOff" xml:space="preserve">
     <value>このページで自動移動がオフになっています。</value>
+  </data>
+  <data name="CouldNotReachASummoningBellHeadingBack" xml:space="preserve">
+    <value>[Saucy] 呼び鈴にたどり着けませんでした。ゴールドソーサーへ戻ります。</value>
+  </data>
+  <data name="RetainersReadyGoingToBellAfterThisRound" xml:space="preserve">
+    <value>[Saucy] リテイナーの準備ができました。このラウンドの後、最寄りの呼び鈴へ向かいます。</value>
+  </data>
+  <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] 移動にはMappingTheRealmが必要です。</value>
+  </data>
+  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
+    <value>[Saucy] ジャンボくじテンダーの販売員へ移動します。</value>
+  </data>
+  <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>[Saucy] キーバウンド・ブロウラーの受付NPCへ移動します。</value>
   </data>
 </root>

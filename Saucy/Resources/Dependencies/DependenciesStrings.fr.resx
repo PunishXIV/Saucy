@@ -77,9 +77,6 @@
   <data name="InstallXFromItsPluginRepository" xml:space="preserve">
     <value>Installer {0} depuis son dépôt de plugins.</value>
   </data>
-  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
-    <value>Aucune sonnette placée à portée.</value>
-  </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>Non installé</value>
   </data>
@@ -92,17 +89,8 @@
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
     <value>Plugin facultatif pour automatiser les expéditions des servants.</value>
   </data>
-  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
-    <value>Pause quand les servants sont prêts (sonnette à proximité)</value>
-  </data>
-  <data name="PlacedBellMustBeInRange" xml:space="preserve">
-    <value>Une sonnette placée doit être à portée</value>
-  </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>Temps de jeu avant la pause (minutes)</value>
-  </data>
-  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
-    <value>Servants prêts — fin de la partie en cours…</value>
   </data>
   <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
     <value>Arrête de lancer de nouvelles parties lorsque l'Outil de mission est prêt.</value>
@@ -116,10 +104,16 @@
   <data name="WaitingForAutoRetainer" xml:space="preserve">
     <value>En attente d'AutoRetainer…</value>
   </data>
-  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
-    <value>Lorsqu'une sonnette placée est à portée et qu'AutoRetainer indique que les servants sont prêts, Saucy termine la partie en cours, ouvre la sonnette, attend la fin d'AutoRetainer, puis reprend.</value>
-  </data>
   <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
     <value>[Saucy] Le dépôt de {0} est déjà ajouté.</value>
+  </data>
+  <data name="VisitASummoningBellWhenRetainersAreReady" xml:space="preserve">
+    <value>Aller à une sonnette quand les servants sont prêts</value>
+  </data>
+  <data name="BellTripArcadeHelp" xml:space="preserve">
+    <value>Nécessite AutoRetainer et MappingTheRealm. Entre deux parties, Saucy termine la partie en cours, utilise une sonnette à portée ou vous mène à la sonnette de ville la plus proche, laisse AutoRetainer gérer vos servants, puis vous ramène à cette machine.</value>
+  </data>
+  <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
+    <value>Vous mène à la sonnette la plus proche et vous ramène.</value>
   </data>
 </root>

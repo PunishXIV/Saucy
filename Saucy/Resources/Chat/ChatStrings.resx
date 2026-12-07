@@ -116,9 +116,6 @@
   <data name="NavigationTimedOut" xml:space="preserve">
     <value>[Saucy] Navigation timed out.</value>
   </data>
-  <data name="PausingArcadeAutomationRetainersReadyAtNearbyBell" xml:space="preserve">
-    <value>[Saucy] Pausing arcade automation — retainers ready at nearby bell.</value>
-  </data>
   <data name="QuestX" xml:space="preserve">
     <value>quest #{0}</value>
   </data>
@@ -197,5 +194,20 @@ Saucy cannot path there — enter via Duty Finder.</value>
   </data>
   <data name="GateSkipAutoMovementOff" xml:space="preserve">
     <value>automatic movement is off on its page.</value>
+  </data>
+  <data name="CouldNotReachASummoningBellHeadingBack" xml:space="preserve">
+    <value>[Saucy] Could not reach a summoning bell; heading back to the Gold Saucer.</value>
+  </data>
+  <data name="RetainersReadyGoingToBellAfterThisRound" xml:space="preserve">
+    <value>[Saucy] Retainers are ready: going to the nearest summoning bell after this round.</value>
+  </data>
+  <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] Travelling needs MappingTheRealm.</value>
+  </data>
+  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
+    <value>[Saucy] Travelling to the Jumbo Cactpot broker.</value>
+  </data>
+  <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>[Saucy] Travelling to the Keybound Brawler entry NPC.</value>
   </data>
 </root>

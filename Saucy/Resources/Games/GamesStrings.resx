@@ -365,4 +365,13 @@
   <data name="WordActionMinigame" xml:space="preserve">
     <value>word action minigame</value>
   </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>Visiting a summoning bell</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>Visit a summoning bell between GATEs when retainers are ready</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>Needs AutoRetainer. Only when the next GATE is at least 10 minutes away: finishes the current round, MappingTheRealm walks you to the nearest city summoning bell, AutoRetainer handles your retainers, then you return to the Gold Saucer.</value>
+  </data>
 </root>

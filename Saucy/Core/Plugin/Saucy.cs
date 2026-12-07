@@ -66,6 +66,8 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 CoreStrings.SaucyTtPlayNFixedMatchCount,
                 CoreStrings.SaucyTtCardsAnyStopAfterFirstCardDrop,
                 CoreStrings.SaucyTtCardsAllFarmAllNPCCardsOnce,
+                CoreStrings.SaucyJumboGoTravelToTheJumboCactpotBroker,
+                CoreStrings.SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC,
                 CoreStrings.SaucyDToggleDebugPanels)
         });
 
@@ -90,6 +92,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         C = EzConfig.Init<Configuration>();
         C.MigrateToBackgroundCpuCores();
         C.MigrateToLanguageCode();
+        C.MigrateToBellTrips();
         Resources.Localization.Init();
         TriadRunSession.ModuleEnabled = false;
         TriadCardFarmSession.DeactivateSession(clearProgress: true);
@@ -210,9 +213,17 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         }
     }
 
+    private static System.Threading.Tasks.Task? travelCommandRoute;
+
     internal static void StopEverything()
     {
         GoldSaucerGateRunner.Stop();
+        RetainerBellTrip.Stop();
+        if (travelCommandRoute is { IsCompleted: false })
+        {
+            MappingTheRealm.Stop();
+        }
+
         TriadRunSession.StopAllAutomation(announce: false);
         C.SetModuleEnabled(ModuleNames.CuffACur, false);
         C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
@@ -245,6 +256,21 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 EzConfigGui.Open();
             }
 
+            return;
+        }
+
+        if (args.Length >= 2 && args[1].Equals("go", StringComparison.OrdinalIgnoreCase) &&
+            (args[0].Equals("jumbo", StringComparison.OrdinalIgnoreCase) || args[0].Equals("brawler", StringComparison.OrdinalIgnoreCase)))
+        {
+            if (!MappingTheRealm.IsInstalled)
+            {
+                Svc.Chat.PrintError(ChatStrings.TravelNeedsMappingTheRealm);
+                return;
+            }
+
+            var jumbo = args[0].Equals("jumbo", StringComparison.OrdinalIgnoreCase);
+            travelCommandRoute = jumbo ? JumboCactpot.JumboCactpotBrokerPath.TravelToBroker() : KeyboundBrawlerAutomation.TravelToEntryNpc();
+            Svc.Chat.Print(jumbo ? ChatStrings.TravellingToTheJumboCactpotBroker : ChatStrings.TravellingToTheKeyboundBrawlerEntryNPC);
             return;
         }
 

@@ -77,9 +77,6 @@
   <data name="InstallXFromItsPluginRepository" xml:space="preserve">
     <value>{0} をプラグインリポジトリからインストール</value>
   </data>
-  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
-    <value>範囲内に設置された呼び鈴がありません。</value>
-  </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>未インストール</value>
   </data>
@@ -92,17 +89,8 @@
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
     <value>リテイナーのベンチャーを自動化する任意のプラグインです。</value>
   </data>
-  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
-    <value>リテイナーの帰還時に一時停止（近くに呼び鈴がある場合）</value>
-  </data>
-  <data name="PlacedBellMustBeInRange" xml:space="preserve">
-    <value>設置された呼び鈴が範囲内に必要</value>
-  </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>休憩までのプレイ時間（分）</value>
-  </data>
-  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
-    <value>リテイナーが帰還しました — 現在のゲームを終了中…</value>
   </data>
   <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
     <value>コンテンツファインダーが突入可能な間、新しいゲームの予約を停止します。</value>
@@ -116,10 +104,16 @@
   <data name="WaitingForAutoRetainer" xml:space="preserve">
     <value>AutoRetainerを待機中…</value>
   </data>
-  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
-    <value>設置された呼び鈴が範囲内にあり、AutoRetainerがリテイナーの帰還を通知すると、Saucyは現在のゲームを終了して呼び鈴を開きます。AutoRetainerの完了後に再開します。</value>
-  </data>
   <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
     <value>[Saucy] {0} のリポジトリはすでに追加されています。</value>
+  </data>
+  <data name="VisitASummoningBellWhenRetainersAreReady" xml:space="preserve">
+    <value>リテイナーの準備ができたら呼び鈴へ立ち寄る</value>
+  </data>
+  <data name="BellTripArcadeHelp" xml:space="preserve">
+    <value>AutoRetainerとMappingTheRealmが必要です。ゲームの合間に、現在のラウンドを終えてから、範囲内の呼び鈴か最寄りの街の呼び鈴へ移動し、AutoRetainerがリテイナーを処理した後、この機械へ戻って続けます。</value>
+  </data>
+  <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
+    <value>最寄りの呼び鈴まで移動して戻ります。</value>
   </data>
 </root>

@@ -15,6 +15,7 @@ internal static unsafe class GoldSaucerGateRunner
 {
     private const int ActivityCutoffSeconds = 120;
     private const int EntryCloseMarginSeconds = 30;
+    private const int BellTripMinSeconds = 600;
     private const int PlayingSettleSeconds = 5;
     private const int PostConfirmWaitSeconds = 5;
     private const uint SaucerTerritoryId = 144;
@@ -51,6 +52,7 @@ internal static unsafe class GoldSaucerGateRunner
         Phase.Travel or Phase.Joining => GamesStrings.TravellingToGATE,
         Phase.Playing => GamesStrings.PlayingGATE,
         Phase.Resume => GamesStrings.ReturningToBetweenGATEActivity,
+        Phase.Bell => GamesStrings.VisitingASummoningBell,
         _ => GamesStrings.Running
     };
 
@@ -105,6 +107,7 @@ internal static unsafe class GoldSaucerGateRunner
 
         IsRunning = false;
         StopRoute();
+        RetainerBellTrip.Stop();
         if (ownedModule != null && IsArcadeMinigameActive())
         {
             ArcadeMachineSession.RequestShutdown(ownedModule == ModuleNames.CuffACur ? GoldSaucerArcadeMachine.Cuff : GoldSaucerArcadeMachine.Limb);
@@ -148,6 +151,13 @@ internal static unsafe class GoldSaucerGateRunner
             return;
         }
 
+        if (now >= deadlineUtc && phase == Phase.Bell)
+        {
+            RetainerBellTrip.Stop();
+            phase = Phase.Waiting;
+            return;
+        }
+
         if (now >= deadlineUtc && phase != Phase.Resume)
         {
             if (phase is Phase.Preparing or Phase.Playing)
@@ -167,6 +177,20 @@ internal static unsafe class GoldSaucerGateRunner
 
         switch (phase)
         {
+            case Phase.Bell:
+                if (RetainerBellTrip.IsAway && ownedModule != null)
+                {
+                    StopActivity();
+                }
+
+                if (RetainerBellTrip.IsActive)
+                {
+                    return;
+                }
+
+                phase = Phase.Waiting;
+                return;
+
             case Phase.Preparing:
                 if (IsArcadeMinigameActive() ||
                     GoldSaucerRewardHelper.IsVisible() ||
@@ -280,6 +304,21 @@ internal static unsafe class GoldSaucerGateRunner
         var next = GoldSaucerGateTimeline.Predict(slot + GoldSaucerGateTimeline.SlotSeconds);
         var nextIsSupported = IsSupported(next.Type);
         var nextIsClose = slot + GoldSaucerGateTimeline.SlotSeconds - seconds <= ActivityCutoffSeconds;
+        if (ShouldVisitBell(slot + GoldSaucerGateTimeline.SlotSeconds - seconds))
+        {
+            StopRoute();
+            RetainerBellTrip.Start(
+                (SaucerTerritoryId, EventSquareNpcPosition, EventSquareNpcBaseId),
+                static () => IsArcadeMinigameActive() || GoldSaucerRewardHelper.IsVisible() || uiReaderGamesResults.HasResultsUI);
+            if (RetainerBellTrip.IsActive)
+            {
+                phase = Phase.Bell;
+                deadlineUtc = now.AddMinutes(20);
+            }
+
+            return;
+        }
+
         if (C.GoldSaucerGates.BetweenGates == BetweenGatesActivity.Idle || nextIsSupported && nextIsClose)
         {
             if (ownedModule != null && !IsArcadeMinigameActive())
@@ -317,6 +356,11 @@ internal static unsafe class GoldSaucerGateRunner
                                               C.GoldSaucerGates.WindBlowsAutoMovement,
         _ => false
     };
+
+    private static bool ShouldVisitBell(long secondsToNextGate) =>
+        C.GoldSaucerGates.RetainerBellTrips &&
+        secondsToNextGate >= BellTripMinSeconds &&
+        RetainerBellTrip.CanStart;
 
     // A GATE the player switched on but that cannot be joined used to be skipped silently.
     private static string? SkipReason(Module.GateType type) => type switch
@@ -504,6 +548,7 @@ internal static unsafe class GoldSaucerGateRunner
     private enum Phase
     {
         Waiting,
+        Bell,
         Preparing,
         Travel,
         Joining,

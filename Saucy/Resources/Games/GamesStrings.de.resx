@@ -365,4 +365,13 @@
   <data name="WordActionMinigame" xml:space="preserve">
     <value>Wortaktionsspiel</value>
   </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>Besuche eine Krämerklingel</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>Zwischen GATEs eine Krämerklingel besuchen, wenn Gehilfen bereit sind</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>Benötigt AutoRetainer. Nur wenn das nächste GATE mindestens 10 Minuten entfernt ist: Die aktuelle Runde wird beendet, MappingTheRealm bringt dich zur nächsten Krämerklingel in der Stadt, AutoRetainer kümmert sich um deine Gehilfen, danach geht es zurück zum Gold Saucer.</value>
+  </data>
 </root>

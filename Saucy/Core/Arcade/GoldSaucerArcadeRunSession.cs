@@ -28,6 +28,8 @@ public class GoldSaucerArcadeRunSettings
     public int FakeBreakMinutes { get; set; } = 5;
 
     public MgpStopSettings MgpStop { get; set; } = new();
+
+    public bool RetainerBellTrips { get; set; }
 }
 
 [Serializable]

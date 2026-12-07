@@ -1,3 +1,4 @@
+using Saucy.Resources.Games;
 using Saucy.Resources.Dependencies;
 using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
@@ -26,7 +27,7 @@ internal static class GoldSaucerRunSettingsUi
     public static void Draw(GoldSaucerArcadeMachine machine, string moduleBlurb)
     {
         SaucyTheme.DrawCard(TriadStrings.RunMode, null, () => DrawRunMode(machine, moduleBlurb));
-        SaucyTheme.DrawCard("AutoRetainer", DependenciesStrings.PlacedBellMustBeInRange, DrawAutoRetainerIntegration);
+        SaucyTheme.DrawCard("AutoRetainer", null, () => DrawAutoRetainerIntegration(machine));
     }
 
     private static void DrawRunMode(GoldSaucerArcadeMachine machine, string moduleBlurb)
@@ -106,42 +107,32 @@ internal static class GoldSaucerRunSettingsUi
         }
     }
 
-    private static void DrawAutoRetainerIntegration()
+    private static void DrawAutoRetainerIntegration(GoldSaucerArcadeMachine machine)
     {
-        var pause = C.PauseForAutoRetainer;
-        if (ImGui.Checkbox($"{DependenciesStrings.PauseWhenRetainersAreReadyBellNearby}###SaucyPauseForAutoRetainer", ref pause))
+        var settings = GoldSaucerArcadeRunSession.GetSettings(machine);
+        var bellTrips = settings.RetainerBellTrips;
+        if (ImGui.Checkbox($"{DependenciesStrings.VisitASummoningBellWhenRetainersAreReady}###SaucyBellTrips{machine}", ref bellTrips))
         {
-            C.PauseForAutoRetainer = pause;
+            settings.RetainerBellTrips = bellTrips;
             C.Save();
         }
 
         ImGui.SameLine();
-        ImGuiComponents.HelpMarker(DependenciesStrings.WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai);
-
-        if (!C.PauseForAutoRetainer)
-        {
-            return;
-        }
-
-        using var indent = ImRaii.PushIndent();
+        ImGuiComponents.HelpMarker(DependenciesStrings.BellTripArcadeHelp);
 
         if (AutoRetainerPause.IsHandling)
         {
             SaucyTheme.TextDisabledWrapped(DependenciesStrings.WaitingForAutoRetainer);
         }
-        else if (AutoRetainerPause.IsBlocking)
+        else if (RetainerBellTrip.IsActive)
         {
-            SaucyTheme.TextDisabledWrapped(DependenciesStrings.RetainersReadyFinishingCurrentGame);
-        }
-        else if (!AutoRetainerPause.HasBellInRange())
-        {
-            SaucyTheme.TextDisabledWrapped(DependenciesStrings.NoPlacedSummoningBellInRange);
+            SaucyTheme.TextDisabledWrapped(GamesStrings.VisitingASummoningBell);
         }
 
         ImGui.Dummy(new(0, 4));
         PluginDependenciesUi.Draw(
             DependenciesStrings.OptionalPluginForRetainerVentureAutomation,
-            [AutoRetainerDependency()]);
+            [AutoRetainerDependency(), PluginDependenciesUi.MappingTheRealmPlugin(DependenciesStrings.WalksToTheNearestSummoningBellAndBack)]);
     }
 
     private static PluginDependenciesUi.DependencyEntry AutoRetainerDependency() =>

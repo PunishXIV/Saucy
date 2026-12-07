@@ -77,9 +77,6 @@
   <data name="InstallXFromItsPluginRepository" xml:space="preserve">
     <value>플러그인 저장소에서 {0} 설치</value>
   </data>
-  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
-    <value>범위 내에 설치된 호출 종이 없습니다.</value>
-  </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>설치되지 않음</value>
   </data>
@@ -92,17 +89,8 @@
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
     <value>집사 수행 자동화를 위한 선택 플러그인입니다.</value>
   </data>
-  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
-    <value>집사가 준비되면 일시 정지(근처에 호출 종이 있을 때)</value>
-  </data>
-  <data name="PlacedBellMustBeInRange" xml:space="preserve">
-    <value>설치된 호출 종이 범위 내에 있어야 함</value>
-  </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>휴식 전 플레이 시간(분)</value>
-  </data>
-  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
-    <value>집사 준비 완료 — 현재 게임을 마치는 중…</value>
   </data>
   <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
     <value>Duty Finder가 준비 상태일 때 새 게임 대기열 등록을 중지합니다.</value>
@@ -116,10 +104,16 @@
   <data name="WaitingForAutoRetainer" xml:space="preserve">
     <value>AutoRetainer 대기 중…</value>
   </data>
-  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
-    <value>설치된 호출 종이 범위 내에 있고 AutoRetainer가 집사 준비 완료를 알리면, Saucy가 현재 게임을 마치고 호출 종을 열어 AutoRetainer가 끝날 때까지 기다린 후 다시 시작합니다.</value>
-  </data>
   <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
     <value>[Saucy] {0} 저장소가 이미 추가되어 있습니다.</value>
+  </data>
+  <data name="VisitASummoningBellWhenRetainersAreReady" xml:space="preserve">
+    <value>집사가 준비되면 호출벨 방문</value>
+  </data>
+  <data name="BellTripArcadeHelp" xml:space="preserve">
+    <value>AutoRetainer와 MappingTheRealm이 필요합니다. 게임 사이에 현재 라운드를 마치고, 범위 안의 호출벨이나 가장 가까운 도시 호출벨로 이동해 AutoRetainer가 집사를 처리한 뒤 이 기계로 돌아와 계속합니다.</value>
+  </data>
+  <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
+    <value>가장 가까운 호출벨까지 이동했다가 돌아옵니다.</value>
   </data>
 </root>

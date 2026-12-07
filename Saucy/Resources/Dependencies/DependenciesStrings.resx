@@ -77,9 +77,6 @@
   <data name="InstallXFromItsPluginRepository" xml:space="preserve">
     <value>Install {0} from its plugin repository.</value>
   </data>
-  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
-    <value>No placed summoning bell in range.</value>
-  </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>Not installed</value>
   </data>
@@ -92,17 +89,8 @@
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
     <value>Optional plugin for retainer venture automation.</value>
   </data>
-  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
-    <value>Pause when retainers are ready (bell nearby)</value>
-  </data>
-  <data name="PlacedBellMustBeInRange" xml:space="preserve">
-    <value>Placed bell must be in range</value>
-  </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>Play time before break (minutes)</value>
-  </data>
-  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
-    <value>Retainers ready — finishing current game…</value>
   </data>
   <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
     <value>Stops queuing new games while Duty Finder is ready.</value>
@@ -116,10 +104,16 @@
   <data name="WaitingForAutoRetainer" xml:space="preserve">
     <value>Waiting for AutoRetainer…</value>
   </data>
-  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
-    <value>When a placed summoning bell is in range and AutoRetainer reports retainers ready, Saucy finishes the current game, opens the bell, waits for AutoRetainer to finish, then resumes.</value>
-  </data>
   <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
     <value>[Saucy] {0} repository is already added.</value>
+  </data>
+  <data name="VisitASummoningBellWhenRetainersAreReady" xml:space="preserve">
+    <value>Visit a summoning bell when retainers are ready</value>
+  </data>
+  <data name="BellTripArcadeHelp" xml:space="preserve">
+    <value>Needs AutoRetainer and MappingTheRealm. Between games, Saucy finishes the current round, uses a bell in range or walks you to the nearest city summoning bell, lets AutoRetainer handle your retainers, then brings you back to this machine and carries on.</value>
+  </data>
+  <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
+    <value>Walks you to the nearest summoning bell and back.</value>
   </data>
 </root>

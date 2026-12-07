@@ -365,4 +365,13 @@
   <data name="WordActionMinigame" xml:space="preserve">
     <value>단어 액션 미니게임</value>
   </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>호출벨 방문 중</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>집사가 준비되면 G.A.T.E. 사이에 호출벨 방문</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>AutoRetainer가 필요합니다. 다음 G.A.T.E.까지 10분 이상 남았을 때만: 현재 라운드를 마치고 MappingTheRealm으로 가장 가까운 도시 호출벨로 이동해 AutoRetainer가 집사를 처리한 뒤 골드 소서로 돌아옵니다.</value>
+  </data>
 </root>

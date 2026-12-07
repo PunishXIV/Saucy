@@ -69,6 +69,12 @@ namespace Saucy.Resources.Dependencies {
             }
         }
 
+        internal static string BellTripArcadeHelp {
+            get {
+                return ResourceManager.GetString("BellTripArcadeHelp", resourceCulture);
+            }
+        }
+
         internal static string BreakLengthMinutes {
             get {
                 return ResourceManager.GetString("BreakLengthMinutes", resourceCulture);
@@ -117,12 +123,6 @@ namespace Saucy.Resources.Dependencies {
             }
         }
 
-        internal static string NoPlacedSummoningBellInRange {
-            get {
-                return ResourceManager.GetString("NoPlacedSummoningBellInRange", resourceCulture);
-            }
-        }
-
         internal static string NotInstalled {
             get {
                 return ResourceManager.GetString("NotInstalled", resourceCulture);
@@ -147,27 +147,9 @@ namespace Saucy.Resources.Dependencies {
             }
         }
 
-        internal static string PauseWhenRetainersAreReadyBellNearby {
-            get {
-                return ResourceManager.GetString("PauseWhenRetainersAreReadyBellNearby", resourceCulture);
-            }
-        }
-
-        internal static string PlacedBellMustBeInRange {
-            get {
-                return ResourceManager.GetString("PlacedBellMustBeInRange", resourceCulture);
-            }
-        }
-
         internal static string PlayTimeBeforeBreakMinutes {
             get {
                 return ResourceManager.GetString("PlayTimeBeforeBreakMinutes", resourceCulture);
-            }
-        }
-
-        internal static string RetainersReadyFinishingCurrentGame {
-            get {
-                return ResourceManager.GetString("RetainersReadyFinishingCurrentGame", resourceCulture);
             }
         }
 
@@ -189,15 +171,21 @@ namespace Saucy.Resources.Dependencies {
             }
         }
 
+        internal static string VisitASummoningBellWhenRetainersAreReady {
+            get {
+                return ResourceManager.GetString("VisitASummoningBellWhenRetainersAreReady", resourceCulture);
+            }
+        }
+
         internal static string WaitingForAutoRetainer {
             get {
                 return ResourceManager.GetString("WaitingForAutoRetainer", resourceCulture);
             }
         }
 
-        internal static string WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai {
+        internal static string WalksToTheNearestSummoningBellAndBack {
             get {
-                return ResourceManager.GetString("WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai", resourceCulture);
+                return ResourceManager.GetString("WalksToTheNearestSummoningBellAndBack", resourceCulture);
             }
         }
 

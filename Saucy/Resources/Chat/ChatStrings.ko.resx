@@ -116,9 +116,6 @@
   <data name="NavigationTimedOut" xml:space="preserve">
     <value>[Saucy] 경로 탐색 시간이 초과되었습니다.</value>
   </data>
-  <data name="PausingArcadeAutomationRetainersReadyAtNearbyBell" xml:space="preserve">
-    <value>[Saucy] 근처 호출 종에 준비된 집사가 있어 아케이드 자동화를 일시 정지합니다.</value>
-  </data>
   <data name="QuestX" xml:space="preserve">
     <value>퀘스트 #{0}</value>
   </data>
@@ -197,5 +194,20 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   </data>
   <data name="GateSkipAutoMovementOff" xml:space="preserve">
     <value>해당 페이지에서 자동 이동이 꺼져 있습니다.</value>
+  </data>
+  <data name="CouldNotReachASummoningBellHeadingBack" xml:space="preserve">
+    <value>[Saucy] 호출벨에 도달하지 못했습니다. 골드 소서로 돌아갑니다.</value>
+  </data>
+  <data name="RetainersReadyGoingToBellAfterThisRound" xml:space="preserve">
+    <value>[Saucy] 집사 준비 완료: 이번 라운드가 끝나면 가장 가까운 호출벨로 이동합니다.</value>
+  </data>
+  <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] 이동하려면 MappingTheRealm이 필요합니다.</value>
+  </data>
+  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
+    <value>[Saucy] 점보 선인장복권 판매원에게 이동합니다.</value>
+  </data>
+  <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>[Saucy] Keybound Brawler 참가 NPC에게 이동합니다.</value>
   </data>
 </root>

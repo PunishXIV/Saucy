@@ -347,4 +347,13 @@
   <data name="WordActionMinigame" xml:space="preserve">
     <value>文字战斗小游戏</value>
   </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>正在前往传唤铃</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>雇员就绪时在机遇任务之间前往传唤铃</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>需要 AutoRetainer。仅在下一场机遇任务至少还有 10 分钟时：先打完当前这一局，MappingTheRealm 带你前往最近的城市传唤铃，由 AutoRetainer 处理雇员，然后返回金碟游乐场。</value>
+  </data>
 </root>

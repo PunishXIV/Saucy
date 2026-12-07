@@ -81,6 +81,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string CouldNotReachASummoningBellHeadingBack {
+            get {
+                return ResourceManager.GetString("CouldNotReachASummoningBellHeadingBack", resourceCulture);
+            }
+        }
+
         internal static string CouldNotReachTheTripleTriadNPC {
             get {
                 return ResourceManager.GetString("CouldNotReachTheTripleTriadNPC", resourceCulture);
@@ -207,15 +213,15 @@ namespace Saucy.Resources.Chat {
             }
         }
 
-        internal static string PausingArcadeAutomationRetainersReadyAtNearbyBell {
-            get {
-                return ResourceManager.GetString("PausingArcadeAutomationRetainersReadyAtNearbyBell", resourceCulture);
-            }
-        }
-
         internal static string QuestX {
             get {
                 return ResourceManager.GetString("QuestX", resourceCulture);
+            }
+        }
+
+        internal static string RetainersReadyGoingToBellAfterThisRound {
+            get {
+                return ResourceManager.GetString("RetainersReadyGoingToBellAfterThisRound", resourceCulture);
             }
         }
 
@@ -276,6 +282,24 @@ namespace Saucy.Resources.Chat {
         internal static string ThisNPC {
             get {
                 return ResourceManager.GetString("ThisNPC", resourceCulture);
+            }
+        }
+
+        internal static string TravellingToTheJumboCactpotBroker {
+            get {
+                return ResourceManager.GetString("TravellingToTheJumboCactpotBroker", resourceCulture);
+            }
+        }
+
+        internal static string TravellingToTheKeyboundBrawlerEntryNPC {
+            get {
+                return ResourceManager.GetString("TravellingToTheKeyboundBrawlerEntryNPC", resourceCulture);
+            }
+        }
+
+        internal static string TravelNeedsMappingTheRealm {
+            get {
+                return ResourceManager.GetString("TravelNeedsMappingTheRealm", resourceCulture);
             }
         }
 

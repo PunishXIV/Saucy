@@ -77,9 +77,6 @@
   <data name="InstallXFromItsPluginRepository" xml:space="preserve">
     <value>{0} aus seinem Plugin-Repository installieren.</value>
   </data>
-  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
-    <value>Keine platzierte Krämerklingel in Reichweite.</value>
-  </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>Nicht installiert</value>
   </data>
@@ -92,17 +89,8 @@
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
     <value>Optionales Plugin zur Automatisierung von Begleiter-Unternehmungen.</value>
   </data>
-  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
-    <value>Pausieren, wenn Begleiter bereit sind (Glocke in der Nähe)</value>
-  </data>
-  <data name="PlacedBellMustBeInRange" xml:space="preserve">
-    <value>Platzierte Glocke muss in Reichweite sein</value>
-  </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>Spielzeit bis zur Pause (Minuten)</value>
-  </data>
-  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
-    <value>Begleiter bereit — aktuelles Spiel wird beendet…</value>
   </data>
   <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
     <value>Startet keine neuen Spiele, solange die Inhaltssuche bereit ist.</value>
@@ -116,11 +104,17 @@
   <data name="WaitingForAutoRetainer" xml:space="preserve">
     <value>Warten auf AutoRetainer…</value>
   </data>
-  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
-    <value>Wenn eine platzierte Krämerklingel in Reichweite ist und AutoRetainer meldet, dass Begleiter bereit sind, beendet Saucy das aktuelle Spiel, öffnet die Glocke, wartet auf AutoRetainer und macht dann weiter.</value>
-  </data>
   <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
     <value>[Saucy] Repository {0} wurde bereits hinzugefügt.</value>
+  </data>
+  <data name="VisitASummoningBellWhenRetainersAreReady" xml:space="preserve">
+    <value>Krämerklingel besuchen, wenn Gehilfen bereit sind</value>
+  </data>
+  <data name="BellTripArcadeHelp" xml:space="preserve">
+    <value>Benötigt AutoRetainer und MappingTheRealm. Zwischen den Spielen beendet Saucy die aktuelle Runde, nutzt eine Krämerklingel in Reichweite oder bringt dich zur nächsten in der Stadt, lässt AutoRetainer deine Gehilfen erledigen und bringt dich dann zu diesem Automaten zurück.</value>
+  </data>
+  <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
+    <value>Bringt dich zur nächsten Krämerklingel und zurück.</value>
   </data>
 </root>
 

@@ -77,9 +77,6 @@
   <data name="InstallXFromItsPluginRepository" xml:space="preserve">
     <value>從 {0} 所屬的插件庫安裝。</value>
   </data>
-  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
-    <value>附近沒有設置好的傳喚鈴。</value>
-  </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>未安裝</value>
   </data>
@@ -92,17 +89,8 @@
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
     <value>用於雇員探險自動化的選用插件。</value>
   </data>
-  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
-    <value>雇員準備就緒時暫停（附近有傳喚鈴）</value>
-  </data>
-  <data name="PlacedBellMustBeInRange" xml:space="preserve">
-    <value>設置好的傳喚鈴必須在範圍內</value>
-  </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>休息前遊玩時間（分鐘）</value>
-  </data>
-  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
-    <value>雇員已準備就緒 — 正在完成目前對局…</value>
   </data>
   <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
     <value>任務搜尋器準備就緒時，停止排入新對局。</value>
@@ -116,10 +104,16 @@
   <data name="WaitingForAutoRetainer" xml:space="preserve">
     <value>正在等待 AutoRetainer…</value>
   </data>
-  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
-    <value>當設置好的傳喚鈴在範圍內，且 AutoRetainer 回報雇員已準備就緒時，Saucy 會完成目前對局、開啟傳喚鈴，等待 AutoRetainer 作業完成後再繼續。</value>
-  </data>
   <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
     <value>[Saucy] 已新增 {0} 插件庫。</value>
+  </data>
+  <data name="VisitASummoningBellWhenRetainersAreReady" xml:space="preserve">
+    <value>雇員就緒時前往傳喚鈴</value>
+  </data>
+  <data name="BellTripArcadeHelp" xml:space="preserve">
+    <value>需要 AutoRetainer 和 MappingTheRealm。在兩局之間，Saucy 會先打完目前這一局，使用範圍內的傳喚鈴或帶你前往最近的城市傳喚鈴，由 AutoRetainer 處理雇員，然後帶你回到這台機器繼續。</value>
+  </data>
+  <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
+    <value>帶你前往最近的傳喚鈴並返回。</value>
   </data>
 </root>

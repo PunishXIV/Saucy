@@ -365,4 +365,13 @@
   <data name="WordActionMinigame" xml:space="preserve">
     <value>文字アクションのミニゲーム</value>
   </data>
+  <data name="VisitingASummoningBell" xml:space="preserve">
+    <value>呼び鈴に立ち寄り中</value>
+  </data>
+  <data name="VisitASummoningBellBetweenGATEsWhenRetainersAreReady" xml:space="preserve">
+    <value>リテイナーの準備ができたら、G.A.T.E.の合間に呼び鈴へ立ち寄る</value>
+  </data>
+  <data name="BellTripHelp" xml:space="preserve">
+    <value>AutoRetainerが必要です。次のG.A.T.E.まで10分以上ある場合のみ：現在のラウンドを終えてから、MappingTheRealmで最寄りの街の呼び鈴へ移動し、AutoRetainerがリテイナーを処理した後、ゴールドソーサーへ戻ります。</value>
+  </data>
 </root>

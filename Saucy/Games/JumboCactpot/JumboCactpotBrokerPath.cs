@@ -1,6 +1,7 @@
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.GameHelpers;
+using ECommons.Throttlers;
 using Saucy.Cactpot;
 using Saucy.Framework;
 using Saucy.IPC;
@@ -15,7 +16,8 @@ internal static class JumboCactpotBrokerPath
     private const float BrokerInteractRange = 3f;
 
     private static bool requested;
-    private static bool ownsPath;
+    private static System.Threading.Tasks.Task? path;
+    private const string BrokerPathThrottleKey = "Saucy.JumboCactpot.BrokerPath";
 
     internal static bool IsComplete { get; private set; }
 
@@ -82,10 +84,6 @@ internal static class JumboCactpotBrokerPath
         if (CanInteractWithBroker(npc))
         {
             ReleasePath();
-            if (Vnavmesh.IsPathRunning())
-            {
-                return;
-            }
 
             if (!TravelMountHelper.TryDismount())
             {
@@ -96,21 +94,12 @@ internal static class JumboCactpotBrokerPath
             return;
         }
 
-        if (Vnavmesh.IsMoving())
+        if (path is { IsCompleted: false } || !MappingTheRealm.IsInstalled || !EzThrottler.Throttle(BrokerPathThrottleKey, 4000))
         {
             return;
         }
 
-        if (!Vnavmesh.CanStartPathfind())
-        {
-            Vnavmesh.TryEnsureNavMeshLoading();
-            return;
-        }
-
-        if (ObjectHelper.TryMoveToBaseId(CactpotNpcs.JumboBrokerBaseId, BrokerPathCloseRange))
-        {
-            ownsPath = true;
-        }
+        path = MappingTheRealm.PathToInteractable(Svc.ClientState.TerritoryType, npc.Position, npc.BaseId, BrokerPathCloseRange);
     }
 
     private static bool CanInteractWithBroker(IGameObject npc) =>
@@ -126,13 +115,19 @@ internal static class JumboCactpotBrokerPath
 
     private static void ReleasePath()
     {
-        if (ownsPath)
+        if (path is { IsCompleted: false })
         {
-            Vnavmesh.StopPath();
+            MappingTheRealm.Stop();
         }
 
-        ownsPath = false;
+        path = null;
     }
+
+    private static readonly System.Numerics.Vector3 BrokerPosition = new(122.855f, 12.985f, -9.366f);
+
+    /// <summary>For /saucy jumbo go: travel to the Jumbo Cactpot broker from anywhere.</summary>
+    internal static System.Threading.Tasks.Task TravelToBroker() =>
+        MappingTheRealm.PathToInteractable(144, BrokerPosition, CactpotNpcs.JumboBrokerBaseId, BrokerInteractRange);
 
     private static bool IsBrokerFlowActive() =>
         ObjectHelper.HasInitiatedDialogue(CactpotNpcs.JumboBrokerScope) ||

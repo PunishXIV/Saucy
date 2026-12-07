@@ -1,4 +1,5 @@
 using Dalamud.Game.ClientState.Conditions;
+using ECommons.Throttlers;
 using Saucy.CuffACur;
 using Saucy.Framework;
 using Saucy.IPC;
@@ -34,6 +35,8 @@ public sealed partial class Saucy
             UpdateKeyboundAutoOpen();
             TickDutyFinderDefer();
             AutoRetainerPause.Tick();
+            RetainerBellTrip.Tick();
+            TryStartArcadeBellTrip();
             GoldSaucerGateRunner.Tick();
             GoldSaucerGateTimeline.Tick();
 
@@ -45,6 +48,12 @@ public sealed partial class Saucy
                 {
                     TriadRun.TickWorldTargetDeckOptimizer();
                 }
+            }
+
+            // Away from the machine the games' own checks would switch them off for a missing machine.
+            if (RetainerBellTrip.IsAway && IsAnyArcadeEnabled())
+            {
+                return;
             }
 
             if (CuffACurAutomation.IsEnabled)
@@ -209,5 +218,36 @@ public sealed partial class Saucy
         }
 
         TriadRunSession.ApplyDutyFinderDeferIfNeeded();
+    }
+
+    private static bool IsAnyArcadeEnabled() =>
+        CuffACurAutomation.IsEnabled ||
+        GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb) ||
+        GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner);
+
+    private static void TryStartArcadeBellTrip()
+    {
+        if (GoldSaucerGateRunner.IsRunning || RetainerBellTrip.IsActive || !EzThrottler.Throttle("Saucy.BellTrip.Check", 1000))
+        {
+            return;
+        }
+
+        var (machine, scope, inMinigame) =
+            CuffACurAutomation.IsEnabled ? (GoldSaucerArcadeMachine.Cuff, ArcadeMachineScopes.Cuff, (Func<bool>)(() => CuffACurAutomation.IsInActiveMinigame)) :
+            GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb) ? (GoldSaucerArcadeMachine.Limb, ArcadeMachineScopes.Limb, () => P.LimbManager.IsInActiveMinigame) :
+            GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner) ? (GoldSaucerArcadeMachine.Miner, ArcadeMachineScopes.Miner, () => P.MinerManager.IsInActiveMinigame) :
+            default;
+        if (inMinigame == null ||
+            !GoldSaucerArcadeRunSession.GetSettings(machine).RetainerBellTrips ||
+            !RetainerBellTrip.CanStart ||
+            // Without a remembered machine there is nowhere to come back to.
+            !ObjectHelper.TryGetRememberedTarget(scope, out var baseId, out var position))
+        {
+            return;
+        }
+
+        RetainerBellTrip.Start(
+            (Svc.ClientState.TerritoryType, position, baseId),
+            () => inMinigame() || GoldSaucerRewardHelper.IsVisible() || uiReaderGamesResults.HasResultsUI);
     }
 }

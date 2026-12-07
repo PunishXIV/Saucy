@@ -191,4 +191,10 @@
   <data name="SetDalamudSLanguageToX" xml:space="preserve">
     <value>これらの文字を表示するには、Dalamud自体の言語を{0}に設定してください（または自動を使用）。</value>
   </data>
+  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
+    <value>/saucy jumbo go → ジャンボくじテンダーの販売員へ移動</value>
+  </data>
+  <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>/saucy brawler go → キーバウンド・ブロウラーの受付NPCへ移動</value>
+  </data>
 </root>

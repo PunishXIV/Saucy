@@ -17,6 +17,9 @@ internal static class MappingTheRealm
     [EzIPC("PathToInteractable")]
     private static Func<uint, Vector3, uint, float, object?, Task> PathToInteractableRpc = null!;
 
+    [EzIPC("PathToNearestEobj")]
+    private static Func<uint[], object?, Task> PathToNearestEobjRpc = null!;
+
     [EzIPC("Stop")]
     private static Action StopRpc = null!;
 
@@ -35,6 +38,20 @@ internal static class MappingTheRealm
         try
         {
             var route = PathToInteractableRpc(territoryId, position, baseId, range, null);
+            route.ContinueWith(static t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+            return route;
+        }
+        catch (Exception ex)
+        {
+            return Task.FromException(ex);
+        }
+    }
+
+    public static Task PathToNearestEobj(uint[] objectIds)
+    {
+        try
+        {
+            var route = PathToNearestEobjRpc(objectIds, null);
             route.ContinueWith(static t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
             return route;
         }

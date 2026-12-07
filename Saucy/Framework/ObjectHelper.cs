@@ -52,6 +52,20 @@ public static unsafe class ObjectHelper
     private static bool IsRememberedObject(string scope, IGameObject obj) =>
         LastKnownObjectIds.TryGetValue(scope, out var id) && obj.GameObjectId == id;
 
+    public static bool TryGetRememberedTarget(string scope, out uint baseId, out System.Numerics.Vector3 position)
+    {
+        baseId = 0;
+        position = default;
+        if (!TryGetRememberedObject(scope, out var obj) || obj == null)
+        {
+            return false;
+        }
+
+        baseId = obj.BaseId;
+        position = obj.Position;
+        return true;
+    }
+
     private static bool TryGetRememberedObject(string scope, out IGameObject? obj)
     {
         obj = null;
@@ -153,17 +167,6 @@ public static unsafe class ObjectHelper
         }
 
         return closest;
-    }
-
-    public static bool TryMoveToBaseId(uint baseId, float closeRange = Vnavmesh.NpcCloseRange)
-    {
-        var obj = FindNearestByBaseId(baseId);
-        if (obj == null || !Vnavmesh.IsInstalled)
-        {
-            return false;
-        }
-
-        return Vnavmesh.TryMoveTo(obj.Position, false, closeRange);
     }
 
     public static IGameObject? FindNearest(

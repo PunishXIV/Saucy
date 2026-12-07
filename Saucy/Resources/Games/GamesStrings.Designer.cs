@@ -75,6 +75,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string BellTripHelp {
+            get {
+                return ResourceManager.GetString("BellTripHelp", resourceCulture);
+            }
+        }
+
         internal static string BetweenGATEs {
             get {
                 return ResourceManager.GetString("BetweenGATEs", resourceCulture);
@@ -654,6 +660,18 @@ namespace Saucy.Resources.Games {
         internal static string UseFixedMatchCountBelowToStopAfterASetNumberOfGames {
             get {
                 return ResourceManager.GetString("UseFixedMatchCountBelowToStopAfterASetNumberOfGames", resourceCulture);
+            }
+        }
+
+        internal static string VisitASummoningBellBetweenGATEsWhenRetainersAreReady {
+            get {
+                return ResourceManager.GetString("VisitASummoningBellBetweenGATEsWhenRetainersAreReady", resourceCulture);
+            }
+        }
+
+        internal static string VisitingASummoningBell {
+            get {
+                return ResourceManager.GetString("VisitingASummoningBell", resourceCulture);
             }
         }
 

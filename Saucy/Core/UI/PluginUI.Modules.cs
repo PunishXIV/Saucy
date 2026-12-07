@@ -2,6 +2,7 @@ using Saucy.Resources.Core;
 using Saucy.Resources.Games;
 using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Components;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
@@ -115,6 +116,16 @@ public unsafe partial class PluginUI
             C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.Idle;
             C.Save();
         }
+
+        var bellTrips = C.GoldSaucerGates.RetainerBellTrips;
+        if (ImGui.Checkbox($"{GamesStrings.VisitASummoningBellBetweenGATEsWhenRetainersAreReady}###SaucyGateRunnerBell", ref bellTrips))
+        {
+            C.GoldSaucerGates.RetainerBellTrips = bellTrips;
+            C.Save();
+        }
+
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(GamesStrings.BellTripHelp);
 
         ImGui.TextDisabled(GoldSaucerGateRunner.Status);
     }

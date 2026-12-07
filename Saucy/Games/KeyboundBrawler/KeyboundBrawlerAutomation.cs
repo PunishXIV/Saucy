@@ -62,7 +62,7 @@ internal static unsafe class KeyboundBrawlerAutomation
     private static long lastInactivityResetAt;
     private static bool awaitingQueueDialogue;
     private static bool queueRequested, queueAcceptClicked;
-    private static bool ownsQueuePath;
+    private static System.Threading.Tasks.Task? queuePath;
     private static long queueDialogueDeadline;
     private static long queueRetryAt;
     private static long nextQueueAt;
@@ -591,17 +591,15 @@ internal static unsafe class KeyboundBrawlerAutomation
 
         if (ObjectHelper.GetHorizontalEdgeDistance(npc) > 3f)
         {
-            if (!Vnavmesh.IsInstalled)
+            if (!MappingTheRealm.IsInstalled)
             {
-                BrawlerStatus = "Move closer to entry NPC (vnavmesh unavailable)";
+                BrawlerStatus = "Move closer to entry NPC (MappingTheRealm unavailable)";
                 return;
             }
 
-            if (Vnavmesh.IsMoving())
+            if (queuePath is { IsCompleted: false })
             {
-                BrawlerStatus = ownsQueuePath
-                                      ? "Moving to entry NPC"
-                                      : "Waiting for current navigation";
+                BrawlerStatus = "Moving to entry NPC";
                 return;
             }
 
@@ -611,17 +609,8 @@ internal static unsafe class KeyboundBrawlerAutomation
             }
 
             nextQueueMoveAt = now + 4000;
-            if (!Vnavmesh.CanStartPathfind())
-            {
-                Vnavmesh.TryEnsureNavMeshLoading();
-                BrawlerStatus = "Waiting for navigation mesh";
-                return;
-            }
-
-            ownsQueuePath = Vnavmesh.TryMoveTo(npc.Position, false, 1f);
-            BrawlerStatus = ownsQueuePath
-                                  ? "Moving to entry NPC"
-                                  : "Could not path to entry NPC";
+            queuePath = MappingTheRealm.PathToInteractable(Svc.ClientState.TerritoryType, npc.Position, npc.BaseId, 3f);
+            BrawlerStatus = "Moving to entry NPC";
             return;
         }
 
@@ -640,18 +629,20 @@ internal static unsafe class KeyboundBrawlerAutomation
 
     private static void StopQueuePath()
     {
-        if (!ownsQueuePath)
+        if (queuePath is { IsCompleted: false })
         {
-            return;
+            MappingTheRealm.Stop();
         }
 
-        if (Vnavmesh.IsMoving())
-        {
-            Vnavmesh.StopPath();
-        }
-
-        ownsQueuePath = false;
+        queuePath = null;
     }
+
+    public const uint QueueTerritoryId = 1360;
+    private static readonly System.Numerics.Vector3 QueueNpcPosition = new(-12.099f, 0.333f, -31.283f);
+
+    /// <summary>For /saucy brawler go: travel to the entry NPC from anywhere.</summary>
+    public static System.Threading.Tasks.Task TravelToEntryNpc() =>
+        MappingTheRealm.PathToInteractable(QueueTerritoryId, QueueNpcPosition, QueueNpcBaseId, 3f);
 
     private static int BubblePriority(HudTarget* entry) => entry->BubbleType == 2 || entry->BubbleType == 4 || entry->CastProgress > 0
                                                                    ? 1

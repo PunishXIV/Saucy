@@ -225,9 +225,21 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC {
+            get {
+                return ResourceManager.GetString("SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC", resourceCulture);
+            }
+        }
+
         internal static string SaucyDToggleDebugPanels {
             get {
                 return ResourceManager.GetString("SaucyDToggleDebugPanels", resourceCulture);
+            }
+        }
+
+        internal static string SaucyJumboGoTravelToTheJumboCactpotBroker {
+            get {
+                return ResourceManager.GetString("SaucyJumboGoTravelToTheJumboCactpotBroker", resourceCulture);
             }
         }
 
