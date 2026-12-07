@@ -131,24 +131,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
         return true;
     }
 
-    private static string lastNpcMismatch = string.Empty;
-
-    public TriadNpc? ToTriadNpc(GameUIParser ctx)
-    {
-        var fromEvent = TriadTargetNpc.FromActiveMatch();
-        var fromName = ToTriadNpcByName(ctx);
-        if (fromEvent != null && fromName != null && fromEvent != fromName)
-        {
-            var line = $"{fromEvent.Name} vs {fromName.Name}";
-            if (line != lastNpcMismatch)
-            {
-                lastNpcMismatch = line;
-                PluginLog.Debug($"[TriadNpc] event NPC and name NPC differ: {line}");
-            }
-        }
-
-        return fromEvent ?? fromName;
-    }
+    public TriadNpc? ToTriadNpc(GameUIParser ctx) => TriadTargetNpc.FromActiveMatch() ?? ToTriadNpcByName(ctx);
 
     private TriadNpc? ToTriadNpcByName(GameUIParser ctx)
     {

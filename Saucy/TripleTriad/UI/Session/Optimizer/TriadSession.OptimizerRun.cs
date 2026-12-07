@@ -166,8 +166,6 @@ public partial class TriadSession
             return;
         }
 
-        PluginLog.Debug($"[TriadBuild] started pass {passId} for {npc.Name}: navigation={navigationRequest} applied={HasOptimizedDeckApplied} key={optimizerKey}");
-
         _optimizerTimedOut = false;
         HasOptimizedDeckApplied = false;
         _optimizerTargetDeckId = -1;
@@ -179,7 +177,6 @@ public partial class TriadSession
     {
         if (result.PassId != _optimizerPassId)
         {
-            PluginLog.Debug($"[TriadBuild] dropped finished pass {result.PassId} for {result.Npc?.Name}, current pass {_optimizerPassId}");
             return;
         }
 
