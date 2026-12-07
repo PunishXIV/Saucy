@@ -72,7 +72,23 @@ public unsafe partial class PluginUI
         SaucyTheme.DrawCard(Loc.T("Dependencies"), Loc.T("Optional integrations"), DrawSliceIsRightDependencies);
     }
 
-    private static void DrawGateRunnerPanel() => SaucyTheme.DrawCard(Loc.T("Options"), null, DrawGateRunnerPanelBody);
+    private static void DrawGateRunnerPanel()
+    {
+        SaucyTheme.DrawCard(Loc.T("Options"), null, DrawGateRunnerPanelBody);
+        SaucyTheme.DrawCard(Loc.T("Dependencies"), null, DrawGateRunnerDependencies);
+    }
+
+    private static void DrawGateRunnerDependencies() =>
+        PluginDependenciesUi.Draw(
+            Loc.T("MappingTheRealm is required. Boss Mod and vnavmesh are optional, for dodging in Slice is Right and Any Way the Wind Blows."),
+            [
+                PluginDependenciesUi.MappingTheRealmPlugin(
+                    Loc.T("Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines.")),
+                PluginDependenciesUi.BossModPlugin(
+                    Loc.T("Optional. Dodges the hazards in Slice is Right.")),
+                PluginDependenciesUi.Vnavmesh(
+                    Loc.T("Optional. Walks to the safe spot in Any Way the Wind Blows."))
+            ]);
 
     private static void DrawGateRunnerPanelBody()
     {

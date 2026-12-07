@@ -61,6 +61,10 @@ internal static class GamesZh
         ["Automatic movement (vnavmesh)"] = "自动移动（vnavmesh）",
         ["Pathfinds you onto the safe spot while you are off it."] = "当你不在安全点上时自动寻路前往。",
         ["Optional plugin for automatic movement to the safe spot. Overlays still work without it."] = "用于自动移动到安全点的可选插件。不安装也可正常显示覆盖层。",
+        ["MappingTheRealm is required. Boss Mod and vnavmesh are optional, for dodging in Slice is Right and Any Way the Wind Blows."] = "必须安装 MappingTheRealm。Boss Mod 和 vnavmesh 为可选，用于在快刀斩魔和喷风中的幸存者中躲避。",
+        ["Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines."] = "必需。前往机遇任务地点，以及重击伽美什与孤树无援的机台。",
+        ["Optional. Dodges the hazards in Slice is Right."] = "可选。在快刀斩魔中躲避危险区域。",
+        ["Optional. Walks to the safe spot in Any Way the Wind Blows."] = "可选。在喷风中的幸存者中走到安全点。",
         ["Pathfinds you onto the statistical safe spot during the GATE."] = "在机遇任务期间自动寻路前往统计学安全点。",
 
         // Air Force One

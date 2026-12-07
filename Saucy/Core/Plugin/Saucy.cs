@@ -93,7 +93,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
     private void Initialize()
     {
-        ECommonsMain.Init(pluginInterface, this, Module.All);
+        ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
         _ecommonsReady = true;
         PunishLibMain.Init(pluginInterface, "Saucy", new AboutPlugin());
         EzConfig.Migrate<Configuration>();

@@ -99,6 +99,9 @@ internal static unsafe class TriadRematchAutomation
 
         lastRecordedResultAddonPtr = resultAddonPtr;
         TriadCardFarmSession.EnsureArmed();
+        PluginLog.Debug($"[TriadCount] result seen: playX={TriadRunSession.PlayXTimes} untilDrops={TriadRunSession.PlayUntilCardDrops} " +
+                        $"anyDropped={TriadRunSession.PlayUntilAnyCardDropped} allOnce={TriadRunSession.PlayUntilAllCardsDropOnce} " +
+                        $"farm={TriadCardFarmSession.IsModeActive()} left={TriadRunSession.NumberOfTimes}");
 
         if (TriadCardFarmSession.IsModeActive())
         {
@@ -134,7 +137,7 @@ internal static unsafe class TriadRematchAutomation
             }
         }
 
-        PluginLog.Debug($"[TriadCount] result counted: playX={TriadRunSession.PlayXTimes} left={TriadRunSession.NumberOfTimes} " +
+        PluginLog.Debug($"[TriadCount] after count: left={TriadRunSession.NumberOfTimes} " +
                         $"done={TriadRunSession.MatchesCompletedThisSession}/{TriadRunSession.SessionInitialPlayCount} continue={TriadRunSession.ShouldContinue()}");
         if (TriadRunSession.ShouldContinue())
         {

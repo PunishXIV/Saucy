@@ -241,7 +241,11 @@ internal static class TriadDeckOptimizerJobs
         }
     }
 
-    private static void FinishOnThreadPool(int finishedPassId)
+    // Clearing the job a frame before its result is applied let navigation start a second build that discarded this one.
+    private static void FinishOnThreadPool(int finishedPassId) =>
+        Svc.Framework.Run(() => FinishOnFramework(finishedPassId));
+
+    private static void FinishOnFramework(int finishedPassId)
     {
         TriadDeckOptimizerJob job;
         TriadDeckOptimizerResult result;
@@ -260,7 +264,7 @@ internal static class TriadDeckOptimizerJobs
             result = BuildResultLocked(job);
         }
 
-        Svc.Framework.Run(() => TriadRun.OnDeckOptimizerJobFinished(result));
+        TriadRun.OnDeckOptimizerJobFinished(result);
     }
 
     private static TriadDeckOptimizerResult BuildResultLocked(TriadDeckOptimizerJob job)
