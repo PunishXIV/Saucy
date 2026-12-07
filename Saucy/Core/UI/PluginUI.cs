@@ -280,20 +280,81 @@ public unsafe partial class PluginUI : Window
     private static void DrawLanguageSelector()
     {
         var languages = Resources.Localization.SupportedLanguages;
-        string[] labels = [CoreStrings.Automatic, .. languages.Select(language => language.Name)];
-        var index = string.IsNullOrEmpty(C.Language) ? 0 : 1 + Array.FindIndex(languages, language => language.Code == C.Language);
+        var current = Array.FindIndex(languages, language => language.Code == C.Language);
         ImGui.SetNextItemWidth(-1);
-        if (ImGui.Combo("##SaucyLanguage", ref index, labels, labels.Length))
+        using (var combo = ImRaii.Combo("##SaucyLanguage", current < 0 ? CoreStrings.Automatic : LanguageLabel(languages[current])))
         {
-            C.Language = index <= 0 ? string.Empty : languages[index - 1].Code;
-            Resources.Localization.Apply();
-            C.Save();
+            if (combo)
+            {
+                if (ImGui.Selectable(CoreStrings.Automatic, current < 0))
+                {
+                    SetLanguage(string.Empty);
+                }
+
+                foreach (var language in languages)
+                {
+                    // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the whole window is boxes.
+                    var drawable = CanDrawLanguage(language.Code);
+                    if (ImGui.Selectable(LanguageLabel(language), language.Code == C.Language, drawable ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+                    {
+                        SetLanguage(language.Code);
+                    }
+
+                    if (!drawable && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    {
+                        ImGui.SetTooltip(Loc.Format(CoreStrings.SetDalamudSLanguageToX, language.EnglishName));
+                    }
+                }
+            }
         }
 
         if (ImGui.IsItemHovered())
         {
             ImGui.SetTooltip(CoreStrings.Language);
         }
+    }
+
+    private static string LanguageLabel((string Code, string Name, string EnglishName) language) =>
+        CanDraw(language.Name) ? language.Name : language.EnglishName;
+
+    private static void SetLanguage(string code)
+    {
+        C.Language = code;
+        Resources.Localization.Apply();
+        C.Save();
+    }
+
+    private static bool CanDrawLanguage(string code)
+    {
+        if (!CanDraw(Resources.Localization.SupportedLanguages.First(language => language.Code == code).Name))
+        {
+            return false;
+        }
+
+        var culture = Resources.Localization.CultureFor(code);
+        foreach (var key in new[] { nameof(CoreStrings.Settings), nameof(CoreStrings.Language), nameof(CoreStrings.Automatic) })
+        {
+            if (!CanDraw(CoreStrings.ResourceManager.GetString(key, culture) ?? string.Empty))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static unsafe bool CanDraw(string text)
+    {
+        var font = ImGui.GetFont();
+        foreach (var character in text)
+        {
+            if (character > 0x7F && font.FindGlyphNoFallback(character) == null)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void DrawPanel()
@@ -354,6 +415,8 @@ public unsafe partial class PluginUI : Window
             _benchmarkGames = Math.Clamp(_benchmarkGames, 5, 500);
             ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
             ImGui.SliderFloat("Guess leans to strong cards (0 = any card)###SaucyGenericBias", ref TriadGenericOpponent.StrengthBias, 0f, 5f, "%.1f");
+            ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
+            ImGui.SliderInt("Guesses per move###SaucyGenericGuesses", ref TriadGenericOpponent.GuessesPerMove, 1, 8);
 
             var npc = TriadRun.lastGameNpc;
             var deck = TriadRun.LastMatchBlueDeck;
@@ -362,6 +425,15 @@ public unsafe partial class PluginUI : Window
                 if (ImGui.Button("Compare known vs generic solver###SaucyBenchRun") && npc != null && deck != null)
                 {
                     TriadSolverBenchmark.Start(npc, deck, _benchmarkGames);
+                }
+            }
+
+            ImGui.SameLine();
+            using (ImRaii.Disabled(npc == null || TriadSolverBenchmark.Running))
+            {
+                if (ImGui.Button("Build deck vs generic opponent###SaucyBenchBuild") && npc != null)
+                {
+                    TriadSolverBenchmark.BuildGenericDeck(npc, built => TriadRun.LastMatchBlueDeck = built);
                 }
             }
 

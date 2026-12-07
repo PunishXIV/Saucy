@@ -132,11 +132,23 @@ public partial class TriadSession
 
         try
         {
-            DebugScreenMemory.gameSolver.FindNextMove(
-                DebugScreenMemory.gameState,
-                out var bestCardIdx,
-                out var bestBoardPos,
-                out var _);
+            int bestCardIdx;
+            int bestBoardPos;
+            var state = DebugScreenMemory.gameState;
+            if (genericOpponent != null)
+            {
+                var seen = state.board.Select(cell => cell?.card).Concat(DebugScreenMemory.deckBlue.cards).ToList();
+                TriadGenericOpponent.FindNextMoveAcrossGuesses(
+                    DebugScreenMemory.gameSolver,
+                    TriadGenericOpponent.GuessesPerMove,
+                    guess => guess == 0 ? state : TriadGenericOpponent.WithFreshGuess(state, seen, Random.Shared),
+                    out bestCardIdx,
+                    out bestBoardPos);
+            }
+            else
+            {
+                DebugScreenMemory.gameSolver.FindNextMove(state, out bestCardIdx, out bestBoardPos, out _);
+            }
 
             var hadMove = hasMove;
             var newCardIdx = bestCardIdx;

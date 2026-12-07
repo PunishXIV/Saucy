@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 namespace Saucy.TripleTriad.GameLogic;
 
@@ -41,6 +43,46 @@ internal static class TriadSolverBenchmark
         });
     }
 
+    /// <summary>Builds a deck against guessed opponents (with the NPC's rules) and hands it to the comparison.</summary>
+    public static void BuildGenericDeck(TriadNpc rulesFrom, Action<TriadDeck> onBuilt)
+    {
+        if (Running)
+        {
+            return;
+        }
+
+        Running = true;
+        Status = "Building a deck against the generic opponent…";
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                var optimizer = new TriadDeckOptimizer();
+                var estimate = 0f;
+                optimizer.OnFoundDeck += (_, chance) => estimate = chance;
+                // Five free slots; an empty list reads as "every card locked" and skips the search.
+                List<TriadCard> freeSlots = [null!, null!, null!, null!, null!];
+                optimizer.Initialize(rulesFrom, [], freeSlots, TriadGenericOpponent.CreateDecks(GenericDeckCount, Random.Shared));
+                await optimizer.Process(freeSlots).ConfigureAwait(false);
+                var deck = optimizer.optimizedDeck;
+                onBuilt(deck);
+                Status = $"Generic deck ({estimate:P0} vs guessed opponents): {string.Join(", ", deck.knownCards.ConvertAll(card => card.Name))}. Compare now uses it.";
+                PluginLog.Information($"[SolverBenchmark] {Status}");
+            }
+            catch (Exception ex)
+            {
+                Status = "Failed: " + ex.Message;
+                Svc.Log.Error(ex, "[SolverBenchmark] generic deck build failed");
+            }
+            finally
+            {
+                Running = false;
+            }
+        });
+    }
+
+    private const int GenericDeckCount = 8;
+
     private static string Describe((int Wins, int Draws) result, int games) =>
         $"{100f * result.Wins / games:0}% win, {100f * result.Draws / games:0}% draw";
 
@@ -63,9 +105,21 @@ internal static class TriadSolverBenchmark
             {
                 if (state.state == ETriadGameState.InProgressBlue)
                 {
-                    var view = guessedDeck == null ? state : WithGuessedRedDeck(state, guessedDeck);
-                    keepPlaying = solver.FindNextMove(view, out var cardIdx, out var boardPos, out _) &&
-                                  solver.simulation.PlaceCard(state, cardIdx, state.deckBlue, ETriadCardOwner.Blue, boardPos);
+                    int cardIdx;
+                    int boardPos;
+                    if (guessedDeck == null)
+                    {
+                        solver.FindNextMove(state, out cardIdx, out boardPos, out _);
+                    }
+                    else
+                    {
+                        var seen = state.board.Select(cell => cell?.card).Concat(blueDeck.knownCards).ToList();
+                        TriadGenericOpponent.FindNextMoveAcrossGuesses(solver, TriadGenericOpponent.GuessesPerMove,
+                            guess => WithGuessedRedDeck(state, guess == 0 ? guessedDeck : new TriadDeck([], TriadGenericOpponent.BuildPool(seen, random))),
+                            out cardIdx, out boardPos);
+                    }
+
+                    keepPlaying = cardIdx >= 0 && solver.simulation.PlaceCard(state, cardIdx, state.deckBlue, ETriadCardOwner.Blue, boardPos);
                 }
                 else
                 {

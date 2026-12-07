@@ -15,16 +15,19 @@ internal static class Localization
     /// Language code and the name shown in the settings dropdown (always in its own language).
     /// The codes are Dalamud's UI language codes, so "Automatic" can match them directly.
     /// </summary>
-    internal static readonly (string Code, string Name)[] SupportedLanguages =
+    internal static readonly (string Code, string Name, string EnglishName)[] SupportedLanguages =
     [
-        ("en", "English"),
-        ("de", "Deutsch"),
-        ("fr", "Français"),
-        ("ja", "日本語"),
-        ("zh", "简体中文"),
-        ("tw", "繁體中文"),
-        ("ko", "한국어"),
+        ("en", "English", "English"),
+        ("de", "Deutsch", "German"),
+        ("fr", "Français", "French"),
+        ("ja", "日本語", "Japanese"),
+        ("zh", "简体中文", "Chinese (Simplified)"),
+        ("tw", "繁體中文", "Chinese (Traditional)"),
+        ("ko", "한국어", "Korean"),
     ];
+
+    /// <summary>The resx culture for a Dalamud language code.</summary>
+    internal static CultureInfo CultureFor(string code) => CultureInfo.GetCultureInfo(CultureNameFor(code));
 
     internal static CultureInfo Current { get; private set; } = CultureInfo.GetCultureInfo("en");
 
@@ -80,7 +83,7 @@ internal static class Localization
 
     private static CultureInfo ResolveCulture(string? code)
     {
-        foreach (var (supported, _) in SupportedLanguages)
+        foreach (var (supported, _, _) in SupportedLanguages)
         {
             if (string.Equals(supported, code, StringComparison.OrdinalIgnoreCase))
             {

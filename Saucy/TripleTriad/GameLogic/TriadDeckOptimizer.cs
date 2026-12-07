@@ -34,7 +34,7 @@ public partial class TriadDeckOptimizer
 
     public volatile bool IsPaused;
 
-    private TriadDeck npcRedDeck;
+    private TriadDeck[] redDecks = [];
     private long numMsElapsed;
     private long numPossibleDecks;
     private long numTestedDecks;
@@ -91,11 +91,12 @@ public partial class TriadDeckOptimizer
     }
     public event FoundDeckDelegate OnFoundDeck;
 
-    public void Initialize(TriadNpc npc, TriadGameModifier[] regionMods, List<TriadCard> lockedCards)
+    /// <param name="opponentDecks">Guessed decks for an opponent with no known deck; the simulated games rotate through them.</param>
+    public void Initialize(TriadNpc npc, TriadGameModifier[] regionMods, List<TriadCard> lockedCards, TriadDeck[] opponentDecks = null)
     {
-        npcRedDeck = npc?.Deck != null
-            ? new TriadDeck(npc.Deck.knownCards, npc.Deck.unknownCardPool)
-            : null;
+        redDecks = opponentDecks is { Length: > 0 } ? opponentDecks
+            : npc?.Deck != null ? [new TriadDeck(npc.Deck.knownCards, npc.Deck.unknownCardPool)]
+            : [];
         numPossibleDecks = 1;
         numTestedDecks = 0;
         numMsElapsed = 0;
@@ -212,7 +213,7 @@ public partial class TriadDeckOptimizer
 
     private int GetDeckScore(TriadGameSolver solver, TriadDeck testDeck, int randomSeed, int numGamesDiv)
     {
-        if (npcRedDeck == null)
+        if (redDecks.Length == 0)
         {
             return 0;
         }
@@ -228,7 +229,7 @@ public partial class TriadDeckOptimizer
                 break;
             }
 
-            var gameStateR = solver.StartSimulation(testDeck, npcRedDeck, ETriadGameState.InProgressRed);
+            var gameStateR = solver.StartSimulation(testDeck, redDecks[idxGame % redDecks.Length], ETriadGameState.InProgressRed);
             solver.RunSimulation(gameStateR, agentRandom, agentRandom);
             deckScore += gameStateR.state == ETriadGameState.BlueWins ? 2 :
                 gameStateR.state == ETriadGameState.BlueDraw ? 1 : 0;
@@ -238,7 +239,7 @@ public partial class TriadDeckOptimizer
                 break;
             }
 
-            var gameStateB = solver.StartSimulation(testDeck, npcRedDeck, ETriadGameState.InProgressBlue);
+            var gameStateB = solver.StartSimulation(testDeck, redDecks[idxGame % redDecks.Length], ETriadGameState.InProgressBlue);
             solver.RunSimulation(gameStateB, agentRandom, agentRandom);
             deckScore += gameStateB.state == ETriadGameState.BlueWins ? 2 :
                 gameStateB.state == ETriadGameState.BlueDraw ? 1 : 0;

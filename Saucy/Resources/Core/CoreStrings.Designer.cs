@@ -267,6 +267,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string SetDalamudSLanguageToX {
+            get {
+                return ResourceManager.GetString("SetDalamudSLanguageToX", resourceCulture);
+            }
+        }
+
         internal static string Settings {
             get {
                 return ResourceManager.GetString("Settings", resourceCulture);
