@@ -255,9 +255,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod {
+        internal static string MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt {
             get {
-                return ResourceManager.GetString("MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod", resourceCulture);
+                return ResourceManager.GetString("MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt", resourceCulture);
             }
         }
 
@@ -375,9 +375,15 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string OptionalWalksToTheSafeSpotInAnyWayTheWindBlows {
+        internal static string OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo {
             get {
-                return ResourceManager.GetString("OptionalWalksToTheSafeSpotInAnyWayTheWindBlows", resourceCulture);
+                return ResourceManager.GetString("OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo", resourceCulture);
+            }
+        }
+
+        internal static string OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo {
+            get {
+                return ResourceManager.GetString("OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo", resourceCulture);
             }
         }
 
@@ -438,6 +444,12 @@ namespace Saucy.Resources.Games {
         internal static string Random {
             get {
                 return ResourceManager.GetString("Random", resourceCulture);
+            }
+        }
+
+        internal static string RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe {
+            get {
+                return ResourceManager.GetString("RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe", resourceCulture);
             }
         }
 
@@ -678,6 +690,18 @@ namespace Saucy.Resources.Games {
         internal static string WaitBetweenGATEs {
             get {
                 return ResourceManager.GetString("WaitBetweenGATEs", resourceCulture);
+            }
+        }
+
+        internal static string WalksYouToTheJumboCactpotBroker {
+            get {
+                return ResourceManager.GetString("WalksYouToTheJumboCactpotBroker", resourceCulture);
+            }
+        }
+
+        internal static string WalksYouToTheKeyboundBrawlerEntryNPC {
+            get {
+                return ResourceManager.GetString("WalksYouToTheKeyboundBrawlerEntryNPC", resourceCulture);
             }
         }
 

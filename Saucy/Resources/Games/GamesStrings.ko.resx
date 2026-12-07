@@ -143,8 +143,8 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>복권을 비워 두면 해당 구매 번호를 무작위로 정합니다.</value>
   </data>
-  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
-    <value>MappingTheRealm이 필요합니다. Slice is Right 및 Any Way the Wind Blows에서 회피할 때 Boss Mod와 vnavmesh를 선택적으로 사용할 수 있습니다.</value>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealm과 vnavmesh가 필요합니다. Boss Mod는 선택 사항이며 Slice is Right에서 회피할 때 사용합니다. AutoRetainer는 선택 사항이며 호출벨 방문에 사용합니다.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>글자당 최대 입력 시간 (ms)</value>
@@ -203,8 +203,11 @@
   <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
     <value>안전 지점으로 자동 이동하기 위한 선택 플러그인입니다. 오버레이는 플러그인 없이도 작동합니다.</value>
   </data>
-  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
-    <value>선택 사항. Any Way the Wind Blows에서 안전 지점으로 이동합니다.</value>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>점보 선인장복권 판매원까지 걸어가기 위한 선택 플러그인입니다. /saucy jumbo go에서도 사용합니다.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>참가 NPC까지 걸어가기 위한 선택 플러그인입니다. /saucy brawler go에서도 사용합니다.</value>
   </data>
   <data name="Options" xml:space="preserve">
     <value>설정</value>
@@ -235,6 +238,9 @@
   </data>
   <data name="Random" xml:space="preserve">
     <value>무작위</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>필수. MappingTheRealm이 사용할 이동 경로를 찾고, Any Way the Wind Blows에서 안전 지점으로 이동합니다.</value>
   </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
     <value>필수. GATE와 커프 어 커 및 아슬아슬한 나무타기 기계까지 이동합니다.</value>
@@ -352,6 +358,12 @@
   </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>아슬아슬한 나무타기 기계로 가서 진행할 게임 수를 설정하면 Saucy가 실행합니다.</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>점보 선인장복권 판매원에게 이동합니다.</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>Keybound Brawler 참가 NPC에게 이동합니다.</value>
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>주간 4자리 복권</value>

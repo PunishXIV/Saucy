@@ -134,8 +134,8 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>留空则该张彩票随机选号。</value>
   </data>
-  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
-    <value>必须安装 MappingTheRealm。Boss Mod 和 vnavmesh 为可选，用于在快刀斩魔和喷风中的幸存者中躲避。</value>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>必须安装 MappingTheRealm 和 vnavmesh。Boss Mod 为可选，用于在快刀斩魔中躲避。AutoRetainer 为可选，用于前往传唤铃。</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>每字符最长输入时间（毫秒）</value>
@@ -191,8 +191,11 @@
   <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
     <value>用于自动移动到安全点的可选插件。不安装也可正常显示覆盖层。</value>
   </data>
-  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
-    <value>可选。在喷风中的幸存者中走到安全点。</value>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>可选插件，用于走到仙人彩大型彩票售票员处，/saucy jumbo go 也会使用。</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>可选插件，用于走到报名 NPC，/saucy brawler go 也会使用。</value>
   </data>
   <data name="Options" xml:space="preserve">
     <value>选项</value>
@@ -223,6 +226,9 @@
   </data>
   <data name="Random" xml:space="preserve">
     <value>随机</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>必需。为 MappingTheRealm 计算步行路线，并在喷风中的幸存者中走到安全点。</value>
   </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
     <value>必需。前往机遇任务地点，以及重击伽美什与孤树无援的机台。</value>
@@ -334,6 +340,12 @@
   </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>走到孤树无援街机旁，设置要玩的局数，Saucy 会自动完成。</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>前往仙人彩大型彩票售票员。</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>前往 Keybound Brawler 报名 NPC。</value>
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>每周 4 位数字抽奖</value>

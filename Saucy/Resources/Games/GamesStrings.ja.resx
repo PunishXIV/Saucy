@@ -143,8 +143,8 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>空欄の券は購入時にランダムな番号になります。</value>
   </data>
-  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
-    <value>MappingTheRealmが必要です。Boss Modとvnavmeshは任意で、一閃！ 斬魔・デ・三昧とはないきフンガーでの回避に使います。</value>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealmとvnavmeshが必要です。Boss Modは任意で、一閃！ 斬魔・デ・三昧での回避に使います。AutoRetainerは任意で、呼び鈴へ立ち寄るときに使います。</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>1文字あたりの最大入力時間（ms）</value>
@@ -203,8 +203,11 @@
   <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
     <value>安全地帯への自動移動に使う任意のプラグインです。なくてもオーバーレイは表示されます。</value>
   </data>
-  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
-    <value>任意。暴風！ はないきフンガーで安全地帯まで移動します。</value>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>ジャンボくじテンダーの販売員まで歩くための任意のプラグインです。/saucy jumbo go でも使います。</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>受付NPCまで歩くための任意のプラグインです。/saucy brawler go でも使います。</value>
   </data>
   <data name="Options" xml:space="preserve">
     <value>オプション</value>
@@ -235,6 +238,9 @@
   </data>
   <data name="Random" xml:space="preserve">
     <value>ランダム</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>必須。MappingTheRealm が使用する徒歩経路を探し、暴風！ はないきフンガーで安全地帯まで移動します。</value>
   </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
     <value>必須。G.A.T.E.会場、カフ ア カーとアウト・オン・ア・リムの筐体へ移動します。</value>
@@ -352,6 +358,12 @@
   </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>アウト・オン・ア・リムの筐体まで歩き、プレイ数を設定するとSaucyが自動で進行します。</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>ジャンボくじテンダーの販売員へ移動します。</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>キーバウンド・ブロウラーの受付NPCへ移動します。</value>
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>週1回の4桁くじ</value>

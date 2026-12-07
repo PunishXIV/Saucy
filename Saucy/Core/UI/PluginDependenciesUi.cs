@@ -51,6 +51,15 @@ internal static class PluginDependenciesUi
             [],
             () => Questionable.IsInstalled);
 
+    public static DependencyEntry AutoRetainerPlugin(string description) =>
+        new(
+            "AutoRetainer",
+            IPCNames.AutoRetainer,
+            description,
+            "https://love.puni.sh/ment.json",
+            [],
+            () => AutoRetainerIpc.IsInstalled);
+
     public static void Draw(string intro, ReadOnlySpan<DependencyEntry> dependencies)
     {
         ImGui.TextWrapped(intro);

@@ -143,8 +143,8 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>Lass ein Ticket leer, um diese Zahl zufällig zu wählen.</value>
   </data>
-  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
-    <value>MappingTheRealm ist erforderlich. Boss Mod und vnavmesh sind optional und helfen beim Ausweichen in Der große Yojinbo und Hungaaa, Hungaaa!.</value>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealm und vnavmesh sind erforderlich. Boss Mod ist optional und hilft beim Ausweichen in Der große Yojinbo. AutoRetainer ist optional, für Besuche an der Krämerklingel.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Max. Tippzeit pro Zeichen (ms)</value>
@@ -203,8 +203,11 @@
   <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
     <value>Optionales Plugin für automatische Bewegung zum sicheren Punkt. Markierungen funktionieren auch ohne.</value>
   </data>
-  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
-    <value>Optional. Geht in Hungaaa, Hungaaa! zum sicheren Punkt.</value>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>Optionale Plugins, um zum Jumbo-Glückskaktor-Verkäufer zu laufen; auch für /saucy jumbo go.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>Optionale Plugins, um zum Anmelde-NPC zu laufen; auch für /saucy brawler go.</value>
   </data>
   <data name="Options" xml:space="preserve">
     <value>Optionen</value>
@@ -235,6 +238,9 @@
   </data>
   <data name="Random" xml:space="preserve">
     <value>Zufällig</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>Erforderlich. Ermittelt die Laufwege von MappingTheRealm und geht in Hungaaa, Hungaaa! zum sicheren Punkt.</value>
   </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
     <value>Erforderlich. Reist zu GATEs und zu den Automaten für Hau den Gilli und Axt-im-Wald.</value>
@@ -352,6 +358,12 @@
   </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>Geh zum Axt-im-Wald-Automaten, leg die Spielanzahl fest und Saucy spielt die Runden.</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>Bringt dich zum Jumbo-Glückskaktor-Verkäufer.</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>Bringt dich zum Anmelde-NPC des Tastenschlägers.</value>
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>Wöchentliche 4-stellige Lotterie</value>

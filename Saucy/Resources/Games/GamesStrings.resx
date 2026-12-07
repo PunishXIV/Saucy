@@ -143,8 +143,8 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>Leave a ticket blank to randomize that purchase.</value>
   </data>
-  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
-    <value>MappingTheRealm is required. Boss Mod and vnavmesh are optional, for dodging in Slice is Right and Any Way the Wind Blows.</value>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealm and vnavmesh are required. Boss Mod is optional, for dodging in Slice is Right. AutoRetainer is optional, for summoning bell visits.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Maximum typing time per character (ms)</value>
@@ -203,8 +203,11 @@
   <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
     <value>Optional plugin for automatic movement to the safe spot. Overlays still work without it.</value>
   </data>
-  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
-    <value>Optional. Walks to the safe spot in Any Way the Wind Blows.</value>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>Optional plugins for walking to the Jumbo Cactpot broker, also used by /saucy jumbo go.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>Optional plugins for walking to the entry NPC, also used by /saucy brawler go.</value>
   </data>
   <data name="Options" xml:space="preserve">
     <value>Options</value>
@@ -235,6 +238,9 @@
   </data>
   <data name="Random" xml:space="preserve">
     <value>Random</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>Required. Finds the walking paths MappingTheRealm uses, and walks to the safe spot in Any Way the Wind Blows.</value>
   </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
     <value>Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines.</value>
@@ -352,6 +358,12 @@
   </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them.</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>Walks you to the Jumbo Cactpot broker.</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>Walks you to the Keybound Brawler entry NPC.</value>
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>weekly 4-digit raffle</value>

@@ -1,6 +1,5 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
-using Saucy.IPC;
 using Saucy.Resources.Dependencies;
 using Saucy.Resources.Games;
 using Saucy.Resources.Triad;
@@ -131,17 +130,12 @@ internal static class GoldSaucerRunSettingsUi
         ImGui.Dummy(new(0, 4));
         PluginDependenciesUi.Draw(
             DependenciesStrings.OptionalPluginForRetainerVentureAutomation,
-            [AutoRetainerDependency(), PluginDependenciesUi.MappingTheRealmPlugin(DependenciesStrings.WalksToTheNearestSummoningBellAndBack)]);
+            [
+                PluginDependenciesUi.AutoRetainerPlugin(DependenciesStrings.CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA),
+                PluginDependenciesUi.MappingTheRealmPlugin(DependenciesStrings.WalksToTheNearestSummoningBellAndBack),
+                PluginDependenciesUi.Vnavmesh(TriadStrings.FindsTheWalkingPathsMappingTheRealmUses)
+            ]);
     }
-
-    private static PluginDependenciesUi.DependencyEntry AutoRetainerDependency() =>
-        new(
-            "AutoRetainer",
-            IPCNames.AutoRetainer,
-            DependenciesStrings.CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA,
-            "https://love.puni.sh/ment.json",
-            [],
-            () => AutoRetainerIpc.IsInstalled);
 
     private static void ApplyMatchCount(
         GoldSaucerArcadeMachine machine,

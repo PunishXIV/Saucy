@@ -143,8 +143,8 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>Laissez un billet vide pour rendre cet achat aléatoire.</value>
   </data>
-  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
-    <value>MappingTheRealm est requis. Boss Mod et vnavmesh sont facultatifs pour éviter les obstacles de La coupe est pleine et Un sacré courant d’air.</value>
+  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
+    <value>MappingTheRealm et vnavmesh sont requis. Boss Mod est facultatif, pour éviter les obstacles de La coupe est pleine. AutoRetainer est facultatif, pour les passages à la sonnette.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Temps de saisie maximal par caractère (ms)</value>
@@ -203,8 +203,11 @@
   <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
     <value>Plugin facultatif pour rejoindre automatiquement la zone sûre. Les superpositions fonctionnent aussi sans lui.</value>
   </data>
-  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
-    <value>Facultatif. Rejoint la zone sûre dans Un sacré courant d’air.</value>
+  <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
+    <value>Plugins facultatifs pour rejoindre le vendeur du Méga Cactpot, aussi utilisés par /saucy jumbo go.</value>
+  </data>
+  <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
+    <value>Plugins facultatifs pour rejoindre le PNJ d'inscription, aussi utilisés par /saucy brawler go.</value>
   </data>
   <data name="Options" xml:space="preserve">
     <value>Options</value>
@@ -235,6 +238,9 @@
   </data>
   <data name="Random" xml:space="preserve">
     <value>Aléatoire</value>
+  </data>
+  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
+    <value>Requis. Détecte les itinéraires à pied utilisés par MappingTheRealm et rejoint la zone sûre dans Un sacré courant d’air.</value>
   </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
     <value>Requis. Se rend aux JACTA ainsi qu’aux machines Gilg-a-Moche et Oh, la hache !.</value>
@@ -352,6 +358,12 @@
   </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>Approchez-vous de la machine Oh, la hache !, choisissez le nombre de parties, puis Saucy les enchaîne.</value>
+  </data>
+  <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
+    <value>Vous conduit au vendeur du Méga Cactpot.</value>
+  </data>
+  <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
+    <value>Vous conduit au PNJ d'inscription de Frappe Fatale.</value>
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>tirage hebdomadaire à 4 chiffres</value>

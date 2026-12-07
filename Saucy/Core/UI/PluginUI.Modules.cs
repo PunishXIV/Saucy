@@ -6,6 +6,7 @@ using Saucy.CuffACur;
 using Saucy.JumboCactpot;
 using Saucy.KeyboundBrawler;
 using Saucy.Resources.Core;
+using Saucy.Resources.Dependencies;
 using Saucy.Resources.Games;
 using Saucy.Resources.Triad;
 using System;
@@ -84,14 +85,16 @@ public unsafe partial class PluginUI
 
     private static void DrawGateRunnerDependencies() =>
         PluginDependenciesUi.Draw(
-            GamesStrings.MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod,
+            GamesStrings.MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt,
             [
                 PluginDependenciesUi.MappingTheRealmPlugin(
                     GamesStrings.RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin),
+                PluginDependenciesUi.Vnavmesh(
+                    GamesStrings.RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe),
                 PluginDependenciesUi.BossModPlugin(
                     GamesStrings.OptionalDodgesTheHazardsInSliceIsRight),
-                PluginDependenciesUi.Vnavmesh(
-                    GamesStrings.OptionalWalksToTheSafeSpotInAnyWayTheWindBlows)
+                PluginDependenciesUi.AutoRetainerPlugin(
+                    DependenciesStrings.CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA)
             ]);
 
     private static void DrawGateRunnerPanelBody()
@@ -155,7 +158,20 @@ public unsafe partial class PluginUI
         SaucyTheme.DrawCard(GamesStrings.Options, null, static () => ImGui.TextWrapped(
             GamesStrings.RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM));
 
-    private static void DrawKeyboundBrawlerPanel() => SaucyTheme.DrawCard(GamesStrings.Options, null, DrawKeyboundBrawlerPanelBody);
+    private static void DrawKeyboundBrawlerPanel()
+    {
+        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawKeyboundBrawlerPanelBody);
+        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, static () =>
+            DrawWalkingDependencies(GamesStrings.OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo, GamesStrings.WalksYouToTheKeyboundBrawlerEntryNPC));
+    }
+
+    private static void DrawWalkingDependencies(string intro, string destination) =>
+        PluginDependenciesUi.Draw(
+            intro,
+            [
+                PluginDependenciesUi.MappingTheRealmPlugin(destination),
+                PluginDependenciesUi.Vnavmesh(TriadStrings.FindsTheWalkingPathsMappingTheRealmUses)
+            ]);
 
     private static void DrawKeyboundBrawlerPanelBody()
     {
@@ -267,7 +283,12 @@ public unsafe partial class PluginUI
         SaucyTheme.DrawCard(GamesStrings.Options, null, static () => ImGui.TextWrapped(
             GamesStrings.PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT));
 
-    private static void DrawJumboCactpotPanel() => SaucyTheme.DrawCard(GamesStrings.Options, null, DrawJumboCactpotPanelBody);
+    private static void DrawJumboCactpotPanel()
+    {
+        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawJumboCactpotPanelBody);
+        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, static () =>
+            DrawWalkingDependencies(GamesStrings.OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo, GamesStrings.WalksYouToTheJumboCactpotBroker));
+    }
 
     private static void DrawJumboCactpotPanelBody()
     {
