@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AnotherDeckOptimizationIsAlreadyRunning" xml:space="preserve">
+    <value>已有其他卡組最佳化作業正在執行。</value>
+  </data>
+  <data name="BuildingDeckX" xml:space="preserve">
+    <value>正在建立卡組… {0}%</value>
+  </data>
+  <data name="BuildingDeckXX" xml:space="preserve">
+    <value>正在建立卡組… {0}%（{1}）</value>
+  </data>
+  <data name="CardDataIsStillLoading" xml:space="preserve">
+    <value>卡片資料仍在載入中。</value>
+  </data>
+  <data name="DeckOptimizationCancelledForX" xml:space="preserve">
+    <value>[Saucy] 已取消為 {0} 最佳化卡組。</value>
+  </data>
+  <data name="DeckOptimizationInterruptedForXRetryXX" xml:space="preserve">
+    <value>[Saucy] 為 {0} 最佳化卡組時遭到中斷，正在重試 {1}/{2}…</value>
+  </data>
+  <data name="DeckOptimizerAbortedUsingBestDeckFoundSoFar" xml:space="preserve">
+    <value>[Saucy] 卡組最佳化已中止，將使用目前找到的最佳卡組。</value>
+  </data>
+  <data name="DeckOptimizerDeckHasInvalidCardAtSlotX" xml:space="preserve">
+    <value>[Saucy] 最佳化卡組的第 {0} 格有無效卡片。</value>
+  </data>
+  <data name="DeckOptimizerSkippedNoOwnedCardsInCollectionCache" xml:space="preserve">
+    <value>[Saucy] 已略過卡組最佳化：收藏快取中沒有已持有的卡片。</value>
+  </data>
+  <data name="DeckOptimizerTimedOutAfterXMinUsingBestDeckFoundSoFar" xml:space="preserve">
+    <value>[Saucy] 卡組最佳化在 {0} 分鐘後逾時，將使用目前找到的最佳卡組。</value>
+  </data>
+  <data name="EnableAutoPickBestDeckInTriadSettings" xml:space="preserve">
+    <value>請在九宮幻卡設定中啟用「自動選擇最佳卡組」。</value>
+  </data>
+  <data name="FailedToWriteOptimizedDeckToProfile" xml:space="preserve">
+    <value>[Saucy] 無法將最佳化卡組寫入設定檔。</value>
+  </data>
+  <data name="LastBuildTimedOutTryAgain" xml:space="preserve">
+    <value>上次建立逾時，請再試一次。</value>
+  </data>
+  <data name="LoadedCachedDeckIntoProfileSlotXForX" xml:space="preserve">
+    <value>[Saucy] 已將 {1} 的快取卡組載入設定檔欄位 {0}。</value>
+  </data>
+  <data name="NoNPCSelected" xml:space="preserve">
+    <value>未選擇 NPC。</value>
+  </data>
+  <data name="NoOwnedCardsFoundInTheCollectionCache" xml:space="preserve">
+    <value>收藏快取中找不到已持有的卡片。</value>
+  </data>
+  <data name="OptimizedDeckWrittenToSlotXForX" xml:space="preserve">
+    <value>[Saucy] 已將 {1} 的最佳化卡組寫入欄位 {0}。</value>
+  </data>
+  <data name="OptimizingDeckForX" xml:space="preserve">
+    <value>[Saucy] 正在為 {0} 最佳化卡組...</value>
+  </data>
+  <data name="ProfileReaderUnavailableOptimizingDeckForXCannotSaveToProfil" xml:space="preserve">
+    <value>[Saucy] 設定檔讀取器無法使用；仍會為 {0} 最佳化卡組（無法儲存至設定檔）。</value>
+  </data>
+  <data name="ReadyInProfileSlotX" xml:space="preserve">
+    <value>已就緒，位於設定檔欄位 {0}</value>
+  </data>
+  <data name="RebuildingDeckForXXNewCardsSinceLastBuild" xml:space="preserve">
+    <value>[Saucy] 正在為 {0} 重新建立卡組（自上次建立後新增 {1} 張卡片）。</value>
+  </data>
+  <data name="RetryingWithDeckX" xml:space="preserve">
+    <value>[Saucy] 正在改用卡組 {0} 重試...</value>
+  </data>
+  <data name="SelectingDeckX" xml:space="preserve">
+    <value>[Saucy] 正在選擇卡組 {0}...</value>
+  </data>
+  <data name="SelectingOptimizedDeckX" xml:space="preserve">
+    <value>[Saucy] 正在選擇最佳化卡組 {0}...</value>
+  </data>
+  <data name="SelectingX" xml:space="preserve">
+    <value>[Saucy] 正在選擇「{0}」...</value>
+  </data>
+  <data name="SelectingXSlotX" xml:space="preserve">
+    <value>[Saucy] 正在選擇「{0}」（欄位 {1}）...</value>
+  </data>
+  <data name="StillOptimizingDeckForX" xml:space="preserve">
+    <value>[Saucy] 仍在為 {0} 最佳化卡組...</value>
+  </data>
+  <data name="TurnOnAutoPickBestDeckInTriadSettings" xml:space="preserve">
+    <value>請在九宮幻卡設定中開啟「自動選擇最佳卡組」。</value>
+  </data>
+  <data name="UsingCachedDeckForXInProfileSlotX" xml:space="preserve">
+    <value>[Saucy] 正在使用設定檔欄位 {1} 中 {0} 的快取卡組。</value>
+  </data>
+  <data name="UsingExistingOptimizedDeckForXInProfileSlotX" xml:space="preserve">
+    <value>[Saucy] 正在使用設定檔欄位 {1} 中 {0} 的現有最佳化卡組。</value>
+  </data>
+  <data name="WaitingForVnavmeshBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] 正在等待 vnavmesh，之後再建立卡組…</value>
+  </data>
+  <data name="WaitingForZoneRouteBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] 正在等待區域路線，之後再建立卡組…</value>
+  </data>
+  <data name="X" xml:space="preserve">
+    <value>[Saucy] {0}</value>
+  </data>
+</root>

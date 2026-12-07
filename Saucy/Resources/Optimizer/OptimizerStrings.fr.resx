@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AnotherDeckOptimizationIsAlreadyRunning" xml:space="preserve">
+    <value>Une autre optimisation de deck est deja en cours.</value>
+  </data>
+  <data name="BuildingDeckX" xml:space="preserve">
+    <value>Construction du deck... {0}%</value>
+  </data>
+  <data name="BuildingDeckXX" xml:space="preserve">
+    <value>Construction du deck... {0}% ({1})</value>
+  </data>
+  <data name="CardDataIsStillLoading" xml:space="preserve">
+    <value>Chargement des donnees des cartes en cours.</value>
+  </data>
+  <data name="DeckOptimizationCancelledForX" xml:space="preserve">
+    <value>[Saucy] Optimisation du deck annulee pour {0}.</value>
+  </data>
+  <data name="DeckOptimizationInterruptedForXRetryXX" xml:space="preserve">
+    <value>[Saucy] Optimisation du deck interrompue pour {0} ; nouvelle tentative {1}/{2}...</value>
+  </data>
+  <data name="DeckOptimizerAbortedUsingBestDeckFoundSoFar" xml:space="preserve">
+    <value>[Saucy] Optimisation du deck interrompue ; utilisation du meilleur deck trouve.</value>
+  </data>
+  <data name="DeckOptimizerDeckHasInvalidCardAtSlotX" xml:space="preserve">
+    <value>[Saucy] Le deck optimise contient une carte invalide a l emplacement {0}.</value>
+  </data>
+  <data name="DeckOptimizerSkippedNoOwnedCardsInCollectionCache" xml:space="preserve">
+    <value>[Saucy] Optimisation ignoree : aucune carte possedee dans le cache de collection.</value>
+  </data>
+  <data name="DeckOptimizerTimedOutAfterXMinUsingBestDeckFoundSoFar" xml:space="preserve">
+    <value>[Saucy] Delai d optimisation depasse apres {0} min ; utilisation du meilleur deck trouve.</value>
+  </data>
+  <data name="EnableAutoPickBestDeckInTriadSettings" xml:space="preserve">
+    <value>Activez le choix automatique du meilleur deck dans les parametres de Triad.</value>
+  </data>
+  <data name="FailedToWriteOptimizedDeckToProfile" xml:space="preserve">
+    <value>[Saucy] Echec de l enregistrement du deck optimise dans le profil.</value>
+  </data>
+  <data name="LastBuildTimedOutTryAgain" xml:space="preserve">
+    <value>La derniere construction a depasse le delai ; reessayez.</value>
+  </data>
+  <data name="LoadedCachedDeckIntoProfileSlotXForX" xml:space="preserve">
+    <value>[Saucy] Deck en cache charge dans l emplacement de profil {0} pour {1}.</value>
+  </data>
+  <data name="NoNPCSelected" xml:space="preserve">
+    <value>Aucun PNJ selectionne.</value>
+  </data>
+  <data name="NoOwnedCardsFoundInTheCollectionCache" xml:space="preserve">
+    <value>Aucune carte possedee trouvee dans le cache de collection.</value>
+  </data>
+  <data name="OptimizedDeckWrittenToSlotXForX" xml:space="preserve">
+    <value>[Saucy] Deck optimise enregistre dans l emplacement {0} pour {1}.</value>
+  </data>
+  <data name="OptimizingDeckForX" xml:space="preserve">
+    <value>[Saucy] Optimisation du deck pour {0}...</value>
+  </data>
+  <data name="ProfileReaderUnavailableOptimizingDeckForXCannotSaveToProfil" xml:space="preserve">
+    <value>[Saucy] Lecteur de profil indisponible ; optimisation du deck pour {0} (enregistrement dans le profil impossible).</value>
+  </data>
+  <data name="ReadyInProfileSlotX" xml:space="preserve">
+    <value>Pret dans l emplacement de profil {0}</value>
+  </data>
+  <data name="RebuildingDeckForXXNewCardsSinceLastBuild" xml:space="preserve">
+    <value>[Saucy] Reconstruction du deck pour {0} ({1} nouvelles cartes depuis la derniere construction).</value>
+  </data>
+  <data name="RetryingWithDeckX" xml:space="preserve">
+    <value>[Saucy] Nouvelle tentative avec le deck {0}...</value>
+  </data>
+  <data name="SelectingDeckX" xml:space="preserve">
+    <value>[Saucy] Selection du deck {0}...</value>
+  </data>
+  <data name="SelectingOptimizedDeckX" xml:space="preserve">
+    <value>[Saucy] Selection du deck optimise {0}...</value>
+  </data>
+  <data name="SelectingX" xml:space="preserve">
+    <value>[Saucy] Selection de &quot;{0}&quot;...</value>
+  </data>
+  <data name="SelectingXSlotX" xml:space="preserve">
+    <value>[Saucy] Selection de &quot;{0}&quot; (emplacement {1})...</value>
+  </data>
+  <data name="StillOptimizingDeckForX" xml:space="preserve">
+    <value>[Saucy] Optimisation du deck toujours en cours pour {0}...</value>
+  </data>
+  <data name="TurnOnAutoPickBestDeckInTriadSettings" xml:space="preserve">
+    <value>Activez le choix automatique du meilleur deck dans les parametres de Triad.</value>
+  </data>
+  <data name="UsingCachedDeckForXInProfileSlotX" xml:space="preserve">
+    <value>[Saucy] Utilisation du deck en cache pour {0} dans l emplacement de profil {1}.</value>
+  </data>
+  <data name="UsingExistingOptimizedDeckForXInProfileSlotX" xml:space="preserve">
+    <value>[Saucy] Utilisation du deck optimise existant pour {0} dans l emplacement de profil {1}.</value>
+  </data>
+  <data name="WaitingForVnavmeshBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] En attente de vnavmesh avant la construction du deck...</value>
+  </data>
+  <data name="WaitingForZoneRouteBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] En attente de l itineraire de zone avant la construction du deck...</value>
+  </data>
+  <data name="X" xml:space="preserve">
+    <value>[Saucy] {0}</value>
+  </data>
+</root>

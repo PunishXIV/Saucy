@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Bruisings" xml:space="preserve">
+    <value>一般命中</value>
+  </data>
+  <data name="Brutals" xml:space="preserve">
+    <value>完美命中</value>
+  </data>
+  <data name="CardResaleValue" xml:space="preserve">
+    <value>卡牌出售价值</value>
+  </data>
+  <data name="CardsWon" xml:space="preserve">
+    <value>获得卡牌</value>
+  </data>
+  <data name="Draws" xml:space="preserve">
+    <value>平</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>局数</value>
+  </data>
+  <data name="HoldCtrlToResetStats" xml:space="preserve">
+    <value>按住 Ctrl 以重置统计。</value>
+  </data>
+  <data name="Lifetime" xml:space="preserve">
+    <value>总计</value>
+  </data>
+  <data name="Losses" xml:space="preserve">
+    <value>负</value>
+  </data>
+  <data name="MGCWon" xml:space="preserve">
+    <value>获得 MGC</value>
+  </data>
+  <data name="MGPWon" xml:space="preserve">
+    <value>获得 MGP</value>
+  </data>
+  <data name="MostPlayedNPC" xml:space="preserve">
+    <value>最常对战的 NPC</value>
+  </data>
+  <data name="MostWonCard" xml:space="preserve">
+    <value>获得最多的卡牌</value>
+  </data>
+  <data name="NoGamesPlayed" xml:space="preserve">
+    <value>暂无对局记录</value>
+  </data>
+  <data name="PerHour" xml:space="preserve">
+    <value>每小时</value>
+  </data>
+  <data name="Punishings" xml:space="preserve">
+    <value>良好命中</value>
+  </data>
+  <data name="ResetLifetime" xml:space="preserve">
+    <value>重置总计</value>
+  </data>
+  <data name="ResetSession" xml:space="preserve">
+    <value>重置本次</value>
+  </data>
+  <data name="Session" xml:space="preserve">
+    <value>本次</value>
+  </data>
+  <data name="SessionRateSinceTheFirstCountedGameOfThisMinigame" xml:space="preserve">
+    <value>本次数据自该小游戏第一局计入统计时开始计算。</value>
+  </data>
+  <data name="Wins" xml:space="preserve">
+    <value>胜</value>
+  </data>
+  <data name="XGames" xml:space="preserve">
+    <value>{0} 局</value>
+  </data>
+  <data name="XGamesVsX" xml:space="preserve">
+    <value>与 {1} 对战 {0} 局</value>
+  </data>
+  <data name="XGamesXWin" xml:space="preserve">
+    <value>{0} 局 · 胜率 {1}%</value>
+  </data>
+  <data name="XWonX" xml:space="preserve">
+    <value>{0} 获得 {1} 次</value>
+  </data>
+</root>

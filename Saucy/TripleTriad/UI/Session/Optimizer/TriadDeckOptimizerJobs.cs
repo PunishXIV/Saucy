@@ -502,7 +502,7 @@ internal readonly struct TriadDeckOptimizerJobSnapshot
     /// Returned by <see cref="FormatBestWinChance"/> while the opening eval is still in flight.
     /// Deliberately NOT localized: callers compare against it to decide whether a win chance is
     /// worth showing, so translating it would silently break that branch in every non-English
-    /// language while still compiling and still passing <c>tools/loc_audit.py</c>.
+    /// language while still compiling.
     /// </summary>
     public const string PendingWinChance = "…";
 

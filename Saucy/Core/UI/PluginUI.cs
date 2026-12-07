@@ -1,3 +1,5 @@
+using Saucy.Resources.Core;
+using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
@@ -93,7 +95,7 @@ public unsafe partial class PluginUI : Window
 
         TitleBarButtons.Add(new()
         {
-            ShowTooltip = () => ImGui.SetTooltip(Loc.T("♥ Ko-fi (to support my gacha addiction)")),
+            ShowTooltip = () => ImGui.SetTooltip(CoreStrings.KoFiToSupportMyGachaAddiction),
             Icon = FontAwesomeIcon.Heart,
             IconOffset = new(1, 1),
             Click = _ => ShellStart(KagekazuKofiUrl)
@@ -277,30 +279,20 @@ public unsafe partial class PluginUI : Window
 
     private static void DrawLanguageSelector()
     {
-        string[] labels = [Loc.T("Automatic"), "English", "简体中文"];
-        var index = C.UiLanguage switch
-        {
-            null => 0,
-            UiLanguage.English => 1,
-            _ => 2
-        };
-
+        var languages = Resources.Localization.SupportedLanguages;
+        string[] labels = [CoreStrings.Automatic, .. languages.Select(language => language.Name)];
+        var index = string.IsNullOrEmpty(C.Language) ? 0 : 1 + Array.FindIndex(languages, language => language.Code == C.Language);
         ImGui.SetNextItemWidth(-1);
         if (ImGui.Combo("##SaucyLanguage", ref index, labels, labels.Length))
         {
-            C.UiLanguage = index switch
-            {
-                0 => null,
-                1 => UiLanguage.English,
-                _ => UiLanguage.ChineseSimplified
-            };
-            Loc.Apply(C.UiLanguage);
-            Saucy.RefreshCommandHelp();
+            C.Language = index <= 0 ? string.Empty : languages[index - 1].Code;
+            Resources.Localization.Apply();
             C.Save();
         }
+
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(Loc.T("Language"));
+            ImGui.SetTooltip(CoreStrings.Language);
         }
     }
 
@@ -331,13 +323,15 @@ public unsafe partial class PluginUI : Window
     private static void DrawTriadPanel()
     {
         ImGuiEx.EzTabBar("###Triad",
-            ($"{Loc.T("Play")}###SaucyTriadPlay", TriadSettingsUi.DrawPlay, null, false),
-            ($"{Loc.T("Deck")}###SaucyTriadDeck", TriadSettingsUi.DrawDeck, null, false));
+            ($"{CoreStrings.Play}###SaucyTriadPlay", TriadSettingsUi.DrawPlay, null, false),
+            ($"{TriadStrings.Deck}###SaucyTriadDeck", TriadSettingsUi.DrawDeck, null, false));
     }
+
+    private static int _benchmarkGames = 50;
 
     private void DrawDebugTab()
     {
-        ImGuiLayout.DrawCollapsingSection(Loc.T("Gold Saucer gate"), "SaucyDebugGate", ImGuiTreeNodeFlags.DefaultOpen, () =>
+        ImGuiLayout.DrawCollapsingSection(CoreStrings.GoldSaucerGate, "SaucyDebugGate", ImGuiTreeNodeFlags.DefaultOpen, () =>
         {
             if (GoldSaucerManager.Instance() != null && GoldSaucerManager.Instance()->CurrentGFateDirector != null)
             {
@@ -348,11 +342,39 @@ public unsafe partial class PluginUI : Window
             }
             else
             {
-                ImGui.TextDisabled(Loc.T("No active gate director."));
+                ImGui.TextDisabled(CoreStrings.NoActiveGateDirector);
             }
         });
 
-        ImGuiLayout.DrawCollapsingSection(Loc.T("Triple Triad NPC menu"), "SaucyDebugTriadMenu", ImGuiTreeNodeFlags.DefaultOpen, () =>
+        ImGuiLayout.DrawCollapsingSection(CoreStrings.TripleTriadSolver, "SaucyDebugTriadSolver", ImGuiTreeNodeFlags.None, () =>
+        {
+            ImGui.Checkbox("Play NPC matches with a guessed (generic) opponent deck###SaucyForceGeneric", ref TriadSession.ForceGenericOpponent);
+            ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
+            ImGui.InputInt("Games per run###SaucyBenchGames", ref _benchmarkGames);
+            _benchmarkGames = Math.Clamp(_benchmarkGames, 5, 500);
+            ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
+            ImGui.SliderFloat("Guess leans to strong cards (0 = any card)###SaucyGenericBias", ref TriadGenericOpponent.StrengthBias, 0f, 5f, "%.1f");
+
+            var npc = TriadRun.lastGameNpc;
+            var deck = TriadRun.LastMatchBlueDeck;
+            using (ImRaii.Disabled(npc == null || deck == null || TriadSolverBenchmark.Running))
+            {
+                if (ImGui.Button("Compare known vs generic solver###SaucyBenchRun") && npc != null && deck != null)
+                {
+                    TriadSolverBenchmark.Start(npc, deck, _benchmarkGames);
+                }
+            }
+
+            ImGui.TextWrapped(npc == null || deck == null
+                ? "Play one match first: it uses the last NPC and your hand from that match."
+                : $"Last NPC: {npc.Name}");
+            if (!string.IsNullOrEmpty(TriadSolverBenchmark.Status))
+            {
+                ImGui.TextWrapped(TriadSolverBenchmark.Status);
+            }
+        });
+
+        ImGuiLayout.DrawCollapsingSection(CoreStrings.TripleTriadNPCMenu, "SaucyDebugTriadMenu", ImGuiTreeNodeFlags.DefaultOpen, () =>
         {
             ImGui.Text($"Navigation active: {TriadMapNavigation.IsNavigationActive}");
             ImGui.Text($"Awaiting triad start: {TriadMapNavigation.IsAwaitingTriadStartDialog()}");
@@ -361,7 +383,7 @@ public unsafe partial class PluginUI : Window
             SelectStringHelper.CollectTriadMenuDebugLines(menuLines);
             if (menuLines.Count == 0)
             {
-                ImGui.TextDisabled(Loc.T("No select string menu open."));
+                ImGui.TextDisabled(CoreStrings.NoSelectStringMenuOpen);
             }
             else
             {

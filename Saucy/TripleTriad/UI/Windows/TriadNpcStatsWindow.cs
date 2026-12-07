@@ -1,4 +1,5 @@
-﻿using Dalamud.Bindings.ImGui;
+using Saucy.Resources.Triad;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Windowing;
 using System;
@@ -11,7 +12,7 @@ public class TriadNpcStatsWindow : Window, IDisposable
     private GameNpcInfo? npcInfo;
     private string? npcName;
 
-    public TriadNpcStatsWindow(StatTracker statTracker) : base(Loc.T("NPC stats") + "###SaucyNpcStats")
+    public TriadNpcStatsWindow(StatTracker statTracker) : base(TriadStrings.NPCStats + "###SaucyNpcStats")
     {
         this.statTracker = statTracker;
 
@@ -51,7 +52,7 @@ public class TriadNpcStatsWindow : Window, IDisposable
     public override void PreDraw()
     {
         // Re-resolve every frame so the title follows a language change without a reload.
-        WindowName = Loc.T("NPC stats") + "###SaucyNpcStats";
+        WindowName = TriadStrings.NPCStats + "###SaucyNpcStats";
     }
 
     public override void Draw()
@@ -67,15 +68,14 @@ public class TriadNpcStatsWindow : Window, IDisposable
             var savedStats = statTracker.GetNpcStatsOrDefault(npcInfo);
             var numMatches = savedStats.GetNumMatches();
 
-            ImGui.Text(Loc.T("Matches tracked: {0}", numMatches));
+            ImGui.Text(Loc.Format(TriadStrings.MatchesTrackedX, numMatches));
             ImGui.Spacing();
 
-            ImGui.Text(Loc.T("Game stats:"));
+            ImGui.Text(TriadStrings.GameStats);
             ImGui.Indent();
             // One key rather than three fragments: the separators and their order are the
             // translator's to choose, and CJK does not want an ASCII ", " welded on.
-            ImGui.Text(Loc.T(
-                "{0} wins, {1} draws, {2} losses",
+            ImGui.Text(Loc.Format(TriadStrings.XWinsXDrawsXLosses,
                 savedStats.NumWins,
                 savedStats.NumDraws,
                 savedStats.NumLosses));
@@ -84,14 +84,14 @@ public class TriadNpcStatsWindow : Window, IDisposable
                 // No "%%" escaping: Dalamud's ImGui.Text* overloads all route to
                 // igTextUnformatted, so a bare '%' is rendered literally.
                 var winPctDesc = (1.0f * savedStats.NumWins / numMatches).ToString("P1");
-                ImGui.TextColored(colorValue, Loc.T("Win rate: {0}", winPctDesc));
+                ImGui.TextColored(colorValue, Loc.Format(TriadStrings.WinRateX, winPctDesc));
             }
             ImGui.Unindent();
             ImGui.Spacing();
 
-            ImGui.Text(Loc.T("Reward stats:"));
+            ImGui.Text(TriadStrings.RewardStats);
             ImGui.Indent();
-            ImGui.Text(Loc.T("MGP: {0}", savedStats.NumCoins));
+            ImGui.Text(Loc.Format(TriadStrings.MGPX, savedStats.NumCoins));
 
             var cardDB = TriadCardDB.Get();
             var gameCardDB = GameCardDB.Get();
@@ -102,7 +102,7 @@ public class TriadNpcStatsWindow : Window, IDisposable
                     var cardOb = cardDB.FindById(kvp.Key);
                     if (cardOb != null && cardOb.IsValid() && gameCardDB.mapCards.ContainsKey(kvp.Key))
                     {
-                        ImGui.Text(Loc.T("{0} card: {1}", cardOb.Name, kvp.Value));
+                        ImGui.Text(Loc.Format(TriadStrings.XCardX, cardOb.Name, kvp.Value));
                         if (savedStats.NumWins > 0)
                         {
                             var dropPct = 1.0f * kvp.Value / savedStats.NumWins;
@@ -117,13 +117,13 @@ public class TriadNpcStatsWindow : Window, IDisposable
             ImGui.Unindent();
             ImGui.Spacing();
 
-            ImGui.Text(Loc.T("MGP per match:"));
+            ImGui.Text(TriadStrings.MGPPerMatch);
             ImGui.SameLine();
             if (StatTracker.GetAverageRewardPerMatchDesc(C.TriadCollection, npcInfo, out var avgMgpPerMatch))
             {
                 ImGui.TextColored(colorValue, $"{avgMgpPerMatch:0.#}");
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker(Loc.T("Includes MGP from selling cards"));
+                ImGuiComponents.HelpMarker(TriadStrings.IncludesMGPFromSellingCards);
             }
             else
             {
@@ -132,19 +132,19 @@ public class TriadNpcStatsWindow : Window, IDisposable
 
             ImGui.NewLine();
 
-            if (ImGui.Button(Loc.T("Copy")))
+            if (ImGui.Button(TriadStrings.Copy))
             {
                 CopyStatstoClipboard(savedStats);
             }
             ImGui.SameLine();
-            if (ImGui.Button(Loc.T("Reset")))
+            if (ImGui.Button(TriadStrings.Reset))
             {
                 statTracker.RemoveNpcStats(npcInfo);
             }
         }
         else
         {
-            ImGui.Text(Loc.T("NPC stats"));
+            ImGui.Text(TriadStrings.NPCStats);
             ImGui.SameLine();
             ImGui.TextColored(colorGray, "--");
         }
@@ -152,8 +152,8 @@ public class TriadNpcStatsWindow : Window, IDisposable
 
     private void CopyStatstoClipboard(TriadNpcStatRecord savedStats)
     {
-        var desc = Loc.T("{0} stats:", npcName) + "\n" +
-                   Loc.T("{0} matches (W:{1}/D:{2}/L:{3})", savedStats.GetNumMatches(), savedStats.NumWins, savedStats.NumDraws, savedStats.NumLosses);
+        var desc = Loc.Format(TriadStrings.XStats, npcName) + "\n" +
+                   Loc.Format(TriadStrings.XMatchesWXDXLX, savedStats.GetNumMatches(), savedStats.NumWins, savedStats.NumDraws, savedStats.NumLosses);
         if (savedStats.Cards.Count > 0)
         {
             var cardDB = TriadCardDB.Get();
@@ -171,7 +171,7 @@ public class TriadNpcStatsWindow : Window, IDisposable
         }
         else
         {
-            desc += "\n" + Loc.T("no card drops");
+            desc += "\n" + TriadStrings.NoCardDrops;
         }
 
         ImGui.SetClipboardText(desc);

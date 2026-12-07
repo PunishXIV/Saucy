@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Bruisings" xml:space="preserve">
+    <value>Schrammen</value>
+  </data>
+  <data name="Brutals" xml:space="preserve">
+    <value>Vernichtende Niederlagen</value>
+  </data>
+  <data name="CardResaleValue" xml:space="preserve">
+    <value>Wiederverkaufswert der Karten</value>
+  </data>
+  <data name="CardsWon" xml:space="preserve">
+    <value>Gewonnene Karten</value>
+  </data>
+  <data name="Draws" xml:space="preserve">
+    <value>Unentschieden</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>Spiele</value>
+  </data>
+  <data name="HoldCtrlToResetStats" xml:space="preserve">
+    <value>Ctrl gedrückt halten, um Statistiken zurückzusetzen.</value>
+  </data>
+  <data name="Lifetime" xml:space="preserve">
+    <value>Gesamt</value>
+  </data>
+  <data name="Losses" xml:space="preserve">
+    <value>Niederlagen</value>
+  </data>
+  <data name="MGCWon" xml:space="preserve">
+    <value>Gewonnene MGC</value>
+  </data>
+  <data name="MGPWon" xml:space="preserve">
+    <value>Gewonnene MGP</value>
+  </data>
+  <data name="MostPlayedNPC" xml:space="preserve">
+    <value>Häufigster NPC-Gegner</value>
+  </data>
+  <data name="MostWonCard" xml:space="preserve">
+    <value>Am häufigsten gewonnene Karte</value>
+  </data>
+  <data name="NoGamesPlayed" xml:space="preserve">
+    <value>keine Spiele gespielt</value>
+  </data>
+  <data name="PerHour" xml:space="preserve">
+    <value>Pro Stunde</value>
+  </data>
+  <data name="Punishings" xml:space="preserve">
+    <value>Abreibungen</value>
+  </data>
+  <data name="ResetLifetime" xml:space="preserve">
+    <value>Gesamtstatistik zurücksetzen</value>
+  </data>
+  <data name="ResetSession" xml:space="preserve">
+    <value>Sitzungsstatistik zurücksetzen</value>
+  </data>
+  <data name="Session" xml:space="preserve">
+    <value>Sitzung</value>
+  </data>
+  <data name="SessionRateSinceTheFirstCountedGameOfThisMinigame" xml:space="preserve">
+    <value>Sitzungsrate seit dem ersten gezählten Spiel dieses Minispiels.</value>
+  </data>
+  <data name="Wins" xml:space="preserve">
+    <value>Siege</value>
+  </data>
+  <data name="XGames" xml:space="preserve">
+    <value>{0} Spiele</value>
+  </data>
+  <data name="XGamesVsX" xml:space="preserve">
+    <value>{0} Spiele gegen {1}</value>
+  </data>
+  <data name="XGamesXWin" xml:space="preserve">
+    <value>{0} Spiele · {1}% Siege</value>
+  </data>
+  <data name="XWonX" xml:space="preserve">
+    <value>{0} {1}× gewonnen</value>
+  </data>
+</root>

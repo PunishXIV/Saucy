@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArrivedAtXStartingTripleTriad" xml:space="preserve">
+    <value>[Saucy] 已抵達 {0}，正在開始九宮幻卡…</value>
+  </data>
+  <data name="AutoRetainerFinishedResumingAutomation" xml:space="preserve">
+    <value>[Saucy] AutoRetainer 已完成，恢復自動化。</value>
+  </data>
+  <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve">
+    <value>[Saucy] AutoRetainer 暫停逾時，恢復自動化。</value>
+  </data>
+  <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
+    <value>[Saucy] 無法進入這場機遇任務，等待下一場。</value>
+  </data>
+  <data name="CouldNotFindDeckXInTheSelectionList" xml:space="preserve">
+    <value>[Saucy] 在選擇清單中找不到牌組 {0}。</value>
+  </data>
+  <data name="CouldNotOpenTripleTriadWithThisNPC" xml:space="preserve">
+    <value>[Saucy] 無法與這位 NPC 開始九宮幻卡。</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadNPC" xml:space="preserve">
+    <value>[Saucy] 無法抵達九宮幻卡 NPC。</value>
+  </data>
+  <data name="CouldNotTravelToXX" xml:space="preserve">
+    <value>[Saucy] 無法前往 {0}：{1}</value>
+  </data>
+  <data name="CouldNotUseGameRecommendedDeckPickADeckManuallyOrTryAnotherO" xml:space="preserve">
+    <value>[Saucy] 無法使用遊戲推薦牌組。請手動選擇牌組或嘗試其他選項。</value>
+  </data>
+  <data name="CouldNotVerifyTripleTriadUnlockForX" xml:space="preserve">
+    <value>[Saucy] 無法確認 {0} 是否已解鎖九宮幻卡。</value>
+  </data>
+  <data name="DisabledXAndXToEnableX" xml:space="preserve">
+    <value>已停用「{0}」和「{1}」以啟用「{2}」。</value>
+  </data>
+  <data name="DisabledXToEnableX" xml:space="preserve">
+    <value>已停用「{0}」以啟用「{1}」。</value>
+  </data>
+  <data name="EnableAirForceOneOrAutomaticMovementForAnEnabledGATEBeforeSt" xml:space="preserve">
+    <value>[Saucy] 開始前，請啟用空軍裝甲駕駛員，或為已啟用的機遇任務開啟自動移動。</value>
+  </data>
+  <data name="FarmingAllNPCCardsOnce" xml:space="preserve">
+    <value>[Saucy] 正在收集所有 NPC 卡片各一張。</value>
+  </data>
+  <data name="FixedMatchCountEnabledXMatches" xml:space="preserve">
+    <value>[Saucy] 已啟用固定對戰場數：{0} 場。</value>
+  </data>
+  <data name="GATERunnerStarted" xml:space="preserve">
+    <value>[Saucy] 機遇任務自動執行已開始。</value>
+  </data>
+  <data name="GATERunnerStopped" xml:space="preserve">
+    <value>[Saucy] 機遇任務自動執行已停止。</value>
+  </data>
+  <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
+    <value>[Saucy] 機遇任務自動執行已停止，先完成目前這一場。</value>
+  </data>
+  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve">
+    <value>[Saucy] 遊戲進行中，機遇任務自動執行逾時。正在停止。</value>
+  </data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
+    <value>[Saucy] 請安裝或更新 MappingTheRealm，才能從 Saucy 前往 NPC。</value>
+  </data>
+  <data name="KeyboundBrawlerPlayedXMatchesAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] Keybound Brawler 已遊玩 {0} 場。自動排隊已停用。</value>
+  </data>
+  <data name="MappingTheRealmIsBusyTryAgainInAMoment" xml:space="preserve">
+    <value>[Saucy] MappingTheRealm 忙碌中，請稍後再試。</value>
+  </data>
+  <data name="MGCCapReachedKeyboundBrawlerAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] MGC 已達上限。Keybound Brawler 自動排隊已停用。</value>
+  </data>
+  <data name="MovingToX" xml:space="preserve">
+    <value>[Saucy] 正在前往 {0}…</value>
+  </data>
+  <data name="NavigationTimedOut" xml:space="preserve">
+    <value>[Saucy] 導航逾時。</value>
+  </data>
+  <data name="PausingArcadeAutomationRetainersReadyAtNearbyBell" xml:space="preserve">
+    <value>[Saucy] 暫停街機自動化——附近的傳喚鈴有雇員完成委託。</value>
+  </data>
+  <data name="QuestX" xml:space="preserve">
+    <value>任務 #{0}</value>
+  </data>
+  <data name="SelectingFirstDeck" xml:space="preserve">
+    <value>[Saucy] 正在選擇第一個牌組…</value>
+  </data>
+  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve">
+    <value>[Saucy] 請在金碟遊樂場內安裝 MappingTheRealm 後，再啟動機遇任務自動執行。</value>
+  </data>
+  <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
+    <value>[Saucy] 已停止所有導航與自動化。</value>
+  </data>
+  <data name="StoppedNavigationTravelAndTriadAutomation" xml:space="preserve">
+    <value>[Saucy] 已停止導航、移動及九宮幻卡自動化。</value>
+  </data>
+  <data name="StoppingAfterTheFirstCardDrop" xml:space="preserve">
+    <value>[Saucy] 首次掉落卡片後停止。</value>
+  </data>
+  <data name="StopTheOtherGameAutomationBeforeStartingTheGATERunner" xml:space="preserve">
+    <value>[Saucy] 啟動機遇任務自動執行前，請先停止其他遊戲自動化。</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV" xml:space="preserve">
+    <value>[Saucy] 九宮幻卡對戰室是任務搜索器副本。`nSaucy 無法自動導航到那裡——請透過任務搜索器進入。</value>
+  </data>
+  <data name="ThisNPC" xml:space="preserve">
+    <value>這位 NPC</value>
+  </data>
+  <data name="TravelToXWasCancelled" xml:space="preserve">
+    <value>[Saucy] 前往 {0} 的移動已取消。</value>
+  </data>
+  <data name="TripleTriadAutomationEnabled" xml:space="preserve">
+    <value>[Saucy] 九宮幻卡自動化已啟用。</value>
+  </data>
+  <data name="TripleTriadIsNotAvailableWithXUnlockedYetAborting" xml:space="preserve">
+    <value>[Saucy] {0} 尚未解鎖，無法與其進行九宮幻卡。中止。</value>
+  </data>
+  <data name="UnknownCommandAvailableSaucySaucyStopSaucyDSaucyTtGoStopPlay" xml:space="preserve">
+    <value>[Saucy] 未知指令。可用指令：/saucy、/saucy stop、/saucy d、/saucy tt go | stop | play &amp;lt;n&amp;gt; | cards any | cards all</value>
+  </data>
+  <data name="UsageSaucyTtPlayNumberOfMatches" xml:space="preserve">
+    <value>[Saucy] 用法：/saucy tt play &amp;lt;對戰場數&amp;gt;</value>
+  </data>
+  <data name="UsingGameRecommendedDeck" xml:space="preserve">
+    <value>[Saucy] 正在使用遊戲推薦牌組…</value>
+  </data>
+  <data name="X" xml:space="preserve">
+    <value>「{0}」</value>
+  </data>
+  <data name="XEntryIsOpenForXMinutesX" xml:space="preserve">
+    <value>[Saucy] {0} 開放報名，剩餘 {1} 分鐘。{2}。</value>
+  </data>
+  <data name="XGATEIsStartingTravellingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] {0} 機遇任務即將開始。這一場結束後前往。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYet" xml:space="preserve">
+    <value>[Saucy] {0} 尚未解鎖九宮幻卡。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteOneOfX" xml:space="preserve">
+    <value>[Saucy] {0} 尚未解鎖九宮幻卡——請先完成以下任一項：{1}。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteXFirst" xml:space="preserve">
+    <value>[Saucy] {0} 尚未解鎖九宮幻卡——請先完成 {1}。</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromXFarmingMGPInstead" xml:space="preserve">
+    <value>[Saucy] 你已擁有 {0} 的所有卡片，改為賺取 MGP。</value>
+  </data>
+  <data name="SkippingTheXGATEX" xml:space="preserve">
+    <value>[Saucy] 跳過 {0} 機遇任務：{1}</value>
+  </data>
+  <data name="GateSkipBossModNotLoaded" xml:space="preserve">
+    <value>Boss Mod 未載入，可能已被其他插件卸載。</value>
+  </data>
+  <data name="GateSkipAutoMovementOff" xml:space="preserve">
+    <value>該頁面的自動移動已關閉。</value>
+  </data>
+</root>

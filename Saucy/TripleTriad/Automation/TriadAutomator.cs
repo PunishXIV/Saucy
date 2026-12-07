@@ -1,3 +1,4 @@
+using Saucy.Resources.Triad;
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
@@ -110,8 +111,8 @@ internal static class TriadAutomator
 
         var npcName = TriadNpcProximity.ResolveTriadNpcForProximityCheck()?.Name;
         TriadRunSession.DisableModule(string.IsNullOrEmpty(npcName)
-            ? Loc.T("No Triple Triad NPC nearby. Move closer to the NPC you want to play.")
-            : Loc.T("No Triple Triad NPC nearby ({0}). Move closer to the NPC you want to play.", npcName));
+            ? TriadStrings.NoTripleTriadNPCNearbyMoveCloserToTheNPCYouWantToPlay
+            : Loc.Format(TriadStrings.NoTripleTriadNPCNearbyXMoveCloserToTheNPCYouWantToPlay, npcName));
     }
 
     private static bool ShouldSkipNpcSanityCheck()

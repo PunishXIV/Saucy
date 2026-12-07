@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <data name="About" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="AirForceOne" xml:space="preserve">
+    <value>에어포스 원</value>
+  </data>
+  <data name="AnyWayTheWindBlows" xml:space="preserve">
+    <value>바람이 부는 대로</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="Cache" xml:space="preserve">
+    <value>캐시</value>
+  </data>
+  <data name="CollapseMenu" xml:space="preserve">
+    <value>메뉴 접기</value>
+  </data>
+  <data name="CuffACur" xml:space="preserve">
+    <value>커프 어 커</value>
+  </data>
+  <data name="Debug" xml:space="preserve">
+    <value>디버그</value>
+  </data>
+  <data name="DesignedByWah" xml:space="preserve">
+    <value>Wah 제작</value>
+  </data>
+  <data name="EnabledX" xml:space="preserve">
+    <value>활성화: {0}</value>
+  </data>
+  <data name="ExpandMenu" xml:space="preserve">
+    <value>메뉴 펼치기</value>
+  </data>
+  <data name="GATERunner" xml:space="preserve">
+    <value>GATE 실행</value>
+  </data>
+  <data name="GATES" xml:space="preserve">
+    <value>GATE</value>
+  </data>
+  <data name="GoldSaucerGate" xml:space="preserve">
+    <value>골드 소서 GATE</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>홈</value>
+  </data>
+  <data name="Idle" xml:space="preserve">
+    <value>대기</value>
+  </data>
+  <data name="JumboCactpot" xml:space="preserve">
+    <value>점보 카택팟</value>
+  </data>
+  <data name="KeyboundBrawler" xml:space="preserve">
+    <value>키바운드 브롤러</value>
+  </data>
+  <data name="KoFiToSupportMyGachaAddiction" xml:space="preserve">
+    <value>♥ Ko-fi (가챠 중독 후원)</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="MACHINES" xml:space="preserve">
+    <value>머신</value>
+  </data>
+  <data name="Main" xml:space="preserve">
+    <value>메인</value>
+  </data>
+  <data name="MiniCactpot" xml:space="preserve">
+    <value>미니 카택팟</value>
+  </data>
+  <data name="Minigames" xml:space="preserve">
+    <value>미니게임</value>
+  </data>
+  <data name="NoActiveGateDirector" xml:space="preserve">
+    <value>활성화된 GATE 디렉터가 없습니다.</value>
+  </data>
+  <data name="NoSelectStringMenuOpen" xml:space="preserve">
+    <value>선택 메뉴가 열려 있지 않습니다.</value>
+  </data>
+  <data name="OpensTheSaucyMenu" xml:space="preserve">
+    <value>Saucy 메뉴를 엽니다.</value>
+  </data>
+  <data name="OTHERGAMES" xml:space="preserve">
+    <value>기타 게임</value>
+  </data>
+  <data name="OutOnALimb" xml:space="preserve">
+    <value>아슬아슬 나뭇가지</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>플레이</value>
+  </data>
+  <data name="SaucyDToggleDebugPanels" xml:space="preserve">
+    <value>/saucy d → 디버그 패널 전환</value>
+  </data>
+  <data name="SaucyStopStopAllNavigationAndAutomation" xml:space="preserve">
+    <value>/saucy stop → 모든 이동 및 자동화 중지</value>
+  </data>
+  <data name="SaucyTtCardsAllFarmAllNPCCardsOnce" xml:space="preserve">
+    <value>/saucy tt cards all → 모든 NPC 카드 한 번씩 획득</value>
+  </data>
+  <data name="SaucyTtCardsAnyStopAfterFirstCardDrop" xml:space="preserve">
+    <value>/saucy tt cards any → 첫 카드 획득 후 중지</value>
+  </data>
+  <data name="SaucyTtGoEnableTripleTriadAutomation" xml:space="preserve">
+    <value>/saucy tt go → 트리플 트라이어드 자동화 활성화</value>
+  </data>
+  <data name="SaucyTtPlayNFixedMatchCount" xml:space="preserve">
+    <value>/saucy tt play &amp;lt;n&amp;gt; → 지정한 횟수만큼 대전</value>
+  </data>
+  <data name="SaucyTtStopStopTripleTriadAutomation" xml:space="preserve">
+    <value>/saucy tt stop → 트리플 트라이어드 자동화 중지</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="SliceIsRight" xml:space="preserve">
+    <value>슬라이스 이즈 라이트</value>
+  </data>
+  <data name="Stats" xml:space="preserve">
+    <value>통계</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="StopAllAutomation" xml:space="preserve">
+    <value>모든 자동화 중지</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>타임라인</value>
+  </data>
+  <data name="TripleTriad" xml:space="preserve">
+    <value>트리플 트라이어드</value>
+  </data>
+  <data name="TripleTriadNPCMenu" xml:space="preserve">
+    <value>트리플 트라이어드 NPC 메뉴</value>
+  </data>
+  <data name="WindBlows" xml:space="preserve">
+    <value>바람이 분다</value>
+  </data>
+  <data name="XThisSession" xml:space="preserve">
+    <value>+{0} (이번 세션)</value>
+  </data>
+  <data name="TheFinerMiner" xml:space="preserve">
+    <value>더 파이너 마이너</value>
+  </data>
+  <data name="TripleTriadSolver" xml:space="preserve">
+    <value>트리플 트라이어드 솔버</value>
+  </data>
+</root>

@@ -1,3 +1,4 @@
+using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
@@ -37,7 +38,7 @@ internal static class TriadNpcQuestUi
         var questName = npcInfo.UnlockQuestName;
         if (string.IsNullOrEmpty(questName))
         {
-            questName = Loc.T("Quest #{0}", npcInfo.UnlockQuestId);
+            questName = Loc.Format(TriadStrings.QuestX, npcInfo.UnlockQuestId);
         }
 
         var tooltip = BuildTooltip(snapshot, questName);
@@ -54,7 +55,7 @@ internal static class TriadNpcQuestUi
     {
         if (!Questionable.IsInstalled)
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Install Questionable (/qst) to start quests from Saucy."));
+            Svc.Chat.Print(TriadStrings.InstallQuestionableQstToStartQuestsFromSaucy);
             return;
         }
 
@@ -68,7 +69,7 @@ internal static class TriadNpcQuestUi
 
         if (QuestionableTriad.TryStartSingleQuest(npcInfo.UnlockQuestId))
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Sent \"{0}\" to Questionable.", questName));
+            Svc.Chat.Print(Loc.Format(TriadStrings.SentXToQuestionable, questName));
             InvalidateCache();
             return;
         }
@@ -81,7 +82,7 @@ internal static class TriadNpcQuestUi
         }
         else
         {
-            Svc.Chat.PrintError(Loc.T("[Saucy] Questionable could not start \"{0}\".", questName));
+            Svc.Chat.PrintError(Loc.Format(TriadStrings.QuestionableCouldNotStartX, questName));
         }
     }
 
@@ -89,17 +90,17 @@ internal static class TriadNpcQuestUi
     {
         if (!Questionable.IsInstalled)
         {
-            return Loc.T("Install Questionable (/qst) to start this quest.");
+            return TriadStrings.InstallQuestionableQstToStartThisQuest;
         }
 
         if (!snapshot.HasAutomationPath)
         {
-            return Loc.T("Not supported in Questionable yet.");
+            return TriadStrings.NotSupportedInQuestionableYet;
         }
 
         if (snapshot.CanStart)
         {
-            return Loc.T("Start \"{0}\" with Questionable", questName);
+            return Loc.Format(TriadStrings.StartXWithQuestionable, questName);
         }
 
         return snapshot.StatusMessage;
@@ -154,7 +155,7 @@ internal static class TriadNpcQuestUi
         {
             return new()
             {
-                IsComplete = false, HasAutomationPath = true, CanStart = false, StatusMessage = Loc.T("Quest already accepted.")
+                IsComplete = false, HasAutomationPath = true, CanStart = false, StatusMessage = TriadStrings.QuestAlreadyAccepted
             };
         }
 
@@ -162,7 +163,7 @@ internal static class TriadNpcQuestUi
         {
             return new()
             {
-                IsComplete = false, HasAutomationPath = true, CanStart = false, StatusMessage = Loc.T("Quest unavailable in Questionable.")
+                IsComplete = false, HasAutomationPath = true, CanStart = false, StatusMessage = TriadStrings.QuestUnavailableInQuestionable
             };
         }
 
@@ -175,7 +176,7 @@ internal static class TriadNpcQuestUi
 
             return new()
             {
-                IsComplete = false, HasAutomationPath = true, CanStart = false, StatusMessage = Loc.T("Prerequisites not met yet (check Questionable /qst).")
+                IsComplete = false, HasAutomationPath = true, CanStart = false, StatusMessage = TriadStrings.PrerequisitesNotMetYetCheckQuestionableQst
             };
         }
 

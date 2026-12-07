@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>Aktiviert das VBM-AI-Profil, damit das Boss-Mod-Modul für Der große Yojinbo dich aus Gefahrenzonen führt.</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>Auch Ton abspielen</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>Immer verdoppeln, solange der Timer darüber liegt. Auszahlen, wenn die Zeit für keine weitere Runde reicht.</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>Automatische Bewegung (Boss Mod VBM AI)</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>Automatische Bewegung (vnavmesh)</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>Zwischen GATEs</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>Sabotender</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>Zahlt beim nächsten Verdoppeln aus und deaktiviert die Automatisierung nach der Belohnung.</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>Nach Runden auszahlen</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>Cieldalaes: Höhlenroute</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>Cieldalaes: Flussroute</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>Cieldalaes: Seeroute</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>Rettet meinen Begleiter!</value>
+  </data>
+  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
+    <value>Hol deine Gewinne selbst am Mini-Glückskaktor-Schalter ab. Saucy bringt dich dann zum Jumbo-Glückskaktor-Schalter und übernimmt Ticketdialog und Bestätigung.</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>Als Nächstes</value>
+  </data>
+  <data name="CuffACurBetweenGATEs" xml:space="preserve">
+    <value>Hau den Gilli zwischen GATEs</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>Spielt aktivierte GATEs der Reihe nach: Luftwaffe, Feuer frei!, Der große Yojinbo und Hungaaa, Hungaaa!. Benötigt MappingTheRealm. Für Der große Yojinbo sind außerdem Boss Mod und automatische Bewegung nötig. Hungaaa, Hungaaa! benötigt automatische Bewegung.</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>Tägliches 3×3-Rubbellos</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>Wartezeit vor nächster Anmeldung (Sek.)</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Schwierigkeit</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>Fallenden Klingen ausweichen</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>Verdoppelt, bis so viele Runden in einem Spiel gewonnen sind, und nimmt dann die Belohnung.</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>Zeigt während des GATEs Klingen- und Flächenmarkierungen.</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>Bei Bereitschaft der Inhaltssuche wird ebenfalls ausgezahlt, die Automatisierung bleibt aber aktiv.</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>Automatische Anmeldung</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>Endet in {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>Anmeldung schließt in {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>Varieté-Saal</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>Route zum Varieté-Saal</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>Aktuelle Runde wird beendet</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>Angenommene Breite der Trefferzone. Bei einem Fehlschlag wird auf jeder Seite die halbe Breite ausgeschlossen. Verringere den Wert, wenn Runden ohne Treffer enden.</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>Kaktor-Kletterwand</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>Lass ein Ticket leer, um diese Zahl zufällig zu wählen.</value>
+  </data>
+  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
+    <value>MappingTheRealm ist erforderlich. Boss Mod und vnavmesh sind optional und helfen beim Ausweichen in Der große Yojinbo und Hungaaa, Hungaaa!.</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Max. Tippzeit pro Zeichen (ms)</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Min. Tippzeit pro Zeichen (ms)</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>Mindestsekunden für weitere Runde</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>Morbol</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>nach unten</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>nach links</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>nach rechts</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>nach oben</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
+    <value>Kein Automat für Hau den Gilli in der Nähe. Geh näher an einen Boxautomaten.</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Kein Automat für Hau den Gilli in der Nähe. Geh näher an den Automaten.</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Kein Minenmeister-Automat in der Nähe. Geh näher an den Automaten.</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Kein Axt-im-Wald-Automat in der Nähe. Geh näher an den Automaten.</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>Bei Anmeldungsbeginn im Chat benachrichtigen</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Jetzt</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>Zahlenauswahl</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>Fenster bei Spielbeginn öffnen</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>Optional. Weicht in Der große Yojinbo Gefahren aus.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>Optionales Plugin zum automatischen Ausweichen im GATE. Markierungen funktionieren auch ohne.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>Optionales Plugin für automatische Bewegung zum sicheren Punkt. Markierungen funktionieren auch ohne.</value>
+  </data>
+  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
+    <value>Optional. Geht in Hungaaa, Hungaaa! zum sicheren Punkt.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
+    <value>Axt-im-Wald zwischen GATEs</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>Findet automatisch den Weg zum sicheren Punkt, wenn du nicht dort stehst.</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Findet während des GATEs automatisch den Weg zum statistisch sichersten Punkt.</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>GATE läuft</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>Spielt Mini-Glückskaktor automatisch, wenn du am Gold Saucer das tägliche Rubbellos öffnest.</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>Prognostizierter GATE-Zeitplan im Gold Saucer</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>Liefert das Boss-Mod-Modul für Der große Yojinbo (Gefahrenzonen) und das von Saucy aktivierte VBM-AI-Profil. Lass das Gold-Saucer-Modul für Der große Yojinbo in den Boss-Mod-Einstellungen aktiviert.</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>Auf den Sabotender hauen</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>Zufällig</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>Erforderlich. Reist zu GATEs und zu den Automaten für Hau den Gilli und Axt-im-Wald.</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>Zurück zur Aktivität zwischen GATEs</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>Fahr- und Schießspiel</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>Rondell</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>Route zum Rondell</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>Läuft automatisch, wenn am Minenmeister-Automaten aktiviert.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>Läuft automatisch, wenn am Axt-im-Wald-Automaten aktiviert.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>Läuft nach Aktivierung automatisch und spielt Luftwaffe, Feuer frei! für dich.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
+    <value>Läuft nach Aktivierung automatisch. Starte das Spiel am Boxautomaten im Gold Saucer.</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>Wähle oben mindestens ein GATE aus.</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Zeigt während des GATEs den statistisch sichersten Punkt.</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>{0} weitere anzeigen</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>Abstand der ersten Schläge bei der Suche nach dem optimalen Treffer. Nach einem knappen Treffer grenzt Saucy den Bereich selbst ein. Der Standardwert passt meist.</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>Bestimmte Zahlen</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>Beginnt in {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>Statistisch sicherster Punkt</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Schritt</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>Beim nächsten Verdoppeln stoppen</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>Bei MGC-Obergrenze von {0} stoppen</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>Gestoppt</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>Das Beil schwingen</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>Sylphenland</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>Schwebende Stadt Nym</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>Belah'dias Fall</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>Dieses Spiel ist schwieriger als Axt-im-Wald, daher scheitert man leichter. Es läuft bis zur Auszahlung oder zum Scheitern. Bei Titan sind Fehlschläge wahrscheinlicher als Gewinne.</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>Diese Spielversion wird von der aktuellen Aktionssignatur nicht unterstützt.</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>Ticket 1 (100 MGP)</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>Ticket 2 (150 MGP)</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>Ticket 3 (200 MGP)</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>Titan</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>Auf dem Weg zum GATE</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>Zu unterstützten GATEs reisen und teilnehmen</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Feinabstimmung</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>Das Tippen von „{0}“ dauert {1:0.0} bis {2:0.0} Sekunden.</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Demnächst</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>Nutze unten „Feste Spielanzahl“, um nach einer festgelegten Anzahl Spiele zu stoppen.</value>
+  </data>
+  <data name="WaitBetweenGATEs" xml:space="preserve">
+    <value>Zwischen GATEs warten</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>Geh zum Axt-im-Wald-Automaten, leg die Spielanzahl fest und Saucy spielt die Runden.</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>Wöchentliche 4-stellige Lotterie</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>Platz der Wunder (Ost)</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>Route zum Platz der Wunder</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>Wortaktionsspiel</value>
+  </data>
+</root>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArrivedAtXStartingTripleTriad" xml:space="preserve"><value>[Saucy] {0} erreicht. Triple Triad wird gestartet...</value></data>
+  <data name="AutoRetainerFinishedResumingAutomation" xml:space="preserve"><value>[Saucy] AutoRetainer abgeschlossen; Automatisierung wird fortgesetzt.</value></data>
+  <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve"><value>[Saucy] Zeitüberschreitung bei AutoRetainer-Pause; Automatisierung wird fortgesetzt.</value></data>
+  <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve"><value>[Saucy] Dieses GATE konnte nicht betreten werden. Warte auf das nächste.</value></data>
+  <data name="CouldNotFindDeckXInTheSelectionList" xml:space="preserve"><value>[Saucy] Deck {0} nicht in der Auswahlliste gefunden.</value></data>
+  <data name="CouldNotOpenTripleTriadWithThisNPC" xml:space="preserve"><value>[Saucy] Triple Triad mit diesem NPC konnte nicht gestartet werden.</value></data>
+  <data name="CouldNotReachTheTripleTriadNPC" xml:space="preserve"><value>[Saucy] Triple-Triad-NPC nicht erreichbar.</value></data>
+  <data name="CouldNotTravelToXX" xml:space="preserve"><value>[Saucy] Reise nach {0} nicht möglich: {1}</value></data>
+  <data name="CouldNotUseGameRecommendedDeckPickADeckManuallyOrTryAnotherO" xml:space="preserve"><value>[Saucy] Empfohlenes Deck nicht nutzbar. Wähle ein Deck manuell oder versuche eine andere Option.</value></data>
+  <data name="CouldNotVerifyTripleTriadUnlockForX" xml:space="preserve"><value>[Saucy] Freischaltung von Triple Triad für {0} konnte nicht geprüft werden.</value></data>
+  <data name="DisabledXAndXToEnableX" xml:space="preserve"><value>{0} und {1} deaktiviert, um {2} zu aktivieren.</value></data>
+  <data name="DisabledXToEnableX" xml:space="preserve"><value>{0} deaktiviert, um {1} zu aktivieren.</value></data>
+  <data name="EnableAirForceOneOrAutomaticMovementForAnEnabledGATEBeforeSt" xml:space="preserve"><value>[Saucy] Aktiviere Luftwaffe, Feuer frei! oder die automatische Bewegung für ein aktiviertes GATE, bevor du startest.</value></data>
+  <data name="FarmingAllNPCCardsOnce" xml:space="preserve"><value>[Saucy] Sammle einmal alle NPC-Karten.</value></data>
+  <data name="FixedMatchCountEnabledXMatches" xml:space="preserve"><value>[Saucy] Feste Spielanzahl aktiviert: {0} Spiele.</value></data>
+  <data name="GATERunnerStarted" xml:space="preserve"><value>[Saucy] GATE-Automatik gestartet.</value></data>
+  <data name="GATERunnerStopped" xml:space="preserve"><value>[Saucy] GATE-Automatik gestoppt.</value></data>
+  <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve"><value>[Saucy] GATE-Automatik gestoppt. Beende zuerst die aktuelle Runde.</value></data>
+  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve"><value>[Saucy] Zeitüberschreitung während eines Spiels. GATE-Automatik wird gestoppt.</value></data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve"><value>[Saucy] Installiere oder aktualisiere MappingTheRealm, um NPCs von Saucy aus zu erreichen.</value></data>
+  <data name="KeyboundBrawlerPlayedXMatchesAutoQueueDisabled" xml:space="preserve"><value>[Saucy] Tastenschläger: {0} Spiele absolviert. Automatische Anmeldung deaktiviert.</value></data>
+  <data name="MappingTheRealmIsBusyTryAgainInAMoment" xml:space="preserve"><value>[Saucy] MappingTheRealm ist beschäftigt. Versuche es gleich erneut.</value></data>
+  <data name="MGCCapReachedKeyboundBrawlerAutoQueueDisabled" xml:space="preserve"><value>[Saucy] MGC-Limit erreicht. Automatische Anmeldung für Tastenschläger deaktiviert.</value></data>
+  <data name="MovingToX" xml:space="preserve"><value>[Saucy] Unterwegs nach {0}...</value></data>
+  <data name="NavigationTimedOut" xml:space="preserve"><value>[Saucy] Zeitüberschreitung bei der Navigation.</value></data>
+  <data name="PausingArcadeAutomationRetainersReadyAtNearbyBell" xml:space="preserve"><value>[Saucy] Arcade-Automatik pausiert: Gehilfen sind an einer nahen Krämerklingel bereit.</value></data>
+  <data name="QuestX" xml:space="preserve"><value>Auftrag Nr. {0}</value></data>
+  <data name="SelectingFirstDeck" xml:space="preserve"><value>[Saucy] Erstes Deck wird gewählt...</value></data>
+  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve"><value>[Saucy] Starte die GATE-Automatik im Gold Saucer mit installiertem MappingTheRealm.</value></data>
+  <data name="StoppedAllNavigationAndAutomation" xml:space="preserve"><value>[Saucy] Navigation und Automatisierung vollständig gestoppt.</value></data>
+  <data name="StoppedNavigationTravelAndTriadAutomation" xml:space="preserve"><value>[Saucy] Navigation, Reisen und Triple-Triad-Automatik gestoppt.</value></data>
+  <data name="StoppingAfterTheFirstCardDrop" xml:space="preserve"><value>[Saucy] Stoppt nach dem ersten Kartenfund.</value></data>
+  <data name="StopTheOtherGameAutomationBeforeStartingTheGATERunner" xml:space="preserve"><value>[Saucy] Beende die Automatisierung anderer Spiele, bevor du die GATE-Automatik startest.</value></data>
+  <data name="Text" xml:space="preserve"><value>, </value></data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV" xml:space="preserve"><value>[Saucy] Der Weltensalon ist eine Inhaltssuche-Instanz.
+Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value></data>
+  <data name="ThisNPC" xml:space="preserve"><value>dieser NPC</value></data>
+  <data name="TravelToXWasCancelled" xml:space="preserve"><value>[Saucy] Reise nach {0} abgebrochen.</value></data>
+  <data name="TripleTriadAutomationEnabled" xml:space="preserve"><value>[Saucy] Triple-Triad-Automatik aktiviert.</value></data>
+  <data name="TripleTriadIsNotAvailableWithXUnlockedYetAborting" xml:space="preserve"><value>[Saucy] Triple Triad mit {0} nicht verfügbar (noch nicht freigeschaltet?). Abbruch.</value></data>
+  <data name="UnknownCommandAvailableSaucySaucyStopSaucyDSaucyTtGoStopPlay" xml:space="preserve"><value>[Saucy] Unbekannter Befehl. Verfügbar: /saucy, /saucy stop, /saucy d, /saucy tt go | stop | play &lt;n&gt; | cards any | cards all</value></data>
+  <data name="UsageSaucyTtPlayNumberOfMatches" xml:space="preserve"><value>[Saucy] Verwendung: /saucy tt play &lt;Anzahl der Spiele&gt;</value></data>
+  <data name="UsingGameRecommendedDeck" xml:space="preserve"><value>[Saucy] Empfohlenes Deck wird verwendet...</value></data>
+  <data name="X" xml:space="preserve"><value>"{0}"</value></data>
+  <data name="XEntryIsOpenForXMinutesX" xml:space="preserve"><value>[Saucy] Anmeldung für {0} ist {1} Min. geöffnet. {2}.</value></data>
+  <data name="XGATEIsStartingTravellingThereAfterTheCurrentRound" xml:space="preserve"><value>[Saucy] {0} GATE beginnt. Reise dorthin nach der aktuellen Runde.</value></data>
+  <data name="XSTripleTriadIsnTUnlockedYet" xml:space="preserve"><value>[Saucy] Triple Triad für {0} ist noch nicht freigeschaltet.</value></data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteOneOfX" xml:space="preserve"><value>[Saucy] Triple Triad für {0} ist noch nicht freigeschaltet – schließe zuerst eines davon ab: {1}.</value></data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteXFirst" xml:space="preserve"><value>[Saucy] Triple Triad für {0} ist noch nicht freigeschaltet – schließe zuerst {1} ab.</value></data>
+  <data name="YouAlreadyHaveEveryCardFromXFarmingMGPInstead" xml:space="preserve"><value>[Saucy] Du hast bereits alle Karten von {0}. Stattdessen wird MGP gesammelt.</value></data>
+  <data name="SkippingTheXGATEX" xml:space="preserve"><value>[Saucy] Überspringe GATE {0}: {1}</value></data>
+  <data name="GateSkipBossModNotLoaded" xml:space="preserve"><value>Boss Mod ist nicht geladen. Ein anderes Plugin hat es möglicherweise entladen.</value></data>
+  <data name="GateSkipAutoMovementOff" xml:space="preserve"><value>Automatische Bewegung ist auf der zugehörigen Seite deaktiviert.</value></data></root>

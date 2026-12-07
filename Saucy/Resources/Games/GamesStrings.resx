@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>Activates the VBM AI preset so Boss Mod's Slice is Right module can path you out of hazards.</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>Also play a sound</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>Always double down while the minigame timer is above this. Cash out when there is not enough time left for another round.</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>Automatic movement (Boss Mod VBM AI)</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>Automatic movement (vnavmesh)</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>Between GATEs</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>Cactuar</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>Cashes out at the next double-down and disables automation after the reward.</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>Cash out after rounds</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>Cieldalaes: Cave Route</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>Cieldalaes: River Route</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>Cieldalaes: Sea Route</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>Cliffhanger</value>
+  </data>
+  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
+    <value>Collect prizes at the Cactpot cashier yourself. Saucy then paths you to the Jumbo broker and handles ticket purchase dialogue and confirms.</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="CuffACurBetweenGATEs" xml:space="preserve">
+    <value>Cuff-a-Cur between GATEs</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>Cycles through enabled GATEs: Air Force One, Slice is Right, and Any Way the Wind Blows. Requires MappingTheRealm. Slice also needs Boss Mod and automatic movement. Wind needs automatic movement.</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>daily 3×3 scratcher</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>Delay before next queue (seconds)</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Difficulty</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>dodge the falling slices</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>Doubles down until this many rounds have been won in one game, then takes the reward.</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>Draws slice and AoE markers during the GATE.</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>Duty Finder ready also cashes out but leaves automation enabled.</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>Enable auto-queue</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>Ends in {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>Entry closes in {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>Event Square</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>Event Square Route</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>Finishing the current round</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>How wide the hit zone is assumed to be. A miss rules out half this much on each side. Lower it if rounds end without any hit.</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>Leap of Faith</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>Leave a ticket blank to randomize that purchase.</value>
+  </data>
+  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
+    <value>MappingTheRealm is required. Boss Mod and vnavmesh are optional, for dodging in Slice is Right and Any Way the Wind Blows.</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Maximum typing time per character (ms)</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Minimum typing time per character (ms)</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>Min seconds for another round</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>Morbol</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>move down</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>move left</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>move right</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>move up</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
+    <value>No Cuff-a-Cur machine nearby. Move closer to a punching machine.</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>No Cuff-a-Cur machine nearby. Move closer to the machine.</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>No Finer Miner machine nearby. Move closer to the machine.</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>No Out on a Limb machine nearby. Move closer to the machine.</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>Notify in chat when entry opens</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>Number selection</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>Open window when a match starts</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>Optional. Dodges the hazards in Slice is Right.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>Optional plugin for automatic dodging during the GATE. Overlays still work without it.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>Optional plugin for automatic movement to the safe spot. Overlays still work without it.</value>
+  </data>
+  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
+    <value>Optional. Walks to the safe spot in Any Way the Wind Blows.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
+    <value>Out on a Limb between GATEs</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>Pathfinds you onto the safe spot while you are off it.</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Pathfinds you onto the statistical safe spot during the GATE.</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>Playing GATE</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>Plays Mini Cactpot automatically when you open the daily scratcher at the Gold Saucer.</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>predicted Gold Saucer GATE schedule</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>Provides the Slice is Right boss module (hazard zones) and the VBM AI preset Saucy activates during the GATE. Keep the Gold Saucer Slice is Right module enabled in Boss Mod settings.</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>punch the cactuar</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>Random</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines.</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>Returning to between-GATE activity</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>ride shooting minigame</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>Round Square</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>Round Square Route</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>Runs automatically when enabled at the Finer Miner machine.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>Runs automatically when enabled at the Out on a Limb machine.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>Runs automatically when enabled. Plays the Air Force One ride-shooting minigame for you.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
+    <value>Runs automatically when enabled. Start the minigame at the Gold Saucer punching machine.</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>Select at least one GATE above.</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Shows the statistical safe spot during the GATE.</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>Show {0} more</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>Spacing of the first swings when searching for the sweet spot. After a close hit, Saucy narrows in on its own. The default works for most setups.</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>Specific numbers</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>Starts in {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>statistical safe spot</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>Stop at next double-down</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>Stop at the MGC cap of {0}</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>swing the hatchet</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>Sylphstep</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>The Falling City of Nym</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>The Fall of Belah'dia</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>This game is harder than Out on a Limb, so failing is more likely. It runs until you cash out or fail, and on Titan it is likely to fail more often than it wins.</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>This game version is not supported by the current action signature.</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>Ticket 1 (100 MGP)</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>Ticket 2 (150 MGP)</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>Ticket 3 (200 MGP)</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>Titan</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>Travelling to GATE</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>travel to and play supported GATEs</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Tuning</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>Typing "{0}" takes {1:0.0} to {2:0.0} seconds.</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Upcoming</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>Use "Fixed match count" below to stop after a set number of games.</value>
+  </data>
+  <data name="WaitBetweenGATEs" xml:space="preserve">
+    <value>Wait between GATEs</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them.</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>weekly 4-digit raffle</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>Wonder Square East</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>Wonder Square Route</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>word action minigame</value>
+  </data>
+</root>

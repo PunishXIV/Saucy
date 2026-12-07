@@ -96,6 +96,7 @@ public class UIReaderTriadGame : IUIReader
         newState.rules = ReadRules(&addon->AtkUnitBase);
         // Every NPC match runs through that NPC's Triple Triad event; a player match has none.
         newState.isPvP = TriadTargetNpc.FromActiveMatch() == null;
+        LogSeats(&addon->AtkUnitBase);
 
         for (var idx = 0; idx < 5; idx++)
         {
@@ -114,6 +115,35 @@ public class UIReaderTriadGame : IUIReader
     }
 
     private const int RedNameAtkValueIndex = 4;
+    private const int AgentBlueSeatOffset = 64;
+    private const int AgentRedSeatOffset = 96;
+    private static string lastSeatsLog = string.Empty;
+
+    // shortcut: log-only look at how the game marks NPC vs player seats (title style, seat data), until tournament and challenge matches show it.
+    private static unsafe void LogSeats(AtkUnitBase* unit)
+    {
+        var agent = (byte*)AgentModule.Instance()->GetAgentByInternalId(AgentId.TripleTriad);
+        if (agent == null || unit->AtkValuesCount < 13)
+        {
+            return;
+        }
+
+        static string Seat(byte* seat) =>
+            $"id={*(short*)seat} b16={seat[16]} b17={seat[17]} title={*(int*)(seat + 20)} " +
+            $"titleText={(seat[17] != 0 && *(nint*)(seat + 24) != 0 ? MemoryHelper.ReadStringNullTerminated(*(nint*)(seat + 24)) : "-")}";
+
+        var line = $"blue[style={unit->AtkValues[0].Int} {ReadText(unit, 1)} | {Seat(agent + AgentBlueSeatOffset)}] " +
+                   $"red[style={unit->AtkValues[3].Int} {ReadText(unit, 4)} | {Seat(agent + AgentRedSeatOffset)}] " +
+                   $"director={unit->AtkValues[12].Byte != 0} eventNpc={TriadTargetNpc.FromActiveMatch()?.Name ?? "none"}";
+        if (line == lastSeatsLog)
+        {
+            return;
+        }
+
+        lastSeatsLog = line;
+        PluginLog.Debug($"[TriadSeats] {line}");
+    }
+
     private const int FirstRuleAtkValueIndex = 6;
 
     private const int AgentRuleIdsOffset = 128;

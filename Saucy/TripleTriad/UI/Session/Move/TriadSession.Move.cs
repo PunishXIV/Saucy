@@ -1,8 +1,40 @@
 using System;
+using System.Linq;
 namespace Saucy.TripleTriad.UI;
 
 public partial class TriadSession
 {
+    /// <summary>Debug: plays NPC matches as if the opponent's deck were unknown, to check the generic solver.</summary>
+    public static bool ForceGenericOpponent;
+
+    /// <summary>Your hand at the start of the last match, for the solver benchmark.</summary>
+    public TriadDeck? LastMatchBlueDeck;
+
+    private TriadNpc? genericOpponent;
+    private int genericLastPlaced;
+
+    private TriadNpc? ResolveSolverOpponent(UIStateTriadGame? stateOb)
+    {
+        if (!ForceGenericOpponent || currentNpc == null || stateOb == null)
+        {
+            genericOpponent = null;
+            return currentNpc;
+        }
+
+        // One made-up deck per match: the screen memory treats a changed deck as a new opponent.
+        var placed = stateOb.board.Count(card => card.isPresent);
+        if (genericOpponent == null || placed < genericLastPlaced)
+        {
+            var parseCtx = new GameUIParser();
+            var seen = stateOb.blueDeck.Concat(stateOb.redDeck).Select(card => card.ToTriadCard(parseCtx));
+            genericOpponent = TriadGenericOpponent.CreateNpc(seen, Random.Shared);
+        }
+
+        genericLastPlaced = placed;
+
+        return genericOpponent;
+    }
+
     public void UpdateGame(UIStateTriadGame? stateOb)
     {
         status = Status.NoErrors;
@@ -54,12 +86,23 @@ public partial class TriadSession
 
         UpdateDeckOptimizerPause();
 
-        if (currentNpc != null &&
+        if (stateOb != null && stateOb.board.All(card => !card.isPresent) && stateOb.blueDeck.All(card => card.isPresent && !card.IsHidden))
+        {
+            var parseCtx = new GameUIParser();
+            var hand = stateOb.blueDeck.Select(card => card.ToTriadCard(parseCtx)).ToList();
+            if (!parseCtx.HasErrors && hand.All(card => card != null))
+            {
+                LastMatchBlueDeck = new TriadDeck(hand!, []);
+            }
+        }
+
+        var solverNpc = ResolveSolverOpponent(stateOb);
+        if (solverNpc != null &&
             screenOb != null &&
             stateOb != null &&
             IsBlueTurnReadyForSolver(stateOb))
         {
-            var updateFlags = DebugScreenMemory.OnNewScan(screenOb, currentNpc);
+            var updateFlags = DebugScreenMemory.OnNewScan(screenOb, solverNpc);
             if (updateFlags != TriadGameScreenMemory.EUpdateFlags.None)
             {
                 if (DebugScreenMemory.deckBlue != null &&

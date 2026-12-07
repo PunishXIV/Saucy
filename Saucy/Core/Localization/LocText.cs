@@ -1,43 +1,38 @@
-using System;
 using System.Globalization;
+using System.Resources;
 
 namespace Saucy.Localization;
 
 /// <summary>
-/// A user-facing message carried as its English source string plus arguments, so the same
-/// message can be logged in English and printed to chat in the current UI language.
-/// Needed because <see cref="Loc"/> keys on the English literal: a message that is already
-/// interpolated has no key left to look up.
-///
-/// <remarks>
-/// There is deliberately no conversion from <see cref="string"/>. Any such operator - even an
-/// explicit one - lets a caller pass an interpolated string, which compiles into a permanently
-/// untranslatable message that neither the compiler nor <c>tools/loc_audit.py</c> can see.
-/// <see cref="Of"/> is the only way in, so the literal always stays a key.
-/// </remarks>
+/// A user-facing message carried as its resx entry plus arguments, so the same message can be
+/// logged in English and printed to chat in the current UI language.
 /// </summary>
 public readonly struct LocText
 {
+    private readonly ResourceManager _resources;
+    private readonly string _name;
     private readonly object?[] _args;
 
-    private LocText(string format, object?[] args)
+    private LocText(ResourceManager resources, string name, object?[] args)
     {
-        Format = format ?? throw new ArgumentNullException(nameof(format));
+        _resources = resources;
+        _name = name;
         _args = args;
     }
 
-    public string Format { get; }
-
-    public static LocText Of(string format, params object?[] args) => new(format, args);
+    public static LocText Of(ResourceManager resources, string name, params object?[] args) => new(resources, name, args);
 
     /// <summary>The message in English, for logs.</summary>
-    public string English =>
-        _args is not { Length: > 0 }
-            ? Format ?? string.Empty
-            : string.Format(CultureInfo.InvariantCulture, Format, _args);
+    public string English => Render(CultureInfo.InvariantCulture);
 
     /// <summary>The message in the current UI language, for chat.</summary>
-    public string Localized => _args is not { Length: > 0 } ? Loc.T(Format) : Loc.T(Format, _args);
+    public string Localized => Render(Resources.Localization.Current);
+
+    private string Render(CultureInfo culture)
+    {
+        var format = _resources.GetString(_name, culture) ?? _name;
+        return _args is not { Length: > 0 } ? format : Loc.Format(format, _args);
+    }
 
     public override string ToString() => English;
 }

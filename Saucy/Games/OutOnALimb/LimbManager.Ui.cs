@@ -1,3 +1,4 @@
+using Saucy.Resources.Games;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
@@ -16,7 +17,7 @@ public unsafe partial class LimbManager
     {
         if (enabled && !IsAnyLimbMachineInRange())
         {
-            DuoLog.Warning(Loc.T("No Out on a Limb machine nearby. Move closer to the machine."));
+            DuoLog.Warning(GamesStrings.NoOutOnALimbMachineNearbyMoveCloserToTheMachine);
             return;
         }
 
@@ -30,24 +31,24 @@ public unsafe partial class LimbManager
 
         GoldSaucerRunSettingsUi.Draw(
             GoldSaucerArcadeMachine.Limb,
-            Loc.T("Runs automatically when enabled at the Out on a Limb machine."));
+            GamesStrings.RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine);
 
-        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
+        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
-            ImGui.Checkbox(Loc.T("Stop at next double-down"), ref Exit);
-            SaucyTheme.TextDisabledWrapped(Loc.T("Cashes out at the next double-down and disables automation after the reward."));
-            SaucyTheme.TextDisabledWrapped(Loc.T("Duty Finder ready also cashes out but leaves automation enabled."));
+            ImGui.Checkbox(GamesStrings.StopAtNextDoubleDown, ref Exit);
+            SaucyTheme.TextDisabledWrapped(GamesStrings.CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew);
+            SaucyTheme.TextDisabledWrapped(GamesStrings.DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled);
         });
 
-        SaucyTheme.DrawCard(Loc.T("Tuning"), null, () =>
+        SaucyTheme.DrawCard(GamesStrings.Tuning, null, () =>
         {
             ImGui.SetNextItemWidth(120f);
             save |= DrawDifficultyCombo();
 
             ImGui.SetNextItemWidth(120f);
-            save |= ImGui.DragInt(Loc.T("Step"), ref Cfg.Step, 0.05f);
+            save |= ImGui.DragInt(GamesStrings.Step, ref Cfg.Step, 0.05f);
             ImGui.SameLine();
-            if (ImGui.Button($"{Loc.T("Default")}###SaucyLimbStepDefault"))
+            if (ImGui.Button($"{GamesStrings.Default}###SaucyLimbStepDefault"))
             {
                 Cfg.Step = new LimbConfig().Step;
                 save = true;
@@ -55,14 +56,13 @@ public unsafe partial class LimbManager
 
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
-                Loc.T("Spacing of the first swings when searching for the sweet spot. " +
-                      "After a close hit, Saucy narrows in on its own. The default works for most setups."));
+                GamesStrings.SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo);
 
             ImGui.SetNextItemWidth(120f);
-            save |= ImGui.DragInt(Loc.T("Min seconds for another round"), ref Cfg.MinSecondsForAnotherRound, 0.5f);
+            save |= ImGui.DragInt(GamesStrings.MinSecondsForAnotherRound, ref Cfg.MinSecondsForAnotherRound, 0.5f);
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
-                Loc.T("Always double down while the minigame timer is above this. Cash out when there is not enough time left for another round."));
+                GamesStrings.AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT);
         });
 
         if (save)
@@ -74,16 +74,16 @@ public unsafe partial class LimbManager
     private static string DifficultyLabel(LimbDifficulty difficulty) =>
         difficulty switch
         {
-            LimbDifficulty.Titan => Loc.T("Titan"),
-            LimbDifficulty.Morbol => Loc.T("Morbol"),
-            LimbDifficulty.Cactuar => Loc.T("Cactuar"),
+            LimbDifficulty.Titan => GamesStrings.Titan,
+            LimbDifficulty.Morbol => GamesStrings.Morbol,
+            LimbDifficulty.Cactuar => GamesStrings.Cactuar,
             var _ => difficulty.ToString()
         };
 
     private bool DrawDifficultyCombo()
     {
         using var combo = ImRaii.Combo(
-            $"{Loc.T("Difficulty")}###SaucyLimbDifficulty",
+            $"{GamesStrings.Difficulty}###SaucyLimbDifficulty",
             DifficultyLabel(Cfg.LimbDifficulty));
         if (!combo)
         {

@@ -1,3 +1,4 @@
+using Saucy.Resources.Games;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
@@ -17,7 +18,7 @@ public unsafe partial class MinerManager
     {
         if (enabled && !IsAnyMinerMachineInRange())
         {
-            DuoLog.Warning(Loc.T("No Finer Miner machine nearby. Move closer to the machine."));
+            DuoLog.Warning(GamesStrings.NoFinerMinerMachineNearbyMoveCloserToTheMachine);
             return;
         }
 
@@ -32,27 +33,26 @@ public unsafe partial class MinerManager
 
         GoldSaucerRunSettingsUi.Draw(
             GoldSaucerArcadeMachine.Miner,
-            Loc.T("Runs automatically when enabled at the Finer Miner machine."));
+            GamesStrings.RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine);
 
-        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
+        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
-            ImGui.Checkbox(Loc.T("Stop at next double-down"), ref Exit);
-            SaucyTheme.TextDisabledWrapped(Loc.T("Cashes out at the next double-down and disables automation after the reward."));
-            SaucyTheme.TextDisabledWrapped(Loc.T("Duty Finder ready also cashes out but leaves automation enabled."));
+            ImGui.Checkbox(GamesStrings.StopAtNextDoubleDown, ref Exit);
+            SaucyTheme.TextDisabledWrapped(GamesStrings.CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew);
+            SaucyTheme.TextDisabledWrapped(GamesStrings.DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled);
         });
 
-        SaucyTheme.DrawCard(Loc.T("Tuning"), null, () =>
+        SaucyTheme.DrawCard(GamesStrings.Tuning, null, () =>
         {
             ImGui.SetNextItemWidth(120f);
             save |= DrawDifficultyCombo();
             SaucyTheme.TextWarningWrapped(
-                Loc.T("This game is harder than Out on a Limb, so failing is more likely. It runs until you cash out or fail, " +
-                      "and on Titan it is likely to fail more often than it wins."));
+                GamesStrings.ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt);
 
             ImGui.SetNextItemWidth(120f);
-            save |= ImGui.DragInt(Loc.T("Step"), ref Cfg.Step, 0.05f);
+            save |= ImGui.DragInt(GamesStrings.Step, ref Cfg.Step, 0.05f);
             ImGui.SameLine();
-            if (ImGui.Button($"{Loc.T("Default")}###SaucyMinerStepDefault"))
+            if (ImGui.Button($"{GamesStrings.Default}###SaucyMinerStepDefault"))
             {
                 Cfg.Step = new MinerConfig().Step;
                 save = true;
@@ -60,12 +60,11 @@ public unsafe partial class MinerManager
 
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
-                Loc.T("How wide the hit zone is assumed to be. A miss rules out half this much on each side. " +
-                      "Lower it if rounds end without any hit."));
+                GamesStrings.HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac);
 
             ImGui.SetNextItemWidth(120f);
             Cfg.MaxRoundsPerGame = Math.Max(1, Cfg.MaxRoundsPerGame);
-            if (ImGui.DragInt(Loc.T("Cash out after rounds"), ref Cfg.MaxRoundsPerGame, 0.05f, 1, 99))
+            if (ImGui.DragInt(GamesStrings.CashOutAfterRounds, ref Cfg.MaxRoundsPerGame, 0.05f, 1, 99))
             {
                 Cfg.MaxRoundsPerGame = Math.Max(1, Cfg.MaxRoundsPerGame);
                 save = true;
@@ -73,7 +72,7 @@ public unsafe partial class MinerManager
 
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
-                Loc.T("Doubles down until this many rounds have been won in one game, then takes the reward."));
+                GamesStrings.DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT);
         });
 
         if (save)
@@ -85,16 +84,16 @@ public unsafe partial class MinerManager
     private static string DifficultyLabel(LimbDifficulty difficulty) =>
         difficulty switch
         {
-            LimbDifficulty.Titan => Loc.T("Titan"),
-            LimbDifficulty.Morbol => Loc.T("Morbol"),
-            LimbDifficulty.Cactuar => Loc.T("Cactuar"),
+            LimbDifficulty.Titan => GamesStrings.Titan,
+            LimbDifficulty.Morbol => GamesStrings.Morbol,
+            LimbDifficulty.Cactuar => GamesStrings.Cactuar,
             var _ => difficulty.ToString()
         };
 
     private bool DrawDifficultyCombo()
     {
         using var combo = ImRaii.Combo(
-            $"{Loc.T("Difficulty")}###SaucyMinerDifficulty",
+            $"{GamesStrings.Difficulty}###SaucyMinerDifficulty",
             DifficultyLabel(Cfg.Difficulty));
         if (!combo)
         {

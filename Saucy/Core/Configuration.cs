@@ -13,6 +13,7 @@ namespace Saucy;
 public class Configuration : IPluginConfiguration
 {
     public const int ConfigVersionBackgroundCpuCores = 1;
+    public const int ConfigVersionLanguageCode = 2;
 
     public const int GameRecommendedDeckIndex = -2;
     public ObservableCollection<string> EnabledModules = [];
@@ -70,7 +71,10 @@ public class Configuration : IPluginConfiguration
 
     public bool MenuCollapsed { get; set; }
 
-    // null = follow the Dalamud UI language.
+    // Dalamud language code (en, de, fr, ja, zh, tw, ko); empty follows the Dalamud UI language.
+    public string Language { get; set; } = string.Empty;
+
+    // Only read to migrate configs saved before Language existed.
     public Localization.UiLanguage? UiLanguage { get; set; }
 
     public bool CollectionUiEnabled { get; set; } = true;
@@ -100,6 +104,24 @@ public class Configuration : IPluginConfiguration
     public bool PauseForAutoRetainer { get; set; }
 
     public int Version { get; set; }
+
+    public void MigrateToLanguageCode()
+    {
+        if (Version >= ConfigVersionLanguageCode)
+        {
+            return;
+        }
+
+        Language = UiLanguage switch
+        {
+            Localization.UiLanguage.English => "en",
+            Localization.UiLanguage.ChineseSimplified => "zh",
+            _ => string.Empty
+        };
+        UiLanguage = null;
+        Version = ConfigVersionLanguageCode;
+        Save();
+    }
 
     public void MigrateToBackgroundCpuCores()
     {

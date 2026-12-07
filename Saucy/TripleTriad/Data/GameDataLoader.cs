@@ -74,6 +74,7 @@ public partial class GameDataLoader
             cardInfoDB.OnLoaded();
 
             IsDataReady = true;
+            ApplyNameLanguage();
             Svc.Log.Info($"Loaded game data for cards:{cardDB.cards.Count}, npcs:{npcDB.npcs.Count}");
         }
         else

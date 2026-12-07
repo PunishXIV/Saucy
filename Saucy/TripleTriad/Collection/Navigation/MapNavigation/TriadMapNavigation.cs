@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using ECommons.GameHelpers;
@@ -60,7 +61,7 @@ internal static unsafe partial class TriadMapNavigation
     {
         if (!MappingTheRealm.IsInstalled)
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Install or update MappingTheRealm to travel to NPCs from Saucy."));
+            Svc.Chat.Print(ChatStrings.InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy);
             return false;
         }
 
@@ -150,7 +151,7 @@ internal static unsafe partial class TriadMapNavigation
         }
         else if (DateTime.UtcNow - pending.StartedUtc > DefaultNavigationTimeout)
         {
-            Svc.Chat.PrintError(Loc.T("[Saucy] Navigation timed out."));
+            Svc.Chat.PrintError(ChatStrings.NavigationTimedOut);
             ClearPending();
             return;
         }
@@ -180,7 +181,7 @@ internal static unsafe partial class TriadMapNavigation
             {
                 if (DateTime.UtcNow - pending.PhaseStartedUtc > RouteStartTimeout)
                 {
-                    Svc.Chat.PrintError(Loc.T("[Saucy] MappingTheRealm is busy. Try again in a moment."));
+                    Svc.Chat.PrintError(ChatStrings.MappingTheRealmIsBusyTryAgainInAMoment);
                     ClearPending();
                 }
 
@@ -189,7 +190,7 @@ internal static unsafe partial class TriadMapNavigation
 
             pending.Route = MappingTheRealm.PathToInteractable(
                 pending.TargetTerritoryId, pending.Destination, pending.TargetBaseId, NpcStopDistance);
-            Svc.Chat.Print(Loc.T("[Saucy] Moving to {0}...", pending.Npc.Name));
+            Svc.Chat.Print(Loc.Format(ChatStrings.MovingToX, pending.Npc.Name));
             return;
         }
 
@@ -201,8 +202,8 @@ internal static unsafe partial class TriadMapNavigation
         if (!pending.Route.IsCompletedSuccessfully && !IsPlayerWithinNpcInteractionRange(pending))
         {
             Svc.Chat.PrintError(pending.Route.IsCanceled
-                ? Loc.T("[Saucy] Travel to {0} was cancelled.", pending.Npc.Name)
-                : Loc.T("[Saucy] Could not travel to {0}: {1}", pending.Npc.Name,
+                ? Loc.Format(ChatStrings.TravelToXWasCancelled, pending.Npc.Name)
+                : Loc.Format(ChatStrings.CouldNotTravelToXX, pending.Npc.Name,
                     pending.Route.Exception!.GetBaseException().Message));
             ClearPending();
             return;

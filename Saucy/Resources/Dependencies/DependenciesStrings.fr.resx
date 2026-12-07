@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddedXRepository" xml:space="preserve">
+    <value>[Saucy] Dépôt {0} ajouté.</value>
+  </data>
+  <data name="AddRepository" xml:space="preserve">
+    <value>Ajouter un dépôt</value>
+  </data>
+  <data name="AddXToCustomPluginRepositories" xml:space="preserve">
+    <value>Ajouter {0} aux dépôts de plugins personnalisés.</value>
+  </data>
+  <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
+    <value>Après avoir joué un moment, suspendez les nouvelles parties pour faire une courte pause. Les parties en cours peuvent se terminer.</value>
+  </data>
+  <data name="BreakLengthMinutes" xml:space="preserve">
+    <value>Durée de la pause (minutes)</value>
+  </data>
+  <data name="CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA" xml:space="preserve">
+    <value>Récupère et relance les expéditions des servants. Saucy l'active automatiquement près de la sonnette.</value>
+  </data>
+  <data name="CouldNotInstallXCheckThePluginInstallerForDetails" xml:space="preserve">
+    <value>[Saucy] Impossible d'installer {0}. Consultez l'installateur de plugins pour plus de détails.</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>Installé</value>
+  </data>
+  <data name="InstalledButNotLoaded" xml:space="preserve">
+    <value>Installé, mais non chargé</value>
+  </data>
+  <data name="InstalledX" xml:space="preserve">
+    <value>[Saucy] {0} installé.</value>
+  </data>
+  <data name="InstallPlugin" xml:space="preserve">
+    <value>Installer le plugin</value>
+  </data>
+  <data name="InstallXFromItsPluginRepository" xml:space="preserve">
+    <value>Installer {0} depuis son dépôt de plugins.</value>
+  </data>
+  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
+    <value>Aucune sonnette placée à portée.</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>Non installé</value>
+  </data>
+  <data name="OnBreakXXRemaining" xml:space="preserve">
+    <value>En pause — reste {0}:{1}</value>
+  </data>
+  <data name="OpenInstaller" xml:space="preserve">
+    <value>Ouvrir l'installateur</value>
+  </data>
+  <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
+    <value>Plugin facultatif pour automatiser les expéditions des servants.</value>
+  </data>
+  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
+    <value>Pause quand les servants sont prêts (sonnette à proximité)</value>
+  </data>
+  <data name="PlacedBellMustBeInRange" xml:space="preserve">
+    <value>Une sonnette placée doit être à portée</value>
+  </data>
+  <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
+    <value>Temps de jeu avant la pause (minutes)</value>
+  </data>
+  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
+    <value>Servants prêts — fin de la partie en cours…</value>
+  </data>
+  <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
+    <value>Arrête de lancer de nouvelles parties lorsque l'Outil de mission est prêt.</value>
+  </data>
+  <data name="StopWhenMGPReaches" xml:space="preserve">
+    <value>Arrêter lorsque les MGP atteignent</value>
+  </data>
+  <data name="TakeABreak" xml:space="preserve">
+    <value>Faire une pause</value>
+  </data>
+  <data name="WaitingForAutoRetainer" xml:space="preserve">
+    <value>En attente d'AutoRetainer…</value>
+  </data>
+  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
+    <value>Lorsqu'une sonnette placée est à portée et qu'AutoRetainer indique que les servants sont prêts, Saucy termine la partie en cours, ouvre la sonnette, attend la fin d'AutoRetainer, puis reprend.</value>
+  </data>
+  <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
+    <value>[Saucy] Le dépôt de {0} est déjà ajouté.</value>
+  </data>
+</root>

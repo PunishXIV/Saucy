@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddedXRepository" xml:space="preserve">
+    <value>[Saucy] Repository {0} hinzugefügt.</value>
+  </data>
+  <data name="AddRepository" xml:space="preserve">
+    <value>Repository hinzufügen</value>
+  </data>
+  <data name="AddXToCustomPluginRepositories" xml:space="preserve">
+    <value>{0} zu den benutzerdefinierten Plugin-Repositories hinzufügen.</value>
+  </data>
+  <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
+    <value>Nach einer Weile eine kurze Pause einlegen, bevor neue Spiele starten. Laufende Spiele können beendet werden.</value>
+  </data>
+  <data name="BreakLengthMinutes" xml:space="preserve">
+    <value>Pausenlänge (Minuten)</value>
+  </data>
+  <data name="CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA" xml:space="preserve">
+    <value>Sammelt Begleiter ein und weist ihnen neue Unternehmungen zu. Saucy aktiviert das Plugin automatisch an der Glocke.</value>
+  </data>
+  <data name="CouldNotInstallXCheckThePluginInstallerForDetails" xml:space="preserve">
+    <value>[Saucy] {0} konnte nicht installiert werden. Weitere Informationen findest du im Plugin-Installer.</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="InstalledButNotLoaded" xml:space="preserve">
+    <value>Installiert, aber nicht geladen</value>
+  </data>
+  <data name="InstalledX" xml:space="preserve">
+    <value>[Saucy] {0} installiert.</value>
+  </data>
+  <data name="InstallPlugin" xml:space="preserve">
+    <value>Plugin installieren</value>
+  </data>
+  <data name="InstallXFromItsPluginRepository" xml:space="preserve">
+    <value>{0} aus seinem Plugin-Repository installieren.</value>
+  </data>
+  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
+    <value>Keine platzierte Krämerklingel in Reichweite.</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>Nicht installiert</value>
+  </data>
+  <data name="OnBreakXXRemaining" xml:space="preserve">
+    <value>Pause — noch {0}:{1}</value>
+  </data>
+  <data name="OpenInstaller" xml:space="preserve">
+    <value>Installer öffnen</value>
+  </data>
+  <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
+    <value>Optionales Plugin zur Automatisierung von Begleiter-Unternehmungen.</value>
+  </data>
+  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
+    <value>Pausieren, wenn Begleiter bereit sind (Glocke in der Nähe)</value>
+  </data>
+  <data name="PlacedBellMustBeInRange" xml:space="preserve">
+    <value>Platzierte Glocke muss in Reichweite sein</value>
+  </data>
+  <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
+    <value>Spielzeit bis zur Pause (Minuten)</value>
+  </data>
+  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
+    <value>Begleiter bereit — aktuelles Spiel wird beendet…</value>
+  </data>
+  <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
+    <value>Startet keine neuen Spiele, solange die Inhaltssuche bereit ist.</value>
+  </data>
+  <data name="StopWhenMGPReaches" xml:space="preserve">
+    <value>Bei diesem MGP-Stand stoppen</value>
+  </data>
+  <data name="TakeABreak" xml:space="preserve">
+    <value>Pause einlegen</value>
+  </data>
+  <data name="WaitingForAutoRetainer" xml:space="preserve">
+    <value>Warten auf AutoRetainer…</value>
+  </data>
+  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
+    <value>Wenn eine platzierte Krämerklingel in Reichweite ist und AutoRetainer meldet, dass Begleiter bereit sind, beendet Saucy das aktuelle Spiel, öffnet die Glocke, wartet auf AutoRetainer und macht dann weiter.</value>
+  </data>
+  <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
+    <value>[Saucy] Repository {0} wurde bereits hinzugefügt.</value>
+  </data>
+</root>
+

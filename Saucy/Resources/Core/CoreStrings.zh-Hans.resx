@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="AirForceOne" xml:space="preserve">
+    <value>空军装甲驾驶员</value>
+  </data>
+  <data name="AnyWayTheWindBlows" xml:space="preserve">
+    <value>喷风中的幸存者</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Cache" xml:space="preserve">
+    <value>缓存</value>
+  </data>
+  <data name="CollapseMenu" xml:space="preserve">
+    <value>收起菜单</value>
+  </data>
+  <data name="CuffACur" xml:space="preserve">
+    <value>重击伽美什</value>
+  </data>
+  <data name="Debug" xml:space="preserve">
+    <value>调试</value>
+  </data>
+  <data name="DesignedByWah" xml:space="preserve">
+    <value>由 Wah 设计</value>
+  </data>
+  <data name="EnabledX" xml:space="preserve">
+    <value>已启用：{0}</value>
+  </data>
+  <data name="ExpandMenu" xml:space="preserve">
+    <value>展开菜单</value>
+  </data>
+  <data name="GATERunner" xml:space="preserve">
+    <value>自动机遇任务</value>
+  </data>
+  <data name="GATES" xml:space="preserve">
+    <value>机遇任务</value>
+  </data>
+  <data name="GoldSaucerGate" xml:space="preserve">
+    <value>金碟机遇任务</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="Idle" xml:space="preserve">
+    <value>空闲</value>
+  </data>
+  <data name="JumboCactpot" xml:space="preserve">
+    <value>仙人彩</value>
+  </data>
+  <data name="KeyboundBrawler" xml:space="preserve">
+    <value>Keybound Brawler</value>
+  </data>
+  <data name="KoFiToSupportMyGachaAddiction" xml:space="preserve">
+    <value>♥ Ko-fi（支持一下我的抽卡瘾）</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="MACHINES" xml:space="preserve">
+    <value>街机</value>
+  </data>
+  <data name="Main" xml:space="preserve">
+    <value>主设置</value>
+  </data>
+  <data name="MiniCactpot" xml:space="preserve">
+    <value>仙人微彩</value>
+  </data>
+  <data name="Minigames" xml:space="preserve">
+    <value>小游戏</value>
+  </data>
+  <data name="NoActiveGateDirector" xml:space="preserve">
+    <value>没有进行中的机遇任务。</value>
+  </data>
+  <data name="NoSelectStringMenuOpen" xml:space="preserve">
+    <value>没有打开的选项菜单。</value>
+  </data>
+  <data name="OpensTheSaucyMenu" xml:space="preserve">
+    <value>打开 Saucy 菜单。</value>
+  </data>
+  <data name="OTHERGAMES" xml:space="preserve">
+    <value>其他游戏</value>
+  </data>
+  <data name="OutOnALimb" xml:space="preserve">
+    <value>孤树无援</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>对局</value>
+  </data>
+  <data name="SaucyDToggleDebugPanels" xml:space="preserve">
+    <value>/saucy d → 切换调试面板</value>
+  </data>
+  <data name="SaucyStopStopAllNavigationAndAutomation" xml:space="preserve">
+    <value>/saucy stop → 停止所有导航与自动化</value>
+  </data>
+  <data name="SaucyTtCardsAllFarmAllNPCCardsOnce" xml:space="preserve">
+    <value>/saucy tt cards all → 将 NPC 的全部卡牌各刷一张</value>
+  </data>
+  <data name="SaucyTtCardsAnyStopAfterFirstCardDrop" xml:space="preserve">
+    <value>/saucy tt cards any → 首次掉落卡牌后停止</value>
+  </data>
+  <data name="SaucyTtGoEnableTripleTriadAutomation" xml:space="preserve">
+    <value>/saucy tt go → 启用九宫幻卡自动化</value>
+  </data>
+  <data name="SaucyTtPlayNFixedMatchCount" xml:space="preserve">
+    <value>/saucy tt play &lt;n&gt; → 固定对局次数</value>
+  </data>
+  <data name="SaucyTtStopStopTripleTriadAutomation" xml:space="preserve">
+    <value>/saucy tt stop → 停止九宫幻卡自动化</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SliceIsRight" xml:space="preserve">
+    <value>快刀斩魔</value>
+  </data>
+  <data name="Stats" xml:space="preserve">
+    <value>统计</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="StopAllAutomation" xml:space="preserve">
+    <value>停止所有自动化</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>时间表</value>
+  </data>
+  <data name="TripleTriad" xml:space="preserve">
+    <value>九宫幻卡</value>
+  </data>
+  <data name="TripleTriadNPCMenu" xml:space="preserve">
+    <value>九宫幻卡 NPC 菜单</value>
+  </data>
+  <data name="WindBlows" xml:space="preserve">
+    <value>喷风中的幸存者</value>
+  </data>
+  <data name="XThisSession" xml:space="preserve">
+    <value>本次会话 +{0}</value>
+  </data>
+  <data name="TripleTriadSolver" xml:space="preserve">
+    <value>九宫幻卡求解器</value>
+  </data>
+</root>

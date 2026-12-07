@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.GameHelpers;
@@ -70,14 +71,14 @@ internal static unsafe partial class TriadMapNavigation
             if (TryBeginTriadMatchAfterDeckOptimizer(pending) && !pending.AnnouncedTriadStart)
             {
                 pending.AnnouncedTriadStart = true;
-                Svc.Chat.Print(Loc.T("[Saucy] Arrived at {0}. Starting Triple Triad...", pending.Npc.Name));
+                Svc.Chat.Print(Loc.Format(ChatStrings.ArrivedAtXStartingTripleTriad, pending.Npc.Name));
             }
         }
 
         if (pending.Phase == NavigationPhase.AtNpc &&
             DateTime.UtcNow - pending.PhaseStartedUtc > TimeSpan.FromSeconds(45))
         {
-            Svc.Chat.PrintError(Loc.T("[Saucy] Could not reach the Triple Triad NPC."));
+            Svc.Chat.PrintError(ChatStrings.CouldNotReachTheTripleTriadNPC);
             ClearPending();
         }
     }
@@ -172,7 +173,7 @@ internal static unsafe partial class TriadMapNavigation
 
         if (DateTime.UtcNow - pending.PhaseStartedUtc > NpcInteractionPhaseTimeout)
         {
-            Svc.Chat.PrintError(Loc.T("[Saucy] Could not open Triple Triad with this NPC."));
+            Svc.Chat.PrintError(ChatStrings.CouldNotOpenTripleTriadWithThisNPC);
             ClearPending();
         }
     }

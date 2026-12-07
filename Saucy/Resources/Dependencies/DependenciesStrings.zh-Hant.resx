@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddedXRepository" xml:space="preserve">
+    <value>[Saucy] 已新增 {0} 插件庫。</value>
+  </data>
+  <data name="AddRepository" xml:space="preserve">
+    <value>新增插件庫</value>
+  </data>
+  <data name="AddXToCustomPluginRepositories" xml:space="preserve">
+    <value>將 {0} 新增至自訂插件庫。</value>
+  </data>
+  <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
+    <value>遊玩一段時間後，暫停開始新對局以稍作休息。進行中的對局仍可完成。</value>
+  </data>
+  <data name="BreakLengthMinutes" xml:space="preserve">
+    <value>休息時間（分鐘）</value>
+  </data>
+  <data name="CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA" xml:space="preserve">
+    <value>收取並重新指派雇員探險。Saucy 會在傳喚鈴旁自動啟用此功能。</value>
+  </data>
+  <data name="CouldNotInstallXCheckThePluginInstallerForDetails" xml:space="preserve">
+    <value>[Saucy] 無法安裝 {0}。請查看插件安裝器中的詳細資訊。</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>已安裝</value>
+  </data>
+  <data name="InstalledButNotLoaded" xml:space="preserve">
+    <value>已安裝但未載入</value>
+  </data>
+  <data name="InstalledX" xml:space="preserve">
+    <value>[Saucy] 已安裝 {0}。</value>
+  </data>
+  <data name="InstallPlugin" xml:space="preserve">
+    <value>安裝插件</value>
+  </data>
+  <data name="InstallXFromItsPluginRepository" xml:space="preserve">
+    <value>從 {0} 所屬的插件庫安裝。</value>
+  </data>
+  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
+    <value>附近沒有設置好的傳喚鈴。</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>未安裝</value>
+  </data>
+  <data name="OnBreakXXRemaining" xml:space="preserve">
+    <value>休息中 — 剩餘 {0}:{1}</value>
+  </data>
+  <data name="OpenInstaller" xml:space="preserve">
+    <value>開啟安裝器</value>
+  </data>
+  <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
+    <value>用於雇員探險自動化的選用插件。</value>
+  </data>
+  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
+    <value>雇員準備就緒時暫停（附近有傳喚鈴）</value>
+  </data>
+  <data name="PlacedBellMustBeInRange" xml:space="preserve">
+    <value>設置好的傳喚鈴必須在範圍內</value>
+  </data>
+  <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
+    <value>休息前遊玩時間（分鐘）</value>
+  </data>
+  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
+    <value>雇員已準備就緒 — 正在完成目前對局…</value>
+  </data>
+  <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
+    <value>任務搜尋器準備就緒時，停止排入新對局。</value>
+  </data>
+  <data name="StopWhenMGPReaches" xml:space="preserve">
+    <value>MGP 達到此數量時停止</value>
+  </data>
+  <data name="TakeABreak" xml:space="preserve">
+    <value>休息一下</value>
+  </data>
+  <data name="WaitingForAutoRetainer" xml:space="preserve">
+    <value>正在等待 AutoRetainer…</value>
+  </data>
+  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
+    <value>當設置好的傳喚鈴在範圍內，且 AutoRetainer 回報雇員已準備就緒時，Saucy 會完成目前對局、開啟傳喚鈴，等待 AutoRetainer 作業完成後再繼續。</value>
+  </data>
+  <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
+    <value>[Saucy] 已新增 {0} 插件庫。</value>
+  </data>
+</root>

@@ -1,12 +1,16 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using System.Resources;
 
 namespace Saucy.Localization;
 
 /// <summary>
-/// Serialized by value into <c>Configuration.UiLanguage</c>. Numbers are pinned: never
-/// reorder or reuse one, or saved configs silently switch language.
+/// The language setting saved before <c>Configuration.Language</c> existed; only read to migrate it.
+/// Numbers are pinned: never reorder or reuse one.
 /// </summary>
 public enum UiLanguage
 {
@@ -14,100 +18,55 @@ public enum UiLanguage
     ChineseSimplified = 1
 }
 
-/// <summary>
-/// Lightweight localization. Keys are the original English strings; missing
-/// entries fall back to the key so untranslated text always renders.
-/// </summary>
 public static class Loc
 {
-    private static readonly Lazy<Dictionary<string, string>> ZhLazy = new(BuildZh);
-
-    // volatile + local snapshot: Apply() runs on the UI thread while T() is called from the
-    // framework thread, so the swap must be published promptly and read exactly once.
-    private static volatile Dictionary<string, string>? _active;
-
-    public static string T(string? text)
-    {
-        var active = _active;
-        return text != null && active != null && active.TryGetValue(text, out var translated)
-            ? translated
-            : text ?? string.Empty;
-    }
-
-    // InvariantCulture, matching LocText.English: the plugin does not control the framework
-    // thread's culture, and a chat line must not disagree with the log line about "1.5" vs "1,5".
-    public static string T(string format, params object?[] args) =>
-        string.Format(CultureInfo.InvariantCulture, T(format), args);
+    private static readonly Lazy<Dictionary<string, (ResourceManager Resources, string Name)>> ByEnglish = new(BuildEnglishIndex);
 
     /// <summary>
-    /// Translates <paramref name="text"/> for use inside an ImGui <c>display_format</c>, which
-    /// native printf parses. Doubles every '%' so a translation can never introduce a conversion
-    /// specifier and misread a vararg; callers keep their own specifiers (like <c>%d</c>) outside
-    /// the translated text.
-    ///
-    /// <remarks>
-    /// Needed only by the sinks that reach native printf: the <c>format</c> parameter of
-    /// <c>SliderInt</c> / <c>SliderFloat</c> / <c>DragInt</c> / <c>DragFloat</c> and friends,
-    /// which bottom out in <c>ImFormatString</c>. Every Dalamud text sink - <c>ImGui.Text</c>,
-    /// <c>TextWrapped</c>, <c>TextColored</c>, <c>TextDisabled</c>, <c>SetTooltip</c>,
-    /// <c>BulletText</c>, <c>LabelText</c>, <c>ImGuiComponents.HelpMarker</c>, ECommons'
-    /// <c>ImGuiEx.Text</c> - routes to <c>igTextUnformatted</c>, so a bare '%' there is literal
-    /// and calling this would render a visible doubled '%%'. Use plain <see cref="T(string?)"/>.
-    /// </remarks>
+    /// Translates English text chosen at runtime (module names, page labels, statuses) by finding its
+    /// entry in the *Strings.resx files. Text with no entry is returned unchanged.
     /// </summary>
-    public static string TPrintf(string text) => T(text).Replace("%", "%%");
-
-    /// <summary>Applies the configured language; null follows the Dalamud UI language.</summary>
-    public static void Apply(UiLanguage? configured)
+    public static string T(string? text)
     {
-        var language = configured ?? DetectClientLanguage();
-        _active = language == UiLanguage.ChineseSimplified ? ZhLazy.Value : null;
+        if (string.IsNullOrEmpty(text))
+        {
+            return string.Empty;
+        }
+
+        return ByEnglish.Value.TryGetValue(text, out var entry)
+            ? entry.Resources.GetString(entry.Name, Resources.Localization.Current) ?? text
+            : text;
     }
 
-    private static UiLanguage DetectClientLanguage()
-    {
-        try
-        {
-            var code = Svc.PluginInterface.UiLanguage;
-            return code != null && code.StartsWith("zh", StringComparison.OrdinalIgnoreCase)
-                ? UiLanguage.ChineseSimplified
-                : UiLanguage.English;
-        }
-        catch (Exception ex)
-        {
-            // Never let language detection break loading, but leave a trail: the realistic
-            // failure is reading UiLanguage before the interface is ready.
-            Svc.Log.Warning(ex, "Could not read the Dalamud UI language; falling back to English.");
-            return UiLanguage.English;
-        }
-    }
+    // InvariantCulture: a chat line must not disagree with the log line about "1.5" vs "1,5".
+    public static string Format(string format, params object?[] args) =>
+        string.Format(CultureInfo.InvariantCulture, format, args);
 
-    private static Dictionary<string, string> BuildZh()
+    // ImGui slider/drag formats reach native printf, so a translation must not introduce a specifier.
+    public static string Printf(string text) => text.Replace("%", "%%");
+
+    private static Dictionary<string, (ResourceManager, string)> BuildEnglishIndex()
     {
-        var merged = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var source in ZhSources)
+        var index = new Dictionary<string, (ResourceManager, string)>(StringComparer.Ordinal);
+        var stringsTypes = typeof(Loc).Assembly.GetTypes()
+            .Where(t => t.Namespace?.StartsWith("Saucy.Resources", StringComparison.Ordinal) == true && t.Name.EndsWith("Strings", StringComparison.Ordinal));
+        foreach (var type in stringsTypes)
         {
-            foreach (var (key, value) in source)
+            if (type.GetProperty("ResourceManager", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(null) is not ResourceManager resources ||
+                resources.GetResourceSet(CultureInfo.InvariantCulture, true, true) is not { } english)
             {
-                merged[key] = value;
+                continue;
+            }
+
+            foreach (var item in english)
+            {
+                if (item is DictionaryEntry { Key: string name, Value: string value })
+                {
+                    index.TryAdd(value, (resources, name));
+                }
             }
         }
 
-        return merged;
+        return index;
     }
-
-    /// <summary>
-    /// Merge order for the Simplified Chinese tables, last one wins on a duplicate key.
-    /// <c>tools/loc_audit.py</c> reads this list so its view of the dictionary matches runtime.
-    /// </summary>
-    private static IReadOnlyDictionary<string, string>[] ZhSources =>
-    [
-        CoreZh.Entries,
-        GamesZh.Entries,
-        StatsZh.Entries,
-        DependenciesZh.Entries,
-        TriadZh.Entries,
-        OptimizerZh.Entries,
-        ChatZh.Entries
-    ];
 }

@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using System;
 using System.Collections.Generic;
 using static ECommons.GenericHelpers;
@@ -312,7 +313,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
 
             if (!TriadRun.TryResolveDeckListIndex(deck, out var resolvedListIndex))
             {
-                Svc.Chat.PrintError(Loc.T("[Saucy] Could not find deck {0} in the selection list.", deck + 1));
+                Svc.Chat.PrintError(Loc.Format(ChatStrings.CouldNotFindDeckXInTheSelectionList, deck + 1));
                 AttemptedDeckIndices.Add(deck);
                 attemptCount++;
                 return;

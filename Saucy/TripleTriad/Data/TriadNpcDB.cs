@@ -1,4 +1,4 @@
-﻿#nullable disable
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
@@ -12,6 +12,11 @@ public class TriadNpc
     public int Id;
     public HashSet<uint> BaseIDs = [];
     public string Name = string.Empty;
+
+    // Name in the game client's language; stats are keyed by it so switching Saucy's language does not split them.
+    public string ClientName = string.Empty;
+
+    public readonly uint ENpcId;
     public Regex NamePartialRegex;
 
     public Regex NameRegex;
@@ -20,6 +25,7 @@ public class TriadNpc
     public TriadNpc(int id, uint dataId, List<TriadGameModifier> rules, int[] cardsAlways, int[] cardsPool)
     {
         Id = id;
+        ENpcId = dataId;
         BaseIDs.Add(dataId);
         Rules = rules;
         Deck = new(cardsAlways, cardsPool);

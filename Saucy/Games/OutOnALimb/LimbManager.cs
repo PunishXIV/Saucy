@@ -1,3 +1,4 @@
+using Saucy.Resources.Games;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.Automation.UIInput;
@@ -173,7 +174,7 @@ public unsafe partial class LimbManager(LimbConfig cfg)
             return;
         }
 
-        DuoLog.Warning(Loc.T("No Out on a Limb machine nearby. Move closer to the machine."));
+        DuoLog.Warning(GamesStrings.NoOutOnALimbMachineNearbyMoveCloserToTheMachine);
         DisableModule();
     }
 

@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.Automation;
 using Saucy.Framework;
@@ -126,7 +127,7 @@ internal static class TriadRunSession
             npcInfo != null &&
             TriadCardFarmSession.HasAllNpcRewardsOwned(npcInfo))
         {
-            Svc.Chat.Print(Loc.T("[Saucy] You already have every card from {0}. Farming MGP instead.", npc.Name));
+            Svc.Chat.Print(Loc.Format(ChatStrings.YouAlreadyHaveEveryCardFromXFarmingMGPInstead, npc.Name));
             goal = TriadNavigationGoal.FarmMgp;
         }
 
@@ -309,7 +310,7 @@ internal static class TriadRunSession
         TriadDeckOptimizerJobs.CancelActive(userCancelled: true);
         if (announce)
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Stopped navigation, travel, and triad automation."));
+            Svc.Chat.Print(ChatStrings.StoppedNavigationTravelAndTriadAutomation);
         }
     }
 

@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
@@ -88,7 +89,7 @@ internal static unsafe class AutoRetainerPause
         closingUi = false;
         handlingStartedUtc = DateTime.UtcNow;
 
-        Svc.Chat.Print(Loc.T("[Saucy] Pausing arcade automation — retainers ready at nearby bell."));
+        Svc.Chat.Print(ChatStrings.PausingArcadeAutomationRetainersReadyAtNearbyBell);
     }
 
     private static void TickHandling()
@@ -97,7 +98,7 @@ internal static unsafe class AutoRetainerPause
         if (elapsed.TotalSeconds > HandlingTimeoutSeconds)
         {
             retryAfterUtc = DateTime.UtcNow.AddMinutes(RetryAfterTimeoutMinutes);
-            Svc.Chat.Print(Loc.T("[Saucy] AutoRetainer pause timed out; resuming automation."));
+            Svc.Chat.Print(ChatStrings.AutoRetainerPauseTimedOutResumingAutomation);
             Reset(forceStopAutoRetainer: true);
             return;
         }
@@ -152,7 +153,7 @@ internal static unsafe class AutoRetainerPause
             Player.Interactable &&
             !Svc.Condition[ConditionFlag.OccupiedSummoningBell])
         {
-            Svc.Chat.Print(Loc.T("[Saucy] AutoRetainer finished; resuming automation."));
+            Svc.Chat.Print(ChatStrings.AutoRetainerFinishedResumingAutomation);
             Reset(forceStopAutoRetainer: true);
         }
     }

@@ -7,6 +7,7 @@
 
     <PropertyGroup>
         <LangVersion>preview</LangVersion>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     </PropertyGroup>
 
     <!-- Apply .editorconfig code-style (IDE*) and analyzers on Debug builds and when CI=true. -->
@@ -44,6 +45,72 @@
         <None Include="Sounds\Time Up.mp3">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Update="Resources\Chat\ChatStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>ChatStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Chat\ChatStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>ChatStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Core\CoreStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>CoreStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Core\CoreStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>CoreStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Dependencies\DependenciesStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>DependenciesStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Dependencies\DependenciesStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>DependenciesStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Games\GamesStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>GamesStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Games\GamesStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>GamesStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Optimizer\OptimizerStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>OptimizerStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Optimizer\OptimizerStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>OptimizerStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Stats\StatsStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>StatsStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Stats\StatsStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>StatsStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Triad\TriadStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>TriadStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Triad\TriadStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>TriadStrings.resx</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
@@ -84,8 +85,7 @@ internal static class TriadNpcUnlockHelper
         info != null && AreUnlockQuestsComplete(info, out var _);
 
     private static string FormatLockedMessage(string npcName, uint incompleteQuestId, string? incompleteQuestName) =>
-        Loc.T(
-            "[Saucy] {0}'s Triple Triad isn't unlocked yet — complete {1} first.",
+        Loc.Format(ChatStrings.XSTripleTriadIsnTUnlockedYetCompleteXFirst,
             npcName,
             FormatQuestLabel(incompleteQuestId, incompleteQuestName));
 
@@ -93,7 +93,7 @@ internal static class TriadNpcUnlockHelper
     {
         if (quests.Count == 0)
         {
-            return Loc.T("[Saucy] {0}'s Triple Triad isn't unlocked yet.", npcName);
+            return Loc.Format(ChatStrings.XSTripleTriadIsnTUnlockedYet, npcName);
         }
 
         if (quests.Count == 1)
@@ -104,20 +104,19 @@ internal static class TriadNpcUnlockHelper
         // The separator and the quote marks are keys of their own: CJK wants 、 and “”
         // where English wants ", " and "". Their English values are the fallback, so the
         // untranslated rendering is unchanged.
-        var labels = string.Join(Loc.T(", "), quests.Select(q => FormatQuestLabel(q.QuestId, q.QuestName)));
-        return Loc.T("[Saucy] {0}'s Triple Triad isn't unlocked yet — complete one of: {1}.", npcName, labels);
+        var labels = string.Join(ChatStrings.Text, quests.Select(q => FormatQuestLabel(q.QuestId, q.QuestName)));
+        return Loc.Format(ChatStrings.XSTripleTriadIsnTUnlockedYetCompleteOneOfX, npcName, labels);
     }
 
     private static string FormatCouldNotVerifyMessage(string npcName) =>
-        Loc.T("[Saucy] Could not verify Triple Triad unlock for {0}.", npcName);
+        Loc.Format(ChatStrings.CouldNotVerifyTripleTriadUnlockForX, npcName);
 
     public static string FormatNavigationInteractAbortMessage(TriadNpc? npc) =>
-        Loc.T(
-            "[Saucy] Triple Triad is not available with {0} (unlocked yet?). Aborting.",
-            npc?.Name ?? Loc.T("this NPC"));
+        Loc.Format(ChatStrings.TripleTriadIsNotAvailableWithXUnlockedYetAborting,
+            npc?.Name ?? ChatStrings.ThisNPC);
 
     private static string FormatQuestLabel(uint questId, string? questName) =>
-        string.IsNullOrEmpty(questName) ? Loc.T("quest #{0}", questId) : Loc.T("\"{0}\"", questName);
+        string.IsNullOrEmpty(questName) ? Loc.Format(ChatStrings.QuestX, questId) : Loc.Format(ChatStrings.X, questName);
 
     private static bool TryResolveGameNpcInfo(TriadNpc npc, out GameNpcInfo info) =>
         GameNpcDB.Get().mapNpcs.TryGetValue(npc.Id, out info!);

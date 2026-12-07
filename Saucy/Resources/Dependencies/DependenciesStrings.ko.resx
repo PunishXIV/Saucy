@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddedXRepository" xml:space="preserve">
+    <value>[Saucy] {0} 저장소를 추가했습니다.</value>
+  </data>
+  <data name="AddRepository" xml:space="preserve">
+    <value>저장소 추가</value>
+  </data>
+  <data name="AddXToCustomPluginRepositories" xml:space="preserve">
+    <value>{0}을(를) 사용자 지정 플러그인 저장소에 추가합니다.</value>
+  </data>
+  <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
+    <value>한동안 플레이한 뒤 새 게임 시작을 잠시 멈춥니다. 진행 중인 게임은 계속 완료할 수 있습니다.</value>
+  </data>
+  <data name="BreakLengthMinutes" xml:space="preserve">
+    <value>휴식 시간(분)</value>
+  </data>
+  <data name="CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA" xml:space="preserve">
+    <value>집사의 수행을 수령하고 다시 지시합니다. Saucy가 호출 종에서 자동으로 활성화합니다.</value>
+  </data>
+  <data name="CouldNotInstallXCheckThePluginInstallerForDetails" xml:space="preserve">
+    <value>[Saucy] {0}을(를) 설치하지 못했습니다. 자세한 내용은 플러그인 설치 관리자를 확인하세요.</value>
+  </data>
+  <data name="Installed" xml:space="preserve">
+    <value>설치됨</value>
+  </data>
+  <data name="InstalledButNotLoaded" xml:space="preserve">
+    <value>설치됨, 불러오지 않음</value>
+  </data>
+  <data name="InstalledX" xml:space="preserve">
+    <value>[Saucy] {0}을(를) 설치했습니다.</value>
+  </data>
+  <data name="InstallPlugin" xml:space="preserve">
+    <value>플러그인 설치</value>
+  </data>
+  <data name="InstallXFromItsPluginRepository" xml:space="preserve">
+    <value>플러그인 저장소에서 {0} 설치</value>
+  </data>
+  <data name="NoPlacedSummoningBellInRange" xml:space="preserve">
+    <value>범위 내에 설치된 호출 종이 없습니다.</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>설치되지 않음</value>
+  </data>
+  <data name="OnBreakXXRemaining" xml:space="preserve">
+    <value>휴식 중 — 남은 시간 {0}:{1}</value>
+  </data>
+  <data name="OpenInstaller" xml:space="preserve">
+    <value>설치 관리자 열기</value>
+  </data>
+  <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
+    <value>집사 수행 자동화를 위한 선택 플러그인입니다.</value>
+  </data>
+  <data name="PauseWhenRetainersAreReadyBellNearby" xml:space="preserve">
+    <value>집사가 준비되면 일시 정지(근처에 호출 종이 있을 때)</value>
+  </data>
+  <data name="PlacedBellMustBeInRange" xml:space="preserve">
+    <value>설치된 호출 종이 범위 내에 있어야 함</value>
+  </data>
+  <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
+    <value>휴식 전 플레이 시간(분)</value>
+  </data>
+  <data name="RetainersReadyFinishingCurrentGame" xml:space="preserve">
+    <value>집사 준비 완료 — 현재 게임을 마치는 중…</value>
+  </data>
+  <data name="StopsQueuingNewGamesWhileDutyFinderIsReady" xml:space="preserve">
+    <value>Duty Finder가 준비 상태일 때 새 게임 대기열 등록을 중지합니다.</value>
+  </data>
+  <data name="StopWhenMGPReaches" xml:space="preserve">
+    <value>MGP가 목표치에 도달하면 중지</value>
+  </data>
+  <data name="TakeABreak" xml:space="preserve">
+    <value>휴식하기</value>
+  </data>
+  <data name="WaitingForAutoRetainer" xml:space="preserve">
+    <value>AutoRetainer 대기 중…</value>
+  </data>
+  <data name="WhenAPlacedSummoningBellIsInRangeAndAutoRetainerReportsRetai" xml:space="preserve">
+    <value>설치된 호출 종이 범위 내에 있고 AutoRetainer가 집사 준비 완료를 알리면, Saucy가 현재 게임을 마치고 호출 종을 열어 AutoRetainer가 끝날 때까지 기다린 후 다시 시작합니다.</value>
+  </data>
+  <data name="XRepositoryIsAlreadyAdded" xml:space="preserve">
+    <value>[Saucy] {0} 저장소가 이미 추가되어 있습니다.</value>
+  </data>
+</root>

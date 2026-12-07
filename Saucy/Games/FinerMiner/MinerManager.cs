@@ -1,3 +1,4 @@
+using Saucy.Resources.Games;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.Automation.UIInput;
@@ -166,7 +167,7 @@ public unsafe partial class MinerManager(MinerConfig cfg)
             return;
         }
 
-        DuoLog.Warning(Loc.T("No Finer Miner machine nearby. Move closer to the machine."));
+        DuoLog.Warning(GamesStrings.NoFinerMinerMachineNearbyMoveCloserToTheMachine);
         DisableModule();
     }
 

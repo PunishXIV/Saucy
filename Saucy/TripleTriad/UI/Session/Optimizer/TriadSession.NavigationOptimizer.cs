@@ -1,3 +1,4 @@
+using Saucy.Resources.Optimizer;
 using Saucy.IPC;
 using System;
 namespace Saucy.TripleTriad.UI;
@@ -89,8 +90,7 @@ public partial class TriadSession
         }
 
         _navigationOptimizerRetryCount++;
-        PrintOptimizerChat(LocText.Of(
-            "[Saucy] Deck optimization interrupted for {0}; retry {1}/{2}…",
+        PrintOptimizerChat(LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.DeckOptimizationInterruptedForXRetryXX),
             result.Npc.Name,
             _navigationOptimizerRetryCount,
             MaxNavigationOptimizerRetries));

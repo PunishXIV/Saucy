@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Saucy.Framework;
@@ -114,8 +115,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
         {
             if (recommendedAttempts == MaxDeckSelectAttemptsPerScreen)
             {
-                Svc.Chat.PrintError(Loc.T(
-                    "[Saucy] Could not use game recommended deck. Pick a deck manually or try another option."));
+                Svc.Chat.PrintError(ChatStrings.CouldNotUseGameRecommendedDeckPickADeckManuallyOrTryAnotherO);
                 recommendedAttempts++;
             }
 
@@ -125,7 +125,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
         if (!IsSelectionSettled(addon) && AddonButton.TryClick(addon, RecommendedDeckButtonId) && !recommendedClicked)
         {
             recommendedClicked = true;
-            TriadDeckLog.Print(LocText.Of("[Saucy] Using game recommended deck..."));
+            TriadDeckLog.Print(LocText.Of(ChatStrings.ResourceManager, nameof(ChatStrings.UsingGameRecommendedDeck)));
         }
 
         if (recommendedClicked && IsSelectionSettled(addon))
@@ -141,7 +141,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
 
     private static bool TryBlindDeckSelect(AtkUnitBase* addon)
     {
-        TriadDeckLog.Print(LocText.Of("[Saucy] Selecting first deck..."));
+        TriadDeckLog.Print(LocText.Of(ChatStrings.ResourceManager, nameof(ChatStrings.SelectingFirstDeck)));
         foreach (var listIndex in new[]
         {
             0, 1, 2, 3, 4

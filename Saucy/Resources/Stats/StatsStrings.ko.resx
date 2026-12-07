@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Bruisings" xml:space="preserve">
+    <value>일반 타격</value>
+  </data>
+  <data name="Brutals" xml:space="preserve">
+    <value>완벽 타격</value>
+  </data>
+  <data name="CardResaleValue" xml:space="preserve">
+    <value>카드 판매 가격</value>
+  </data>
+  <data name="CardsWon" xml:space="preserve">
+    <value>획득한 카드</value>
+  </data>
+  <data name="Draws" xml:space="preserve">
+    <value>무승부</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>게임 수</value>
+  </data>
+  <data name="HoldCtrlToResetStats" xml:space="preserve">
+    <value>Ctrl 키를 누르고 있으면 통계를 초기화합니다.</value>
+  </data>
+  <data name="Lifetime" xml:space="preserve">
+    <value>누적</value>
+  </data>
+  <data name="Losses" xml:space="preserve">
+    <value>패배</value>
+  </data>
+  <data name="MGCWon" xml:space="preserve">
+    <value>획득 MGC</value>
+  </data>
+  <data name="MGPWon" xml:space="preserve">
+    <value>획득 MGP</value>
+  </data>
+  <data name="MostPlayedNPC" xml:space="preserve">
+    <value>가장 많이 대전한 NPC</value>
+  </data>
+  <data name="MostWonCard" xml:space="preserve">
+    <value>가장 많이 획득한 카드</value>
+  </data>
+  <data name="NoGamesPlayed" xml:space="preserve">
+    <value>플레이한 게임 없음</value>
+  </data>
+  <data name="PerHour" xml:space="preserve">
+    <value>시간당</value>
+  </data>
+  <data name="Punishings" xml:space="preserve">
+    <value>강한 타격</value>
+  </data>
+  <data name="ResetLifetime" xml:space="preserve">
+    <value>누적 초기화</value>
+  </data>
+  <data name="ResetSession" xml:space="preserve">
+    <value>세션 초기화</value>
+  </data>
+  <data name="Session" xml:space="preserve">
+    <value>세션</value>
+  </data>
+  <data name="SessionRateSinceTheFirstCountedGameOfThisMinigame" xml:space="preserve">
+    <value>이 미니게임에서 처음 집계된 게임부터의 세션 통계입니다.</value>
+  </data>
+  <data name="Wins" xml:space="preserve">
+    <value>승리</value>
+  </data>
+  <data name="XGames" xml:space="preserve">
+    <value>{0}게임</value>
+  </data>
+  <data name="XGamesVsX" xml:space="preserve">
+    <value>{1}와(과) {0}게임</value>
+  </data>
+  <data name="XGamesXWin" xml:space="preserve">
+    <value>{0}게임 · 승률 {1}%</value>
+  </data>
+  <data name="XWonX" xml:space="preserve">
+    <value>{0} 획득 {1}회</value>
+  </data>
+</root>

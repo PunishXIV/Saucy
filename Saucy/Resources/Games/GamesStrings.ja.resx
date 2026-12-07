@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>VBM AIプリセットを有効にし、Boss ModのSlice is Rightモジュールが危険地帯からの経路を案内できるようにします。</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>サウンドも再生する</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>ミニゲームの残り時間がこの値を超えている間は常にダブルダウンします。次のラウンドに足りない場合は精算します。</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>自動移動（Boss Mod VBM AI）</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>自動移動（vnavmesh）</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>サボテンダー</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>次のダブルダウンで精算し、報酬受け取り後に自動化を停止します。</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>精算するラウンド数</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>シェルダレー諸島：洞窟ルート</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>シェルダレー諸島：河川ルート</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>シェルダレー諸島：海路</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>救出！ ミニオンレスキュー</value>
+  </data>
+  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
+    <value>くじテンダーの賞品は自分で交換してください。その後Saucyがジャンボくじテンダーの販売員まで移動し、購入時の会話と確認を処理します。</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>次回</value>
+  </data>
+  <data name="CuffACurBetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間にカフ ア カー</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>有効にしたG.A.T.E.を順番にプレイします：出撃！ エアフォースパイロット、一閃！ 斬魔・デ・三昧、暴風！ はないきフンガー。MappingTheRealmが必要です。一閃！ 斬魔・デ・三昧にはBoss Modと自動移動も必要です。はないきフンガーには自動移動が必要です。</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>デイリー3×3スクラッチ</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>デフォルト</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>次の申請までの待機時間（秒）</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>難易度</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>落下する刃を避ける</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>1ゲームで指定したラウンド数に勝つまでダブルダウンし、その後報酬を受け取ります。</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>G.A.T.E.中に刃と範囲攻撃のマーカーを表示します。</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>コンテンツファインダーの準備完了時にも精算しますが、自動化は有効のままです。</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>自動申請を有効にする</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>終了まで {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>受付終了まで {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>イベントスクウェア</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>イベントスクウェアのルート</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>現在のラウンドを終了中</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>当たり判定の幅の想定値です。外れると左右それぞれこの半分の範囲を除外します。当たりがないままラウンドが終わる場合は値を下げてください。</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>挑戦！ ジャンピングアスレチック</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>空欄の券は購入時にランダムな番号になります。</value>
+  </data>
+  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
+    <value>MappingTheRealmが必要です。Boss Modとvnavmeshは任意で、一閃！ 斬魔・デ・三昧とはないきフンガーでの回避に使います。</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>1文字あたりの最大入力時間（ms）</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>1文字あたりの最小入力時間（ms）</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>次のラウンドに必要な最小秒数</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>モルボル</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>下へ移動</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>左へ移動</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>右へ移動</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>上へ移動</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
+    <value>近くにカフ ア カーの筐体がありません。パンチングマシンに近づいてください。</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>近くにカフ ア カーの筐体がありません。筐体に近づいてください。</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>近くにファイナー・マイナーの筐体がありません。筐体に近づいてください。</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>近くにアウト・オン・ア・リムの筐体がありません。筐体に近づいてください。</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>受付開始時にチャットで通知</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>番号選択</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>対戦開始時にウィンドウを開く</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>任意。一閃！ 斬魔・デ・三昧の危険を回避します。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>G.A.T.E.中の自動回避に使う任意のプラグインです。なくてもオーバーレイは表示されます。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>安全地帯への自動移動に使う任意のプラグインです。なくてもオーバーレイは表示されます。</value>
+  </data>
+  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
+    <value>任意。暴風！ はないきフンガーで安全地帯まで移動します。</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間にアウト・オン・ア・リム</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>安全地帯にいないとき、そこまで経路探索して移動します。</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>G.A.T.E.中に統計上の安全地帯まで経路探索して移動します。</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>G.A.T.E.をプレイ中</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>ゴールドソーサーでデイリースクラッチを開くと、ミニくじテンダーを自動でプレイします。</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>ゴールドソーサーG.A.T.E.の予測スケジュール</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>一閃！ 斬魔・デ・三昧のボスモジュール（危険地帯）と、G.A.T.E.中にSaucyが有効化するVBM AIプリセットを提供します。Boss Modの設定でゴールドソーサーの一閃！ 斬魔・デ・三昧モジュールを有効にしてください。</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>サボテンダーを殴る</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>ランダム</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>必須。G.A.T.E.会場、カフ ア カーとアウト・オン・ア・リムの筐体へ移動します。</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>G.A.T.E.の合間の動作に戻っています</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>ライドシューティングのミニゲーム</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>ラウンドスクウェア</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>ラウンドスクウェアのルート</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>ファイナー・マイナーの筐体で有効にすると自動でプレイします。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>アウト・オン・ア・リムの筐体で有効にすると自動でプレイします。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>有効にすると自動でプレイし、出撃！ エアフォースパイロットのライドシューティングを代行します。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
+    <value>有効にすると自動でプレイします。ゴールドソーサーのパンチングマシンでミニゲームを開始してください。</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>上からG.A.T.E.を1つ以上選択してください。</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>G.A.T.E.中に統計上の安全地帯を表示します。</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>さらに{0}件表示</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>最適な位置を探すときの最初のスイング間隔です。惜しい結果の後はSaucyが自動で範囲を絞ります。通常はデフォルト値で問題ありません。</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>番号を指定</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>開始まで {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>統計上の安全地帯</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>刻み幅</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>次のダブルダウンで停止</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>MGC上限の{0}で停止</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>斧を振る</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>シルフ領風特設アスレチック</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>ニーム浮遊遺跡風特設アスレチック</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>ベラフディア遺跡風特設アスレチック</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>アウト・オン・ア・リムより難しく、失敗しやすいゲームです。精算または失敗するまで続けます。タイタンでは勝つより失敗する可能性が高くなります。</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>現在のアクションシグネチャはこのゲームバージョンに対応していません。</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>1枚目（100 MGP）</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>2枚目（150 MGP）</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>3枚目（200 MGP）</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>タイタン</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>G.A.T.E.会場へ移動中</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>対応G.A.T.E.へ移動してプレイ</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>調整</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>「{0}」の入力には{1:0.0}～{2:0.0}秒かかります。</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>今後</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>指定した試合数で停止するには、下の「固定試合数」を使用してください。</value>
+  </data>
+  <data name="WaitBetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間に待機</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>アウト・オン・ア・リムの筐体まで歩き、プレイ数を設定するとSaucyが自動で進行します。</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>週1回の4桁くじ</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>ワンダースクウェア東（ドマ式麻雀）</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>ワンダースクウェアのルート</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>文字アクションのミニゲーム</value>
+  </data>
+</root>

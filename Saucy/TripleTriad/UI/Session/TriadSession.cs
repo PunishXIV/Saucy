@@ -1,3 +1,5 @@
+using Saucy.Resources.Optimizer;
+using Saucy.Resources.Triad;
 using Saucy.IPC;
 using System;
 using System.Collections.Generic;
@@ -156,7 +158,7 @@ public partial class TriadSession
         {
             if (OptimizerInProgress || IsPreviewEvalPendingForNpc(npc, previewRules))
             {
-                return Loc.T("In match…");
+                return TriadStrings.InMatch;
             }
         }
         else if (TriadUiState.IsAutomationFlowActive())
@@ -164,14 +166,14 @@ public partial class TriadSession
             if (OptimizerInProgress || IsPreviewEvalPendingForNpc(npc, previewRules))
             {
                 return OptimizerInProgress && TriadDeckOptimizerJobs.TryGetActive(out var activeJob)
-                    ? Loc.T("Building deck… {0}%", activeJob.ProgressPercent)
-                    : Loc.T("Calculating…");
+                    ? Loc.Format(OptimizerStrings.BuildingDeckX, activeJob.ProgressPercent)
+                    : TriadStrings.Calculating;
             }
         }
 
         if (!dataLoader.IsDataReady)
         {
-            return Loc.T("Loading card data…");
+            return TriadStrings.LoadingCardData;
         }
 
         if (CountSimmableProfileDecks() == 0)
@@ -185,7 +187,7 @@ public partial class TriadSession
                 }
             }
 
-            return Loc.T("{0} — using game recommended", missing);
+            return Loc.Format(TriadStrings.XUsingGameRecommended, missing);
         }
 
         if (ShouldBuildOptimizedDeck())
@@ -199,7 +201,7 @@ public partial class TriadSession
 
         if (IsPreviewEvalPendingForNpc(npc, previewRules))
         {
-            return Loc.T("Calculating…");
+            return TriadStrings.Calculating;
         }
 
         int deckId;
@@ -260,16 +262,16 @@ public partial class TriadSession
 
         var hasFallbackDeck = hasUsableCache || hasAnyCache || hasProfileSaucyDeck;
         string WithFallbackNote(string message) =>
-            hasFallbackDeck ? Loc.T("{0} · cached deck exists", message) : message;
+            hasFallbackDeck ? Loc.Format(TriadStrings.XCachedDeckExists, message) : message;
 
         if (ShouldSkipBackgroundOptimizedDeckBuild(npc))
         {
             if (C.PauseOptimizedDeckBuildWhileQuestionable && Questionable.IsQuestingNow())
             {
-                return WithFallbackNote(Loc.T("Paused — Questionable is running"));
+                return WithFallbackNote(TriadStrings.PausedQuestionableIsRunning);
             }
 
-            return Loc.T("Skipped — NPC beaten or all cards owned");
+            return TriadStrings.SkippedNPCBeatenOrAllCardsOwned;
         }
 
         if (OptimizerInProgress && TriadDeckOptimizerJobs.TryGetActive(out var job))
@@ -278,17 +280,17 @@ public partial class TriadSession
             // beats composing a translated fragment into a punctuation-only hull.
             var best = job.FormatBestWinChance();
             var progress = string.IsNullOrEmpty(best) || best == TriadDeckOptimizerJobSnapshot.PendingWinChance
-                ? Loc.T("Building deck… {0}%", job.ProgressPercent)
-                : Loc.T("Building deck… {0}% ({1})", job.ProgressPercent, best);
+                ? Loc.Format(OptimizerStrings.BuildingDeckX, job.ProgressPercent)
+                : Loc.Format(OptimizerStrings.BuildingDeckXX, job.ProgressPercent, best);
 
             if (rebuildingForNewCards)
             {
-                return Loc.T("{0} · rebuilding after new cards", progress);
+                return Loc.Format(TriadStrings.XRebuildingAfterNewCards, progress);
             }
 
             if (hasFallbackDeck)
             {
-                return Loc.T("{0} · generating new (cached deck exists)", progress);
+                return Loc.Format(TriadStrings.XGeneratingNewCachedDeckExists, progress);
             }
 
             return progress;
@@ -296,7 +298,7 @@ public partial class TriadSession
 
         if (Vnavmesh.ShouldDeferDeckOptimizerWork())
         {
-            return WithFallbackNote(Loc.T("Waiting for vnavmesh…"));
+            return WithFallbackNote(TriadStrings.WaitingForVnavmesh);
         }
 
         if (!_optimizerTimedOut && !OptimizerInProgress && !HasOptimizedDeckApplied)
@@ -305,31 +307,31 @@ public partial class TriadSession
             {
                 if (IsOptimizerStartBlockedForSessionLocked(sessionKey))
                 {
-                    return WithFallbackNote(Loc.T("Optimizer cooling down · still generating new"));
+                    return WithFallbackNote(TriadStrings.OptimizerCoolingDownStillGeneratingNew);
                 }
             }
 
             if (rebuildingForNewCards)
             {
-                return Loc.T("Cached deck outdated · generating new…");
+                return TriadStrings.CachedDeckOutdatedGeneratingNew;
             }
 
             if (hasUsableCache || hasAnyCache)
             {
-                return Loc.T("Cached deck exists · still generating new…");
+                return TriadStrings.CachedDeckExistsStillGeneratingNew;
             }
 
             if (hasProfileSaucyDeck)
             {
-                return Loc.T("Profile deck in slot {0} · still generating new…", SaucyProfileDeckSlotIndex + 1);
+                return Loc.Format(TriadStrings.ProfileDeckInSlotXStillGeneratingNew, SaucyProfileDeckSlotIndex + 1);
             }
 
-            return Loc.T("Waiting for optimized deck…");
+            return TriadStrings.WaitingForOptimizedDeck;
         }
 
         if (_optimizerTimedOut && !HasOptimizedDeckApplied)
         {
-            return WithFallbackNote(Loc.T("Last build timed out · still generating new…"));
+            return WithFallbackNote(TriadStrings.LastBuildTimedOutStillGeneratingNew);
         }
 
         return null;

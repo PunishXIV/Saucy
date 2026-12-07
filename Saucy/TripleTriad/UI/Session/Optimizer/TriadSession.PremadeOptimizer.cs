@@ -1,3 +1,4 @@
+using Saucy.Resources.Optimizer;
 namespace Saucy.TripleTriad.UI;
 
 public partial class TriadSession
@@ -8,19 +9,19 @@ public partial class TriadSession
 
         if (npc is null)
         {
-            blockReason = "No NPC selected.";
+            blockReason = OptimizerStrings.NoNPCSelected;
             return false;
         }
 
         if (!dataLoader.IsDataReady)
         {
-            blockReason = "Card data is still loading.";
+            blockReason = OptimizerStrings.CardDataIsStillLoading;
             return false;
         }
 
         if (!C.UseSimmedDeck)
         {
-            blockReason = "Turn on Auto-pick best deck in Triad settings.";
+            blockReason = OptimizerStrings.TurnOnAutoPickBestDeckInTriadSettings;
             return false;
         }
 
@@ -28,13 +29,13 @@ public partial class TriadSession
 
         if (PlayerSettingsDB.Get().ownedCards.Count == 0)
         {
-            blockReason = "No owned cards found in the collection cache.";
+            blockReason = OptimizerStrings.NoOwnedCardsFoundInTheCollectionCache;
             return false;
         }
 
         if (OptimizerInProgress && !IsPremadeOptimizerForNpc(npc))
         {
-            blockReason = "Another deck optimization is already running.";
+            blockReason = OptimizerStrings.AnotherDeckOptimizationIsAlreadyRunning;
             return false;
         }
 
@@ -50,7 +51,7 @@ public partial class TriadSession
                 // The argument is deliberately pre-localized: blockReason is a runtime key, so
                 // LocText cannot defer it. Safe because this value is printed immediately and
                 // its English form is never read.
-                TriadDeckLog.Print(LocText.Of("[Saucy] {0}", Loc.T(blockReason)));
+                TriadDeckLog.Print(LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.X), Loc.T(blockReason)));
             }
 
             return;
@@ -77,7 +78,7 @@ public partial class TriadSession
 
         if (!C.UseSimmedDeck)
         {
-            return Loc.T("Enable Auto-pick best deck in Triad settings.");
+            return OptimizerStrings.EnableAutoPickBestDeckInTriadSettings;
         }
 
         if (OptimizerInProgress && IsPremadeOptimizerForNpc(npc) &&
@@ -86,20 +87,20 @@ public partial class TriadSession
             var best = job.FormatBestWinChance();
             if (string.IsNullOrEmpty(best) || best == TriadDeckOptimizerJobSnapshot.PendingWinChance)
             {
-                return Loc.T("Building deck… {0}%", job.ProgressPercent);
+                return Loc.Format(OptimizerStrings.BuildingDeckX, job.ProgressPercent);
             }
 
-            return Loc.T("Building deck… {0}% ({1})", job.ProgressPercent, best);
+            return Loc.Format(OptimizerStrings.BuildingDeckXX, job.ProgressPercent, best);
         }
 
         if (HasPremadeDeckReadyForNpc(npc))
         {
-            return Loc.T("Ready in profile slot {0}", SaucyProfileDeckSlotIndex + 1);
+            return Loc.Format(OptimizerStrings.ReadyInProfileSlotX, SaucyProfileDeckSlotIndex + 1);
         }
 
         if (_optimizerTimedOut && preGameNpc?.Id == npc.Id)
         {
-            return Loc.T("Last build timed out; try again.");
+            return OptimizerStrings.LastBuildTimedOutTryAgain;
         }
 
         return string.Empty;

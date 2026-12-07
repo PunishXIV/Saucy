@@ -1,3 +1,6 @@
+using Saucy.Resources.Core;
+using Saucy.Resources.Games;
+using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -14,8 +17,8 @@ public unsafe partial class PluginUI
         if (C.ShowDebugUi)
         {
             ImGuiEx.EzTabBar("###Cuff",
-                ($"{Loc.T("Main")}###SaucyCuffMain", CuffACurAutomation.DrawSettings, null, false),
-                ($"{Loc.T("Debug")}###SaucyCuffDebug", CuffACurAutomation.DrawDebug, null, false));
+                ($"{CoreStrings.Main}###SaucyCuffMain", CuffACurAutomation.DrawSettings, null, false),
+                ($"{CoreStrings.Debug}###SaucyCuffDebug", CuffACurAutomation.DrawDebug, null, false));
         }
         else
         {
@@ -28,8 +31,8 @@ public unsafe partial class PluginUI
         if (C.ShowDebugUi)
         {
             ImGuiEx.EzTabBar("###Limb",
-                ($"{Loc.T("Main")}###SaucyLimbMain", P.LimbManager.DrawSettings, null, false),
-                ($"{Loc.T("Debug")}###SaucyLimbDebug", P.LimbManager.DrawDebug, null, false));
+                ($"{CoreStrings.Main}###SaucyLimbMain", P.LimbManager.DrawSettings, null, false),
+                ($"{CoreStrings.Debug}###SaucyLimbDebug", P.LimbManager.DrawDebug, null, false));
         }
         else
         {
@@ -42,8 +45,8 @@ public unsafe partial class PluginUI
         if (C.ShowDebugUi)
         {
             ImGuiEx.EzTabBar("###Miner",
-                ($"{Loc.T("Main")}###SaucyMinerMain", P.MinerManager.DrawSettings, null, false),
-                ($"{Loc.T("Debug")}###SaucyMinerDebug", P.MinerManager.DrawDebug, null, false));
+                ($"{CoreStrings.Main}###SaucyMinerMain", P.MinerManager.DrawSettings, null, false),
+                ($"{CoreStrings.Debug}###SaucyMinerDebug", P.MinerManager.DrawDebug, null, false));
         }
         else
         {
@@ -53,11 +56,11 @@ public unsafe partial class PluginUI
 
     private static void DrawSliceIsRightPanel()
     {
-        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
+        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
-            ImGui.TextWrapped(Loc.T("Draws slice and AoE markers during the GATE."));
+            ImGui.TextWrapped(GamesStrings.DrawsSliceAndAoEMarkersDuringTheGATE);
             var autoMove = C.GoldSaucerGates.SliceIsRightAutoMovement;
-            if (ImGui.Checkbox($"{Loc.T("Automatic movement (Boss Mod VBM AI)")}###SaucySliceAuto", ref autoMove))
+            if (ImGui.Checkbox($"{GamesStrings.AutomaticMovementBossModVBMAI}###SaucySliceAuto", ref autoMove))
             {
                 C.GoldSaucerGates.SliceIsRightAutoMovement = autoMove;
                 C.Save();
@@ -65,51 +68,49 @@ public unsafe partial class PluginUI
 
             if (autoMove)
             {
-                ImGui.TextWrapped(Loc.T("Activates the VBM AI preset so Boss Mod's Slice is Right module can path you out of hazards."));
+                ImGui.TextWrapped(GamesStrings.ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo);
             }
         });
 
-        SaucyTheme.DrawCard(Loc.T("Dependencies"), Loc.T("Optional integrations"), DrawSliceIsRightDependencies);
+        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawSliceIsRightDependencies);
     }
 
     private static void DrawGateRunnerPanel()
     {
-        SaucyTheme.DrawCard(Loc.T("Options"), null, DrawGateRunnerPanelBody);
-        SaucyTheme.DrawCard(Loc.T("Dependencies"), null, DrawGateRunnerDependencies);
+        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawGateRunnerPanelBody);
+        SaucyTheme.DrawCard(TriadStrings.Dependencies, null, DrawGateRunnerDependencies);
     }
 
     private static void DrawGateRunnerDependencies() =>
         PluginDependenciesUi.Draw(
-            Loc.T("MappingTheRealm is required. Boss Mod and vnavmesh are optional, for dodging in Slice is Right and Any Way the Wind Blows."),
+            GamesStrings.MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod,
             [
                 PluginDependenciesUi.MappingTheRealmPlugin(
-                    Loc.T("Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines.")),
+                    GamesStrings.RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin),
                 PluginDependenciesUi.BossModPlugin(
-                    Loc.T("Optional. Dodges the hazards in Slice is Right.")),
+                    GamesStrings.OptionalDodgesTheHazardsInSliceIsRight),
                 PluginDependenciesUi.Vnavmesh(
-                    Loc.T("Optional. Walks to the safe spot in Any Way the Wind Blows."))
+                    GamesStrings.OptionalWalksToTheSafeSpotInAnyWayTheWindBlows)
             ]);
 
     private static void DrawGateRunnerPanelBody()
     {
-        ImGui.TextWrapped(Loc.T(
-            "Cycles through enabled GATEs: Air Force One, Slice is Right, and Any Way the Wind Blows. " +
-            "Requires MappingTheRealm. Slice also needs Boss Mod and automatic movement. Wind needs automatic movement."));
+        ImGui.TextWrapped(GamesStrings.CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe);
 
         var activity = C.GoldSaucerGates.BetweenGates;
-        if (ImGui.RadioButton($"{Loc.T("Cuff-a-Cur between GATEs")}###SaucyGateRunnerCuff", activity == BetweenGatesActivity.CuffACur))
+        if (ImGui.RadioButton($"{GamesStrings.CuffACurBetweenGATEs}###SaucyGateRunnerCuff", activity == BetweenGatesActivity.CuffACur))
         {
             C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.CuffACur;
             C.Save();
         }
 
-        if (ImGui.RadioButton($"{Loc.T("Out on a Limb between GATEs")}###SaucyGateRunnerLimb", activity == BetweenGatesActivity.OutOnALimb))
+        if (ImGui.RadioButton($"{GamesStrings.OutOnALimbBetweenGATEs}###SaucyGateRunnerLimb", activity == BetweenGatesActivity.OutOnALimb))
         {
             C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.OutOnALimb;
             C.Save();
         }
 
-        if (ImGui.RadioButton($"{Loc.T("Wait between GATEs")}###SaucyGateRunnerIdle", activity == BetweenGatesActivity.Idle))
+        if (ImGui.RadioButton($"{GamesStrings.WaitBetweenGATEs}###SaucyGateRunnerIdle", activity == BetweenGatesActivity.Idle))
         {
             C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.Idle;
             C.Save();
@@ -120,11 +121,11 @@ public unsafe partial class PluginUI
 
     private static void DrawWindBlowsPanel()
     {
-        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
+        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
-            ImGui.TextWrapped(Loc.T("Shows the statistical safe spot during the GATE."));
+            ImGui.TextWrapped(GamesStrings.ShowsTheStatisticalSafeSpotDuringTheGATE);
             var autoMove = C.GoldSaucerGates.WindBlowsAutoMovement;
-            if (ImGui.Checkbox($"{Loc.T("Automatic movement (vnavmesh)")}###SaucyWindAuto", ref autoMove))
+            if (ImGui.Checkbox($"{GamesStrings.AutomaticMovementVnavmesh}###SaucyWindAuto", ref autoMove))
             {
                 C.GoldSaucerGates.WindBlowsAutoMovement = autoMove;
                 C.Save();
@@ -132,30 +133,30 @@ public unsafe partial class PluginUI
 
             if (autoMove)
             {
-                ImGui.TextWrapped(Loc.T("Pathfinds you onto the safe spot while you are off it."));
+                ImGui.TextWrapped(GamesStrings.PathfindsYouOntoTheSafeSpotWhileYouAreOffIt);
             }
         });
 
-        SaucyTheme.DrawCard(Loc.T("Dependencies"), Loc.T("Optional integrations"), DrawWindBlowsDependencies);
+        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawWindBlowsDependencies);
     }
 
     private static void DrawAirForcePanel() =>
-        SaucyTheme.DrawCard(Loc.T("Options"), null, static () => ImGui.TextWrapped(
-            Loc.T("Runs automatically when enabled. Plays the Air Force One ride-shooting minigame for you.")));
+        SaucyTheme.DrawCard(GamesStrings.Options, null, static () => ImGui.TextWrapped(
+            GamesStrings.RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM));
 
-    private static void DrawKeyboundBrawlerPanel() => SaucyTheme.DrawCard(Loc.T("Options"), null, DrawKeyboundBrawlerPanelBody);
+    private static void DrawKeyboundBrawlerPanel() => SaucyTheme.DrawCard(GamesStrings.Options, null, DrawKeyboundBrawlerPanelBody);
 
     private static void DrawKeyboundBrawlerPanelBody()
     {
         var openAutomatically = C.KeyboundBrawlerOpenAutomatically;
-        if (ImGui.Checkbox($"{Loc.T("Open window when a match starts")}###SaucyBrawlerAutoOpen", ref openAutomatically))
+        if (ImGui.Checkbox($"{GamesStrings.OpenWindowWhenAMatchStarts}###SaucyBrawlerAutoOpen", ref openAutomatically))
         {
             C.KeyboundBrawlerOpenAutomatically = openAutomatically;
             C.Save();
         }
 
         var autoQueue = KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue;
-        if (ImGui.Checkbox($"{Loc.T("Enable auto-queue")}###SaucyBrawlerAutoQueue", ref autoQueue))
+        if (ImGui.Checkbox($"{GamesStrings.EnableAutoQueue}###SaucyBrawlerAutoQueue", ref autoQueue))
         {
             KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = autoQueue;
         }
@@ -175,7 +176,7 @@ public unsafe partial class PluginUI
 
         var requeueDelay = C.KeyboundBrawlerRequeueDelaySeconds;
         ImGui.SetNextItemWidth(inputWidth);
-        if (ImGui.InputInt($"{Loc.T("Delay before next queue (seconds)")}###SaucyBrawlerRequeueDelay", ref requeueDelay))
+        if (ImGui.InputInt($"{GamesStrings.DelayBeforeNextQueueSeconds}###SaucyBrawlerRequeueDelay", ref requeueDelay))
         {
             C.KeyboundBrawlerRequeueDelaySeconds = Math.Max(0, requeueDelay);
             C.Save();
@@ -183,7 +184,7 @@ public unsafe partial class PluginUI
 
         var min = C.KeyboundBrawlerMinMsPerCharacter;
         ImGui.SetNextItemWidth(inputWidth);
-        if (ImGui.InputInt($"{Loc.T("Minimum typing time per character (ms)")}###SaucyBrawlerMinDelay", ref min))
+        if (ImGui.InputInt($"{GamesStrings.MinimumTypingTimePerCharacterMs}###SaucyBrawlerMinDelay", ref min))
         {
             C.KeyboundBrawlerMinMsPerCharacter = Math.Clamp(min, 100, 2000);
             C.KeyboundBrawlerMaxMsPerCharacter = Math.Clamp(C.KeyboundBrawlerMaxMsPerCharacter, C.KeyboundBrawlerMinMsPerCharacter, 2000);
@@ -192,7 +193,7 @@ public unsafe partial class PluginUI
 
         var max = C.KeyboundBrawlerMaxMsPerCharacter;
         ImGui.SetNextItemWidth(inputWidth);
-        if (ImGui.InputInt($"{Loc.T("Maximum typing time per character (ms)")}###SaucyBrawlerMaxDelay", ref max))
+        if (ImGui.InputInt($"{GamesStrings.MaximumTypingTimePerCharacterMs}###SaucyBrawlerMaxDelay", ref max))
         {
             C.KeyboundBrawlerMaxMsPerCharacter = Math.Clamp(max, C.KeyboundBrawlerMinMsPerCharacter, 2000);
             C.Save();
@@ -200,12 +201,11 @@ public unsafe partial class PluginUI
 
         if (KeyboundBrawlerAutomation.ScanFailed)
         {
-            ImGui.TextDisabled(Loc.T("This game version is not supported by the current action signature."));
+            ImGui.TextDisabled(GamesStrings.ThisGameVersionIsNotSupportedByTheCurrentActionSignature);
         }
 
         const string phrase = "An Unforgettable Night";
-        ImGui.TextDisabled(Loc.T(
-            "Typing \"{0}\" takes {1:0.0} to {2:0.0} seconds.",
+        ImGui.TextDisabled(Loc.Format(GamesStrings.TypingXTakesXToXSeconds,
             phrase,
             C.KeyboundBrawlerMinMsPerCharacter * phrase.Length / 1000f,
             C.KeyboundBrawlerMaxMsPerCharacter * phrase.Length / 1000f));
@@ -214,7 +214,7 @@ public unsafe partial class PluginUI
     private static void DrawKeyboundBrawlerStopConditions()
     {
         var stopAtCap = C.KeyboundBrawlerStopAtMgcCap;
-        if (ImGui.Checkbox($"{Loc.T("Stop at the MGC cap of {0}", KeyboundBrawlerAutomation.MgcCap)}###SaucyBrawlerStopAtCap", ref stopAtCap))
+        if (ImGui.Checkbox($"{Loc.Format(GamesStrings.StopAtTheMGCCapOfX, KeyboundBrawlerAutomation.MgcCap)}###SaucyBrawlerStopAtCap", ref stopAtCap))
         {
             C.KeyboundBrawlerStopAtMgcCap = stopAtCap;
             C.Save();
@@ -228,7 +228,7 @@ public unsafe partial class PluginUI
         }
 
         var playXTimes = C.KeyboundBrawlerPlayXTimes;
-        if (ImGui.Checkbox($"{Loc.T("Fixed match count")}###SaucyBrawlerFixedCount", ref playXTimes))
+        if (ImGui.Checkbox($"{TriadStrings.FixedMatchCount}###SaucyBrawlerFixedCount", ref playXTimes))
         {
             C.KeyboundBrawlerPlayXTimes = playXTimes;
             C.Save();
@@ -239,7 +239,7 @@ public unsafe partial class PluginUI
             return;
         }
 
-        ImGui.Text(Loc.T("How many times:"));
+        ImGui.Text(TriadStrings.HowManyTimes);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(GoldSaucerRunSettingsUi.CompactCountInputWidth * ImGuiHelpers.GlobalScale);
         var count = Math.Max(1, C.KeyboundBrawlerMatchCount);
@@ -249,33 +249,31 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
-        ImGui.TextDisabled(Loc.T("Matches left this session: {0}", KeyboundBrawlerAutomation.RemainingMatches));
+        ImGui.TextDisabled(Loc.Format(TriadStrings.MatchesLeftThisSessionX, KeyboundBrawlerAutomation.RemainingMatches));
     }
 
     private static void DrawMiniCactpotPanel() =>
-        SaucyTheme.DrawCard(Loc.T("Options"), null, static () => ImGui.TextWrapped(
-            Loc.T("Plays Mini Cactpot automatically when you open the daily scratcher at the Gold Saucer.")));
+        SaucyTheme.DrawCard(GamesStrings.Options, null, static () => ImGui.TextWrapped(
+            GamesStrings.PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT));
 
-    private static void DrawJumboCactpotPanel() => SaucyTheme.DrawCard(Loc.T("Options"), null, DrawJumboCactpotPanelBody);
+    private static void DrawJumboCactpotPanel() => SaucyTheme.DrawCard(GamesStrings.Options, null, DrawJumboCactpotPanelBody);
 
     private static void DrawJumboCactpotPanelBody()
     {
-        ImGui.TextWrapped(Loc.T(
-            "Collect prizes at the Cactpot cashier yourself. Saucy then paths you to the Jumbo " +
-            "broker and handles ticket purchase dialogue and confirms."));
+        ImGui.TextWrapped(GamesStrings.CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT);
 
         ImGui.Spacing();
-        ImGui.TextUnformatted(Loc.T("Number selection"));
+        ImGui.TextUnformatted(GamesStrings.NumberSelection);
         var numberMode = C.JumboCactpot.NumberMode;
         var save = false;
-        if (ImGui.RadioButton($"{Loc.T("Random")}###SaucyJumboNumbersRandom", numberMode == JumboCactpotNumberMode.Random))
+        if (ImGui.RadioButton($"{GamesStrings.Random}###SaucyJumboNumbersRandom", numberMode == JumboCactpotNumberMode.Random))
         {
             numberMode = JumboCactpotNumberMode.Random;
             save = true;
         }
 
         ImGui.SameLine();
-        if (ImGui.RadioButton($"{Loc.T("Specific numbers")}###SaucyJumboNumbersSpecific", numberMode == JumboCactpotNumberMode.Specific))
+        if (ImGui.RadioButton($"{GamesStrings.SpecificNumbers}###SaucyJumboNumbersSpecific", numberMode == JumboCactpotNumberMode.Specific))
         {
             numberMode = JumboCactpotNumberMode.Specific;
             save = true;
@@ -296,9 +294,9 @@ public unsafe partial class PluginUI
         var ticket1 = C.JumboCactpot.Ticket1Number;
         var ticket2 = C.JumboCactpot.Ticket2Number;
         var ticket3 = C.JumboCactpot.Ticket3Number;
-        save |= DrawJumboTicketNumberField(Loc.T("Ticket 1 (100 MGP)"), ref ticket1);
-        save |= DrawJumboTicketNumberField(Loc.T("Ticket 2 (150 MGP)"), ref ticket2);
-        save |= DrawJumboTicketNumberField(Loc.T("Ticket 3 (200 MGP)"), ref ticket3);
+        save |= DrawJumboTicketNumberField(GamesStrings.Ticket1100MGP, ref ticket1);
+        save |= DrawJumboTicketNumberField(GamesStrings.Ticket2150MGP, ref ticket2);
+        save |= DrawJumboTicketNumberField(GamesStrings.Ticket3200MGP, ref ticket3);
         if (save)
         {
             C.JumboCactpot.Ticket1Number = ticket1;
@@ -318,7 +316,7 @@ public unsafe partial class PluginUI
 
         if (specificEnabled)
         {
-            ImGui.TextDisabled(Loc.T("Leave a ticket blank to randomize that purchase."));
+            ImGui.TextDisabled(GamesStrings.LeaveATicketBlankToRandomizeThatPurchase);
         }
     }
 
@@ -411,18 +409,17 @@ public unsafe partial class PluginUI
 
     private static void DrawSliceIsRightDependencies() =>
         PluginDependenciesUi.Draw(
-            Loc.T("Optional plugin for automatic dodging during the GATE. Overlays still work without it."),
+            GamesStrings.OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW,
             [
                 PluginDependenciesUi.BossModPlugin(
-                    Loc.T("Provides the Slice is Right boss module (hazard zones) and the VBM AI preset Saucy activates during the GATE. " +
-                          "Keep the Gold Saucer Slice is Right module enabled in Boss Mod settings."))
+                    GamesStrings.ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese)
             ]);
 
     private static void DrawWindBlowsDependencies() =>
         PluginDependenciesUi.Draw(
-            Loc.T("Optional plugin for automatic movement to the safe spot. Overlays still work without it."),
+            GamesStrings.OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill,
             [
                 PluginDependenciesUi.Vnavmesh(
-                    Loc.T("Pathfinds you onto the statistical safe spot during the GATE."))
+                    GamesStrings.PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE)
             ]);
 }

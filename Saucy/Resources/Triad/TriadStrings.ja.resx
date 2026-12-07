@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="_1CachedDeck" xml:space="preserve"><value>キャッシュ済みデッキ 1 個</value></data>
+  <data name="AcceptsMatchInvitesSelectsADeckAndPlaysThroughRematchesTurnO" xml:space="preserve"><value>対戦の招待を受け、デッキを選択し、再戦を続けます。対戦準備の前または最中に有効にしてください。</value></data>
+  <data name="All" xml:space="preserve"><value>すべて</value></data>
+  <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve"><value>対戦準備時、このNPCとルールに合うキャッシュ済みデッキや既存の「NPC (Saucy)」プロフィールデッキがない場合、所持カードからデッキを作成します。そのNPC向けに前回作成してから新しいカードを {0} 枚以上入手している場合は再作成します。プロフィールのスロット5に保存して選択します。「キャッシュ済みデッキを使用」と併用できません。</value></data>
+  <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve"><value>対戦準備時、このNPCとルールに合うキャッシュ済みデッキがあればプロフィールのスロット5に読み込みます。自動選択ではプロフィールのデッキをシミュレーションし、初手の勝率が最も高いものを選びます。「最適化デッキを作成」と併用できません。</value></data>
+  <data name="AutoPickBestDeck" xml:space="preserve"><value>最適なデッキを自動選択</value></data>
+  <data name="BuildDeck" xml:space="preserve"><value>デッキを作成</value></data>
+  <data name="BuildingDeckForX" xml:space="preserve"><value>{0} 用のデッキを作成中…</value></data>
+  <data name="BuildOptimizedDeck" xml:space="preserve"><value>最適化デッキを作成</value></data>
+  <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve"><value>所持カードからデッキを作成し、プロフィールのスロット5に保存します。移動前に実行すると対戦準備時に使用できます。</value></data>
+  <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve"><value>キャッシュ済みデッキあり · 新しいデッキを生成中…</value></data>
+  <data name="CachedDeckOutdatedGeneratingNew" xml:space="preserve"><value>キャッシュ済みデッキが古いため新規生成中…</value></data>
+  <data name="Calculating" xml:space="preserve"><value>計算中…</value></data>
+  <data name="CancelBuild" xml:space="preserve"><value>作成をキャンセル</value></data>
+  <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve"><value>バックグラウンドでのデッキ作成をこの時間でキャンセルします。デッキ選択時に完了していない場合、Saucy はプロフィール内で最適なデッキを使用します。デッキの準備ができるまでマップ移動を待機します。</value></data>
+  <data name="CardInfo" xml:space="preserve"><value>カード情報</value></data>
+  <data name="Cards" xml:space="preserve"><value>カード</value></data>
+  <data name="CardSearch" xml:space="preserve"><value>カード検索</value></data>
+  <data name="CardsOwnedX" xml:space="preserve"><value>所持カード：{0}</value></data>
+  <data name="CardX" xml:space="preserve"><value>カード #{0}</value></data>
+  <data name="ChallengeAnNPCOnceToLoadYourProfileDecksHere" xml:space="preserve"><value>NPC に一度挑戦すると、プロフィールデッキがここに読み込まれます。</value></data>
+  <data name="ChooseWhenSaucyStopsPlayingOnPluginLoadNoOptionIsSelectedAnd" xml:space="preserve"><value>Saucy がプレイを停止する条件を選択します。プラグイン読み込み時は何も選択されておらず、自動化を無効にするまで再戦します。</value></data>
+  <data name="ClearDeckCacheForThisCharacter" xml:space="preserve"><value>このキャラクターのデッキキャッシュを消去</value></data>
+  <data name="CollectionFilteringIsActive" xml:space="preserve"><value>（コレクションの絞り込みが有効）</value></data>
+  <data name="Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Deck" xml:space="preserve"><value>デッキ</value></data>
+  <data name="DeckCards" xml:space="preserve"><value>デッキのカード</value></data>
+  <data name="DeckX" xml:space="preserve"><value>デッキ {0}</value></data>
+  <data name="DeletesOptimizedDeckCacheJsonForTheLoggedInCharacter" xml:space="preserve"><value>ログイン中のキャラクターの OptimizedDeckCache.json を削除します。</value></data>
+  <data name="Dependencies" xml:space="preserve"><value>依存関係</value></data>
+  <data name="DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB" xml:space="preserve"><value>すでに倒したNPCやカードをすべて所持しているNPCをターゲットしたとき、バックグラウンドでデッキを作成しません。挑戦した場合は対戦準備時に作成します。</value></data>
+  <data name="EnablesTripleTriadAutomationOnArrival" xml:space="preserve"><value>到着時にトリプルトライアドの自動化を有効にします。</value></data>
+  <data name="FarmAllNPCCardsOnce" xml:space="preserve"><value>すべてのNPCカードを一度収集</value></data>
+  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve"><value>MappingTheRealm が使用する徒歩経路を探します。</value></data>
+  <data name="FixedMatchCount" xml:space="preserve"><value>対戦回数を指定</value></data>
+  <data name="GameRecommended" xml:space="preserve"><value>ゲームのおすすめ</value></data>
+  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve"><value>「ゲームのおすすめ」は現在の対戦に対する FFXIV 標準のデッキ提案を使います（Saucy のシミュレーションではありません）。</value></data>
+  <data name="GameStats" xml:space="preserve"><value>ゲーム統計：</value></data>
+  <data name="GoldSaucerCardSearchPanels" xml:space="preserve"><value>ゴールドソーサーのカード検索パネル</value></data>
+  <data name="HideBeatenNPCs" xml:space="preserve"><value>撃破済みNPCを非表示</value></data>
+  <data name="HideCompletedNPCs" xml:space="preserve"><value>完了済みNPCを非表示</value></data>
+  <data name="HoldCtrlWhileClickingToClearTheCacheForThisCharacter" xml:space="preserve"><value>クリック中に Ctrl を押すと、このキャラクターのキャッシュを消去します。</value></data>
+  <data name="HowManyTimes" xml:space="preserve"><value>回数：</value></data>
+  <data name="IncludesMGPFromSellingCards" xml:space="preserve"><value>カード売却時の MGP を含む</value></data>
+  <data name="InMatch" xml:space="preserve"><value>対戦中…</value></data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToThisNPC" xml:space="preserve"><value>このNPCへ移動するには MappingTheRealm をインストールまたは更新してください。</value></data>
+  <data name="InstallQuestionableQstToStartQuestsFromSaucy" xml:space="preserve"><value>[Saucy] Saucy からクエストを開始するには Questionable (/qst) をインストールしてください。</value></data>
+  <data name="InstallQuestionableQstToStartThisQuest" xml:space="preserve"><value>このクエストを開始するには Questionable (/qst) をインストールしてください。</value></data>
+  <data name="LastBuildTimedOutStillGeneratingNew" xml:space="preserve"><value>前回の作成はタイムアウト · 新規生成中…</value></data>
+  <data name="LeftClickPathThereAndFarmMissingCards" xml:space="preserve"><value>左クリック：移動して不足カードを集める。</value></data>
+  <data name="LeftClickUsesMGPFarmIfYouAlreadyHaveEveryCardFromThisNPC" xml:space="preserve"><value>このNPCのカードをすべて所持している場合、左クリックで MGP を稼ぎます。</value></data>
+  <data name="LeftClickWithMissingCardsBuildsAnOptimizedDeckEvenIfThatOpti" xml:space="preserve"><value>カードが不足している状態で左クリックすると、この設定がオフでも最適化デッキを作成します。</value></data>
+  <data name="LinuxWineXLCoreSteamDeckDeckBuildsAreCappedToHalfYourLogical" xml:space="preserve"><value>Linux / Wine（XLCore、Steam Deck）：ここでの設定にかかわらず、デッキ作成は論理コア数の半分までに制限されます。Wine で全コアを並列デッキ作成に使うと、ゲームがクラッシュすることがあります。</value></data>
+  <data name="LoadingCardData" xml:space="preserve"><value>カードデータを読み込み中…</value></data>
+  <data name="LoadingNPCData" xml:space="preserve"><value>NPC データを読み込み中…</value></data>
+  <data name="LogInToViewCachedDecks" xml:space="preserve"><value>ログインするとキャッシュ済みデッキを表示できます。</value></data>
+  <data name="LogOutWhenRunCompletes" xml:space="preserve"><value>実行完了時にログアウト</value></data>
+  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve"><value>実行終了時にゲームからログアウトします：指定対戦回数がゼロになったとき、カードドロップモードが発動したとき、またはカード収集が完了したとき。</value></data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve"><value>今回の残り対戦数：{0}</value></data>
+  <data name="MatchesTrackedX" xml:space="preserve"><value>記録した対戦数：{0}</value></data>
+  <data name="MatchRegistrationOpen" xml:space="preserve"><value>（対戦受付が開いています）</value></data>
+  <data name="MGPPerMatch" xml:space="preserve"><value>1対戦あたりの MGP：</value></data>
+  <data name="MGPX" xml:space="preserve"><value>MGP：{0}</value></data>
+  <data name="Min" xml:space="preserve"><value>分</value></data>
+  <data name="MissingCardsOnly" xml:space="preserve"><value>不足カードのみ</value></data>
+  <data name="NoCachedDecks" xml:space="preserve"><value>キャッシュ済みデッキなし</value></data>
+  <data name="NoCachedDecksYet" xml:space="preserve"><value>キャッシュ済みデッキはまだありません。</value></data>
+  <data name="NoCardDrops" xml:space="preserve"><value>カードドロップなし</value></data>
+  <data name="NoCompleteProfileDecks" xml:space="preserve"><value>完成したプロフィールデッキがありません</value></data>
+  <data name="None" xml:space="preserve"><value>（なし）</value></data>
+  <data name="NoNPCDataLoaded" xml:space="preserve"><value>NPC データが読み込まれていません。</value></data>
+  <data name="NoNPCsAvailable" xml:space="preserve"><value>利用可能な NPC がいません。</value></data>
+  <data name="NoNPCsMatchTheCurrentFilters" xml:space="preserve"><value>現在の絞り込み条件に一致する NPC はいません。</value></data>
+  <data name="NoOptimizedDecksSavedForThisCharacterYet" xml:space="preserve"><value>このキャラクターには最適化デッキがまだ保存されていません。</value></data>
+  <data name="NoStopConditionRunsUntilAutomationIsDisabled" xml:space="preserve"><value>停止条件なし — 自動化を無効にするまで実行します。</value></data>
+  <data name="NotAvailable" xml:space="preserve"><value>利用不可</value></data>
+  <data name="Notifications" xml:space="preserve"><value>通知</value></data>
+  <data name="NoTripleTriadNPCNearbyMoveCloserToTheNPCYouWantToPlay" xml:space="preserve"><value>近くにトリプルトライアドのNPCがいません。対戦したいNPCに近づいてください。</value></data>
+  <data name="NoTripleTriadNPCNearbyXMoveCloserToTheNPCYouWantToPlay" xml:space="preserve"><value>近くにトリプルトライアドのNPCがいません（{0}）。対戦したいNPCに近づいてください。</value></data>
+  <data name="NotSupportedInQuestionableYet" xml:space="preserve"><value>Questionable ではまだ対応していません。</value></data>
+  <data name="NoUsableDecks" xml:space="preserve"><value>使用可能なデッキがありません</value></data>
+  <data name="NPC" xml:space="preserve"><value>NPC</value></data>
+  <data name="NPCOpenMatchRegistrationToListMissingCards" xml:space="preserve"><value>NPC：対戦受付を開くと不足カードを一覧表示します。</value></data>
+  <data name="NPCReadingMatchRegistration" xml:space="preserve"><value>NPC：対戦受付を確認中…</value></data>
+  <data name="NPCRewardCardsOnly" xml:space="preserve"><value>NPC 報酬カードのみ</value></data>
+  <data name="NPCStats" xml:space="preserve"><value>NPC 統計</value></data>
+  <data name="NPCStats2" xml:space="preserve"><value>NPC 統計、</value></data>
+  <data name="NPCX" xml:space="preserve"><value>NPC {0}</value></data>
+  <data name="NPCX2" xml:space="preserve"><value>NPC：{0}</value></data>
+  <data name="OpeningWinChanceCalculating" xml:space="preserve"><value>初手の勝率：計算中…</value></data>
+  <data name="OpeningWinChanceX" xml:space="preserve"><value>初手の勝率：{0}</value></data>
+  <data name="OpenSoundFolderDropMP3sHereToAddYourOwn" xml:space="preserve"><value>サウンドフォルダーを開く — MP3 をここに入れて追加できます。</value></data>
+  <data name="OpenWindowWhenChallengingAnNPC" xml:space="preserve"><value>NPC に挑戦するときウィンドウを開く</value></data>
+  <data name="OptimizedDeck" xml:space="preserve"><value>最適化デッキ</value></data>
+  <data name="OptimizerCoolingDownStillGeneratingNew" xml:space="preserve"><value>最適化処理のクールダウン中 · 新規生成中</value></data>
+  <data name="OptimizerThreads0All" xml:space="preserve"><value>最適化スレッド数（0 = すべて）</value></data>
+  <data name="OptimizerTimeoutMin" xml:space="preserve"><value>最適化のタイムアウト（分）</value></data>
+  <data name="OptionalIntegrations" xml:space="preserve"><value>任意の連携</value></data>
+  <data name="OptionalPluginsForPathingToNPCsOnTheMapTeleportingWhenNeeded" xml:space="preserve"><value>マップ上の NPC への移動、必要に応じたテレポ、Saucy からの解放クエスト開始に使う任意プラグイン。</value></data>
+  <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve"><value>最適化デッキ作成時の並列スレッド数（0 = 全コア）。</value></data>
+  <data name="PausedQuestionableIsRunning" xml:space="preserve"><value>一時停止中 — Questionable が実行中</value></data>
+  <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve"><value>Questionable (/qst) でクエスト中はバックグラウンドでのデッキ作成を一時停止します。NPC に挑戦した場合、対戦準備時には作成します。</value></data>
+  <data name="PauseWhileQuestionableIsRunning" xml:space="preserve"><value>Questionable 実行中は一時停止</value></data>
+  <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve"><value>デッキ選択時にデッキを選びます。初期設定ではプロフィールデッキから初手の勝率が最も高いものを選択します。5枚のデッキがない場合、Saucy はゲーム内の「おすすめ」ボタンを使います。</value></data>
+  <data name="PlaySoundWhenRunCompletes" xml:space="preserve"><value>実行完了時にサウンドを再生</value></data>
+  <data name="PossibleDecksX" xml:space="preserve"><value>デッキ候補：{0}</value></data>
+  <data name="PrerequisitesNotMetYetCheckQuestionableQst" xml:space="preserve"><value>前提条件が未達です（Questionable /qst を確認してください）。</value></data>
+  <data name="ProfileDeckInSlotXStillGeneratingNew" xml:space="preserve"><value>スロット {0} にプロフィールデッキあり · 新規生成中…</value></data>
+  <data name="ProfileDecksArenTSimmable" xml:space="preserve"><value>プロフィールデッキをシミュレーションできません</value></data>
+  <data name="ProgressX" xml:space="preserve"><value>進行状況：{0}%</value></data>
+  <data name="QuestAlreadyAccepted" xml:space="preserve"><value>クエストはすでに受注済みです。</value></data>
+  <data name="QuestionableCouldNotStartX" xml:space="preserve"><value>[Saucy] Questionable で「{0}」を開始できませんでした。</value></data>
+  <data name="QuestUnavailableInQuestionable" xml:space="preserve"><value>このクエストは Questionable で利用できません。</value></data>
+  <data name="QuestX" xml:space="preserve"><value>クエスト #{0}</value></data>
+  <data name="RebuildDeck" xml:space="preserve"><value>デッキを再作成</value></data>
+  <data name="Reset" xml:space="preserve"><value>リセット</value></data>
+  <data name="RewardFrom" xml:space="preserve"><value>報酬元：</value></data>
+  <data name="RewardStats" xml:space="preserve"><value>報酬統計：</value></data>
+  <data name="RightClickPathThereAndFarmMGP" xml:space="preserve"><value>右クリック：移動して MGP を稼ぐ。</value></data>
+  <data name="RunMode" xml:space="preserve"><value>実行モード</value></data>
+  <data name="RunsAFreshBuildAndOverwritesTheDeckInProfileSlot5" xml:space="preserve"><value>新しくデッキを作成し、プロフィールのスロット5を上書きします。</value></data>
+  <data name="SelectDeck" xml:space="preserve"><value>デッキを選択</value></data>
+  <data name="SentXToQuestionable" xml:space="preserve"><value>[Saucy] 「{0}」を Questionable に送信しました。</value></data>
+  <data name="ShowDeckAutomationMessagesInChat" xml:space="preserve"><value>デッキ自動化メッセージをチャットに表示</value></data>
+  <data name="ShowInNPCTab" xml:space="preserve"><value>NPC タブに表示</value></data>
+  <data name="ShowOnMap" xml:space="preserve"><value>マップに表示</value></data>
+  <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve"><value>ゴールドソーサーのカード UI の横に検索可能なカード一覧を表示します。「デッキ編集」も含みます（TriadBuddy 風の [No.1] 順）。カードコレクションのメイン画面にも NPC 検索を表示します。</value></data>
+  <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve"><value>[Saucy] のデッキ最適化、デッキ選択、プロフィール書き込みメッセージをチャットに表示します。ゲーム本来のメッセージ（例：「次の対戦で使用」）は非表示にしません。</value></data>
+  <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve"><value>撃破済みまたは収集完了のNPCをスキップ</value></data>
+  <data name="SkippedNPCBeatenOrAllCardsOwned" xml:space="preserve"><value>スキップしました — NPC 撃破済み、またはカードをすべて所持</value></data>
+  <data name="StartAMatchWithAnNPCToSeeWhichCardsAreStillMissing" xml:space="preserve"><value>NPC と対戦すると不足カードを確認できます。</value></data>
+  <data name="StartTripleTriadUnlockQuestsFromSaucyCardAndNPCSearch" xml:space="preserve"><value>Saucy のカード検索と NPC 検索からトリプルトライアドの解放クエストを開始します。</value></data>
+  <data name="StartXWithQuestionable" xml:space="preserve"><value>Questionable で「{0}」を開始</value></data>
+  <data name="StopAfterFirstCardDrop" xml:space="preserve"><value>最初のカードドロップ後に停止</value></data>
+  <data name="StopsRematchingWhileDutyFinderIsReady" xml:space="preserve"><value>コンテンツファインダーが申請可能な間は再戦を停止します。</value></data>
+  <data name="StopsTheCurrentBackgroundDeckBuild" xml:space="preserve"><value>現在のバックグラウンドでのデッキ作成を停止します。</value></data>
+  <data name="TargetNPCX" xml:space="preserve"><value>ターゲット中の NPC：{0}</value></data>
+  <data name="TargetNPCXCalculatingWin" xml:space="preserve"><value>ターゲット中の NPC：{0}（勝率を計算中…）</value></data>
+  <data name="TestedX" xml:space="preserve"><value>テスト済み：{0}</value></data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThere" xml:space="preserve"><value>カードバトルルームはコンテンツファインダーのインスタンスです。
+Saucy は移動できません。</value></data>
+  <data name="TimeLeftX" xml:space="preserve"><value>残り時間：{0}</value></data>
+  <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve"><value>Saucy のマップリンクからトリプルトライアドの NPC へ移動します。テレポにも対応。vnavmesh が必要です。</value></data>
+  <data name="UnknownTime" xml:space="preserve"><value>時間不明</value></data>
+  <data name="UnownedOnly" xml:space="preserve"><value>未所持のみ</value></data>
+  <data name="UnownedRewardsX" xml:space="preserve"><value>未所持の報酬：{0}</value></data>
+  <data name="Updating" xml:space="preserve"><value>（更新中…）</value></data>
+  <data name="UseCachedDeckIfAvailable" xml:space="preserve"><value>利用可能ならキャッシュ済みデッキを使用</value></data>
+  <data name="UsesXOfXLogicalCoresForParallelDeckTests" xml:space="preserve"><value>デッキの並列テストに論理コア {1} 個中 {0} 個を使用します。</value></data>
+  <data name="WaitingForOptimizedDeck" xml:space="preserve"><value>最適化デッキを待機中…</value></data>
+  <data name="WaitingForVnavmesh" xml:space="preserve"><value>vnavmesh を待機中…</value></data>
+  <data name="WinRateX" xml:space="preserve"><value>勝率 {0}</value></data>
+  <data name="XCachedDeckExists" xml:space="preserve"><value>{0} · キャッシュ済みデッキあり</value></data>
+  <data name="XCachedDecks" xml:space="preserve"><value>キャッシュ済みデッキ {0} 個</value></data>
+  <data name="XCardX" xml:space="preserve"><value>{0} カード：{1}</value></data>
+  <data name="XGeneratingNewCachedDeckExists" xml:space="preserve"><value>{0} · 新規生成中（キャッシュ済みデッキあり）</value></data>
+  <data name="XMatchesWXDXLX" xml:space="preserve"><value>{0} 対戦（勝：{1}/分：{2}/敗：{3}）</value></data>
+  <data name="XOpening" xml:space="preserve"><value> · 初手勝率 {0}%</value></data>
+  <data name="XRebuildingAfterNewCards" xml:space="preserve"><value>{0} · 新しいカード入手後に再作成中</value></data>
+  <data name="XStats" xml:space="preserve"><value>{0} の統計：</value></data>
+  <data name="XUsingGameRecommended" xml:space="preserve"><value>{0} — ゲームのおすすめを使用</value></data>
+  <data name="XWinsXDrawsXLosses" xml:space="preserve"><value>{0} 勝、{1} 引き分け、{2} 敗</value></data>
+  <data name="XXX" xml:space="preserve"><value>{0}{1} · {2}</value></data>
+  <data name="XXXX" xml:space="preserve"><value>{0}（{1}）{2} · {3}</value></data>
+  <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve"><value>このNPCのカードはすべて所持しています。「不足カードのみ」のチェックを外すか、別のNPCを選択してください。</value></data>
+</root>

@@ -1,3 +1,5 @@
+using Saucy.Resources.Chat;
+using Saucy.Resources.Core;
 using Dalamud.Plugin;
 using ECommons;
 using ECommons.Configuration;
@@ -57,14 +59,14 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         {
             HelpMessage = string.Join(
                 '\n',
-                Loc.T("Opens the Saucy menu."),
-                Loc.T("/saucy stop → stop all navigation and automation"),
-                Loc.T("/saucy tt go → enable Triple Triad automation"),
-                Loc.T("/saucy tt stop → stop Triple Triad automation"),
-                Loc.T("/saucy tt play <n> → fixed match count"),
-                Loc.T("/saucy tt cards any → stop after first card drop"),
-                Loc.T("/saucy tt cards all → farm all NPC cards once"),
-                Loc.T("/saucy d → toggle debug panels"))
+                CoreStrings.OpensTheSaucyMenu,
+                CoreStrings.SaucyStopStopAllNavigationAndAutomation,
+                CoreStrings.SaucyTtGoEnableTripleTriadAutomation,
+                CoreStrings.SaucyTtStopStopTripleTriadAutomation,
+                CoreStrings.SaucyTtPlayNFixedMatchCount,
+                CoreStrings.SaucyTtCardsAnyStopAfterFirstCardDrop,
+                CoreStrings.SaucyTtCardsAllFarmAllNPCCardsOnce,
+                CoreStrings.SaucyDToggleDebugPanels)
         });
 
     /// <summary>Re-registers the command so <c>/xlhelp</c> shows the help text in the current UI language.</summary>
@@ -79,18 +81,6 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         P.RegisterCommand();
     }
 
-    /// <summary>Follows the Dalamud UI language while the config is set to Automatic.</summary>
-    private void OnDalamudLanguageChanged(string languageCode)
-    {
-        if (C.UiLanguage != null)
-        {
-            return;
-        }
-
-        Loc.Apply(null);
-        RefreshCommandHelp();
-    }
-
     private void Initialize()
     {
         ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
@@ -99,7 +89,8 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         EzConfig.Migrate<Configuration>();
         C = EzConfig.Init<Configuration>();
         C.MigrateToBackgroundCpuCores();
-        Loc.Apply(C.UiLanguage);
+        C.MigrateToLanguageCode();
+        Resources.Localization.Init();
         TriadRunSession.ModuleEnabled = false;
         TriadCardFarmSession.DeactivateSession(clearProgress: true);
         TriadRunSession.ResetRunModeForPluginLoad();
@@ -127,7 +118,6 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
         EzConfigGui.Init(_pluginUi);
         Svc.PluginInterface.UiBuilder.OpenMainUi += EzConfigGui.Open;
-        Svc.PluginInterface.LanguageChanged += OnDalamudLanguageChanged;
 
         RegisterCommand();
 
@@ -182,7 +172,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         {
             Svc.Commands.RemoveHandler(commandName);
             Svc.PluginInterface.UiBuilder.OpenMainUi -= EzConfigGui.Open;
-            Svc.PluginInterface.LanguageChanged -= OnDalamudLanguageChanged;
+            Resources.Localization.Dispose();
             Svc.Framework.Update -= RunBot;
             GoldSaucerGateRunner.Stop();
             PrepareTriadSessionForPluginUnload();
@@ -229,7 +219,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         C.SetModuleEnabled(ModuleNames.FinerMiner, false);
         KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
         C.Save();
-        Svc.Chat.Print(Loc.T("[Saucy] Stopped all navigation and automation."));
+        Svc.Chat.Print(ChatStrings.StoppedAllNavigationAndAutomation);
     }
 
     private void OnCommand(string command, string arguments)
@@ -266,7 +256,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             {
                 TriadRunSession.ModuleEnabled = true;
                 TriadRunSession.BeginAutomationSession();
-                Svc.Chat.Print(Loc.T("[Saucy] Triple Triad automation enabled."));
+                Svc.Chat.Print(ChatStrings.TripleTriadAutomationEnabled);
                 return;
             }
 
@@ -281,11 +271,11 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 if (args.Length >= 3 && int.TryParse(args[2], out var val) && val > 0)
                 {
                     TriadRunSession.ApplyRunMode(TriadRunMode.PlayXTimes, matchCount: val);
-                    Svc.Chat.Print(Loc.T("[Saucy] Fixed match count enabled: {0} matches.", val));
+                    Svc.Chat.Print(Loc.Format(ChatStrings.FixedMatchCountEnabledXMatches, val));
                 }
                 else
                 {
-                    Svc.Chat.Print(Loc.T("[Saucy] Usage: /saucy tt play <number of matches>"));
+                    Svc.Chat.Print(ChatStrings.UsageSaucyTtPlayNumberOfMatches);
                 }
 
                 return;
@@ -296,22 +286,20 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 if (args[2].Equals("any", StringComparison.OrdinalIgnoreCase))
                 {
                     TriadRunSession.ApplyRunMode(TriadRunMode.PlayUntilAnyCard);
-                    Svc.Chat.Print(Loc.T("[Saucy] Stopping after the first card drop."));
+                    Svc.Chat.Print(ChatStrings.StoppingAfterTheFirstCardDrop);
                     return;
                 }
 
                 if (args[2].Equals("all", StringComparison.OrdinalIgnoreCase))
                 {
                     TriadRunSession.ApplyRunMode(TriadRunMode.PlayUntilAllCards);
-                    Svc.Chat.Print(Loc.T("[Saucy] Farming all NPC cards once."));
+                    Svc.Chat.Print(ChatStrings.FarmingAllNPCCardsOnce);
                     return;
                 }
             }
         }
 
-        Svc.Chat.Print(Loc.T(
-            "[Saucy] Unknown command. Available: /saucy, /saucy stop, /saucy d, " +
-            "/saucy tt go | stop | play <n> | cards any | cards all"));
+        Svc.Chat.Print(ChatStrings.UnknownCommandAvailableSaucySaucyStopSaucyDSaucyTtGoStopPlay);
     }
 
     private static void PrepareTriadSessionForPluginLoad()

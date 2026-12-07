@@ -1,3 +1,4 @@
+using Saucy.Resources.Dependencies;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
 using Saucy.FinerMiner;
@@ -269,7 +270,7 @@ internal static class GoldSaucerArcadeFakeBreak
             remaining = TimeSpan.Zero;
         }
 
-        line = Loc.T("On break — {0}:{1} remaining", remaining.Minutes.ToString("D2"), remaining.Seconds.ToString("D2"));
+        line = Loc.Format(DependenciesStrings.OnBreakXXRemaining, remaining.Minutes.ToString("D2"), remaining.Seconds.ToString("D2"));
         return true;
     }
 

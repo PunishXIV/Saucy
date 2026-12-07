@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="_1CachedDeck" xml:space="preserve">
+    <value>1 個已快取牌組</value>
+  </data>
+  <data name="AcceptsMatchInvitesSelectsADeckAndPlaysThroughRematchesTurnO" xml:space="preserve">
+    <value>接受對戰邀請、選擇牌組並連續進行再戰。可在準備對戰前或期間啟用。</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve">
+    <value>準備對戰時，若沒有符合此 NPC 與規則的有效快取或「NPC (Saucy)」個人資料牌組，便會以你持有的卡片組成牌組。自上次為該 NPC 組牌後若新增至少 {0} 張卡片，便會重新組牌。儲存至個人資料欄位 5 並選取。不可與「使用快取牌組」同時使用。</value>
+  </data>
+  <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve">
+    <value>準備對戰時，若有符合此 NPC 與規則的快取牌組，便載入個人資料欄位 5。自動選擇仍會模擬你的個人資料牌組，並選擇開局勝率最高者（%）。不可與「組成最佳化牌組」同時使用。</value>
+  </data>
+  <data name="AutoPickBestDeck" xml:space="preserve">
+    <value>自動選擇最佳牌組</value>
+  </data>
+  <data name="BuildDeck" xml:space="preserve">
+    <value>組成牌組</value>
+  </data>
+  <data name="BuildingDeckForX" xml:space="preserve">
+    <value>正在為 {0} 組成牌組…</value>
+  </data>
+  <data name="BuildOptimizedDeck" xml:space="preserve">
+    <value>組成最佳化牌組</value>
+  </data>
+  <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve">
+    <value>以你持有的卡片組成牌組並儲存至個人資料欄位 5。出發前執行，讓牌組在準備對戰時就緒。</value>
+  </data>
+  <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve">
+    <value>已有快取牌組 · 仍在產生新牌組…</value>
+  </data>
+  <data name="CachedDeckOutdatedGeneratingNew" xml:space="preserve">
+    <value>快取牌組已過期 · 正在產生新牌組…</value>
+  </data>
+  <data name="Calculating" xml:space="preserve">
+    <value>計算中…</value>
+  </data>
+  <data name="CancelBuild" xml:space="preserve">
+    <value>取消組牌</value>
+  </data>
+  <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve">
+    <value>背景組牌超過此時間仍未完成便取消。若選牌組時尚未完成，Saucy 會改用你最佳的個人資料牌組。地圖導航會等到牌組就緒。</value>
+  </data>
+  <data name="CardInfo" xml:space="preserve">
+    <value>卡片資訊</value>
+  </data>
+  <data name="Cards" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="CardSearch" xml:space="preserve">
+    <value>卡片搜尋</value>
+  </data>
+  <data name="CardsOwnedX" xml:space="preserve">
+    <value>持有卡片：{0}</value>
+  </data>
+  <data name="CardX" xml:space="preserve">
+    <value>卡片 #{0}</value>
+  </data>
+  <data name="ChallengeAnNPCOnceToLoadYourProfileDecksHere" xml:space="preserve">
+    <value>與 NPC 對戰一次，即可在此載入你的個人資料牌組。</value>
+  </data>
+  <data name="ChooseWhenSaucyStopsPlayingOnPluginLoadNoOptionIsSelectedAnd" xml:space="preserve">
+    <value>選擇 Saucy 停止對戰的時機。載入外掛時不會選取任何選項；在停用自動化前，Saucy 會持續再戰。</value>
+  </data>
+  <data name="ClearDeckCacheForThisCharacter" xml:space="preserve">
+    <value>清除此角色的牌組快取</value>
+  </data>
+  <data name="CollectionFilteringIsActive" xml:space="preserve">
+    <value>（收藏篩選已啟用）</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Deck" xml:space="preserve">
+    <value>牌組</value>
+  </data>
+  <data name="DeckCards" xml:space="preserve">
+    <value>牌組卡片</value>
+  </data>
+  <data name="DeckX" xml:space="preserve">
+    <value>牌組 {0}</value>
+  </data>
+  <data name="DeletesOptimizedDeckCacheJsonForTheLoggedInCharacter" xml:space="preserve">
+    <value>刪除目前登入角色的 OptimizedDeckCache.json。</value>
+  </data>
+  <data name="Dependencies" xml:space="preserve">
+    <value>相依項目</value>
+  </data>
+  <data name="DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB" xml:space="preserve">
+    <value>指定已擊敗或已持有其全部卡片的 NPC 時，不要開始背景組牌。若你挑戰該 NPC，準備對戰時仍會組牌。</value>
+  </data>
+  <data name="EnablesTripleTriadAutomationOnArrival" xml:space="preserve">
+    <value>抵達後啟用九宮幻卡自動化。</value>
+  </data>
+  <data name="FarmAllNPCCardsOnce" xml:space="preserve">
+    <value>向所有 NPC 各刷取一次卡片</value>
+  </data>
+  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve">
+    <value>找出 MappingTheRealm 使用的行走路徑。</value>
+  </data>
+  <data name="FixedMatchCount" xml:space="preserve">
+    <value>固定對戰場次</value>
+  </data>
+  <data name="GameRecommended" xml:space="preserve">
+    <value>遊戲推薦</value>
+  </data>
+  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve">
+    <value>「遊戲推薦」會使用 FFXIV 內建的目前對戰牌組建議（不使用 Saucy 模擬）。</value>
+  </data>
+  <data name="GameStats" xml:space="preserve">
+    <value>遊戲統計：</value>
+  </data>
+  <data name="GoldSaucerCardSearchPanels" xml:space="preserve">
+    <value>金碟遊樂場卡片搜尋面板</value>
+  </data>
+  <data name="HideBeatenNPCs" xml:space="preserve">
+    <value>隱藏已擊敗的 NPC</value>
+  </data>
+  <data name="HideCompletedNPCs" xml:space="preserve">
+    <value>隱藏已完成的 NPC</value>
+  </data>
+  <data name="HoldCtrlWhileClickingToClearTheCacheForThisCharacter" xml:space="preserve">
+    <value>按住 Ctrl 並點擊，以清除此角色的快取。</value>
+  </data>
+  <data name="HowManyTimes" xml:space="preserve">
+    <value>次數：</value>
+  </data>
+  <data name="IncludesMGPFromSellingCards" xml:space="preserve">
+    <value>包含販售卡片所得的 MGP</value>
+  </data>
+  <data name="InMatch" xml:space="preserve">
+    <value>對戰中…</value>
+  </data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToThisNPC" xml:space="preserve">
+    <value>安裝或更新 MappingTheRealm，以前往此 NPC。</value>
+  </data>
+  <data name="InstallQuestionableQstToStartQuestsFromSaucy" xml:space="preserve">
+    <value>[Saucy] 安裝 Questionable (/qst)，即可從 Saucy 開始任務。</value>
+  </data>
+  <data name="InstallQuestionableQstToStartThisQuest" xml:space="preserve">
+    <value>安裝 Questionable (/qst)，即可開始此任務。</value>
+  </data>
+  <data name="LastBuildTimedOutStillGeneratingNew" xml:space="preserve">
+    <value>上次組牌逾時 · 仍在產生新牌組…</value>
+  </data>
+  <data name="LeftClickPathThereAndFarmMissingCards" xml:space="preserve">
+    <value>左鍵點擊：前往並刷取缺少的卡片。</value>
+  </data>
+  <data name="LeftClickUsesMGPFarmIfYouAlreadyHaveEveryCardFromThisNPC" xml:space="preserve">
+    <value>若已持有此 NPC 的所有卡片，左鍵點擊會改為刷取 MGP。</value>
+  </data>
+  <data name="LeftClickWithMissingCardsBuildsAnOptimizedDeckEvenIfThatOpti" xml:space="preserve">
+    <value>仍有缺少卡片時，左鍵點擊會組成最佳化牌組，即使未啟用該選項。</value>
+  </data>
+  <data name="LinuxWineXLCoreSteamDeckDeckBuildsAreCappedToHalfYourLogical" xml:space="preserve">
+    <value>Linux / Wine (XLCore、Steam Deck)：組牌上限為邏輯核心數的一半，無論此處選了什麼。在 Wine 下使用所有核心平行組牌可能導致遊戲嚴重崩潰。</value>
+  </data>
+  <data name="LoadingCardData" xml:space="preserve">
+    <value>正在載入卡片資料…</value>
+  </data>
+  <data name="LoadingNPCData" xml:space="preserve">
+    <value>正在載入 NPC 資料…</value>
+  </data>
+  <data name="LogInToViewCachedDecks" xml:space="preserve">
+    <value>登入以查看快取牌組。</value>
+  </data>
+  <data name="LogOutWhenRunCompletes" xml:space="preserve">
+    <value>執行完成時登出</value>
+  </data>
+  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve">
+    <value>執行結束時登出遊戲：固定場次歸零、觸發卡片掉落模式，或刷卡完成。</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>本次工作階段剩餘對戰：{0}</value>
+  </data>
+  <data name="MatchesTrackedX" xml:space="preserve">
+    <value>已追蹤對戰：{0}</value>
+  </data>
+  <data name="MatchRegistrationOpen" xml:space="preserve">
+    <value>（對戰登記開放中）</value>
+  </data>
+  <data name="MGPPerMatch" xml:space="preserve">
+    <value>每場對戰 MGP：</value>
+  </data>
+  <data name="MGPX" xml:space="preserve">
+    <value>MGP：{0}</value>
+  </data>
+  <data name="Min" xml:space="preserve">
+    <value>分鐘</value>
+  </data>
+  <data name="MissingCardsOnly" xml:space="preserve">
+    <value>僅限缺少的卡片</value>
+  </data>
+  <data name="NoCachedDecks" xml:space="preserve">
+    <value>沒有快取牌組</value>
+  </data>
+  <data name="NoCachedDecksYet" xml:space="preserve">
+    <value>目前沒有快取牌組。</value>
+  </data>
+  <data name="NoCardDrops" xml:space="preserve">
+    <value>沒有卡片掉落</value>
+  </data>
+  <data name="NoCompleteProfileDecks" xml:space="preserve">
+    <value>沒有完整的個人資料牌組</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>（無）</value>
+  </data>
+  <data name="NoNPCDataLoaded" xml:space="preserve">
+    <value>尚未載入 NPC 資料。</value>
+  </data>
+  <data name="NoNPCsAvailable" xml:space="preserve">
+    <value>沒有可用的 NPC。</value>
+  </data>
+  <data name="NoNPCsMatchTheCurrentFilters" xml:space="preserve">
+    <value>沒有符合目前篩選條件的 NPC。</value>
+  </data>
+  <data name="NoOptimizedDecksSavedForThisCharacterYet" xml:space="preserve">
+    <value>此角色尚未儲存最佳化牌組。</value>
+  </data>
+  <data name="NoStopConditionRunsUntilAutomationIsDisabled" xml:space="preserve">
+    <value>沒有停止條件 — 持續執行直到停用自動化。</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>無法使用</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="NoTripleTriadNPCNearbyMoveCloserToTheNPCYouWantToPlay" xml:space="preserve">
+    <value>附近沒有九宮幻卡 NPC。請靠近想對戰的 NPC。</value>
+  </data>
+  <data name="NoTripleTriadNPCNearbyXMoveCloserToTheNPCYouWantToPlay" xml:space="preserve">
+    <value>附近沒有九宮幻卡 NPC（{0}）。請靠近想對戰的 NPC。</value>
+  </data>
+  <data name="NotSupportedInQuestionableYet" xml:space="preserve">
+    <value>Questionable 尚未支援。</value>
+  </data>
+  <data name="NoUsableDecks" xml:space="preserve">
+    <value>沒有可用的牌組</value>
+  </data>
+  <data name="NPC" xml:space="preserve">
+    <value>NPC</value>
+  </data>
+  <data name="NPCOpenMatchRegistrationToListMissingCards" xml:space="preserve">
+    <value>NPC：開啟對戰登記以列出缺少的卡片。</value>
+  </data>
+  <data name="NPCReadingMatchRegistration" xml:space="preserve">
+    <value>NPC：正在讀取對戰登記…</value>
+  </data>
+  <data name="NPCRewardCardsOnly" xml:space="preserve">
+    <value>僅限 NPC 獎勵卡片</value>
+  </data>
+  <data name="NPCStats" xml:space="preserve">
+    <value>NPC 統計</value>
+  </data>
+  <data name="NPCStats2" xml:space="preserve">
+    <value>NPC 統計，</value>
+  </data>
+  <data name="NPCX" xml:space="preserve">
+    <value>NPC {0}</value>
+  </data>
+  <data name="NPCX2" xml:space="preserve">
+    <value>NPC：{0}</value>
+  </data>
+  <data name="OpeningWinChanceCalculating" xml:space="preserve">
+    <value>開局勝率：計算中…</value>
+  </data>
+  <data name="OpeningWinChanceX" xml:space="preserve">
+    <value>開局勝率：{0}</value>
+  </data>
+  <data name="OpenSoundFolderDropMP3sHereToAddYourOwn" xml:space="preserve">
+    <value>開啟音效資料夾 — 將 MP3 放入此處即可新增自訂音效。</value>
+  </data>
+  <data name="OpenWindowWhenChallengingAnNPC" xml:space="preserve">
+    <value>挑戰 NPC 時開啟視窗</value>
+  </data>
+  <data name="OptimizedDeck" xml:space="preserve">
+    <value>最佳化牌組</value>
+  </data>
+  <data name="OptimizerCoolingDownStillGeneratingNew" xml:space="preserve">
+    <value>最佳化器冷卻中 · 仍在產生新牌組</value>
+  </data>
+  <data name="OptimizerThreads0All" xml:space="preserve">
+    <value>最佳化器執行緒（0 = 全部）</value>
+  </data>
+  <data name="OptimizerTimeoutMin" xml:space="preserve">
+    <value>最佳化器逾時（分鐘）</value>
+  </data>
+  <data name="OptionalIntegrations" xml:space="preserve">
+    <value>選用整合</value>
+  </data>
+  <data name="OptionalPluginsForPathingToNPCsOnTheMapTeleportingWhenNeeded" xml:space="preserve">
+    <value>用於在地圖上前往 NPC、必要時傳送，以及從 Saucy 開始解鎖任務的選用外掛。</value>
+  </data>
+  <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve">
+    <value>組成最佳化牌組時使用的平行執行緒（0 = 所有核心）。</value>
+  </data>
+  <data name="PausedQuestionableIsRunning" xml:space="preserve">
+    <value>已暫停 — Questionable 正在執行</value>
+  </data>
+  <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve">
+    <value>Questionable (/qst) 執行任務期間暫停背景組牌。若你挑戰 NPC，準備對戰時仍會組牌。</value>
+  </data>
+  <data name="PauseWhileQuestionableIsRunning" xml:space="preserve">
+    <value>Questionable 執行時暫停</value>
+  </data>
+  <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve">
+    <value>在選擇牌組時挑選牌組。預設：選擇個人資料牌組中開局勝率最高者（%）。若沒有牌組含 5 張卡片，Saucy 會使用遊戲的「推薦」按鈕。</value>
+  </data>
+  <data name="PlaySoundWhenRunCompletes" xml:space="preserve">
+    <value>執行完成時播放音效</value>
+  </data>
+  <data name="PossibleDecksX" xml:space="preserve">
+    <value>可能的牌組：{0}</value>
+  </data>
+  <data name="PrerequisitesNotMetYetCheckQuestionableQst" xml:space="preserve">
+    <value>尚未符合前置條件（請查看 Questionable /qst）。</value>
+  </data>
+  <data name="ProfileDeckInSlotXStillGeneratingNew" xml:space="preserve">
+    <value>個人資料欄位 {0} 的牌組 · 仍在產生新牌組…</value>
+  </data>
+  <data name="ProfileDecksArenTSimmable" xml:space="preserve">
+    <value>個人資料牌組無法進行模擬</value>
+  </data>
+  <data name="ProgressX" xml:space="preserve">
+    <value>進度：{0}%</value>
+  </data>
+  <data name="QuestAlreadyAccepted" xml:space="preserve">
+    <value>已接受此任務。</value>
+  </data>
+  <data name="QuestionableCouldNotStartX" xml:space="preserve">
+    <value>[Saucy] Questionable 無法開始「{0}」。</value>
+  </data>
+  <data name="QuestUnavailableInQuestionable" xml:space="preserve">
+    <value>Questionable 中無法使用此任務。</value>
+  </data>
+  <data name="QuestX" xml:space="preserve">
+    <value>任務 #{0}</value>
+  </data>
+  <data name="RebuildDeck" xml:space="preserve">
+    <value>重新組牌</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>重設</value>
+  </data>
+  <data name="RewardFrom" xml:space="preserve">
+    <value>獎勵來源：</value>
+  </data>
+  <data name="RewardStats" xml:space="preserve">
+    <value>獎勵統計：</value>
+  </data>
+  <data name="RightClickPathThereAndFarmMGP" xml:space="preserve">
+    <value>按右鍵：前往並刷取 MGP。</value>
+  </data>
+  <data name="RunMode" xml:space="preserve">
+    <value>執行模式</value>
+  </data>
+  <data name="RunsAFreshBuildAndOverwritesTheDeckInProfileSlot5" xml:space="preserve">
+    <value>重新組牌，並覆寫個人資料欄位 5 的牌組。</value>
+  </data>
+  <data name="SelectDeck" xml:space="preserve">
+    <value>選擇牌組</value>
+  </data>
+  <data name="SentXToQuestionable" xml:space="preserve">
+    <value>[Saucy] 已傳送「{0}」至 Questionable。</value>
+  </data>
+  <data name="ShowDeckAutomationMessagesInChat" xml:space="preserve">
+    <value>在聊天欄顯示牌組自動化訊息</value>
+  </data>
+  <data name="ShowInNPCTab" xml:space="preserve">
+    <value>在 NPC 分頁顯示</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>在地圖上顯示</value>
+  </data>
+  <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve">
+    <value>在金碟遊樂場卡片介面旁顯示可搜尋的卡片清單，包含編輯牌組（TriadBuddy 風格的 [No.1] 順序）。亦在主要卡片收藏畫面顯示 NPC 搜尋。</value>
+  </data>
+  <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve">
+    <value>在聊天欄顯示 [Saucy] 牌組最佳化、牌組選擇與個人資料寫入訊息。不會隱藏遊戲本身的訊息（例如「下一場對戰中使用」）。</value>
+  </data>
+  <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve">
+    <value>略過已擊敗或完成的 NPC</value>
+  </data>
+  <data name="SkippedNPCBeatenOrAllCardsOwned" xml:space="preserve">
+    <value>已略過 — NPC 已擊敗或已持有所有卡片</value>
+  </data>
+  <data name="StartAMatchWithAnNPCToSeeWhichCardsAreStillMissing" xml:space="preserve">
+    <value>與 NPC 開始對戰，以查看仍缺少哪些卡片。</value>
+  </data>
+  <data name="StartTripleTriadUnlockQuestsFromSaucyCardAndNPCSearch" xml:space="preserve">
+    <value>從 Saucy 卡片與 NPC 搜尋開始九宮幻卡解鎖任務。</value>
+  </data>
+  <data name="StartXWithQuestionable" xml:space="preserve">
+    <value>使用 Questionable 開始「{0}」</value>
+  </data>
+  <data name="StopAfterFirstCardDrop" xml:space="preserve">
+    <value>首次掉落卡片後停止</value>
+  </data>
+  <data name="StopsRematchingWhileDutyFinderIsReady" xml:space="preserve">
+    <value>Duty Finder 就緒時停止再戰。</value>
+  </data>
+  <data name="StopsTheCurrentBackgroundDeckBuild" xml:space="preserve">
+    <value>停止目前的背景組牌。</value>
+  </data>
+  <data name="TargetNPCX" xml:space="preserve">
+    <value>目標 NPC：{0}</value>
+  </data>
+  <data name="TargetNPCXCalculatingWin" xml:space="preserve">
+    <value>目標 NPC：{0}（正在計算勝率 %…）</value>
+  </data>
+  <data name="TestedX" xml:space="preserve">
+    <value>已測試：{0}</value>
+  </data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThere" xml:space="preserve">
+    <value>決鬥大廳是 Duty Finder 副本。`nSaucy 無法導航至該處。</value>
+  </data>
+  <data name="TimeLeftX" xml:space="preserve">
+    <value>剩餘時間：{0}</value>
+  </data>
+  <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve">
+    <value>從 Saucy 地圖連結前往九宮幻卡 NPC，包含傳送。需要 vnavmesh。</value>
+  </data>
+  <data name="UnknownTime" xml:space="preserve">
+    <value>未知時間</value>
+  </data>
+  <data name="UnownedOnly" xml:space="preserve">
+    <value>僅限未持有</value>
+  </data>
+  <data name="UnownedRewardsX" xml:space="preserve">
+    <value>未持有的獎勵：{0}</value>
+  </data>
+  <data name="Updating" xml:space="preserve">
+    <value>（更新中…）</value>
+  </data>
+  <data name="UseCachedDeckIfAvailable" xml:space="preserve">
+    <value>若有快取牌組則使用</value>
+  </data>
+  <data name="UsesXOfXLogicalCoresForParallelDeckTests" xml:space="preserve">
+    <value>平行測試牌組時使用 {0} / {1} 個邏輯核心。</value>
+  </data>
+  <data name="WaitingForOptimizedDeck" xml:space="preserve">
+    <value>等待最佳化牌組…</value>
+  </data>
+  <data name="WaitingForVnavmesh" xml:space="preserve">
+    <value>等待 vnavmesh…</value>
+  </data>
+  <data name="WinRateX" xml:space="preserve">
+    <value>勝率：{0}</value>
+  </data>
+  <data name="XCachedDeckExists" xml:space="preserve">
+    <value>{0} · 已有快取牌組</value>
+  </data>
+  <data name="XCachedDecks" xml:space="preserve">
+    <value>{0} 個快取牌組</value>
+  </data>
+  <data name="XCardX" xml:space="preserve">
+    <value>{0} 張卡片：{1}</value>
+  </data>
+  <data name="XGeneratingNewCachedDeckExists" xml:space="preserve">
+    <value>{0} · 正在產生新牌組（已有快取牌組）</value>
+  </data>
+  <data name="XMatchesWXDXLX" xml:space="preserve">
+    <value>{0} 場對戰（勝:{1}/和:{2}/敗:{3}）</value>
+  </data>
+  <data name="XOpening" xml:space="preserve">
+    <value> · {0}% 開局</value>
+  </data>
+  <data name="XRebuildingAfterNewCards" xml:space="preserve">
+    <value>{0} · 新增卡片後重新組牌</value>
+  </data>
+  <data name="XStats" xml:space="preserve">
+    <value>{0} 統計：</value>
+  </data>
+  <data name="XUsingGameRecommended" xml:space="preserve">
+    <value>{0} — 使用遊戲推薦</value>
+  </data>
+  <data name="XWinsXDrawsXLosses" xml:space="preserve">
+    <value>{0} 勝、{1} 和、{2} 敗</value>
+  </data>
+  <data name="XXX" xml:space="preserve">
+    <value>{0}{1} · {2}</value>
+  </data>
+  <data name="XXXX" xml:space="preserve">
+    <value>{0}（{1}）{2} · {3}</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve">
+    <value>你已持有此 NPC 的所有卡片。請取消勾選「僅限缺少的卡片」或選擇其他 NPC。</value>
+  </data>
+</root>

@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>啟用 VBM AI 預設，讓 Boss Mod 的快刀斬魔模組引導你避開危險區域。</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>同時播放音效</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>小遊戲計時高於此值時一律加倍下注。剩餘時間不足以再玩一輪時領取獎勵。</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>自動移動（Boss Mod VBM AI）</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>自動移動（vnavmesh）</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>GATE 之間</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>仙人掌</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>下次加倍下注時領取獎勵，並在領獎後停用自動化。</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>遊玩幾輪後領獎</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>希爾達雷群島：洞窟路線</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>希爾達雷群島：河流路線</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>希爾達雷群島：海上路線</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>懸崖絕境</value>
+  </data>
+  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
+    <value>請自行到仙人彩兌換員領取獎品。接著 Saucy 會帶你前往仙人彩售票員，並處理購票對話與確認。</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>即將開始</value>
+  </data>
+  <data name="CuffACurBetweenGATEs" xml:space="preserve">
+    <value>GATE 之間玩重擊伽美什</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>輪流參加已啟用的 GATE：空軍裝甲駕駛員、快刀斬魔、噴風中的幸存者。需要 MappingTheRealm。快刀斬魔也需要 Boss Mod 和自動移動；噴風中的幸存者需要自動移動。</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>每日 3×3 刮刮樂</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>下次排隊前的延遲（秒）</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>難度</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>躲避落下的刀刃</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>在單場遊戲中加倍下注，直到贏得指定輪數後領取獎勵。</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>在 GATE 期間顯示刀刃與 AoE 標記。</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>任務搜尋器準備就緒時也會領取獎勵，但會保持自動化啟用。</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>啟用自動排隊</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>結束倒數 {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>報名截止倒數 {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>活動廣場</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>活動廣場路線</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>完成目前這一輪</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>假設命中區域的寬度。未命中會排除左右各一半的此寬度。若回合結束時都沒有命中，請調低此值。</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>信仰之躍</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>彩票留白即可隨機購買。</value>
+  </data>
+  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
+    <value>必須安裝 MappingTheRealm。Boss Mod 與 vnavmesh 為選用，可在快刀斬魔和噴風中的幸存者中協助閃避。</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>每個字元的最長輸入時間（毫秒）</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>每個字元的最短輸入時間（毫秒）</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>再玩一輪所需的最少秒數</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>魔界花</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>向下移動</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>向左移動</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>向右移動</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>向上移動</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
+    <value>附近沒有重擊伽美什機台。請靠近打樁機台。</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>附近沒有重擊伽美什機台。請靠近機台。</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>附近沒有採礦達人機台。請靠近機台。</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>附近沒有孤樹無援機台。請靠近機台。</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>開放報名時在聊天欄通知</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>號碼選擇</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>比賽開始時開啟視窗</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>選用。躲避快刀斬魔中的危險。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>在 GATE 期間自動閃避的選用插件。沒有此插件仍會顯示覆蓋標記。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>自動移動至安全點的選用插件。沒有此插件仍會顯示覆蓋標記。</value>
+  </data>
+  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
+    <value>選用。在噴風中的幸存者中走到安全點。</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>選項</value>
+  </data>
+  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
+    <value>GATE 之間玩孤樹無援</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>你不在安全點上時，自動尋路前往安全點。</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>GATE 期間自動尋路至統計推算的安全點。</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>正在參加 GATE</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>在金碟遊樂場開啟每日刮刮樂時，自動遊玩迷你仙人彩。</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>金碟遊樂場 GATE 預測時間表</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>提供快刀斬魔的 Boss 模組（危險區域）及 Saucy 在 GATE 期間啟用的 VBM AI 預設。請在 Boss Mod 設定中保持金碟遊樂場的快刀斬魔模組啟用。</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>痛擊仙人掌</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>隨機</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>必要。前往 GATE 場地，以及重擊伽美什和孤樹無援機台。</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>正在返回 GATE 間的活動</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>騎乘射擊小遊戲</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>圓形廣場</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>圓形廣場路線</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>執行中</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>在採礦達人機台旁啟用後自動執行。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>在孤樹無援機台旁啟用後自動執行。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>啟用後自動執行，代你遊玩空軍裝甲駕駛員騎乘射擊小遊戲。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
+    <value>啟用後自動執行。請在金碟遊樂場的打樁機台開始小遊戲。</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>請至少選擇一項上方的 GATE。</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>在 GATE 期間顯示統計推算的安全點。</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>再顯示 {0} 個</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>搜尋最佳落點時，最初幾次揮擊的間距。接近命中後，Saucy 會自行縮小範圍。預設值適用於大多數設定。</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>指定號碼</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>開始倒數 {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>統計推算的安全點</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>步進值</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>下次加倍下注時停止</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>達到 MGC 上限 {0} 時停止</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>揮斧砍樹</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>妖精舞步</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>沉沒之城姆</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>貝拉哈迪亞的殞落</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>這款遊戲比孤樹無援困難，因此更容易失敗。會持續遊玩直到領獎或失敗；在泰坦上，失敗可能比獲勝更常見。</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>目前的動作特徵碼不支援此遊戲版本。</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>彩票 1（100 MGP）</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>彩票 2（150 MGP）</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>彩票 3（200 MGP）</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>泰坦</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>正在前往 GATE</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>前往並參加支援的 GATE</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>微調</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>輸入「{0}」需要 {1:0.0} 至 {2:0.0} 秒。</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>即將到來</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>使用下方的「固定對戰場數」，在完成指定場數後停止。</value>
+  </data>
+  <data name="WaitBetweenGATEs" xml:space="preserve">
+    <value>在 GATE 之間等待</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>走到孤樹無援機台旁，設定遊玩場數，Saucy 就會自動遊玩。</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>每週 4 位數抽獎</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>奇妙廣場東側</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>奇妙廣場路線</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>文字動作小遊戲</value>
+  </data>
+</root>

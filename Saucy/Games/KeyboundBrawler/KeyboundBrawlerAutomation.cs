@@ -1,3 +1,4 @@
+using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
@@ -179,14 +180,14 @@ internal static unsafe class KeyboundBrawlerAutomation
     {
         if (C.KeyboundBrawlerPlayXTimes && RemainingMatches == 0)
         {
-            return Loc.T("[Saucy] Keybound Brawler played {0} matches. Auto-queue disabled.", matchesPlayed);
+            return Loc.Format(ChatStrings.KeyboundBrawlerPlayedXMatchesAutoQueueDisabled, matchesPlayed);
         }
 
         var inventory = InventoryManager.Instance();
         if (C.KeyboundBrawlerStopAtMgcCap && inventory != null &&
             inventory->GetInventoryItemCount(MgcItemId, false, false, false) >= MgcCap)
         {
-            return Loc.T("[Saucy] MGC cap reached. Keybound Brawler auto-queue disabled.");
+            return ChatStrings.MGCCapReachedKeyboundBrawlerAutoQueueDisabled;
         }
 
         return null;

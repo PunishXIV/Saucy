@@ -83,7 +83,8 @@ public class TriadGameModifierSuddenDeath : TriadGameModifier
 
     public override void OnAllCardsPlaced(TriadGameSimulationState gameData)
     {
-        if (gameData.state == ETriadGameState.BlueDraw && gameData.numRestarts < 3)
+        // The game replays a Sudden Death draw while its counter is under 5 (TripleTriadEventHandler.AdvanceTurn).
+        if (gameData.state == ETriadGameState.BlueDraw && gameData.numRestarts < 5)
         {
             if (gameData.deckBlue is TriadDeckInstanceManual deckBlueEx && gameData.deckRed is TriadDeckInstanceManual deckRedEx)
             {

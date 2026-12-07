@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>启用 VBM AI 预设，让 Boss Mod 的快刀斩魔模块带你走出危险区域。</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>同时播放提示音</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>小游戏剩余时间高于此值时总是双倍下注；剩余时间不足再来一轮时兑现奖励。</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>自动移动（Boss Mod VBM AI）</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>自动移动（vnavmesh）</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>机遇任务间隙</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>仙人刺</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>将在下次双倍下注时兑现奖励，并在领取奖励后停用自动化。</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>谢尔达莱群岛：洞窟路线</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>谢尔达莱群岛：河流路线</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>谢尔达莱群岛：海上路线</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>小雏鸟的营救者</value>
+  </data>
+  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
+    <value>请自行到仙人彩兑换员处领取奖金。之后 Saucy 会带你前往仙人彩售票员，并自动处理购票对话与确认。</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>即将开始</value>
+  </data>
+  <data name="CuffACurBetweenGATEs" xml:space="preserve">
+    <value>机遇任务间隙游玩重击伽美什</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>轮流参加已启用的机遇任务：空军装甲驾驶员、快刀斩魔、喷风中的幸存者。需要 MappingTheRealm。快刀斩魔还需要 Boss Mod 并开启自动移动。喷风中的幸存者需要开启自动移动。</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>每日 3×3 刮刮乐</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>下一次排队前等待时间（秒）</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>难度</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>躲避落下的刀刃</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>在机遇任务期间绘制刀刃与 AoE 范围标记。</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>任务搜索器就绪时同样会兑现奖励，但保持自动化开启。</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>启用自动排队</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>结束还剩 {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>报名截止还剩 {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>活动广场</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>活动广场路线</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>正在打完当前这一局</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>虚景跳跳乐大挑战</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>留空则该张彩票随机选号。</value>
+  </data>
+  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
+    <value>必须安装 MappingTheRealm。Boss Mod 和 vnavmesh 为可选，用于在快刀斩魔和喷风中的幸存者中躲避。</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>每字符最长输入时间（毫秒）</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>每字符最短输入时间（毫秒）</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>再来一轮所需的最少秒数</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>魔界花</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>向下移动</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>向左移动</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>向右移动</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>向上移动</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
+    <value>附近没有重击伽美什街机，请走到街机前再试。</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>附近没有重击伽美什街机，请靠近街机。</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>附近没有孤树无援街机，请靠近街机。</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>开放报名时在聊天栏提醒</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>号码选择</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>比赛开始时打开窗口</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>可选。在快刀斩魔中躲避危险区域。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>用于在机遇任务期间自动躲避的可选插件。不安装也可正常显示覆盖层。</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>用于自动移动到安全点的可选插件。不安装也可正常显示覆盖层。</value>
+  </data>
+  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
+    <value>可选。在喷风中的幸存者中走到安全点。</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
+    <value>机遇任务间隙游玩孤树无援</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>当你不在安全点上时自动寻路前往。</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>在机遇任务期间自动寻路前往统计学安全点。</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>正在参加机遇任务</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>在金碟游乐场打开每日刮刮乐时自动完成仙人微彩。</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>金碟机遇任务预测时间表</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>提供快刀斩魔的 Boss 模块（危险区域），以及 Saucy 在机遇任务期间启用的 VBM AI 预设。请在 Boss Mod 设置中保持金碟游乐场的快刀斩魔模块启用。</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>痛击仙人刺</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>随机</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>必需。前往机遇任务地点，以及重击伽美什与孤树无援的机台。</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>正在返回机遇任务间隙活动</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>飞行射击小游戏</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>圆形广场</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>圆形广场路线</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>在孤树无援街机旁启用后自动运行。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>启用后自动运行，代你完成空军装甲驾驶员飞行射击小游戏。</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
+    <value>启用后自动运行。请在金碟游乐场的重击伽美什街机处开始小游戏。</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>请在上方至少选择一个机遇任务。</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>在机遇任务期间显示统计学安全点。</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>再显示 {0} 条</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>搜索最佳落点时最初几次挥击的间距。接近命中后，Saucy 会自动缩小范围。默认值适用于大多数情况。</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>指定号码</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>开始还剩 {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>统计学安全点</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>步长</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>在下次双倍下注时停止</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>MGC 达到上限 {0} 时停止</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>挥斧砍树</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>妖精领舞步</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>坠落之城尼姆</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>贝拉哈迪亚的陨落</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>当前游戏版本不支持此动作特征码。</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>第 1 张（100 MGP）</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>第 2 张（150 MGP）</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>第 3 张（200 MGP）</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>泰坦</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>正在前往机遇任务</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>前往并参加支持的机遇任务</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>调校</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>输入“{0}”需要 {1:0.0} 到 {2:0.0} 秒。</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>接下来</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>使用下方的“固定对局次数”可在玩满指定局数后自动停止。</value>
+  </data>
+  <data name="WaitBetweenGATEs" xml:space="preserve">
+    <value>机遇任务间隙原地等待</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>走到孤树无援街机旁，设置要玩的局数，Saucy 会自动完成。</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>每周 4 位数字抽奖</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>奇妙广场东区</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>奇妙广场路线</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>文字战斗小游戏</value>
+  </data>
+</root>

@@ -1,3 +1,4 @@
+using Saucy.Resources.Optimizer;
 using ECommons.Automation.UIInput;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using System;
@@ -71,7 +72,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
                 continue;
             }
 
-            TriadDeckLog.Print(LocText.Of("[Saucy] Selecting \"{0}\"...", deck.name));
+            TriadDeckLog.Print(LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.SelectingX), deck.name));
             var profileDeckId = TriadRun.HasOptimizedDeckApplied
                 ? TriadRun.OptimizedDeckSlotId
                 : deck.id;
@@ -92,17 +93,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
         switch (method)
         {
             case 0:
-                if (C.UseSimmedDeck &&
-                    TriadRun.HasOptimizedDeckApplied &&
-                    profileDeckId == TriadRun.OptimizedDeckSlotId)
-                {
-                    selectionClosed = TryFireDeckSelectConfirmCallback(addon, profileDeckId);
-                }
-                else
-                {
-                    TryClickDeckListRow(addon, listIndex);
-                }
-
+                selectionClosed = TryFireDeckSelectConfirmCallback(addon, profileDeckId);
                 break;
             case 1:
             case 2:
@@ -159,7 +150,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
         LocText message;
         if (attemptCount > 0 || AttemptedDeckIndices.Count > 0)
         {
-            message = LocText.Of("[Saucy] Retrying with deck {0}...", deck + 1);
+            message = LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.RetryingWithDeckX), deck + 1);
         }
         else if (C.UseSimmedDeck && TriadRun.HasOptimizedDeckApplied)
         {
@@ -170,8 +161,8 @@ internal static unsafe partial class TriadDeckSelectAutomation
             }
 
             message = !string.IsNullOrWhiteSpace(deckName)
-                ? LocText.Of("[Saucy] Selecting \"{0}\" (slot {1})...", deckName, deck + 1)
-                : LocText.Of("[Saucy] Selecting optimized deck {0}...", deck + 1);
+                ? LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.SelectingXSlotX), deckName, deck + 1)
+                : LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.SelectingOptimizedDeckX), deck + 1);
         }
         else
         {
@@ -183,8 +174,8 @@ internal static unsafe partial class TriadDeckSelectAutomation
             }
 
             message = !string.IsNullOrWhiteSpace(deckName)
-                ? LocText.Of("[Saucy] Selecting \"{0}\"...", deckName)
-                : LocText.Of("[Saucy] Selecting deck {0}...", deck + 1);
+                ? LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.SelectingX), deckName)
+                : LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.SelectingDeckX), deck + 1);
         }
 
         if (C.UseSimmedDeck)
@@ -194,72 +185,6 @@ internal static unsafe partial class TriadDeckSelectAutomation
         else
         {
             Svc.Log.Verbose(message.English);
-        }
-    }
-
-    private static bool TryClickDeckListRow(AtkUnitBase* addon, int listIndex)
-    {
-        if (listIndex < 0 || listIndex >= uiReaderPrep.cachedState.decks.Count)
-        {
-            return false;
-        }
-
-        var rowAddr = uiReaderPrep.cachedState.decks[listIndex].rootNodeAddr;
-        if (rowAddr == 0)
-        {
-            return false;
-        }
-
-        var rowNode = (AtkResNode*)rowAddr;
-        if (rowNode is null)
-        {
-            return false;
-        }
-
-        if (TryClickComponentButton(rowNode, addon))
-        {
-            return true;
-        }
-
-        var children = GUINodeUtils.GetImmediateChildNodes(rowNode);
-        if (children is null)
-        {
-            return false;
-        }
-
-        foreach (var child in children)
-        {
-            if (TryClickComponentButton(child, addon))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static bool TryClickComponentButton(AtkResNode* node, AtkUnitBase* addon)
-    {
-        if (node is null)
-        {
-            return false;
-        }
-
-        var button = node->GetAsAtkComponentButton();
-        if (button is null || !button->IsEnabled || button->AtkResNode is null || !button->AtkResNode->IsVisible())
-        {
-            return false;
-        }
-
-        try
-        {
-            button->ClickAddonButton(addon);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Verbose(ex, "[TriadAutomator] Deck row button click failed");
-            return false;
         }
     }
 }

@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>Boss Mod의 Slice is Right 모듈이 위험 구역을 피해 이동하도록 VBM AI 프리셋을 활성화합니다.</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>소리도 재생</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>미니게임 타이머가 이 값보다 높으면 항상 두 배로 걸고, 다음 라운드를 할 시간이 부족하면 정산합니다.</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>자동 이동 (Boss Mod VBM AI)</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>자동 이동 (vnavmesh)</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>GATE 사이</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>사보텐더</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>다음 두 배 걸기에서 정산하고 보상 후 자동화를 끕니다.</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>라운드 후 정산</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>실달레스: 동굴 경로</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>실달레스: 강 경로</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>실달레스: 바다 경로</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>절벽 위의 사투</value>
+  </data>
+  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
+    <value>카프 포트 창구에서 직접 상품을 수령하세요. 이후 Saucy가 점보 복권 교환원까지 이동하고, 복권 구매 대화와 확인을 처리합니다.</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>곧 시작</value>
+  </data>
+  <data name="CuffACurBetweenGATEs" xml:space="preserve">
+    <value>GATE 사이에 커프 어 커</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>활성화된 GATE를 순환합니다: 에어포스 원, Slice is Right, Any Way the Wind Blows. MappingTheRealm이 필요합니다. Slice에는 Boss Mod와 자동 이동도 필요하며, Wind에는 자동 이동이 필요합니다.</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>일일 3×3 스크래처</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>기본값</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>다음 대기열까지 지연 시간 (초)</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>난이도</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>떨어지는 조각 피하기</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>한 게임에서 이 횟수만큼 라운드를 이길 때까지 계속 두 배로 걸고, 이후 보상을 받습니다.</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>GATE 중 Slice 및 범위 공격 표시를 그립니다.</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>임무 찾기 준비 완료 시에도 정산하지만 자동화는 계속 활성화합니다.</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>자동 대기열 사용</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>{0} 후 종료</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>참가 마감까지 {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>이벤트 광장</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>이벤트 광장 경로</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>현재 라운드 마무리 중</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>판정 구역의 예상 너비입니다. 빗나가면 양쪽에서 이 값의 절반만큼 범위를 제외합니다. 맞히지 못한 채 라운드가 끝나면 값을 낮추세요.</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>믿음의 도약</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>복권을 비워 두면 해당 구매 번호를 무작위로 정합니다.</value>
+  </data>
+  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
+    <value>MappingTheRealm이 필요합니다. Slice is Right 및 Any Way the Wind Blows에서 회피할 때 Boss Mod와 vnavmesh를 선택적으로 사용할 수 있습니다.</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>글자당 최대 입력 시간 (ms)</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>글자당 최소 입력 시간 (ms)</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>다음 라운드에 필요한 최소 시간 (초)</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>몰볼</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>아래로 이동</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>왼쪽으로 이동</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>오른쪽으로 이동</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>위로 이동</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
+    <value>근처에 커프 어 커 기계가 없습니다. 펀칭 기계에 가까이 가세요.</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>근처에 커프 어 커 기계가 없습니다. 기계에 가까이 가세요.</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>근처에 파이너 마이너 기계가 없습니다. 기계에 가까이 가세요.</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>근처에 아슬아슬한 나무타기 기계가 없습니다. 기계에 가까이 가세요.</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>참가가 시작되면 채팅으로 알림</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>지금</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>번호 선택</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>대전 시작 시 창 열기</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>선택 사항. Slice is Right의 위험 요소를 회피합니다.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>GATE 중 자동 회피를 위한 선택 플러그인입니다. 오버레이는 플러그인 없이도 작동합니다.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>안전 지점으로 자동 이동하기 위한 선택 플러그인입니다. 오버레이는 플러그인 없이도 작동합니다.</value>
+  </data>
+  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
+    <value>선택 사항. Any Way the Wind Blows에서 안전 지점으로 이동합니다.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
+    <value>GATE 사이에 아슬아슬한 나무타기</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>안전 지점에서 벗어나 있으면 그곳까지 경로를 찾아 이동합니다.</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>GATE 중 통계상 안전한 지점까지 경로를 찾아 이동합니다.</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>GATE 진행 중</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>골드 소서에서 일일 스크래처를 열면 미니 카프 포트를 자동으로 진행합니다.</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>골드 소서 예상 GATE 일정</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>Slice is Right 보스 모듈(위험 구역)과 GATE 중 Saucy가 활성화하는 VBM AI 프리셋을 제공합니다. Boss Mod 설정에서 골드 소서 Slice is Right 모듈을 활성화하세요.</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>사보텐더 펀치</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>무작위</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>필수. GATE와 커프 어 커 및 아슬아슬한 나무타기 기계까지 이동합니다.</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>GATE 사이 활동으로 돌아가는 중</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>라이드 슈팅 미니게임</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>라운드 스퀘어</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>라운드 스퀘어 경로</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>실행 중</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>활성화하면 파이너 마이너 기계에서 자동으로 실행합니다.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>활성화하면 아슬아슬한 나무타기 기계에서 자동으로 실행합니다.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>활성화하면 자동으로 실행합니다. 에어포스 원 라이드 슈팅 미니게임을 대신 진행합니다.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
+    <value>활성화하면 자동으로 실행합니다. 골드 소서 펀칭 기계에서 미니게임을 시작하세요.</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>위에서 GATE를 하나 이상 선택하세요.</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>GATE 중 통계상 안전한 지점을 표시합니다.</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>{0}개 더 보기</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>최적 지점을 찾을 때 처음 휘두르는 간격입니다. 근접 판정 후에는 Saucy가 자동으로 범위를 좁힙니다. 기본값은 대부분의 환경에 적합합니다.</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>지정 번호</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>{0} 후 시작</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>통계상 안전 지점</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>단계</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>다음 두 배 걸기에서 정지</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>MGC 상한 {0}에서 정지</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>정지됨</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>도끼 휘두르기</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>실프 스텝</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>떨어지는 님의 도시</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>벨라디아의 몰락</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>아슬아슬한 나무타기보다 어려워 실패할 가능성이 높습니다. 정산하거나 실패할 때까지 진행하며, 타이탄에서는 성공보다 실패가 잦을 수 있습니다.</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>현재 액션 시그니처는 이 게임 버전을 지원하지 않습니다.</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>복권 1 (100 MGP)</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>복권 2 (150 MGP)</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>복권 3 (200 MGP)</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>타이탄</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>GATE로 이동 중</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>지원되는 GATE로 이동해 진행</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>조정 중</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>"{0}" 입력에는 {1:0.0}~{2:0.0}초가 걸립니다.</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>예정</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>아래의 "고정 대전 횟수"를 설정하면 지정한 게임 수만큼 진행한 뒤 정지합니다.</value>
+  </data>
+  <data name="WaitBetweenGATEs" xml:space="preserve">
+    <value>GATE 사이 대기</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>아슬아슬한 나무타기 기계로 가서 진행할 게임 수를 설정하면 Saucy가 실행합니다.</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>주간 4자리 복권</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>원더 스퀘어 동쪽</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>원더 스퀘어 경로</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>단어 액션 미니게임</value>
+  </data>
+</root>

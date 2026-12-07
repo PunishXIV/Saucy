@@ -1,3 +1,4 @@
+using Saucy.Resources.Core;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using System.Linq;
@@ -7,25 +8,25 @@ public unsafe partial class PluginUI
 {
     private void DrawHomePanel()
     {
-        SaucyTheme.DrawCard(Loc.T("Status"), null, () =>
+        SaucyTheme.DrawCard(CoreStrings.Status, null, () =>
         {
             ImGui.SetWindowFontScale(1.4f);
             ImGui.TextColored(SaucyTheme.SectionTitle, $"{_banner.Mgp:N0} MGP");
             ImGui.SetWindowFontScale(1f);
             if (_banner.SessionDelta > 0)
             {
-                SaucyTheme.TextMuted(Loc.T("+{0} this session", _banner.SessionDelta.ToString("N0")));
+                SaucyTheme.TextMuted(Loc.Format(CoreStrings.XThisSession, _banner.SessionDelta.ToString("N0")));
             }
 
             ImGui.TextWrapped(FormatStatus(_banner));
-            if (ImGui.Button($"{Loc.T("Stop all automation")}###SaucyStopAll"))
+            if (ImGui.Button($"{CoreStrings.StopAllAutomation}###SaucyStopAll"))
             {
                 Saucy.StopEverything();
             }
         });
 
         DrawGateCard();
-        SaucyTheme.DrawCard(Loc.T("Minigames"), null, DrawGameSwitches);
+        SaucyTheme.DrawCard(CoreStrings.Minigames, null, DrawGameSwitches);
     }
 
     private void DrawGameSwitches()
@@ -57,12 +58,12 @@ public unsafe partial class PluginUI
     private static string FormatStatus(BannerInfo info) =>
         info.ModuleStatus == ModuleDisplayNames.Idle
             ? Loc.T(ModuleDisplayNames.Idle)
-            : Loc.T("Enabled: {0}", Loc.T(info.ModuleStatus));
+            : Loc.Format(CoreStrings.EnabledX, Loc.T(info.ModuleStatus));
 
     private static void DrawSettingsPanel() =>
-        SaucyTheme.DrawCard(Loc.T("Language"), null, () =>
+        SaucyTheme.DrawCard(CoreStrings.Language, null, () =>
         {
             DrawLanguageSelector();
-            ImGui.TextDisabled(Loc.T("Designed by Wah"));
+            ImGui.TextDisabled(CoreStrings.DesignedByWah);
         });
 }

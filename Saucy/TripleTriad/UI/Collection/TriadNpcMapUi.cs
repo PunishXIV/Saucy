@@ -1,3 +1,4 @@
+using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Interface;
@@ -76,7 +77,7 @@ internal static class TriadNpcMapUi
     {
         if (TriadBattleHall.ShouldBlockMapNavigation(npc, location))
         {
-            return $"{showOnMapTooltip}\n{Loc.T("The Battlehall is a Duty Finder instance.\nSaucy cannot path there.")}";
+            return $"{showOnMapTooltip}\n{TriadStrings.TheBattlehallIsADutyFinderInstanceSaucyCannotPathThere}";
         }
 
         var unlockLine = TriadNpcUnlockHelper.TryGetTooltipLine(npc);
@@ -87,7 +88,7 @@ internal static class TriadNpcMapUi
 
         if (!MappingTheRealm.IsInstalled)
         {
-            return $"{showOnMapTooltip}\n{Loc.T("Install or update MappingTheRealm to travel to this NPC.")}";
+            return $"{showOnMapTooltip}\n{TriadStrings.InstallOrUpdateMappingTheRealmToTravelToThisNPC}";
         }
 
         if (npc == null)
@@ -95,11 +96,11 @@ internal static class TriadNpcMapUi
             return showOnMapTooltip;
         }
 
-        var lines = $"{showOnMapTooltip}\n{Loc.T("Left-click: path there and farm missing cards.")}";
-        lines += "\n" + Loc.T("Right-click: path there and farm MGP.");
-        lines += "\n" + Loc.T("Enables Triple Triad automation on arrival.");
-        lines += "\n" + Loc.T("Left-click uses MGP farm if you already have every card from this NPC.");
-        lines += "\n" + Loc.T("Left-click with missing cards builds an optimized deck even if that option is off.");
+        var lines = $"{showOnMapTooltip}\n{TriadStrings.LeftClickPathThereAndFarmMissingCards}";
+        lines += "\n" + TriadStrings.RightClickPathThereAndFarmMGP;
+        lines += "\n" + TriadStrings.EnablesTripleTriadAutomationOnArrival;
+        lines += "\n" + TriadStrings.LeftClickUsesMGPFarmIfYouAlreadyHaveEveryCardFromThisNPC;
+        lines += "\n" + TriadStrings.LeftClickWithMissingCardsBuildsAnOptimizedDeckEvenIfThatOpti;
         return lines;
     }
 }

@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="AirForceOne" xml:space="preserve">
+    <value>出撃！ エアフォースパイロット</value>
+  </data>
+  <data name="AnyWayTheWindBlows" xml:space="preserve">
+    <value>暴風！ はないきフンガー</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="Cache" xml:space="preserve">
+    <value>キャッシュ</value>
+  </data>
+  <data name="CollapseMenu" xml:space="preserve">
+    <value>メニューを折りたたむ</value>
+  </data>
+  <data name="CuffACur" xml:space="preserve">
+    <value>カフ ア カー</value>
+  </data>
+  <data name="Debug" xml:space="preserve">
+    <value>デバッグ</value>
+  </data>
+  <data name="DesignedByWah" xml:space="preserve">
+    <value>Wah によるデザイン</value>
+  </data>
+  <data name="EnabledX" xml:space="preserve">
+    <value>有効：{0}</value>
+  </data>
+  <data name="ExpandMenu" xml:space="preserve">
+    <value>メニューを展開</value>
+  </data>
+  <data name="GATERunner" xml:space="preserve">
+    <value>GATE自動参加</value>
+  </data>
+  <data name="GATES" xml:space="preserve">
+    <value>GATES</value>
+  </data>
+  <data name="GoldSaucerGate" xml:space="preserve">
+    <value>ゴールドソーサーのGATE</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="Idle" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="JumboCactpot" xml:space="preserve">
+    <value>ジャンボくじテンダー</value>
+  </data>
+  <data name="KeyboundBrawler" xml:space="preserve">
+    <value>キーバウンド・ブロウラー</value>
+  </data>
+  <data name="KoFiToSupportMyGachaAddiction" xml:space="preserve">
+    <value>♥ Ko-fi（ガチャ中毒の支援はこちら）</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="MACHINES" xml:space="preserve">
+    <value>ゲームマシン</value>
+  </data>
+  <data name="Main" xml:space="preserve">
+    <value>メイン</value>
+  </data>
+  <data name="MiniCactpot" xml:space="preserve">
+    <value>ミニくじテンダー</value>
+  </data>
+  <data name="Minigames" xml:space="preserve">
+    <value>ミニゲーム</value>
+  </data>
+  <data name="NoActiveGateDirector" xml:space="preserve">
+    <value>参加中のGATEはありません。</value>
+  </data>
+  <data name="NoSelectStringMenuOpen" xml:space="preserve">
+    <value>選択肢メニューが開いていません。</value>
+  </data>
+  <data name="OpensTheSaucyMenu" xml:space="preserve">
+    <value>Saucyメニューを開きます。</value>
+  </data>
+  <data name="OTHERGAMES" xml:space="preserve">
+    <value>その他のゲーム</value>
+  </data>
+  <data name="OutOnALimb" xml:space="preserve">
+    <value>アウト・オン・ア・リム</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>プレイ</value>
+  </data>
+  <data name="SaucyDToggleDebugPanels" xml:space="preserve">
+    <value>/saucy d → デバッグパネルを切り替え</value>
+  </data>
+  <data name="SaucyStopStopAllNavigationAndAutomation" xml:space="preserve">
+    <value>/saucy stop → ナビゲーションと自動化をすべて停止</value>
+  </data>
+  <data name="SaucyTtCardsAllFarmAllNPCCardsOnce" xml:space="preserve">
+    <value>/saucy tt cards all → NPCのカードをすべて1回ずつ集める</value>
+  </data>
+  <data name="SaucyTtCardsAnyStopAfterFirstCardDrop" xml:space="preserve">
+    <value>/saucy tt cards any → カードが1枚ドロップしたら停止</value>
+  </data>
+  <data name="SaucyTtGoEnableTripleTriadAutomation" xml:space="preserve">
+    <value>/saucy tt go → トリプルトライアドの自動化を開始</value>
+  </data>
+  <data name="SaucyTtPlayNFixedMatchCount" xml:space="preserve">
+    <value>/saucy tt play &lt;n&gt; → 対戦数を指定</value>
+  </data>
+  <data name="SaucyTtStopStopTripleTriadAutomation" xml:space="preserve">
+    <value>/saucy tt stop → トリプルトライアドの自動化を停止</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SliceIsRight" xml:space="preserve">
+    <value>一閃！ 斬魔・デ・三昧</value>
+  </data>
+  <data name="Stats" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="StopAllAutomation" xml:space="preserve">
+    <value>自動化をすべて停止</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>タイムライン</value>
+  </data>
+  <data name="TripleTriad" xml:space="preserve">
+    <value>トリプルトライアド</value>
+  </data>
+  <data name="TripleTriadNPCMenu" xml:space="preserve">
+    <value>トリプルトライアドNPCメニュー</value>
+  </data>
+  <data name="WindBlows" xml:space="preserve">
+    <value>はないきフンガー</value>
+  </data>
+  <data name="XThisSession" xml:space="preserve">
+    <value>今セッション：+{0}</value>
+  </data>
+  <data name="TheFinerMiner" xml:space="preserve">
+    <value>ファイナー・マイナー</value>
+  </data>
+  <data name="TripleTriadSolver" xml:space="preserve">
+    <value>トリプルトライアド ソルバー</value>
+  </data>
+</root>

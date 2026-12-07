@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="_1CachedDeck" xml:space="preserve">
+    <value>1 gespeichertes Deck</value>
+  </data>
+  <data name="AcceptsMatchInvitesSelectsADeckAndPlaysThroughRematchesTurnO" xml:space="preserve">
+    <value>Nimmt Spielherausforderungen an, wählt ein Deck und spielt auch Rückspiele. Vor oder während der Spielvorbereitung aktivieren.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve">
+    <value>Erstellt bei der Spielvorbereitung ein Deck aus deinen Karten, wenn weder ein passender Cache noch ein bestehendes Profildeck „NPC (Saucy)“ für diesen NPC und die Regeln vorhanden ist. Erstellt es neu, wenn du seit dem letzten Deckbau für diesen NPC mindestens {0} neue Karten erhalten hast. Speichert es in Profilplatz 5 und wählt es aus. Nicht mit „Gespeichertes Deck verwenden“ kombinierbar.</value>
+  </data>
+  <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve">
+    <value>Lädt bei der Spielvorbereitung ein passendes gespeichertes Deck in Profilplatz 5, sofern eines für diesen NPC und die Regeln vorhanden ist. Automatische Auswahl simuliert weiterhin deine Profildecks und wählt die höchste Siegchance beim Start. Nicht mit „Optimiertes Deck erstellen“ kombinierbar.</value>
+  </data>
+  <data name="AutoPickBestDeck" xml:space="preserve">
+    <value>Bestes Deck automatisch wählen</value>
+  </data>
+  <data name="BuildDeck" xml:space="preserve">
+    <value>Deck erstellen</value>
+  </data>
+  <data name="BuildingDeckForX" xml:space="preserve">
+    <value>Deck für {0} wird erstellt…</value>
+  </data>
+  <data name="BuildOptimizedDeck" xml:space="preserve">
+    <value>Optimiertes Deck erstellen</value>
+  </data>
+  <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve">
+    <value>Erstellt ein Deck aus deinen Karten und speichert es in Profilplatz 5. Vor der Reise ausführen, damit es bei der Spielvorbereitung bereit ist.</value>
+  </data>
+  <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve">
+    <value>Gespeichertes Deck vorhanden · erstelle weiterhin ein neues…</value>
+  </data>
+  <data name="CachedDeckOutdatedGeneratingNew" xml:space="preserve">
+    <value>Gespeichertes Deck veraltet · erstelle ein neues…</value>
+  </data>
+  <data name="Calculating" xml:space="preserve">
+    <value>Wird berechnet…</value>
+  </data>
+  <data name="CancelBuild" xml:space="preserve">
+    <value>Erstellung abbrechen</value>
+  </data>
+  <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve">
+    <value>Bricht einen Deckbau im Hintergrund nach dieser Zeit ab. Ist er bei der Deckauswahl nicht fertig, verwendet Saucy dein bestes Profildeck. Die Kartenreise wartet, bis ein Deck bereit ist.</value>
+  </data>
+  <data name="CardInfo" xml:space="preserve">
+    <value>Karteninfo</value>
+  </data>
+  <data name="Cards" xml:space="preserve">
+    <value>Karten</value>
+  </data>
+  <data name="CardSearch" xml:space="preserve">
+    <value>Kartensuche</value>
+  </data>
+  <data name="CardsOwnedX" xml:space="preserve">
+    <value>Karten im Besitz: {0}</value>
+  </data>
+  <data name="CardX" xml:space="preserve">
+    <value>Karte Nr. {0}</value>
+  </data>
+  <data name="ChallengeAnNPCOnceToLoadYourProfileDecksHere" xml:space="preserve">
+    <value>Fordere einmal einen NPC heraus, um deine Profildecks hier zu laden.</value>
+  </data>
+  <data name="ChooseWhenSaucyStopsPlayingOnPluginLoadNoOptionIsSelectedAnd" xml:space="preserve">
+    <value>Lege fest, wann Saucy aufhört zu spielen. Beim Laden des Plugins ist keine Option ausgewählt und Saucy spielt weiter, bis die Automatisierung deaktiviert wird.</value>
+  </data>
+  <data name="ClearDeckCacheForThisCharacter" xml:space="preserve">
+    <value>Deck-Cache dieses Charakters leeren</value>
+  </data>
+  <data name="CollectionFilteringIsActive" xml:space="preserve">
+    <value>(Sammlungsfilter aktiv)</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="Deck" xml:space="preserve">
+    <value>Deck</value>
+  </data>
+  <data name="DeckCards" xml:space="preserve">
+    <value>Deckkarten</value>
+  </data>
+  <data name="DeckX" xml:space="preserve">
+    <value>Deck {0}</value>
+  </data>
+  <data name="DeletesOptimizedDeckCacheJsonForTheLoggedInCharacter" xml:space="preserve">
+    <value>Löscht OptimizedDeckCache.json des angemeldeten Charakters.</value>
+  </data>
+  <data name="Dependencies" xml:space="preserve">
+    <value>Abhängigkeiten</value>
+  </data>
+  <data name="DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB" xml:space="preserve">
+    <value>Starte keinen Deckbau im Hintergrund, wenn du einen NPC anvisierst, den du bereits besiegt hast oder dessen Karten du schon besitzt. Bei einer Herausforderung wird das Deck trotzdem bei der Spielvorbereitung erstellt.</value>
+  </data>
+  <data name="EnablesTripleTriadAutomationOnArrival" xml:space="preserve">
+    <value>Aktiviert die Triple-Triad-Automatisierung bei der Ankunft.</value>
+  </data>
+  <data name="FarmAllNPCCardsOnce" xml:space="preserve">
+    <value>Alle NPC-Karten einmal sammeln</value>
+  </data>
+  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve">
+    <value>Ermittelt die Laufwege von MappingTheRealm.</value>
+  </data>
+  <data name="FixedMatchCount" xml:space="preserve">
+    <value>Feste Spielanzahl</value>
+  </data>
+  <data name="GameRecommended" xml:space="preserve">
+    <value>Spiel-Empfehlung</value>
+  </data>
+  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve">
+    <value>„Spiel-Empfehlung“ nutzt den eingebauten Deckvorschlag von FFXIV für das aktuelle Spiel (keine Saucy-Simulation).</value>
+  </data>
+  <data name="GameStats" xml:space="preserve">
+    <value>Spielstatistik:</value>
+  </data>
+  <data name="GoldSaucerCardSearchPanels" xml:space="preserve">
+    <value>Kartensuchfenster im Gold Saucer</value>
+  </data>
+  <data name="HideBeatenNPCs" xml:space="preserve">
+    <value>Besiegte NPCs ausblenden</value>
+  </data>
+  <data name="HideCompletedNPCs" xml:space="preserve">
+    <value>Abgeschlossene NPCs ausblenden</value>
+  </data>
+  <data name="HoldCtrlWhileClickingToClearTheCacheForThisCharacter" xml:space="preserve">
+    <value>Halte beim Klicken Ctrl gedrückt, um den Cache dieses Charakters zu leeren.</value>
+  </data>
+  <data name="HowManyTimes" xml:space="preserve">
+    <value>Wie oft:</value>
+  </data>
+  <data name="IncludesMGPFromSellingCards" xml:space="preserve">
+    <value>Enthält MGP für verkaufte Karten</value>
+  </data>
+  <data name="InMatch" xml:space="preserve">
+    <value>Im Spiel…</value>
+  </data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToThisNPC" xml:space="preserve">
+    <value>Installiere oder aktualisiere MappingTheRealm, um zu diesem NPC zu reisen.</value>
+  </data>
+  <data name="InstallQuestionableQstToStartQuestsFromSaucy" xml:space="preserve">
+    <value>[Saucy] Installiere Questionable (/qst), um Quests über Saucy zu starten.</value>
+  </data>
+  <data name="InstallQuestionableQstToStartThisQuest" xml:space="preserve">
+    <value>Installiere Questionable (/qst), um diese Quest zu starten.</value>
+  </data>
+  <data name="LastBuildTimedOutStillGeneratingNew" xml:space="preserve">
+    <value>Zeitüberschreitung beim letzten Deckbau · erstelle weiterhin ein neues…</value>
+  </data>
+  <data name="LeftClickPathThereAndFarmMissingCards" xml:space="preserve">
+    <value>Linksklick: dorthin reisen und fehlende Karten sammeln.</value>
+  </data>
+  <data name="LeftClickUsesMGPFarmIfYouAlreadyHaveEveryCardFromThisNPC" xml:space="preserve">
+    <value>Linksklick sammelt MGP, wenn du bereits alle Karten dieses NPCs besitzt.</value>
+  </data>
+  <data name="LeftClickWithMissingCardsBuildsAnOptimizedDeckEvenIfThatOpti" xml:space="preserve">
+    <value>Bei fehlenden Karten erstellt ein Linksklick ein optimiertes Deck, auch wenn die Option deaktiviert ist.</value>
+  </data>
+  <data name="LinuxWineXLCoreSteamDeckDeckBuildsAreCappedToHalfYourLogical" xml:space="preserve">
+    <value>Linux / Wine (XLCore, Steam Deck): Deckbauten sind auf die Hälfte deiner logischen Kerne begrenzt, unabhängig von dieser Auswahl. Alle Kerne für parallele Deckbauten können das Spiel unter Wine zum Absturz bringen.</value>
+  </data>
+  <data name="LoadingCardData" xml:space="preserve">
+    <value>Kartendaten werden geladen…</value>
+  </data>
+  <data name="LoadingNPCData" xml:space="preserve">
+    <value>NPC-Daten werden geladen…</value>
+  </data>
+  <data name="LogInToViewCachedDecks" xml:space="preserve">
+    <value>Melde dich an, um gespeicherte Decks anzuzeigen.</value>
+  </data>
+  <data name="LogOutWhenRunCompletes" xml:space="preserve">
+    <value>Nach Abschluss abmelden</value>
+  </data>
+  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve">
+    <value>Meldet dich ab, wenn ein Durchlauf endet: feste Spielanzahl erreicht null, Kartenabwurf-Modus greift oder Kartensammlung ist abgeschlossen.</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>Spiele in dieser Sitzung übrig: {0}</value>
+  </data>
+  <data name="MatchesTrackedX" xml:space="preserve">
+    <value>Erfasste Spiele: {0}</value>
+  </data>
+  <data name="MatchRegistrationOpen" xml:space="preserve">
+    <value>(Spielanmeldung offen)</value>
+  </data>
+  <data name="MGPPerMatch" xml:space="preserve">
+    <value>MGP pro Spiel:</value>
+  </data>
+  <data name="MGPX" xml:space="preserve">
+    <value>MGP: {0}</value>
+  </data>
+  <data name="Min" xml:space="preserve">
+    <value>Min.</value>
+  </data>
+  <data name="MissingCardsOnly" xml:space="preserve">
+    <value>Nur fehlende Karten</value>
+  </data>
+  <data name="NoCachedDecks" xml:space="preserve">
+    <value>keine gespeicherten Decks</value>
+  </data>
+  <data name="NoCachedDecksYet" xml:space="preserve">
+    <value>Noch keine gespeicherten Decks.</value>
+  </data>
+  <data name="NoCardDrops" xml:space="preserve">
+    <value>keine Kartenbeute</value>
+  </data>
+  <data name="NoCompleteProfileDecks" xml:space="preserve">
+    <value>Keine vollständigen Profildecks</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>(keine)</value>
+  </data>
+  <data name="NoNPCDataLoaded" xml:space="preserve">
+    <value>Keine NPC-Daten geladen.</value>
+  </data>
+  <data name="NoNPCsAvailable" xml:space="preserve">
+    <value>Keine NPCs verfügbar.</value>
+  </data>
+  <data name="NoNPCsMatchTheCurrentFilters" xml:space="preserve">
+    <value>Keine NPCs entsprechen den aktuellen Filtern.</value>
+  </data>
+  <data name="NoOptimizedDecksSavedForThisCharacterYet" xml:space="preserve">
+    <value>Für diesen Charakter sind noch keine optimierten Decks gespeichert.</value>
+  </data>
+  <data name="NoStopConditionRunsUntilAutomationIsDisabled" xml:space="preserve">
+    <value>Keine Abbruchbedingung — läuft, bis die Automatisierung deaktiviert wird.</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Benachrichtigungen</value>
+  </data>
+  <data name="NoTripleTriadNPCNearbyMoveCloserToTheNPCYouWantToPlay" xml:space="preserve">
+    <value>Kein Triple-Triad-NPC in der Nähe. Geh näher an den NPC heran, gegen den du spielen möchtest.</value>
+  </data>
+  <data name="NoTripleTriadNPCNearbyXMoveCloserToTheNPCYouWantToPlay" xml:space="preserve">
+    <value>Kein Triple-Triad-NPC in der Nähe ({0}). Geh näher an den NPC heran, gegen den du spielen möchtest.</value>
+  </data>
+  <data name="NotSupportedInQuestionableYet" xml:space="preserve">
+    <value>Wird von Questionable noch nicht unterstützt.</value>
+  </data>
+  <data name="NoUsableDecks" xml:space="preserve">
+    <value>Keine verwendbaren Decks</value>
+  </data>
+  <data name="NPC" xml:space="preserve">
+    <value>NPC</value>
+  </data>
+  <data name="NPCOpenMatchRegistrationToListMissingCards" xml:space="preserve">
+    <value>NPC: Öffne die Spielanmeldung, um fehlende Karten aufzulisten.</value>
+  </data>
+  <data name="NPCReadingMatchRegistration" xml:space="preserve">
+    <value>NPC: Spielanmeldung wird gelesen…</value>
+  </data>
+  <data name="NPCRewardCardsOnly" xml:space="preserve">
+    <value>Nur NPC-Belohnungskarten</value>
+  </data>
+  <data name="NPCStats" xml:space="preserve">
+    <value>NPC-Statistik</value>
+  </data>
+  <data name="NPCStats2" xml:space="preserve">
+    <value>NPC-Statistik,</value>
+  </data>
+  <data name="NPCX" xml:space="preserve">
+    <value>NPC {0}</value>
+  </data>
+  <data name="NPCX2" xml:space="preserve">
+    <value>NPC: {0}</value>
+  </data>
+  <data name="OpeningWinChanceCalculating" xml:space="preserve">
+    <value>Siegchance beim Start: wird berechnet…</value>
+  </data>
+  <data name="OpeningWinChanceX" xml:space="preserve">
+    <value>Siegchance beim Start: {0}</value>
+  </data>
+  <data name="OpenSoundFolderDropMP3sHereToAddYourOwn" xml:space="preserve">
+    <value>Soundordner öffnen — lege MP3s hier ab, um eigene hinzuzufügen.</value>
+  </data>
+  <data name="OpenWindowWhenChallengingAnNPC" xml:space="preserve">
+    <value>Fenster beim Herausfordern eines NPCs öffnen</value>
+  </data>
+  <data name="OptimizedDeck" xml:space="preserve">
+    <value>Optimiertes Deck</value>
+  </data>
+  <data name="OptimizerCoolingDownStillGeneratingNew" xml:space="preserve">
+    <value>Optimierer pausiert · erstellt weiterhin ein neues Deck</value>
+  </data>
+  <data name="OptimizerThreads0All" xml:space="preserve">
+    <value>Optimierer-Threads (0 = alle)</value>
+  </data>
+  <data name="OptimizerTimeoutMin" xml:space="preserve">
+    <value>Zeitlimit des Optimierers (Min.)</value>
+  </data>
+  <data name="OptionalIntegrations" xml:space="preserve">
+    <value>Optionale Integrationen</value>
+  </data>
+  <data name="OptionalPluginsForPathingToNPCsOnTheMapTeleportingWhenNeeded" xml:space="preserve">
+    <value>Optionale Plugins für Wege zu NPCs auf der Karte, Teleports bei Bedarf und Queststarts über Saucy.</value>
+  </data>
+  <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve">
+    <value>Parallele Threads beim Erstellen eines optimierten Decks (0 = alle Kerne).</value>
+  </data>
+  <data name="PausedQuestionableIsRunning" xml:space="preserve">
+    <value>Pausiert — Questionable läuft</value>
+  </data>
+  <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve">
+    <value>Pausiert Deckbauten im Hintergrund, während Questionable (/qst) Quests ausführt. Bei einer Herausforderung wird das Deck weiterhin bei der Spielvorbereitung erstellt.</value>
+  </data>
+  <data name="PauseWhileQuestionableIsRunning" xml:space="preserve">
+    <value>Pausieren, solange Questionable läuft</value>
+  </data>
+  <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve">
+    <value>Wählt bei der Deckauswahl ein Deck. Standard: höchste Siegchance beim Start unter deinen Profildecks. Haben diese keine 5 Karten, verwendet Saucy die Schaltfläche „Empfohlen“ im Spiel.</value>
+  </data>
+  <data name="PlaySoundWhenRunCompletes" xml:space="preserve">
+    <value>Ton bei Abschluss abspielen</value>
+  </data>
+  <data name="PossibleDecksX" xml:space="preserve">
+    <value>Mögliche Decks: {0}</value>
+  </data>
+  <data name="PrerequisitesNotMetYetCheckQuestionableQst" xml:space="preserve">
+    <value>Voraussetzungen noch nicht erfüllt (Questionable /qst prüfen).</value>
+  </data>
+  <data name="ProfileDeckInSlotXStillGeneratingNew" xml:space="preserve">
+    <value>Profildeck in Platz {0} · erstelle weiterhin ein neues…</value>
+  </data>
+  <data name="ProfileDecksArenTSimmable" xml:space="preserve">
+    <value>Profildecks können nicht simuliert werden</value>
+  </data>
+  <data name="ProgressX" xml:space="preserve">
+    <value>Fortschritt: {0}%</value>
+  </data>
+  <data name="QuestAlreadyAccepted" xml:space="preserve">
+    <value>Quest bereits angenommen.</value>
+  </data>
+  <data name="QuestionableCouldNotStartX" xml:space="preserve">
+    <value>[Saucy] Questionable konnte „{0}“ nicht starten.</value>
+  </data>
+  <data name="QuestUnavailableInQuestionable" xml:space="preserve">
+    <value>Quest in Questionable nicht verfügbar.</value>
+  </data>
+  <data name="QuestX" xml:space="preserve">
+    <value>Quest Nr. {0}</value>
+  </data>
+  <data name="RebuildDeck" xml:space="preserve">
+    <value>Deck neu erstellen</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="RewardFrom" xml:space="preserve">
+    <value>Belohnung von:</value>
+  </data>
+  <data name="RewardStats" xml:space="preserve">
+    <value>Belohnungsstatistik:</value>
+  </data>
+  <data name="RightClickPathThereAndFarmMGP" xml:space="preserve">
+    <value>Rechtsklick: dorthin reisen und MGP sammeln.</value>
+  </data>
+  <data name="RunMode" xml:space="preserve">
+    <value>Durchlaufmodus</value>
+  </data>
+  <data name="RunsAFreshBuildAndOverwritesTheDeckInProfileSlot5" xml:space="preserve">
+    <value>Erstellt ein neues Deck und überschreibt das Deck in Profilplatz 5.</value>
+  </data>
+  <data name="SelectDeck" xml:space="preserve">
+    <value>Deck auswählen</value>
+  </data>
+  <data name="SentXToQuestionable" xml:space="preserve">
+    <value>[Saucy] „{0}“ an Questionable gesendet.</value>
+  </data>
+  <data name="ShowDeckAutomationMessagesInChat" xml:space="preserve">
+    <value>Deck-Automatisierung im Chat anzeigen</value>
+  </data>
+  <data name="ShowInNPCTab" xml:space="preserve">
+    <value>Im NPC-Reiter anzeigen</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>Auf Karte anzeigen</value>
+  </data>
+  <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve">
+    <value>Zeigt neben der Kartenoberfläche im Gold Saucer eine durchsuchbare Kartenliste, auch beim Deck bearbeiten (Reihenfolge wie bei TriadBuddy: [No.1]). Zeigt außerdem die NPC-Suche auf der Hauptseite der Kartensammlung.</value>
+  </data>
+  <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve">
+    <value>Zeigt Chatmeldungen von Saucy zu Deckoptimierung, Deckauswahl und Profiländerungen. Meldungen des Spiels selbst werden nicht ausgeblendet (z. B. „für das nächste Spiel ausgewählt“).</value>
+  </data>
+  <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve">
+    <value>Besiegte oder abgeschlossene NPCs überspringen</value>
+  </data>
+  <data name="SkippedNPCBeatenOrAllCardsOwned" xml:space="preserve">
+    <value>Übersprungen — NPC besiegt oder alle Karten im Besitz</value>
+  </data>
+  <data name="StartAMatchWithAnNPCToSeeWhichCardsAreStillMissing" xml:space="preserve">
+    <value>Starte ein Spiel gegen einen NPC, um fehlende Karten zu sehen.</value>
+  </data>
+  <data name="StartTripleTriadUnlockQuestsFromSaucyCardAndNPCSearch" xml:space="preserve">
+    <value>Starte Freischaltquests für Triple Triad über die Karten- und NPC-Suche von Saucy.</value>
+  </data>
+  <data name="StartXWithQuestionable" xml:space="preserve">
+    <value>„{0}“ mit Questionable starten</value>
+  </data>
+  <data name="StopAfterFirstCardDrop" xml:space="preserve">
+    <value>Nach dem ersten Kartenfund stoppen</value>
+  </data>
+  <data name="StopsRematchingWhileDutyFinderIsReady" xml:space="preserve">
+    <value>Verhindert Rückspiele, solange die Inhaltssuche bereit ist.</value>
+  </data>
+  <data name="StopsTheCurrentBackgroundDeckBuild" xml:space="preserve">
+    <value>Bricht den aktuellen Deckbau im Hintergrund ab.</value>
+  </data>
+  <data name="TargetNPCX" xml:space="preserve">
+    <value>NPC anvisieren: {0}</value>
+  </data>
+  <data name="TargetNPCXCalculatingWin" xml:space="preserve">
+    <value>NPC anvisieren: {0} (Siegchance wird berechnet…)</value>
+  </data>
+  <data name="TestedX" xml:space="preserve">
+    <value>Getestet: {0}</value>
+  </data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThere" xml:space="preserve">
+    <value>Der Weltensalon ist eine Inhaltssuche-Instanz.
+Saucy kann dort keinen Weg berechnen.</value>
+  </data>
+  <data name="TimeLeftX" xml:space="preserve">
+    <value>Verbleibende Zeit: {0}</value>
+  </data>
+  <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve">
+    <value>Reist über Kartenmarkierungen von Saucy zu Triple-Triad-NPCs, einschließlich Teleports. Benötigt vnavmesh.</value>
+  </data>
+  <data name="UnknownTime" xml:space="preserve">
+    <value>unbekannte Zeit</value>
+  </data>
+  <data name="UnownedOnly" xml:space="preserve">
+    <value>Nur nicht im Besitz</value>
+  </data>
+  <data name="UnownedRewardsX" xml:space="preserve">
+    <value>Nicht besessene Belohnungen: {0}</value>
+  </data>
+  <data name="Updating" xml:space="preserve">
+    <value>(wird aktualisiert…)</value>
+  </data>
+  <data name="UseCachedDeckIfAvailable" xml:space="preserve">
+    <value>Gespeichertes Deck verwenden, falls vorhanden</value>
+  </data>
+  <data name="UsesXOfXLogicalCoresForParallelDeckTests" xml:space="preserve">
+    <value>Verwendet {0} von {1} logischen Kernen für parallele Decktests.</value>
+  </data>
+  <data name="WaitingForOptimizedDeck" xml:space="preserve">
+    <value>Warte auf optimiertes Deck…</value>
+  </data>
+  <data name="WaitingForVnavmesh" xml:space="preserve">
+    <value>Warte auf vnavmesh…</value>
+  </data>
+  <data name="WinRateX" xml:space="preserve">
+    <value>Siegquote: {0}</value>
+  </data>
+  <data name="XCachedDeckExists" xml:space="preserve">
+    <value>{0} · gespeichertes Deck vorhanden</value>
+  </data>
+  <data name="XCachedDecks" xml:space="preserve">
+    <value>{0} gespeicherte Decks</value>
+  </data>
+  <data name="XCardX" xml:space="preserve">
+    <value>{0} Karte: {1}</value>
+  </data>
+  <data name="XGeneratingNewCachedDeckExists" xml:space="preserve">
+    <value>{0} · erstelle neues Deck (gespeichertes Deck vorhanden)</value>
+  </data>
+  <data name="XMatchesWXDXLX" xml:space="preserve">
+    <value>{0} Spiele (S:{1}/U:{2}/N:{3})</value>
+  </data>
+  <data name="XOpening" xml:space="preserve">
+    <value> · {0}% zu Beginn</value>
+  </data>
+  <data name="XRebuildingAfterNewCards" xml:space="preserve">
+    <value>{0} · wird nach neuen Karten neu erstellt</value>
+  </data>
+  <data name="XStats" xml:space="preserve">
+    <value>{0} Statistik:</value>
+  </data>
+  <data name="XUsingGameRecommended" xml:space="preserve">
+    <value>{0} — Spiel-Empfehlung wird verwendet</value>
+  </data>
+  <data name="XWinsXDrawsXLosses" xml:space="preserve">
+    <value>{0} Siege, {1} Unentschieden, {2} Niederlagen</value>
+  </data>
+  <data name="XXX" xml:space="preserve">
+    <value>{0}{1} · {2}</value>
+  </data>
+  <data name="XXXX" xml:space="preserve">
+    <value>{0} ({1}){2} · {3}</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve">
+    <value>Du besitzt bereits alle Karten dieses NPCs. Deaktiviere „Nur fehlende Karten“ oder wähle einen anderen NPC.</value>
+  </data>
+</root>

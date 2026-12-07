@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AnotherDeckOptimizationIsAlreadyRunning" xml:space="preserve">
+    <value>別のデッキ最適化がすでに実行中です。</value>
+  </data>
+  <data name="BuildingDeckX" xml:space="preserve">
+    <value>デッキを構築中… {0}%</value>
+  </data>
+  <data name="BuildingDeckXX" xml:space="preserve">
+    <value>デッキを構築中… {0}%（{1}）</value>
+  </data>
+  <data name="CardDataIsStillLoading" xml:space="preserve">
+    <value>カードデータを読み込み中です。</value>
+  </data>
+  <data name="DeckOptimizationCancelledForX" xml:space="preserve">
+    <value>[Saucy] {0}のデッキ最適化をキャンセルしました。</value>
+  </data>
+  <data name="DeckOptimizationInterruptedForXRetryXX" xml:space="preserve">
+    <value>[Saucy] {0}のデッキ最適化が中断されました。再試行 {1}/{2}…</value>
+  </data>
+  <data name="DeckOptimizerAbortedUsingBestDeckFoundSoFar" xml:space="preserve">
+    <value>[Saucy] デッキ最適化を中止し、現時点で見つかった最適なデッキを使用します。</value>
+  </data>
+  <data name="DeckOptimizerDeckHasInvalidCardAtSlotX" xml:space="preserve">
+    <value>[Saucy] 最適化デッキのスロット {0} に無効なカードがあります。</value>
+  </data>
+  <data name="DeckOptimizerSkippedNoOwnedCardsInCollectionCache" xml:space="preserve">
+    <value>[Saucy] 所持カードがコレクションキャッシュにないため、デッキ最適化をスキップしました。</value>
+  </data>
+  <data name="DeckOptimizerTimedOutAfterXMinUsingBestDeckFoundSoFar" xml:space="preserve">
+    <value>[Saucy] デッキ最適化が {0} 分でタイムアウトしました。現時点で見つかった最適なデッキを使用します。</value>
+  </data>
+  <data name="EnableAutoPickBestDeckInTriadSettings" xml:space="preserve">
+    <value>トリプルトライアド設定で「最適なデッキを自動選択」を有効にしてください。</value>
+  </data>
+  <data name="FailedToWriteOptimizedDeckToProfile" xml:space="preserve">
+    <value>[Saucy] 最適化したデッキをプロファイルに書き込めませんでした。</value>
+  </data>
+  <data name="LastBuildTimedOutTryAgain" xml:space="preserve">
+    <value>前回の構築がタイムアウトしました。再試行してください。</value>
+  </data>
+  <data name="LoadedCachedDeckIntoProfileSlotXForX" xml:space="preserve">
+    <value>[Saucy] {1}用のキャッシュ済みデッキをプロファイルスロット {0} に読み込みました。</value>
+  </data>
+  <data name="NoNPCSelected" xml:space="preserve">
+    <value>NPCが選択されていません。</value>
+  </data>
+  <data name="NoOwnedCardsFoundInTheCollectionCache" xml:space="preserve">
+    <value>所持カードがコレクションキャッシュに見つかりません。</value>
+  </data>
+  <data name="OptimizedDeckWrittenToSlotXForX" xml:space="preserve">
+    <value>[Saucy] {1}用の最適化デッキをスロット {0} に書き込みました。</value>
+  </data>
+  <data name="OptimizingDeckForX" xml:space="preserve">
+    <value>[Saucy] {0}用のデッキを最適化中...</value>
+  </data>
+  <data name="ProfileReaderUnavailableOptimizingDeckForXCannotSaveToProfil" xml:space="preserve">
+    <value>[Saucy] プロファイルを読み込めません。{0}用のデッキを最適化します（プロファイルには保存できません）。</value>
+  </data>
+  <data name="ReadyInProfileSlotX" xml:space="preserve">
+    <value>プロファイルスロット {0} で準備完了</value>
+  </data>
+  <data name="RebuildingDeckForXXNewCardsSinceLastBuild" xml:space="preserve">
+    <value>[Saucy] {0}用のデッキを再構築中（前回の構築後にカードが {1} 枚増加）。</value>
+  </data>
+  <data name="RetryingWithDeckX" xml:space="preserve">
+    <value>[Saucy] デッキ {0} で再試行中...</value>
+  </data>
+  <data name="SelectingDeckX" xml:space="preserve">
+    <value>[Saucy] デッキ {0} を選択中...</value>
+  </data>
+  <data name="SelectingOptimizedDeckX" xml:space="preserve">
+    <value>[Saucy] 最適化デッキ {0} を選択中...</value>
+  </data>
+  <data name="SelectingX" xml:space="preserve">
+    <value>[Saucy] 「{0}」を選択中...</value>
+  </data>
+  <data name="SelectingXSlotX" xml:space="preserve">
+    <value>[Saucy] 「{0}」（スロット {1}）を選択中...</value>
+  </data>
+  <data name="StillOptimizingDeckForX" xml:space="preserve">
+    <value>[Saucy] {0}用のデッキを引き続き最適化中...</value>
+  </data>
+  <data name="TurnOnAutoPickBestDeckInTriadSettings" xml:space="preserve">
+    <value>トリプルトライアド設定で「最適なデッキを自動選択」をオンにしてください。</value>
+  </data>
+  <data name="UsingCachedDeckForXInProfileSlotX" xml:space="preserve">
+    <value>[Saucy] {0}用にプロファイルスロット {1} のキャッシュ済みデッキを使用中です。</value>
+  </data>
+  <data name="UsingExistingOptimizedDeckForXInProfileSlotX" xml:space="preserve">
+    <value>[Saucy] {0}用にプロファイルスロット {1} の既存の最適化デッキを使用中です。</value>
+  </data>
+  <data name="WaitingForVnavmeshBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] デッキ構築前に vnavmesh を待機中…</value>
+  </data>
+  <data name="WaitingForZoneRouteBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] デッキ構築前にゾーンルートを待機中…</value>
+  </data>
+  <data name="X" xml:space="preserve">
+    <value>[Saucy] {0}</value>
+  </data>
+</root>

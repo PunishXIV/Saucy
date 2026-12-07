@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo" xml:space="preserve">
+    <value>Active le préréglage d’IA de VBM pour que le module La coupe est pleine de Boss Mod vous fasse éviter les zones dangereuses.</value>
+  </data>
+  <data name="AlsoPlayASound" xml:space="preserve">
+    <value>Jouer aussi un son</value>
+  </data>
+  <data name="AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT" xml:space="preserve">
+    <value>Doublez toujours la mise tant que le chronomètre du mini-jeu dépasse cette valeur. Encaissez s’il ne reste pas assez de temps pour une autre manche.</value>
+  </data>
+  <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
+    <value>Déplacement automatique (IA VBM de Boss Mod)</value>
+  </data>
+  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
+    <value>Déplacement automatique (vnavmesh)</value>
+  </data>
+  <data name="BetweenGATEs" xml:space="preserve">
+    <value>Entre les JACTA</value>
+  </data>
+  <data name="Cactuar" xml:space="preserve">
+    <value>Pampa</value>
+  </data>
+  <data name="CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew" xml:space="preserve">
+    <value>Encaisse à la prochaine double mise et désactive l’automatisation après la récompense.</value>
+  </data>
+  <data name="CashOutAfterRounds" xml:space="preserve">
+    <value>Encaisser après les manches</value>
+  </data>
+  <data name="CieldalaesCaveRoute" xml:space="preserve">
+    <value>Cieldalaes : parcours de la grotte</value>
+  </data>
+  <data name="CieldalaesRiverRoute" xml:space="preserve">
+    <value>Cieldalaes : parcours de la rivière</value>
+  </data>
+  <data name="CieldalaesSeaRoute" xml:space="preserve">
+    <value>Cieldalaes : parcours de la mer</value>
+  </data>
+  <data name="Cliffhanger" xml:space="preserve">
+    <value>Mascotte en détresse</value>
+  </data>
+  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
+    <value>Récupérez vous-même vos gains au guichet du Méga Cactpot. Saucy vous conduit ensuite au courtier du Méga Cactpot et gère le dialogue d’achat des billets et les confirmations.</value>
+  </data>
+  <data name="ComingUp" xml:space="preserve">
+    <value>À venir</value>
+  </data>
+  <data name="CuffACurBetweenGATEs" xml:space="preserve">
+    <value>Gilg-a-Moche entre les JACTA</value>
+  </data>
+  <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
+    <value>Parcourt les JACTA activées : As de l’air, La coupe est pleine et Un sacré courant d’air. Nécessite MappingTheRealm. La coupe est pleine requiert aussi Boss Mod et le déplacement automatique. Un sacré courant d’air requiert le déplacement automatique.</value>
+  </data>
+  <data name="Daily33Scratcher" xml:space="preserve">
+    <value>grattoir quotidien 3×3</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="DelayBeforeNextQueueSeconds" xml:space="preserve">
+    <value>Délai avant la prochaine file (secondes)</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Difficulté</value>
+  </data>
+  <data name="DodgeTheFallingSlices" xml:space="preserve">
+    <value>éviter les parts qui tombent</value>
+  </data>
+  <data name="DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT" xml:space="preserve">
+    <value>Double la mise jusqu’à ce nombre de manches gagnées dans une partie, puis récupère la récompense.</value>
+  </data>
+  <data name="DrawsSliceAndAoEMarkersDuringTheGATE" xml:space="preserve">
+    <value>Affiche les marqueurs de tranches et de zones d’effet pendant le JACTA.</value>
+  </data>
+  <data name="DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled" xml:space="preserve">
+    <value>La disponibilité de l’Outil de mission encaisse aussi les gains, mais laisse l’automatisation activée.</value>
+  </data>
+  <data name="EnableAutoQueue" xml:space="preserve">
+    <value>Activer la mise en file automatique</value>
+  </data>
+  <data name="EndsInX" xml:space="preserve">
+    <value>Se termine dans {0}</value>
+  </data>
+  <data name="EntryClosesInX" xml:space="preserve">
+    <value>Inscriptions closes dans {0}</value>
+  </data>
+  <data name="EventSquare" xml:space="preserve">
+    <value>Square des spectacles</value>
+  </data>
+  <data name="EventSquareRoute" xml:space="preserve">
+    <value>Parcours du Square des spectacles</value>
+  </data>
+  <data name="FinishingTheCurrentRound" xml:space="preserve">
+    <value>Termine la manche en cours</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>Largeur supposée de la zone de frappe. Un coup manqué élimine la moitié de cette valeur de chaque côté. Réduisez-la si les manches se terminent sans aucune frappe.</value>
+  </data>
+  <data name="LeapOfFaith" xml:space="preserve">
+    <value>Haute voltige</value>
+  </data>
+  <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
+    <value>Laissez un billet vide pour rendre cet achat aléatoire.</value>
+  </data>
+  <data name="MappingTheRealmIsRequiredBossModAndVnavmeshAreOptionalForDod" xml:space="preserve">
+    <value>MappingTheRealm est requis. Boss Mod et vnavmesh sont facultatifs pour éviter les obstacles de La coupe est pleine et Un sacré courant d’air.</value>
+  </data>
+  <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Temps de saisie maximal par caractère (ms)</value>
+  </data>
+  <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
+    <value>Temps de saisie minimal par caractère (ms)</value>
+  </data>
+  <data name="MinSecondsForAnotherRound" xml:space="preserve">
+    <value>Secondes min. pour une autre manche</value>
+  </data>
+  <data name="Morbol" xml:space="preserve">
+    <value>Morbol</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>aller en bas</value>
+  </data>
+  <data name="MoveLeft" xml:space="preserve">
+    <value>aller à gauche</value>
+  </data>
+  <data name="MoveRight" xml:space="preserve">
+    <value>aller à droite</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>aller en haut</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
+    <value>Aucune machine Gilg-a-Moche à proximité. Approchez-vous d’une machine à frapper.</value>
+  </data>
+  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Aucune machine Gilg-a-Moche à proximité. Approchez-vous de la machine.</value>
+  </data>
+  <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Aucune machine Bonne pioche ! à proximité. Approchez-vous de la machine.</value>
+  </data>
+  <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
+    <value>Aucune machine Oh, la hache ! à proximité. Approchez-vous de la machine.</value>
+  </data>
+  <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
+    <value>Avertir dans le chat à l’ouverture des inscriptions</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Maintenant</value>
+  </data>
+  <data name="NumberSelection" xml:space="preserve">
+    <value>Sélection des numéros</value>
+  </data>
+  <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
+    <value>Ouvrir la fenêtre au début d’un match</value>
+  </data>
+  <data name="OptionalDodgesTheHazardsInSliceIsRight" xml:space="preserve">
+    <value>Facultatif. Évite les obstacles de La coupe est pleine.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticDodgingDuringTheGATEOverlaysStillW" xml:space="preserve">
+    <value>Plugin facultatif pour éviter automatiquement les obstacles pendant le JACTA. Les superpositions fonctionnent aussi sans lui.</value>
+  </data>
+  <data name="OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill" xml:space="preserve">
+    <value>Plugin facultatif pour rejoindre automatiquement la zone sûre. Les superpositions fonctionnent aussi sans lui.</value>
+  </data>
+  <data name="OptionalWalksToTheSafeSpotInAnyWayTheWindBlows" xml:space="preserve">
+    <value>Facultatif. Rejoint la zone sûre dans Un sacré courant d’air.</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
+    <value>Oh, la hache ! entre les JACTA</value>
+  </data>
+  <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
+    <value>Vous guide jusqu’à la zone sûre si vous vous trouvez en dehors.</value>
+  </data>
+  <data name="PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Vous guide jusqu’à la zone sûre statistique pendant le JACTA.</value>
+  </data>
+  <data name="PlayingGATE" xml:space="preserve">
+    <value>Participe au JACTA</value>
+  </data>
+  <data name="PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT" xml:space="preserve">
+    <value>Joue automatiquement au Mini Cactpot quand vous ouvrez le grattoir quotidien au Gold Saucer.</value>
+  </data>
+  <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
+    <value>programme prévisionnel des JACTA du Gold Saucer</value>
+  </data>
+  <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
+    <value>Fournit le module de Boss Mod pour La coupe est pleine (zones dangereuses) et le préréglage d’IA VBM activé par Saucy pendant le JACTA. Laissez le module La coupe est pleine du Gold Saucer activé dans les paramètres de Boss Mod.</value>
+  </data>
+  <data name="PunchTheCactuar" xml:space="preserve">
+    <value>frapper le Pampa</value>
+  </data>
+  <data name="Random" xml:space="preserve">
+    <value>Aléatoire</value>
+  </data>
+  <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
+    <value>Requis. Se rend aux JACTA ainsi qu’aux machines Gilg-a-Moche et Oh, la hache !.</value>
+  </data>
+  <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
+    <value>Reprise des activités entre les JACTA</value>
+  </data>
+  <data name="RideShootingMinigame" xml:space="preserve">
+    <value>mini-jeu de tir à bord</value>
+  </data>
+  <data name="RoundSquare" xml:space="preserve">
+    <value>Square du rond-point</value>
+  </data>
+  <data name="RoundSquareRoute" xml:space="preserve">
+    <value>Parcours du Square du rond-point</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine" xml:space="preserve">
+    <value>S’exécute automatiquement une fois activé à la machine Bonne pioche !.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledAtTheOutOnALimbMachine" xml:space="preserve">
+    <value>S’exécute automatiquement une fois activé à la machine Oh, la hache !.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
+    <value>S’exécute automatiquement une fois activé. Joue pour vous au mini-jeu de tir à bord As de l’air.</value>
+  </data>
+  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
+    <value>S’exécute automatiquement une fois activé. Lancez le mini-jeu à la machine à frapper du Gold Saucer.</value>
+  </data>
+  <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
+    <value>Sélectionnez au moins un JACTA ci-dessus.</value>
+  </data>
+  <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
+    <value>Affiche la zone sûre statistique pendant le JACTA.</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>Afficher {0} de plus</value>
+  </data>
+  <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
+    <value>Écart entre les premiers coups lors de la recherche du point idéal. Après un coup proche, Saucy affine la recherche automatiquement. La valeur par défaut convient à la plupart des configurations.</value>
+  </data>
+  <data name="SpecificNumbers" xml:space="preserve">
+    <value>Numéros précis</value>
+  </data>
+  <data name="StartsInX" xml:space="preserve">
+    <value>Commence dans {0}</value>
+  </data>
+  <data name="StatisticalSafeSpot" xml:space="preserve">
+    <value>zone sûre statistique</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Pas</value>
+  </data>
+  <data name="StopAtNextDoubleDown" xml:space="preserve">
+    <value>Arrêter à la prochaine double mise</value>
+  </data>
+  <data name="StopAtTheMGCCapOfX" xml:space="preserve">
+    <value>Arrêter au plafond de MGC de {0}</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>Arrêté</value>
+  </data>
+  <data name="SwingTheHatchet" xml:space="preserve">
+    <value>manier la hache</value>
+  </data>
+  <data name="Sylphstep" xml:space="preserve">
+    <value>Sylve sylphe sibylline</value>
+  </data>
+  <data name="TheFallingCityOfNym" xml:space="preserve">
+    <value>Cité croulante de Nym</value>
+  </data>
+  <data name="TheFallOfBelahDia" xml:space="preserve">
+    <value>Chutes de Belah'dia</value>
+  </data>
+  <data name="ThisGameIsHarderThanOutOnALimbSoFailingIsMoreLikelyItRunsUnt" xml:space="preserve">
+    <value>Ce jeu est plus difficile que Oh, la hache !, les échecs sont donc plus probables. Il continue jusqu’à ce que vous encaissiez vos gains ou échouiez. Avec Titan, les échecs sont probablement plus fréquents que les victoires.</value>
+  </data>
+  <data name="ThisGameVersionIsNotSupportedByTheCurrentActionSignature" xml:space="preserve">
+    <value>Cette version du jeu n’est pas prise en charge par la signature d’action actuelle.</value>
+  </data>
+  <data name="Ticket1100MGP" xml:space="preserve">
+    <value>Billet 1 (100 MGP)</value>
+  </data>
+  <data name="Ticket2150MGP" xml:space="preserve">
+    <value>Billet 2 (150 MGP)</value>
+  </data>
+  <data name="Ticket3200MGP" xml:space="preserve">
+    <value>Billet 3 (200 MGP)</value>
+  </data>
+  <data name="Titan" xml:space="preserve">
+    <value>Titan</value>
+  </data>
+  <data name="TravellingToGATE" xml:space="preserve">
+    <value>Déplacement vers un JACTA</value>
+  </data>
+  <data name="TravelToAndPlaySupportedGATEs" xml:space="preserve">
+    <value>se rendre aux JACTA pris en charge et y participer</value>
+  </data>
+  <data name="Tuning" xml:space="preserve">
+    <value>Réglage</value>
+  </data>
+  <data name="TypingXTakesXToXSeconds" xml:space="preserve">
+    <value>La saisie de « {0} » prend de {1:0.0} à {2:0.0} secondes.</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>À venir</value>
+  </data>
+  <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
+    <value>Utilisez « nombre fixe de matchs » ci-dessous pour arrêter après un nombre défini de parties.</value>
+  </data>
+  <data name="WaitBetweenGATEs" xml:space="preserve">
+    <value>Attendre entre les JACTA</value>
+  </data>
+  <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
+    <value>Approchez-vous de la machine Oh, la hache !, choisissez le nombre de parties, puis Saucy les enchaîne.</value>
+  </data>
+  <data name="Weekly4DigitRaffle" xml:space="preserve">
+    <value>tirage hebdomadaire à 4 chiffres</value>
+  </data>
+  <data name="WonderSquareEast" xml:space="preserve">
+    <value>Square des merveilles est</value>
+  </data>
+  <data name="WonderSquareRoute" xml:space="preserve">
+    <value>Parcours du Square des merveilles</value>
+  </data>
+  <data name="WordActionMinigame" xml:space="preserve">
+    <value>mini-jeu d’action avec des mots</value>
+  </data>
+</root>

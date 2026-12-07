@@ -1,3 +1,4 @@
+using Saucy.Resources.Games;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using System;
@@ -16,7 +17,7 @@ public partial class PluginUI
 
         DrawGateCard();
 
-        SaucyTheme.DrawCard(Loc.T("Options"), null, () =>
+        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
             for (var i = 0; i < GoldSaucerGateTimeline.Names.Length; i++)
             {
@@ -30,7 +31,7 @@ public partial class PluginUI
             }
 
             var notify = C.GoldSaucerGates.TimelineNotifyOnEntry;
-            if (ImGui.Checkbox($"{Loc.T("Notify in chat when entry opens")}###SaucyTimelineNotify", ref notify))
+            if (ImGui.Checkbox($"{GamesStrings.NotifyInChatWhenEntryOpens}###SaucyTimelineNotify", ref notify))
             {
                 C.GoldSaucerGates.TimelineNotifyOnEntry = notify;
                 C.Save();
@@ -40,7 +41,7 @@ public partial class PluginUI
             {
                 using var _ = ImRaii.PushIndent();
                 var sound = C.GoldSaucerGates.TimelineNotifySound;
-                if (ImGui.Checkbox($"{Loc.T("Also play a sound")}###SaucyTimelineSound", ref sound))
+                if (ImGui.Checkbox($"{GamesStrings.AlsoPlayASound}###SaucyTimelineSound", ref sound))
                 {
                     C.GoldSaucerGates.TimelineNotifySound = sound;
                     C.Save();
@@ -53,23 +54,23 @@ public partial class PluginUI
             }
         });
 
-        SaucyTheme.DrawCard(Loc.T("Upcoming"), null, () => DrawUpcomingGates(pinned, now));
+        SaucyTheme.DrawCard(GamesStrings.Upcoming, null, () => DrawUpcomingGates(pinned, now));
     }
 
     private static void DrawGateCard()
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         var pinned = GoldSaucerGateTimeline.Current(now);
-        SaucyTheme.DrawCard(pinned.State == TimelineState.Coming ? Loc.T("Coming up") : Loc.T("Now"), null, () =>
+        SaucyTheme.DrawCard(pinned.State == TimelineState.Coming ? GamesStrings.ComingUp : GamesStrings.Now, null, () =>
         {
             ImGui.TextWrapped($"{pinned.Gate.Name.Localized} \u2022 {pinned.Gate.Variant.Localized}");
             var remaining = Math.Max(0, pinned.EndsAt - now);
             var countdown = $"{remaining / 60}:{remaining % 60:D2}";
             ImGui.TextDisabled($"{FormatTimelineStart(pinned.Gate.Slot, now)} \u2022 " + pinned.State switch
             {
-                TimelineState.Entry => Loc.T("Entry closes in {0}", countdown),
-                TimelineState.InProgress => Loc.T("Ends in {0}", countdown),
-                _ => Loc.T("Starts in {0}", countdown)
+                TimelineState.Entry => Loc.Format(GamesStrings.EntryClosesInX, countdown),
+                TimelineState.InProgress => Loc.Format(GamesStrings.EndsInX, countdown),
+                _ => Loc.Format(GamesStrings.StartsInX, countdown)
             });
             var total = pinned.State switch
             {
@@ -85,7 +86,7 @@ public partial class PluginUI
     {
         if ((C.GoldSaucerGates.TimelineGateFilter & GoldSaucerGateTimeline.AllGateMask) == 0)
         {
-            ImGui.TextDisabled(Loc.T("Select at least one GATE above."));
+            ImGui.TextDisabled(GamesStrings.SelectAtLeastOneGATEAbove);
             return;
         }
 
@@ -105,7 +106,7 @@ public partial class PluginUI
             slot += GoldSaucerGateTimeline.SlotSeconds;
         }
 
-        if (ImGui.Button($"{Loc.T("Show {0} more", TimelineRowsPerPage)}###SaucyTimelineMore"))
+        if (ImGui.Button($"{Loc.Format(GamesStrings.ShowXMore, TimelineRowsPerPage)}###SaucyTimelineMore"))
         {
             _timelineRowsVisible += TimelineRowsPerPage;
         }

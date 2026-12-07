@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArrivedAtXStartingTripleTriad" xml:space="preserve">
+    <value>[Saucy] {0}に到着しました。トリプルトライアドを開始します...</value>
+  </data>
+  <data name="AutoRetainerFinishedResumingAutomation" xml:space="preserve">
+    <value>[Saucy] AutoRetainerが完了しました。自動化を再開します。</value>
+  </data>
+  <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve">
+    <value>[Saucy] AutoRetainerの一時停止がタイムアウトしました。自動化を再開します。</value>
+  </data>
+  <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
+    <value>[Saucy] このGATEに参加できませんでした。次の開催を待ちます。</value>
+  </data>
+  <data name="CouldNotFindDeckXInTheSelectionList" xml:space="preserve">
+    <value>[Saucy] 選択リストにデッキ{0}が見つかりませんでした。</value>
+  </data>
+  <data name="CouldNotOpenTripleTriadWithThisNPC" xml:space="preserve">
+    <value>[Saucy] このNPCとのトリプルトライアドを開始できませんでした。</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadNPC" xml:space="preserve">
+    <value>[Saucy] トリプルトライアドのNPCに到達できませんでした。</value>
+  </data>
+  <data name="CouldNotTravelToXX" xml:space="preserve">
+    <value>[Saucy] {0}へ移動できませんでした: {1}</value>
+  </data>
+  <data name="CouldNotUseGameRecommendedDeckPickADeckManuallyOrTryAnotherO" xml:space="preserve">
+    <value>[Saucy] ゲーム推奨デッキを使用できませんでした。手動でデッキを選ぶか、別のオプションを試してください。</value>
+  </data>
+  <data name="CouldNotVerifyTripleTriadUnlockForX" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアド解放状況を確認できませんでした。</value>
+  </data>
+  <data name="DisabledXAndXToEnableX" xml:space="preserve">
+    <value>{2}を有効にするため、{0}と{1}を無効にしました。</value>
+  </data>
+  <data name="DisabledXToEnableX" xml:space="preserve">
+    <value>{1}を有効にするため、{0}を無効にしました。</value>
+  </data>
+  <data name="EnableAirForceOneOrAutomaticMovementForAnEnabledGATEBeforeSt" xml:space="preserve">
+    <value>[Saucy] 開始前に、「出撃！ エアフォースパイロット」または有効なGATEの自動移動を有効にしてください。</value>
+  </data>
+  <data name="FarmingAllNPCCardsOnce" xml:space="preserve">
+    <value>[Saucy] NPCカードをすべて1回ずつ集めます。</value>
+  </data>
+  <data name="FixedMatchCountEnabledXMatches" xml:space="preserve">
+    <value>[Saucy] 対戦数固定を有効化: {0}戦。</value>
+  </data>
+  <data name="GATERunnerStarted" xml:space="preserve">
+    <value>[Saucy] GATEランナーを開始しました。</value>
+  </data>
+  <data name="GATERunnerStopped" xml:space="preserve">
+    <value>[Saucy] GATEランナーを停止しました。</value>
+  </data>
+  <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
+    <value>[Saucy] GATEランナーを停止しました。現在のラウンドを完了してから停止します。</value>
+  </data>
+  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve">
+    <value>[Saucy] ゲーム中にGATEランナーがタイムアウトしました。停止します。</value>
+  </data>
+  <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
+    <value>[Saucy] SaucyからNPCへ移動するには、MappingTheRealmをインストールまたは更新してください。</value>
+  </data>
+  <data name="KeyboundBrawlerPlayedXMatchesAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] キーバウンド・ブロウラーを{0}戦プレイしました。自動申請を無効にしました。</value>
+  </data>
+  <data name="MappingTheRealmIsBusyTryAgainInAMoment" xml:space="preserve">
+    <value>[Saucy] MappingTheRealmは処理中です。少し待ってから再試行してください。</value>
+  </data>
+  <data name="MGCCapReachedKeyboundBrawlerAutoQueueDisabled" xml:space="preserve">
+    <value>[Saucy] MGCの上限に達しました。キーバウンド・ブロウラーの自動申請を無効にしました。</value>
+  </data>
+  <data name="MovingToX" xml:space="preserve">
+    <value>[Saucy] {0}へ移動中...</value>
+  </data>
+  <data name="NavigationTimedOut" xml:space="preserve">
+    <value>[Saucy] 移動がタイムアウトしました。</value>
+  </data>
+  <data name="PausingArcadeAutomationRetainersReadyAtNearbyBell" xml:space="preserve">
+    <value>[Saucy] 近くの呼び鈴でリテイナーが準備完了したため、アーケード自動化を一時停止します。</value>
+  </data>
+  <data name="QuestX" xml:space="preserve">
+    <value>クエスト #{0}</value>
+  </data>
+  <data name="SelectingFirstDeck" xml:space="preserve">
+    <value>[Saucy] 最初のデッキを選択中...</value>
+  </data>
+  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve">
+    <value>[Saucy] MappingTheRealmをインストールした状態で、ゴールドソーサーにてGATEランナーを開始してください。</value>
+  </data>
+  <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
+    <value>[Saucy] 移動とすべての自動化を停止しました。</value>
+  </data>
+  <data name="StoppedNavigationTravelAndTriadAutomation" xml:space="preserve">
+    <value>[Saucy] 移動、遠隔移動、トライアド自動化を停止しました。</value>
+  </data>
+  <data name="StoppingAfterTheFirstCardDrop" xml:space="preserve">
+    <value>[Saucy] 最初のカード獲得後に停止します。</value>
+  </data>
+  <data name="StopTheOtherGameAutomationBeforeStartingTheGATERunner" xml:space="preserve">
+    <value>[Saucy] GATEランナーを開始する前に、他のゲーム自動化を停止してください。</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV" xml:space="preserve">
+    <value>[Saucy] カードバトルルームはコンテンツファインダーのインスタンスです。
+ Saucyはそこへの経路を設定できません。コンテンツファインダーから入場してください。</value>
+  </data>
+  <data name="ThisNPC" xml:space="preserve">
+    <value>このNPC</value>
+  </data>
+  <data name="TravelToXWasCancelled" xml:space="preserve">
+    <value>[Saucy] {0}への移動をキャンセルしました。</value>
+  </data>
+  <data name="TripleTriadAutomationEnabled" xml:space="preserve">
+    <value>[Saucy] トリプルトライアド自動化を有効にしました。</value>
+  </data>
+  <data name="TripleTriadIsNotAvailableWithXUnlockedYetAborting" xml:space="preserve">
+    <value>[Saucy] {0}ではトリプルトライアドをプレイできません（まだ解放されていませんか？）。中止します。</value>
+  </data>
+  <data name="UnknownCommandAvailableSaucySaucyStopSaucyDSaucyTtGoStopPlay" xml:space="preserve">
+    <value>[Saucy] 不明なコマンドです。使用可能: /saucy, /saucy stop, /saucy d, /saucy tt go | stop | play &lt;n&gt; | cards any | cards all</value>
+  </data>
+  <data name="UsageSaucyTtPlayNumberOfMatches" xml:space="preserve">
+    <value>[Saucy] 使用方法: /saucy tt play &lt;対戦数&gt;</value>
+  </data>
+  <data name="UsingGameRecommendedDeck" xml:space="preserve">
+    <value>[Saucy] ゲーム推奨デッキを使用中...</value>
+  </data>
+  <data name="X" xml:space="preserve">
+    <value>"{0}"</value>
+  </data>
+  <data name="XEntryIsOpenForXMinutesX" xml:space="preserve">
+    <value>[Saucy] {0}の受付は残り{1}分です。{2}。</value>
+  </data>
+  <data name="XGATEIsStartingTravellingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] {0}GATEがまもなく始まります。現在のラウンド終了後に移動します。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYet" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアドはまだ解放されていません。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteOneOfX" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアドはまだ解放されていません。次のいずれかを完了してください: {1}。</value>
+  </data>
+  <data name="XSTripleTriadIsnTUnlockedYetCompleteXFirst" xml:space="preserve">
+    <value>[Saucy] {0}のトリプルトライアドはまだ解放されていません。先に{1}を完了してください。</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromXFarmingMGPInstead" xml:space="preserve">
+    <value>[Saucy] {0}のカードはすべて所持しています。代わりにMGPを稼ぎます。</value>
+  </data>
+  <data name="SkippingTheXGATEX" xml:space="preserve">
+    <value>[Saucy] {0}GATEをスキップします: {1}</value>
+  </data>
+  <data name="GateSkipBossModNotLoaded" xml:space="preserve">
+    <value>Boss Modが読み込まれていません。他のプラグインがアンロードした可能性があります。</value>
+  </data>
+  <data name="GateSkipAutoMovementOff" xml:space="preserve">
+    <value>このページで自動移動がオフになっています。</value>
+  </data>
+</root>

@@ -1,3 +1,5 @@
+using Saucy.Resources.Chat;
+using Saucy.Resources.Games;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.GameHelpers;
@@ -31,6 +33,7 @@ internal static unsafe class GoldSaucerGateRunner
     private static Phase phase;
     private static Module.GateType gate;
     private static long handledSlot = -1;
+    private static long skipNoticeSlot = -1;
     private static string? ownedModule;
     private static DateTime deadlineUtc;
     private static Task? route;
@@ -41,14 +44,14 @@ internal static unsafe class GoldSaucerGateRunner
 
     public static bool IsRunning { get; private set; }
 
-    public static string Status => !IsRunning ? Loc.T("Stopped") : phase switch
+    public static string Status => !IsRunning ? GamesStrings.Stopped : phase switch
     {
-        Phase.Waiting => Loc.T("Between GATEs"),
-        Phase.Preparing => Loc.T("Finishing the current round"),
-        Phase.Travel or Phase.Joining => Loc.T("Travelling to GATE"),
-        Phase.Playing => Loc.T("Playing GATE"),
-        Phase.Resume => Loc.T("Returning to between-GATE activity"),
-        _ => Loc.T("Running")
+        Phase.Waiting => GamesStrings.BetweenGATEs,
+        Phase.Preparing => GamesStrings.FinishingTheCurrentRound,
+        Phase.Travel or Phase.Joining => GamesStrings.TravellingToGATE,
+        Phase.Playing => GamesStrings.PlayingGATE,
+        Phase.Resume => GamesStrings.ReturningToBetweenGATEActivity,
+        _ => GamesStrings.Running
     };
 
     public static bool Start()
@@ -60,7 +63,7 @@ internal static unsafe class GoldSaucerGateRunner
 
         if ((!GateDirector.InSaucer && !GateDirector.InChocoboSquare) || !MappingTheRealm.IsInstalled)
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Start the GATE runner in the Gold Saucer with MappingTheRealm installed."));
+            Svc.Chat.Print(ChatStrings.StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle);
             return false;
         }
 
@@ -70,7 +73,7 @@ internal static unsafe class GoldSaucerGateRunner
             activity != BetweenGatesActivity.CuffACur && CuffACurAutomation.IsEnabled ||
             GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner))
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Stop the other game automation before starting the GATE runner."));
+            Svc.Chat.Print(ChatStrings.StopTheOtherGameAutomationBeforeStartingTheGATERunner);
             return false;
         }
 
@@ -78,17 +81,18 @@ internal static unsafe class GoldSaucerGateRunner
             !IsSupported(Module.GateType.SliceIsRight) &&
             !IsSupported(Module.GateType.AnyWayTheWindBlows))
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Enable Air Force One or automatic movement for an enabled GATE before starting."));
+            Svc.Chat.Print(ChatStrings.EnableAirForceOneOrAutomaticMovementForAnEnabledGATEBeforeSt);
             return false;
         }
 
         IsRunning = true;
         phase = Phase.Waiting;
         handledSlot = -1;
+        skipNoticeSlot = -1;
         ownedModule = CuffACurAutomation.IsEnabled ? ModuleNames.CuffACur
             : GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb) ? ModuleNames.OutOnALimb
             : null;
-        Svc.Chat.Print(Loc.T("[Saucy] GATE runner started."));
+        Svc.Chat.Print(ChatStrings.GATERunnerStarted);
         return true;
     }
 
@@ -105,12 +109,12 @@ internal static unsafe class GoldSaucerGateRunner
         {
             ArcadeMachineSession.RequestShutdown(ownedModule == ModuleNames.CuffACur ? GoldSaucerArcadeMachine.Cuff : GoldSaucerArcadeMachine.Limb);
             ownedModule = null;
-            Svc.Chat.Print(Loc.T("[Saucy] GATE runner stopped. Finishing the current round first."));
+            Svc.Chat.Print(ChatStrings.GATERunnerStoppedFinishingTheCurrentRoundFirst);
             return;
         }
 
         StopActivity();
-        Svc.Chat.Print(Loc.T("[Saucy] GATE runner stopped."));
+        Svc.Chat.Print(ChatStrings.GATERunnerStopped);
     }
 
     public static void Tick()
@@ -148,12 +152,12 @@ internal static unsafe class GoldSaucerGateRunner
         {
             if (phase is Phase.Preparing or Phase.Playing)
             {
-                Svc.Chat.Print(Loc.T("[Saucy] GATE runner timed out during a game. Stopping."));
+                Svc.Chat.Print(ChatStrings.GATERunnerTimedOutDuringAGameStopping);
                 Stop();
             }
             else
             {
-                Svc.Chat.Print(Loc.T("[Saucy] Could not enter this GATE. Waiting for the next one."));
+                Svc.Chat.Print(ChatStrings.CouldNotEnterThisGATEWaitingForTheNextOne);
                 StopRoute();
                 phase = Phase.Waiting;
             }
@@ -263,8 +267,14 @@ internal static unsafe class GoldSaucerGateRunner
             phase = Phase.Preparing;
             deadlineUtc = now.AddMinutes(2);
             StopRoute();
-            Svc.Chat.Print(Loc.T("[Saucy] {0} GATE is starting. Travelling there after the current round.", current.Name.Localized));
+            Svc.Chat.Print(Loc.Format(ChatStrings.XGATEIsStartingTravellingThereAfterTheCurrentRound, current.Name.Localized));
             return;
+        }
+
+        if (slot != skipNoticeSlot && seconds - slot < current.EntrySeconds && SkipReason(current.Type) is { } reason)
+        {
+            skipNoticeSlot = slot;
+            Svc.Chat.Print(Loc.Format(ChatStrings.SkippingTheXGATEX, current.Name.Localized, reason));
         }
 
         var next = GoldSaucerGateTimeline.Predict(slot + GoldSaucerGateTimeline.SlotSeconds);
@@ -306,6 +316,15 @@ internal static unsafe class GoldSaucerGateRunner
         Module.GateType.AnyWayTheWindBlows => C.IsModuleEnabled(ModuleNames.AnyWayTheWindBlows) &&
                                               C.GoldSaucerGates.WindBlowsAutoMovement,
         _ => false
+    };
+
+    // A GATE the player switched on but that cannot be joined used to be skipped silently.
+    private static string? SkipReason(Module.GateType type) => type switch
+    {
+        Module.GateType.SliceIsRight when C.IsModuleEnabled(ModuleNames.SliceIsRight) && !BossMod.IsInstalled => ChatStrings.GateSkipBossModNotLoaded,
+        Module.GateType.SliceIsRight when C.IsModuleEnabled(ModuleNames.SliceIsRight) && !C.GoldSaucerGates.SliceIsRightAutoMovement => ChatStrings.GateSkipAutoMovementOff,
+        Module.GateType.AnyWayTheWindBlows when C.IsModuleEnabled(ModuleNames.AnyWayTheWindBlows) && !C.GoldSaucerGates.WindBlowsAutoMovement => ChatStrings.GateSkipAutoMovementOff,
+        _ => null
     };
 
     private static bool IsArcadeMinigameActive() =>

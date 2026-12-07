@@ -1,3 +1,4 @@
+using Saucy.Resources.Dependencies;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Colors;
@@ -91,14 +92,14 @@ internal static class PluginDependenciesUi
 
         if (showAddRepo)
         {
-            if (ImGui.Button(Loc.T("Add repository")))
+            if (ImGui.Button(DependenciesStrings.AddRepository))
             {
                 TryAddRepository(entry);
             }
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(Loc.T("Add {0} to Custom Plugin Repositories.", entry.PrimaryRepositoryUrl));
+                ImGui.SetTooltip(Loc.Format(DependenciesStrings.AddXToCustomPluginRepositories, entry.PrimaryRepositoryUrl));
             }
 
             firstButton = false;
@@ -111,14 +112,14 @@ internal static class PluginDependenciesUi
                 ImGui.SameLine();
             }
 
-            if (ImGui.Button(Loc.T("Install plugin")))
+            if (ImGui.Button(DependenciesStrings.InstallPlugin))
             {
                 TryInstallPlugin(entry);
             }
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(Loc.T("Install {0} from its plugin repository.", entry.DisplayName));
+                ImGui.SetTooltip(Loc.Format(DependenciesStrings.InstallXFromItsPluginRepository, entry.DisplayName));
             }
         }
 
@@ -142,14 +143,14 @@ internal static class PluginDependenciesUi
     {
         if (DalamudReflector.HasRepo(entry.PrimaryRepositoryUrl))
         {
-            Svc.Chat.Print(Loc.T("[Saucy] {0} repository is already added.", entry.DisplayName));
+            Svc.Chat.Print(Loc.Format(DependenciesStrings.XRepositoryIsAlreadyAdded, entry.DisplayName));
             return;
         }
 
         DalamudReflector.AddRepo(entry.PrimaryRepositoryUrl, true);
         DalamudReflector.SaveDalamudConfig();
         DalamudReflector.ReloadPluginMasters();
-        Svc.Chat.Print(Loc.T("[Saucy] Added {0} repository.", entry.DisplayName));
+        Svc.Chat.Print(Loc.Format(DependenciesStrings.AddedXRepository, entry.DisplayName));
     }
 
     private static void TryInstallPlugin(DependencyEntry entry)
@@ -162,11 +163,11 @@ internal static class PluginDependenciesUi
     {
         if (await DalamudReflector.AddPlugin(repoUrl, entry.InternalName))
         {
-            Svc.Chat.Print(Loc.T("[Saucy] Installed {0}.", entry.DisplayName));
+            Svc.Chat.Print(Loc.Format(DependenciesStrings.InstalledX, entry.DisplayName));
         }
         else
         {
-            Svc.Chat.PrintError(Loc.T("[Saucy] Could not install {0}. Check the plugin installer for details.", entry.DisplayName));
+            Svc.Chat.PrintError(Loc.Format(DependenciesStrings.CouldNotInstallXCheckThePluginInstallerForDetails, entry.DisplayName));
         }
     }
 
@@ -175,18 +176,18 @@ internal static class PluginDependenciesUi
         switch (state)
         {
             case DependencyState.Ready:
-                DrawStatusLine(FontAwesomeIcon.Check, ImGuiColors.HealerGreen, Loc.T("Installed"));
+                DrawStatusLine(FontAwesomeIcon.Check, ImGuiColors.HealerGreen, DependenciesStrings.Installed);
                 break;
             case DependencyState.InstalledNotLoaded:
-                DrawStatusLine(FontAwesomeIcon.ExclamationTriangle, ImGuiColors.DalamudYellow, Loc.T("Installed but not loaded"));
+                DrawStatusLine(FontAwesomeIcon.ExclamationTriangle, ImGuiColors.DalamudYellow, DependenciesStrings.InstalledButNotLoaded);
                 ImGui.SameLine();
-                if (ImGui.Button(Loc.T("Open installer")))
+                if (ImGui.Button(DependenciesStrings.OpenInstaller))
                 {
                     Svc.PluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, string.Empty);
                 }
                 break;
             default:
-                DrawStatusLine(FontAwesomeIcon.Times, ImGuiColors.DalamudRed, Loc.T("Not installed"));
+                DrawStatusLine(FontAwesomeIcon.Times, ImGuiColors.DalamudRed, DependenciesStrings.NotInstalled);
                 break;
         }
     }
