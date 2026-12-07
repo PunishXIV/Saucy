@@ -91,14 +91,11 @@ public class UIReaderTriadGame : IUIReader
             isPlayerTurn = TriadTurnState.ReadIsPlayerTurn(&addon->AtkUnitBase), move = (byte)addon->TurnState, animationPending = TriadTurnState.IsAnimationPending(addon)
         };
 
-        var nodeArrL0 = GUINodeUtils.GetImmediateChildNodes(addon->AtkUnitBase.RootNode);
-        newState.redPlayerDesc = GetUIDescriptionRedPlayer(nodeArrL0);
-        if (newState.redPlayerDesc.Count == 0)
-        {
-            newState.redPlayerDesc = CollectVisibleNpcCandidateText(addon->AtkUnitBase.RootNode);
-        }
+        var redName = ReadText(&addon->AtkUnitBase, RedNameAtkValueIndex);
+        newState.redPlayerDesc = string.IsNullOrEmpty(redName) ? [] : [redName];
         newState.rules = ReadRules(&addon->AtkUnitBase);
-        newState.isPvP = GetUIStatePvP(nodeArrL0) && newState.redPlayerDesc.Count == 0;
+        // Every NPC match runs through that NPC's Triple Triad event; a player match has none.
+        newState.isPvP = TriadTargetNpc.FromActiveMatch() == null;
 
         for (var idx = 0; idx < 5; idx++)
         {
@@ -116,9 +113,23 @@ public class UIReaderTriadGame : IUIReader
         return newState;
     }
 
+    private const int RedNameAtkValueIndex = 4;
     private const int FirstRuleAtkValueIndex = 6;
 
     private const int AgentRuleIdsOffset = 128;
+
+    private static unsafe string ReadText(AtkUnitBase* unit, int index)
+    {
+        if (index >= unit->AtkValuesCount)
+        {
+            return string.Empty;
+        }
+
+        var value = unit->AtkValues[index];
+        return value.Type is AtkValueType.String or AtkValueType.ManagedString or AtkValueType.ConstString && value.String.Value != null
+            ? MemoryHelper.ReadSeStringNullTerminated((nint)value.String.Value).TextValue
+            : string.Empty;
+    }
 
     private static unsafe List<string> ReadRules(AtkUnitBase* unit)
     {
@@ -139,14 +150,10 @@ public class UIReaderTriadGame : IUIReader
 
         for (var idx = 0; idx < 4 && FirstRuleAtkValueIndex + idx < unit->AtkValuesCount; idx++)
         {
-            var value = unit->AtkValues[FirstRuleAtkValueIndex + idx];
-            if (value.Type is AtkValueType.String or AtkValueType.ManagedString or AtkValueType.ConstString && value.String.Value != null)
+            var rule = ReadText(unit, FirstRuleAtkValueIndex + idx);
+            if (!string.IsNullOrEmpty(rule))
             {
-                var rule = MemoryHelper.ReadSeStringNullTerminated((nint)value.String.Value).TextValue;
-                if (!string.IsNullOrEmpty(rule))
-                {
-                    rules.Add(rule);
-                }
+                rules.Add(rule);
             }
         }
 
@@ -206,71 +213,6 @@ public class UIReaderTriadGame : IUIReader
             currentState = newState;
             OnUIStateChanged?.Invoke(newState);
         }
-    }
-
-    private unsafe List<string> GetUIDescriptionRedPlayer(AtkResNode*[]? level0)
-    {
-        var listRedDesc = new List<string>();
-
-        var nodeName0 = GUINodeUtils.PickNode(level0, 6, 12);
-        var nodeArrNameL1 = GUINodeUtils.GetImmediateChildNodes(nodeName0);
-        var nodeNameL1 = GUINodeUtils.PickNode(nodeArrNameL1, 0, 5);
-        var nodeArrNameL2 = GUINodeUtils.GetAllChildNodes(nodeNameL1);
-        var numParsed = 0;
-        if (nodeArrNameL2 is not null)
-        {
-            foreach (var testNode in nodeArrNameL2)
-            {
-                if (!GUINodeUtils.IsNodeVisible(testNode))
-                {
-                    continue;
-                }
-
-                numParsed++;
-                var text = GUINodeUtils.GetNodeText(testNode);
-                if (!string.IsNullOrEmpty(text))
-                {
-                    listRedDesc.Add(text);
-                }
-            }
-        }
-
-        return listRedDesc;
-    }
-
-    private unsafe List<string> CollectVisibleNpcCandidateText(AtkResNode* rootNode)
-    {
-        var candidates = new List<string>();
-        CollectVisibleTextNodes(rootNode, candidates);
-        return candidates;
-    }
-
-    private static unsafe void CollectVisibleTextNodes(AtkResNode* node, List<string> output, int depth = 0)
-    {
-        if (node is null || depth > 24 || !node->IsVisible())
-        {
-            return;
-        }
-
-        if ((int)node->Type == (int)NodeType.Text)
-        {
-            var text = GUINodeUtils.GetNodeText(node)?.Trim();
-            if (!string.IsNullOrEmpty(text) && text.Length >= 3)
-            {
-                output.Add(text);
-            }
-        }
-
-        foreach (var child in GUINodeUtils.GetImmediateChildNodes(node) ?? [])
-        {
-            CollectVisibleTextNodes(child, output, depth + 1);
-        }
-    }
-
-    private unsafe bool GetUIStatePvP(AtkResNode*[]? level0)
-    {
-        var nodePvPButton = GUINodeUtils.PickNode(level0, 11, 12);
-        return GUINodeUtils.IsNodeVisible(nodePvPButton);
     }
 
     private unsafe (string, bool) GetCardTextureData(AddonTripleTriad.TripleTriadCard addonCard)

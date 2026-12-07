@@ -214,6 +214,7 @@ public class UIReaderTriadPrepDeckSelect : IUIReader
 public class UIStateTriadPrepDeck
 {
     public string[] cardTexPaths = new string[5];
+    public int[] cardIds = new int[5];
     public int id;
     public string name = string.Empty;
 

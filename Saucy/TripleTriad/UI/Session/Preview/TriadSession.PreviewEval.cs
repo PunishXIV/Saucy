@@ -166,7 +166,7 @@ public partial class TriadSession
         var numValidCards = 0;
         for (var cardIdx = 0; cardIdx < 5; cardIdx++)
         {
-            numValidCards += string.IsNullOrEmpty(deckOb.cardTexPaths[cardIdx]) ? 0 : 1;
+            numValidCards += deckOb.cardIds[cardIdx] > 0 || !string.IsNullOrEmpty(deckOb.cardTexPaths[cardIdx]) ? 1 : 0;
         }
 
         DeckData? deckData = null;
@@ -180,7 +180,9 @@ public partial class TriadSession
             var cards = new TriadCard?[5];
             for (var cardIdx = 0; cardIdx < 5; cardIdx++)
             {
-                cards[cardIdx] = ctx.ParseCard(deckOb.cardTexPaths[cardIdx]);
+                cards[cardIdx] = deckOb.cardIds[cardIdx] > 0
+                    ? ctx.cards.FindById(deckOb.cardIds[cardIdx])
+                    : ctx.ParseCard(deckOb.cardTexPaths[cardIdx]);
             }
 
             deckData.solverDeck = ctx.HasErrors ? null : new TriadDeck(cards!);
