@@ -240,7 +240,6 @@ public sealed partial class Saucy
         if (inMinigame == null ||
             !GoldSaucerArcadeRunSession.GetSettings(machine).RetainerBellTrips ||
             !RetainerBellTrip.CanStart ||
-            // Without a remembered machine there is nowhere to come back to.
             !ObjectHelper.TryGetRememberedTarget(scope, out var baseId, out var position))
         {
             return;

@@ -1,6 +1,6 @@
-using Saucy.Resources.Games;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
+using Saucy.Resources.Games;
 using System;
 namespace Saucy;
 

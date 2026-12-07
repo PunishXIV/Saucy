@@ -231,7 +231,6 @@ public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
     private Random failsafeRandStream;
     protected int sessionSeed;
 
-    /// <summary>When set, collects the result of every first move considered, so a caller can combine several searches.</summary>
     public List<(int CardIdx, int BoardPos, SolverResult Result)> RootActions;
 
     public override void Initialize(TriadGameSolver solver, int sessionSeed) => this.sessionSeed = sessionSeed;

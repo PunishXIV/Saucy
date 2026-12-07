@@ -1,11 +1,11 @@
-using Saucy.Resources.Chat;
-using Saucy.Resources.Games;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.GameHelpers;
 using Saucy.CuffACur;
 using Saucy.Framework;
 using Saucy.IPC;
+using Saucy.Resources.Chat;
+using Saucy.Resources.Games;
 using System;
 using System.Numerics;
 using System.Threading.Tasks;

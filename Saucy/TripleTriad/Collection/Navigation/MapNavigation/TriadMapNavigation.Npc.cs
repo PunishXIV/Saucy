@@ -1,4 +1,3 @@
-using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.GameHelpers;
@@ -7,6 +6,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using Saucy.Framework;
 using Saucy.IPC;
+using Saucy.Resources.Chat;
 using System;
 using System.Linq;
 using System.Numerics;

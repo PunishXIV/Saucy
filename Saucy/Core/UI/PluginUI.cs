@@ -1,5 +1,3 @@
-using Saucy.Resources.Core;
-using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
@@ -10,6 +8,8 @@ using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
 using PunishLib.ImGuiMethods;
 using Saucy.CuffACur;
 using Saucy.Framework;
+using Saucy.Resources.Core;
+using Saucy.Resources.Triad;
 using System;
 using System.Collections.Generic;
 using System.Linq;

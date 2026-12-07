@@ -1,9 +1,9 @@
-using Saucy.Resources.Triad;
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
 using Saucy.Framework;
 using Saucy.IPC;
+using Saucy.Resources.Triad;
 namespace Saucy.TripleTriad;
 
 internal static class TriadAutomator

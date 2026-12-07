@@ -1,6 +1,3 @@
-using Saucy.Resources.Core;
-using Saucy.Resources.Games;
-using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using ECommons.ImGuiMethods;
@@ -8,6 +5,9 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
 using Saucy.JumboCactpot;
 using Saucy.KeyboundBrawler;
+using Saucy.Resources.Core;
+using Saucy.Resources.Games;
+using Saucy.Resources.Triad;
 using System;
 namespace Saucy;
 

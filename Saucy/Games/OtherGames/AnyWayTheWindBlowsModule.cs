@@ -1,9 +1,9 @@
-using Saucy.Resources.Games;
-using Dalamud.Bindings.ImGui;
+﻿using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
 using Saucy.Framework;
+using Saucy.Resources.Games;
 using System.Numerics;
 namespace Saucy.OtherGames;
 

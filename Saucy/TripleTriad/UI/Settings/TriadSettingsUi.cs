@@ -1,10 +1,10 @@
-using Saucy.Resources.Core;
-using Saucy.Resources.Games;
-using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
+using Saucy.Resources.Core;
+using Saucy.Resources.Games;
+using Saucy.Resources.Triad;
 using System;
 using System.Diagnostics;
 using System.IO;

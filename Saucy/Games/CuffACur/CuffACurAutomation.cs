@@ -1,4 +1,3 @@
-using Saucy.Resources.Games;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.ImGuiMethods;
@@ -6,6 +5,7 @@ using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Saucy.Framework;
+using Saucy.Resources.Games;
 using System;
 namespace Saucy.CuffACur;
 

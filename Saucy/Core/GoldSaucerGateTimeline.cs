@@ -1,7 +1,7 @@
-using Saucy.Resources.Core;
-using Saucy.Resources.Chat;
-using Saucy.Resources.Games;
 using Saucy.Framework;
+using Saucy.Resources.Chat;
+using Saucy.Resources.Core;
+using Saucy.Resources.Games;
 using System;
 using System.Diagnostics;
 

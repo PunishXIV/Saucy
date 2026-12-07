@@ -4,7 +4,6 @@ using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
-using Saucy.IPC;
 using System;
 using System.Collections.Generic;
 using System.Numerics;

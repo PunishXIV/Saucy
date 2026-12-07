@@ -1,4 +1,3 @@
-using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
@@ -14,6 +13,7 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using FFXIVClientStructs.STD;
 using Saucy.Framework;
 using Saucy.IPC;
+using Saucy.Resources.Chat;
 using System;
 using System.Numerics;
 using System.Runtime.InteropServices;
@@ -640,7 +640,6 @@ internal static unsafe class KeyboundBrawlerAutomation
     public const uint QueueTerritoryId = 1360;
     private static readonly System.Numerics.Vector3 QueueNpcPosition = new(-12.099f, 0.333f, -31.283f);
 
-    /// <summary>For /saucy brawler go: travel to the entry NPC from anywhere.</summary>
     public static System.Threading.Tasks.Task TravelToEntryNpc() =>
         MappingTheRealm.PathToInteractable(QueueTerritoryId, QueueNpcPosition, QueueNpcBaseId, 3f);
 

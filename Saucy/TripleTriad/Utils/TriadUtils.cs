@@ -34,9 +34,6 @@ public class Logger
 
 public static class GUINodeUtils
 {
-    public static unsafe bool IsNodeVisible(AtkResNode* node) =>
-        node is not null && node->IsVisible();
-
     public static unsafe AtkResNode* PickChildNode(AtkResNode* maybeCompNode, int childIdx, int expectedNumChildren)
     {
         if (maybeCompNode is not null && (int)maybeCompNode->Type >= 1000)

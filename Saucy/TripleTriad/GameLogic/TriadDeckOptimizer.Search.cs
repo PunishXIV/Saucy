@@ -50,7 +50,6 @@ public partial class TriadDeckOptimizer
             }
         }
 
-        // Rank every deck on a short run, then re-score only the leaders on the full run.
         var quickScores = RunScoringPass(decks, seeds, options, threadSolvers, QuickPassGamesDiv, true);
         var ranked = new List<int>();
         for (var idx = 0; idx < decks.Count; idx++)

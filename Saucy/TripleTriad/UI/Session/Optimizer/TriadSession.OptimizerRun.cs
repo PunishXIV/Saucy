@@ -1,6 +1,6 @@
+using Saucy.IPC;
 using Saucy.Resources.Chat;
 using Saucy.Resources.Optimizer;
-using Saucy.IPC;
 using System;
 using System.Collections.Generic;
 using System.Linq;

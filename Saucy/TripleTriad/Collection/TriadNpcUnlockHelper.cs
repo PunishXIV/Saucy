@@ -1,5 +1,5 @@
-using Saucy.Resources.Chat;
 using Lumina.Excel.Sheets;
+using Saucy.Resources.Chat;
 using System;
 using System.Collections.Generic;
 using System.Linq;

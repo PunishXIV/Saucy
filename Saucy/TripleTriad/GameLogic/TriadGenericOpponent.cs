@@ -3,15 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 namespace Saucy.TripleTriad.GameLogic;
 
-/// <summary>
-/// Stands in for an opponent whose deck is unknown: a made-up pool of legal, strong-leaning cards
-/// the solver treats as the opponent's possible hidden cards.
-/// </summary>
 internal static class TriadGenericOpponent
 {
     public const int PoolSize = 10;
 
-    // Higher means the guessed cards lean harder toward the strongest ones; 0 is any legal card equally.
     public static float StrengthBias = 1.5f;
 
     public static TriadNpc CreateNpc(IEnumerable<TriadCard?> excludedCards, Random random)
@@ -24,13 +19,8 @@ internal static class TriadGenericOpponent
         };
     }
 
-    // How many different guesses of the opponent's hand each move is checked against.
     public static int GuessesPerMove = 4;
 
-    /// <summary>
-    /// Picks the move that does best across several guesses of the opponent's hand, adding up the simulated
-    /// games of each move rather than trusting one guess.
-    /// </summary>
     public static bool FindNextMoveAcrossGuesses(TriadGameSolver solver, int guesses, Func<int, TriadGameSimulationState> viewForGuess, out int cardIdx, out int boardPos)
     {
         cardIdx = -1;
@@ -74,7 +64,6 @@ internal static class TriadGenericOpponent
         return cardIdx >= 0;
     }
 
-    /// <summary>The same game with red's hand replaced by a fresh guess of the same size, cards already seen excluded.</summary>
     public static TriadGameSimulationState WithFreshGuess(TriadGameSimulationState state, IEnumerable<TriadCard?> seen, Random random)
     {
         var view = new TriadGameSimulationState(state);
@@ -87,14 +76,10 @@ internal static class TriadGenericOpponent
         return view;
     }
 
-    /// <summary>Several guessed decks for the deck builder, so a deck is not tuned to one guess. 15 is the solver's card-slot limit.</summary>
     public static TriadDeck[] CreateDecks(int count, Random random) =>
         [.. Enumerable.Range(0, count).Select(_ => new TriadDeck([], BuildPool([], random, TriadDeckInstance.maxAvailableCards)))];
 
-    /// <summary>
-    /// At most one 5-star and one 4-star, so any five cards drawn from the pool form a legal deck
-    /// (one 5-star, two 4-star-or-better).
-    /// </summary>
+    // At most one 5-star and one 4-star, or five cards drawn from the pool can form an illegal deck.
     public static List<TriadCard> BuildPool(IEnumerable<TriadCard?> excludedCards, Random random, int poolSize = PoolSize)
     {
         var excluded = new HashSet<int>(excludedCards.Where(card => card != null).Select(card => card!.Id));

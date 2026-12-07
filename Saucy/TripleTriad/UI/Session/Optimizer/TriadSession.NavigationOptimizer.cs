@@ -1,5 +1,5 @@
-using Saucy.Resources.Optimizer;
 using Saucy.IPC;
+using Saucy.Resources.Optimizer;
 using System;
 namespace Saucy.TripleTriad.UI;
 

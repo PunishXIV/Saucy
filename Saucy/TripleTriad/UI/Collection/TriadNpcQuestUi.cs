@@ -1,8 +1,8 @@
-using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
 using Saucy.IPC;
+using Saucy.Resources.Triad;
 namespace Saucy.TripleTriad;
 
 internal static class TriadNpcQuestUi

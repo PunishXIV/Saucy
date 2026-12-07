@@ -7,8 +7,6 @@ namespace Saucy.IPC;
 
 internal static class Vnavmesh
 {
-    public const float NpcCloseRange = 3f;
-
     // vnav often stops a few tenths outside the requested radius; without this slack callers re-path every tick.
     public const float ArrivalSlack = 0.5f;
 
@@ -17,9 +15,6 @@ internal static class Vnavmesh
 
     [EzIPC("Nav.BuildProgress")]
     private static Func<float> NavBuildProgressRpc = null!;
-
-    [EzIPC("Nav.Reload")]
-    private static Func<bool> NavReloadRpc = null!;
 
     [EzIPC("Nav.PathfindInProgress")]
     private static Func<bool> NavPathfindInProgressRpc = null!;
@@ -56,21 +51,6 @@ internal static class Vnavmesh
     {
         var progress = GetBuildProgress();
         return progress is >= 0f and < 1f;
-    }
-
-    public static void TryEnsureNavMeshLoading()
-    {
-        if (!IsInstalled || IsNavReady())
-        {
-            return;
-        }
-
-        if (IsBuildInProgress())
-        {
-            return;
-        }
-
-        NavReloadRpc?.TryInvoke(out var _);
     }
 
     public static bool ShouldDeferHeavyWork() =>

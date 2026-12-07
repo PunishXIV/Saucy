@@ -1,8 +1,8 @@
+using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Utility.Raii;
 using Saucy.Resources.Core;
 using Saucy.Resources.Stats;
 using Saucy.Resources.Triad;
-using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Utility.Raii;
 using System;
 using System.Linq;
 using System.Numerics;

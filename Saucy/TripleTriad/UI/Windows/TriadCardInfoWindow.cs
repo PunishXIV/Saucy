@@ -1,9 +1,9 @@
-using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
+using Saucy.Resources.Triad;
 using System;
 using System.Numerics;
 namespace Saucy.TripleTriad;

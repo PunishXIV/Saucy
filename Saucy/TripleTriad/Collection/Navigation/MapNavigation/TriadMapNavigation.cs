@@ -1,9 +1,9 @@
-using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using ECommons.GameHelpers;
 using Saucy.Framework;
 using Saucy.IPC;
+using Saucy.Resources.Chat;
 using System;
 using System.Numerics;
 using System.Threading.Tasks;

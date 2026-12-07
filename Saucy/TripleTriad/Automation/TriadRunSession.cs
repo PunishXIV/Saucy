@@ -1,9 +1,9 @@
-using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.Automation;
 using Saucy.Framework;
 using Saucy.IPC;
 using Saucy.OtherGames;
+using Saucy.Resources.Chat;
 using System;
 namespace Saucy.TripleTriad;
 

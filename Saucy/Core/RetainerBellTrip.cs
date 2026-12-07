@@ -5,10 +5,6 @@ using System.Numerics;
 using System.Threading.Tasks;
 namespace Saucy;
 
-/// <summary>
-/// Between games: finish the round, go to a summoning bell (one in range, else the nearest city bell),
-/// let AutoRetainer handle the retainers, then come back to where the trip started.
-/// </summary>
 internal static class RetainerBellTrip
 {
     private const float ReturnRange = 3f;
@@ -23,7 +19,6 @@ internal static class RetainerBellTrip
 
     public static bool IsActive => step != Step.None;
 
-    /// <summary>The player has left the machine; games must not run their checks until the trip is back.</summary>
     public static bool IsAway => step is Step.ToBell or Step.AtBell or Step.Returning;
 
     public static bool CanStart =>

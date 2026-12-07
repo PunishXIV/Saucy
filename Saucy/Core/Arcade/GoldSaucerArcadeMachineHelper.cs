@@ -1,5 +1,5 @@
-using Saucy.Resources.Chat;
 using Saucy.Framework;
+using Saucy.Resources.Chat;
 using System;
 using System.Collections.Generic;
 namespace Saucy;

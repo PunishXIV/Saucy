@@ -1,7 +1,7 @@
-using Saucy.Resources.Chat;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Saucy.Framework;
+using Saucy.Resources.Chat;
 using System;
 using static ECommons.GenericHelpers;
 

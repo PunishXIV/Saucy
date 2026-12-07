@@ -1,10 +1,9 @@
-using Saucy.Resources.Games;
-using Saucy.Resources.Dependencies;
-using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
-using Dalamud.Interface.Utility.Raii;
 using Saucy.IPC;
+using Saucy.Resources.Dependencies;
+using Saucy.Resources.Games;
+using Saucy.Resources.Triad;
 using System;
 namespace Saucy;
 

@@ -72,7 +72,6 @@ public class Configuration : IPluginConfiguration
 
     public bool MenuCollapsed { get; set; }
 
-    // Dalamud language code (en, de, fr, ja, zh, tw, ko); empty follows the Dalamud UI language.
     public string Language { get; set; } = string.Empty;
 
     // Only read to migrate configs saved before Language existed.

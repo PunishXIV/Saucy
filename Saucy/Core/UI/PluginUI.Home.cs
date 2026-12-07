@@ -1,6 +1,6 @@
-using Saucy.Resources.Core;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
+using Saucy.Resources.Core;
 using System.Linq;
 namespace Saucy;
 

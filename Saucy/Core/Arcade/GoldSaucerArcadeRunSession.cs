@@ -1,8 +1,8 @@
-using Saucy.Resources.Dependencies;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
 using Saucy.FinerMiner;
 using Saucy.OutOnALimb;
+using Saucy.Resources.Dependencies;
 using System;
 
 namespace Saucy;

@@ -1,4 +1,3 @@
-using Saucy.Resources.Games;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
@@ -6,6 +5,7 @@ using ECommons.Automation.UIInput;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Saucy.Framework;
+using Saucy.Resources.Games;
 using System;
 using System.Linq;
 using static ECommons.GenericHelpers;

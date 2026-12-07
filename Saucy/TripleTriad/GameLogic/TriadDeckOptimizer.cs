@@ -91,7 +91,6 @@ public partial class TriadDeckOptimizer
     }
     public event FoundDeckDelegate OnFoundDeck;
 
-    /// <param name="opponentDecks">Guessed decks for an opponent with no known deck; the simulated games rotate through them.</param>
     public void Initialize(TriadNpc npc, TriadGameModifier[] regionMods, List<TriadCard> lockedCards, TriadDeck[] opponentDecks = null)
     {
         redDecks = opponentDecks is { Length: > 0 } ? opponentDecks

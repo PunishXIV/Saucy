@@ -4,10 +4,8 @@ namespace Saucy.TripleTriad.UI;
 
 public partial class TriadSession
 {
-    /// <summary>Debug: plays NPC matches as if the opponent's deck were unknown, to check the generic solver.</summary>
     public static bool ForceGenericOpponent;
 
-    /// <summary>Your hand at the start of the last match, for the solver benchmark.</summary>
     public TriadDeck? LastMatchBlueDeck;
 
     private TriadNpc? genericOpponent;

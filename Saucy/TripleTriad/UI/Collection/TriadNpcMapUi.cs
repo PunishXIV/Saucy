@@ -1,9 +1,9 @@
-using Saucy.Resources.Triad;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Saucy.IPC;
+using Saucy.Resources.Triad;
 namespace Saucy.TripleTriad;
 
 internal static class TriadNpcMapUi

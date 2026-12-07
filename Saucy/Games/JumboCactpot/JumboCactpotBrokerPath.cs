@@ -125,7 +125,6 @@ internal static class JumboCactpotBrokerPath
 
     private static readonly System.Numerics.Vector3 BrokerPosition = new(122.855f, 12.985f, -9.366f);
 
-    /// <summary>For /saucy jumbo go: travel to the Jumbo Cactpot broker from anywhere.</summary>
     internal static System.Threading.Tasks.Task TravelToBroker() =>
         MappingTheRealm.PathToInteractable(144, BrokerPosition, CactpotNpcs.JumboBrokerBaseId, BrokerInteractRange);
 

@@ -5,16 +5,8 @@ using System.Reflection;
 
 namespace Saucy.Resources;
 
-/// <summary>
-/// Selects which language of the *Strings.resx files is used. The files without a language suffix
-/// (English) are the fallback for anything untranslated.
-/// </summary>
 internal static class Localization
 {
-    /// <summary>
-    /// Language code and the name shown in the settings dropdown (always in its own language).
-    /// The codes are Dalamud's UI language codes, so "Automatic" can match them directly.
-    /// </summary>
     internal static readonly (string Code, string Name, string EnglishName)[] SupportedLanguages =
     [
         ("en", "English", "English"),
@@ -26,12 +18,10 @@ internal static class Localization
         ("ko", "한국어", "Korean"),
     ];
 
-    /// <summary>The resx culture for a Dalamud language code.</summary>
     internal static CultureInfo CultureFor(string code) => CultureInfo.GetCultureInfo(CultureNameFor(code));
 
     internal static CultureInfo Current { get; private set; } = CultureInfo.GetCultureInfo("en");
 
-    /// <summary>The .NET culture whose resx files hold a language, where it differs from Dalamud's code.</summary>
     private static string CultureNameFor(string code) => code switch
     {
         "zh" => "zh-Hans",
@@ -47,7 +37,6 @@ internal static class Localization
 
     internal static void Dispose() => Svc.PluginInterface.LanguageChanged -= OnDalamudLanguageChanged;
 
-    /// <summary>Applies the configured language, or Dalamud's UI language when none is configured.</summary>
     internal static void Apply()
     {
         var code = string.IsNullOrEmpty(C.Language) ? Svc.PluginInterface.UiLanguage : C.Language;
@@ -62,10 +51,6 @@ internal static class Localization
         TripleTriad.Data.GameDataLoader.ApplyNameLanguage();
     }
 
-    /// <summary>
-    /// The Culture property of every generated *Strings class under this namespace, so a newly added
-    /// resx file is picked up without having to be listed here.
-    /// </summary>
     private static readonly Lazy<PropertyInfo[]> CultureProperties = new(() =>
         typeof(Localization).Assembly.GetTypes()
             .Where(t => t.Namespace is { } ns && ns.StartsWith(typeof(Localization).Namespace!, StringComparison.Ordinal) && t.Name.EndsWith("Strings", StringComparison.Ordinal))

@@ -1,4 +1,3 @@
-using Saucy.Resources.Chat;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
@@ -8,6 +7,7 @@ using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Saucy.Framework;
 using Saucy.IPC;
+using Saucy.Resources.Chat;
 using System;
 using static ECommons.GenericHelpers;
 using Callback = ECommons.Automation.Callback;
@@ -17,7 +17,7 @@ internal static unsafe class AutoRetainerPause
 {
     private const uint SummoningBellBaseId = 196630;
 
-    // City summoning bells (Ul'dah, Limsa, Gridania, Kugane, ...), for the GATE runner's bell trip.
+    // City summoning bells
     public static readonly uint[] CityBellBaseIds = [2000401, 2000441];
     private const float BellInteractRange = 6f;
     private const int HandlingTimeoutSeconds = 120;
@@ -62,7 +62,6 @@ internal static unsafe class AutoRetainerPause
         TickHandling();
     }
 
-    /// <summary>Opens the bell in range and lets AutoRetainer handle the retainers; <see cref="IsHandling"/> clears when done.</summary>
     public static void BeginAtBell()
     {
         if (IsHandling || !AutoRetainerIpc.IsInstalled)

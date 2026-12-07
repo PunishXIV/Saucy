@@ -460,10 +460,7 @@ public partial class GameDataLoader
 
     private static readonly string[] NameCasingExclusions = ["the", "goe", "van", "des", "sas", "yae", "tol", "der", "rem"];
 
-    /// <summary>
-    /// Renames the loaded cards, NPCs and rules in place to the sheet language matching Saucy's UI language.
-    /// In place, because running sessions hold references to these objects.
-    /// </summary>
+    // In place: running sessions hold references to these objects.
     public static void ApplyNameLanguage()
     {
         if (dataLoader?.IsDataReady != true)
@@ -499,11 +496,7 @@ public partial class GameDataLoader
         }
     }
 
-    /// <summary>
-    /// The game language matching <paramref name="culture"/>. Regional clients (Chinese, Korean, Traditional Chinese)
-    /// only ship their own language, so those always keep the client's language, and the global client keeps its
-    /// own language when Saucy is set to a language it does not ship.
-    /// </summary>
+    // Regional clients only ship their own language sheets.
     private static Dalamud.Game.ClientLanguage ResolveSheetLanguage(System.Globalization.CultureInfo culture)
     {
         var client = Svc.ClientState.ClientLanguage;

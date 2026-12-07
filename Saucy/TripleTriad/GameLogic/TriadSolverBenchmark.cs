@@ -1,13 +1,9 @@
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 namespace Saucy.TripleTriad.GameLogic;
 
-/// <summary>
-/// Debug: plays simulated games against an NPC's real deck twice, once with the solver knowing the NPC's
-/// deck and once with it only guessing (generic opponent), so the two can be compared.
-/// </summary>
 internal static class TriadSolverBenchmark
 {
     public static volatile string Status = string.Empty;
@@ -43,7 +39,6 @@ internal static class TriadSolverBenchmark
         });
     }
 
-    /// <summary>Builds a deck against guessed opponents (with the NPC's rules) and hands it to the comparison.</summary>
     public static void BuildGenericDeck(TriadNpc rulesFrom, Action<TriadDeck> onBuilt)
     {
         if (Running)
@@ -136,7 +131,6 @@ internal static class TriadSolverBenchmark
         return (wins, draws);
     }
 
-    /// <summary>The real game as the solver would see it without knowing the NPC: red's hand replaced by the guessed pool.</summary>
     private static TriadGameSimulationState WithGuessedRedDeck(TriadGameSimulationState state, TriadDeck guessedDeck)
     {
         var view = new TriadGameSimulationState(state);

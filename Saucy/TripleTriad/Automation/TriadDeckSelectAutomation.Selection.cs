@@ -1,6 +1,6 @@
-using Saucy.Resources.Optimizer;
 using ECommons.Automation.UIInput;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Saucy.Resources.Optimizer;
 using System;
 namespace Saucy.TripleTriad;
 

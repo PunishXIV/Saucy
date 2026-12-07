@@ -1,5 +1,5 @@
-using Saucy.Resources.Chat;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
+using Saucy.Resources.Chat;
 namespace Saucy.TripleTriad;
 
 internal static class TriadBattleHall

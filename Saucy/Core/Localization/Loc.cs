@@ -8,10 +8,7 @@ using System.Resources;
 
 namespace Saucy.Localization;
 
-/// <summary>
-/// The language setting saved before <c>Configuration.Language</c> existed; only read to migrate it.
-/// Numbers are pinned: never reorder or reuse one.
-/// </summary>
+// Saved in old configs: never reorder or reuse a number.
 public enum UiLanguage
 {
     English = 0,
@@ -22,10 +19,6 @@ public static class Loc
 {
     private static readonly Lazy<Dictionary<string, (ResourceManager Resources, string Name)>> ByEnglish = new(BuildEnglishIndex);
 
-    /// <summary>
-    /// Translates English text chosen at runtime (module names, page labels, statuses) by finding its
-    /// entry in the *Strings.resx files. Text with no entry is returned unchanged.
-    /// </summary>
     public static string T(string? text)
     {
         if (string.IsNullOrEmpty(text))
@@ -69,4 +62,32 @@ public static class Loc
 
         return index;
     }
+}
+
+public readonly struct LocText
+{
+    private readonly ResourceManager _resources;
+    private readonly string _name;
+    private readonly object?[] _args;
+
+    private LocText(ResourceManager resources, string name, object?[] args)
+    {
+        _resources = resources;
+        _name = name;
+        _args = args;
+    }
+
+    public static LocText Of(ResourceManager resources, string name, params object?[] args) => new(resources, name, args);
+
+    public string English => Render(CultureInfo.InvariantCulture);
+
+    public string Localized => Render(Resources.Localization.Current);
+
+    private string Render(CultureInfo culture)
+    {
+        var format = _resources.GetString(_name, culture) ?? _name;
+        return _args is not { Length: > 0 } ? format : Loc.Format(format, _args);
+    }
+
+    public override string ToString() => English;
 }

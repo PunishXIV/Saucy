@@ -1,5 +1,3 @@
-using Saucy.Resources.Chat;
-using Saucy.Resources.Core;
 using Dalamud.Plugin;
 using ECommons;
 using ECommons.Configuration;
@@ -11,6 +9,8 @@ using Saucy.Framework;
 using Saucy.IPC;
 using Saucy.KeyboundBrawler;
 using Saucy.OutOnALimb;
+using Saucy.Resources.Chat;
+using Saucy.Resources.Core;
 using System;
 using System.Collections.Specialized;
 using System.Threading;
@@ -71,7 +71,6 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 CoreStrings.SaucyDToggleDebugPanels)
         });
 
-    /// <summary>Re-registers the command so <c>/xlhelp</c> shows the help text in the current UI language.</summary>
     internal static void RefreshCommandHelp()
     {
         if (P is null)
