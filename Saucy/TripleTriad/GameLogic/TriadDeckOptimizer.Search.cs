@@ -94,34 +94,12 @@ public partial class TriadDeckOptimizer
 
         Logger.WriteLine($"Deck search: {ranked.Count} decks ranked on {numGamesToPlay / QuickPassGamesDiv} games, top {numFinalists} re-scored on {numGamesToPlay}");
 
-        if (CompareWithFullSearch && !bAbort)
-        {
-            var twoPassMs = stopwatch.ElapsedMilliseconds;
-            var fullScores = RunScoringPass(decks, seeds, options, threadSolvers, 1, false);
-            var oldBest = -1;
-            for (var idx = 0; idx < fullScores.Length; idx++)
-            {
-                if (fullScores[idx] >= 0 && (oldBest < 0 || fullScores[idx] > fullScores[oldBest]))
-                {
-                    oldBest = idx;
-                }
-            }
-
-            var oldBestRank = ranked.IndexOf(oldBest);
-            var newPick = bestIdx >= 0 ? ranked[bestIdx] : -1;
-            Logger.WriteLine($"[DeckCompare] two-pass {twoPassMs}ms, full {stopwatch.ElapsedMilliseconds - twoPassMs}ms | " +
-                             $"old best #{oldBest} score {(oldBest >= 0 ? fullScores[oldBest] : -1)} quick rank {oldBestRank + 1}/{ranked.Count} | " +
-                             $"new pick #{newPick} full score {(newPick >= 0 ? fullScores[newPick] : -1)} | same={oldBest == newPick}");
-        }
-
         stopwatch.Stop();
         Logger.WriteLine($"Building list of decks: {stopwatch.ElapsedMilliseconds}ms, num:{numPossibleDecks}");
         optimizedDeck = bestDeck;
     }
 
     private const int QuickPassGamesDiv = 10;
-    // shortcut: also runs the old full search to compare picks; set false (and remove) once the two-pass picks are confirmed.
-    private const bool CompareWithFullSearch = true;
     private const int FinalistPct = 2;
     private const int MinFinalists = 50;
 

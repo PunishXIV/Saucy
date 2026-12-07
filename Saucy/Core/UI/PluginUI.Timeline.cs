@@ -3,7 +3,7 @@ using Dalamud.Interface.Utility.Raii;
 using System;
 namespace Saucy;
 
-public unsafe partial class PluginUI
+public partial class PluginUI
 {
     private const int TimelineRowsPerPage = 20;
 

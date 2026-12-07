@@ -66,13 +66,13 @@ internal static class GoldSaucerGateTimeline
             LocText.Of("Sylphstep")
     ];
 
-    private static long lastNotifiedSlot  = -1;
+    private static long lastNotifiedSlot = -1;
     private static long lastCheckedSecond = -1;
 
     static GoldSaucerGateTimeline()
     {
         Debug.Assert(GateTypes.Length == Names.Length);
-        Debug.Assert(Predict(0) is { Kind    : 0, Variant.Format: "Cieldalaes: Sea Route" });
+        Debug.Assert(Predict(0) is { Kind: 0, Variant.Format: "Cieldalaes: Sea Route" });
         Debug.Assert(Predict(14400) is { Kind: 1, Variant.Format: "Round Square" });
         Debug.Assert(Predict(18000) is { Kind: 2, Variant.Format: "The Falling City of Nym" });
         Debug.Assert(Predict(1200)
@@ -85,51 +85,51 @@ internal static class GoldSaucerGateTimeline
 
     public static TimelineGate Predict(long slot)
     {
-        var  x           = unchecked((uint)slot);
-        uint y           = 0, z = 0, w = 0;
-        var  gateDraw    = Next(ref x, ref y, ref z, ref w) % 100;
-        var  variantDraw = Next(ref x, ref y, ref z, ref w);
-        var  minute      = slot / SlotSeconds % 3;
+        var x = unchecked((uint)slot);
+        uint y = 0, z = 0, w = 0;
+        var gateDraw = Next(ref x, ref y, ref z, ref w) % 100;
+        var variantDraw = Next(ref x, ref y, ref z, ref w);
+        var minute = slot / SlotSeconds % 3;
 
         var kind = minute switch
-                   {
-                           0 => gateDraw < 32 ? 0 : gateDraw < 65 ? 1 : 2,
-                           1 => gateDraw < 45 ? 3 : gateDraw < 78 ? 4 : 0,
-                           _ => gateDraw < 12 ? 4 : gateDraw < 25 ? 2 : 0
-                   };
+        {
+            0 => gateDraw < 32 ? 0 : gateDraw < 65 ? 1 : 2,
+            1 => gateDraw < 45 ? 3 : gateDraw < 78 ? 4 : 0,
+            _ => gateDraw < 12 ? 4 : gateDraw < 25 ? 2 : 0
+        };
 
         var variant = kind switch
-                      {
-                              0 when minute == 1 => SaucerRoutes[variantDraw     % 3],
-                              0                  => CieldalaesRoutes[variantDraw % 3],
-                              1 => variantDraw % 14 < 7
-                                           ? LocText.Of("Round Square")
-                                           : LocText.Of("Wonder Square East"),
-                              2 => LeapStages[variantDraw % 27 / 9],
-                              _ => LocText.Of("Event Square")
-                      };
+        {
+            0 when minute == 1 => SaucerRoutes[variantDraw % 3],
+            0 => CieldalaesRoutes[variantDraw % 3],
+            1 => variantDraw % 14 < 7
+                         ? LocText.Of("Round Square")
+                         : LocText.Of("Wonder Square East"),
+            2 => LeapStages[variantDraw % 27 / 9],
+            _ => LocText.Of("Event Square")
+        };
 
         var entry = kind switch
-                    {
-                            2      => 480,
-                            3 or 4 => 120,
-                            _      => 600
-                    };
+        {
+            2 => 480,
+            3 or 4 => 120,
+            _ => 600
+        };
 
         var progress = kind switch
-                       {
-                               3 => 75,
-                               4 => 270,
-                               _ => 0
-                       };
+        {
+            3 => 75,
+            4 => 270,
+            _ => 0
+        };
 
         return new TimelineGate(slot, kind, Names[kind], variant, entry, progress);
     }
 
     public static TimelinePinned Current(long now)
     {
-        var slot    = now / SlotSeconds * SlotSeconds;
-        var gate    = Predict(slot);
+        var slot = now / SlotSeconds * SlotSeconds;
+        var gate = Predict(slot);
         var elapsed = now - slot;
         if (elapsed < gate.EntrySeconds)
         {
@@ -162,9 +162,9 @@ internal static class GoldSaucerGateTimeline
 
         lastCheckedSecond = now;
         var pinned = Current(now);
-        if (pinned.State           != TimelineState.Entry ||
-            pinned.Gate.Slot       == lastNotifiedSlot    ||
-            now - pinned.Gate.Slot > NotifyWindowSeconds  ||
+        if (pinned.State != TimelineState.Entry ||
+            pinned.Gate.Slot == lastNotifiedSlot ||
+            now - pinned.Gate.Slot > NotifyWindowSeconds ||
             !IsShown(C.GoldSaucerGates.TimelineGateFilter, pinned.Gate))
         {
             return;

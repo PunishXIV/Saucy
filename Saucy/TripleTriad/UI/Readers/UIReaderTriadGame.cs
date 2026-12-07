@@ -1,5 +1,6 @@
 using Dalamud.Memory;
 using FFXIVClientStructs.FFXIV.Client.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using System;
 using System.Collections.Generic;
@@ -117,9 +118,25 @@ public class UIReaderTriadGame : IUIReader
 
     private const int FirstRuleAtkValueIndex = 6;
 
+    private const int AgentRuleIdsOffset = 128;
+
     private static unsafe List<string> ReadRules(AtkUnitBase* unit)
     {
         var rules = new List<string>();
+        var agent = AgentModule.Instance()->GetAgentByInternalId(AgentId.TripleTriad);
+        if (agent != null)
+        {
+            for (var idx = 0; idx < 4; idx++)
+            {
+                if (Data.GameDataLoader.FindRuleByRowId(((byte*)agent)[AgentRuleIdsOffset + idx]) is { } rule)
+                {
+                    rules.Add(rule.GetCodeName());
+                }
+            }
+
+            return rules;
+        }
+
         for (var idx = 0; idx < 4 && FirstRuleAtkValueIndex + idx < unit->AtkValuesCount; idx++)
         {
             var value = unit->AtkValues[FirstRuleAtkValueIndex + idx];

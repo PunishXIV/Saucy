@@ -101,6 +101,14 @@ internal static unsafe class GoldSaucerGateRunner
 
         IsRunning = false;
         StopRoute();
+        if (ownedModule != null && IsArcadeMinigameActive())
+        {
+            ArcadeMachineSession.RequestShutdown(ownedModule == ModuleNames.CuffACur ? GoldSaucerArcadeMachine.Cuff : GoldSaucerArcadeMachine.Limb);
+            ownedModule = null;
+            Svc.Chat.Print(Loc.T("[Saucy] GATE runner stopped. Finishing the current round first."));
+            return;
+        }
+
         StopActivity();
         Svc.Chat.Print(Loc.T("[Saucy] GATE runner stopped."));
     }

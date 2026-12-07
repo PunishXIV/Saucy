@@ -136,9 +136,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         TriadRun.profileGS = new();
 
         uiReaderGame = new();
-#pragma warning disable CS8622
         uiReaderGame.OnUIStateChanged += TriadRun.UpdateGame;
-#pragma warning restore CS8622
 
         uiReaderPrep = new()
         {

@@ -1,4 +1,5 @@
 using FFXIVClientStructs.FFXIV.Client.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace Saucy.TripleTriad.UI;
 
@@ -24,9 +25,38 @@ internal static unsafe class TriadPrepRequestReader
             ReadLayout(nodeArrL0, state);
         }
 
-        if (string.IsNullOrWhiteSpace(state.npc))
+        if (TriadTargetNpc.FromActiveMatch() is { } eventNpc)
         {
-            state.npc = TriadTargetNpc.FromActiveMatch()?.Name ?? string.Empty;
+            state.npc = eventNpc.Name;
+        }
+
+        ReadClientRules(state);
+    }
+
+    private const int AgentRuleTableIndexA = 448;
+    private const int AgentRuleIdC = 450;
+    private const int AgentRuleTable = 472;
+
+    // Regional rules are indexes into the agent's sorted rule table, the NPC's rules are row ids.
+    private static void ReadClientRules(UIStateTriadPrep state)
+    {
+        var agent = (byte*)AgentModule.Instance()->GetAgentByInternalId(AgentId.TripleTriad);
+        if (agent == null)
+        {
+            return;
+        }
+
+        uint[] rowIds =
+        [
+            agent[AgentRuleTable + 2 * agent[AgentRuleTableIndexA]],
+            agent[AgentRuleTable + 2 * agent[AgentRuleTableIndexA + 1]],
+            agent[AgentRuleIdC],
+            agent[AgentRuleIdC + 1]
+        ];
+
+        for (var idx = 0; idx < rowIds.Length; idx++)
+        {
+            state.rules[idx] = Data.GameDataLoader.FindRuleByRowId(rowIds[idx])?.GetCodeName() ?? string.Empty;
         }
     }
 

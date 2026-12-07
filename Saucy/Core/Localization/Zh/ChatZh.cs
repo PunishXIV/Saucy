@@ -69,6 +69,7 @@ internal static class ChatZh
         ["[Saucy] Enable Air Force One or automatic movement for an enabled GATE before starting."] = "[Saucy] 启动前请启用空军装甲驾驶员，或为已启用的机遇任务开启自动移动。",
         ["[Saucy] GATE runner started."] = "[Saucy] 自动机遇任务已启动。",
         ["[Saucy] GATE runner stopped."] = "[Saucy] 自动机遇任务已停止。",
+        ["[Saucy] GATE runner stopped. Finishing the current round first."] = "[Saucy] 自动机遇任务已停止，正在完成当前这一局。",
         ["[Saucy] GATE runner timed out during a game. Stopping."] = "[Saucy] 自动机遇任务在游戏中超时，正在停止。",
         ["[Saucy] Could not enter this GATE. Waiting for the next one."] = "[Saucy] 无法进入本场机遇任务，等待下一场。",
         ["[Saucy] {0} GATE is starting. Travelling there after the current round."] = "[Saucy] 机遇任务「{0}」即将开始。将在本局结束后前往。",

@@ -51,6 +51,7 @@ internal static class TriadRunSession
         if (!fromMapNavigation)
         {
             NavigationRequiresOptimizedDeckBuild = false;
+            NavigationInfiniteRematch = false;
         }
 
         C.TriadRunMode = mode;
@@ -140,6 +141,12 @@ internal static class TriadRunSession
             case TriadNavigationGoal.FarmMgp:
                 TriadCardFarmSession.DeactivateSession(clearProgress: true);
                 TriadRewardDropTracker.ResetSessionFlag();
+                // Farming MGP used to override a fixed match count with endless rematches.
+                if (PlayXTimes)
+                {
+                    break;
+                }
+
                 NavigationInfiniteRematch = true;
                 ApplyRunMode(TriadRunMode.None, persist: false, fromMapNavigation: true);
                 break;

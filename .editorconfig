@@ -300,3 +300,6 @@ dotnet_diagnostic.IDE0044.severity = none
 
 [Saucy/IPC/BossMod.cs]
 dotnet_diagnostic.IDE0044.severity = none
+
+[Saucy/IPC/MappingTheRealm.cs]
+dotnet_diagnostic.IDE0044.severity = none
