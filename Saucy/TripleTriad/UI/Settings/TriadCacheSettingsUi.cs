@@ -49,8 +49,7 @@ internal static class TriadCacheSettingsUi
             var _ => Loc.Format(TriadStrings.XCachedDecks, deckCount)
         };
 
-        // The visible label carries the deck count and the UI language; keep the persisted
-        // open/closed state keyed on the character instead.
+        // Keyed on the character: the label changes with the deck count and language.
         var header = $"{character.DisplayName} — {deckCountLabel}###SaucyDeckCache{character.ContentId}";
         var flags = character.IsCurrentCharacter ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None;
         using var characterHeader = ImRaii.Header(header, flags);
@@ -86,8 +85,6 @@ internal static class TriadCacheSettingsUi
             ? Loc.Format(TriadStrings.XOpening, (entry.EstWinChance * 100f).ToString("F0"))
             : string.Empty;
 
-        // One key per shape rather than an interpolated hull: the separator and the
-        // parentheses are the translator's to pick, and CJK wants （） over ASCII ().
         return string.IsNullOrEmpty(rulesLabel)
             ? Loc.Format(TriadStrings.XXX, npcLabel, winLabel, builtLabel)
             : Loc.Format(TriadStrings.XXXX, npcLabel, rulesLabel, winLabel, builtLabel);

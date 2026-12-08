@@ -87,9 +87,7 @@ public unsafe partial class MinerManager
                     if (OldState != TurnReady)
                     {
                         PreviousHealth = GetHealth(addon);
-                        // Out on a Limb resets on "10 swings left". The starting count here is not
-                        // known, so a new game is any of: no table yet, the addon was away, or the
-                        // swing count went up.
+                        // The starting swing count is unknown, so any of these means a new game.
                         if (Results.Count == 0 || addonReappeared || reader.SwingsLeft > LastSwingsLeft)
                         {
                             PluginLog.Debug("Finer Miner - GAME RESET");
@@ -178,7 +176,7 @@ public unsafe partial class MinerManager
             return;
         }
 
-        // The prompt only appears after a round is won. It can stay up for more than one pass.
+        // The prompt can stay up for more than one pass.
         if (!DoubleDownCounted)
         {
             DoubleDownCounted = true;
@@ -207,8 +205,6 @@ public unsafe partial class MinerManager
             return;
         }
 
-        // The game has no clock: it runs until a round is failed or the reward is taken, so the
-        // round limit is the only thing that decides when to stop doubling down.
         var limit = Math.Max(1, Cfg.MaxRoundsPerGame);
         var continueRound = RoundsWonThisGame < limit;
 
@@ -242,8 +238,7 @@ public unsafe partial class MinerManager
             return HitPower.Unobserved;
         }
 
-        // The amounts are Out on a Limb's and are not confirmed here, so anything between
-        // them counts as weak instead of being thrown away.
+        // The thresholds are Out on a Limb's; anything between them counts as weak.
         var delta = previousHealth - health;
         PluginLog.Debug($"Finer Miner - health {previousHealth} -> {health} (delta {delta})");
         return delta switch

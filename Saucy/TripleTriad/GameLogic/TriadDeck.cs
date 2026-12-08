@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 namespace Saucy.TripleTriad.GameLogic;
@@ -14,7 +13,7 @@ public enum ETriadDeckState
 
 public class TriadDeck
 {
-    public string deckId;
+    public string? deckId;
     public List<TriadCard> knownCards;
     public List<TriadCard> unknownCardPool;
 
@@ -110,7 +109,7 @@ public class TriadDeck
         return ETriadDeckState.Valid;
     }
 
-    public TriadCard GetCard(int Idx)
+    public TriadCard? GetCard(int Idx)
     {
         if (Idx < knownCards.Count)
         {
@@ -186,7 +185,7 @@ public class TriadDeck
         }
     }
 
-    public override bool Equals(object obj) => Equals(obj as TriadDeck);
+    public override bool Equals(object? obj) => obj is TriadDeck other && Equals(other);
 
     public bool Equals(TriadDeck otherDeck)
     {
@@ -256,18 +255,18 @@ public abstract class TriadDeckInstance
     public const int maxAvailableCards = 15;
     public int availableCardMask;
 
-    public TriadDeck deck;
+    public TriadDeck? deck;
     public int numPlaced;
     public int numUnknownPlaced;
     public abstract void OnCardPlacedFast(int Idx);
     public abstract int GetFirstAvailableCardFast();
-    public abstract TriadCard GetCard(int Idx);
+    public abstract TriadCard? GetCard(int Idx);
     public abstract int GetCardIndex(TriadCard card);
     public abstract TriadDeckInstance CreateCopy();
 
     public bool IsPlaced(int cardIdx) => (availableCardMask & (1 << cardIdx)) == 0;
 
-    public TriadCard GetFirstAvailableCard()
+    public TriadCard? GetFirstAvailableCard()
     {
         var cardIdx = GetFirstAvailableCardFast();
         return (cardIdx < 0) ? null : GetCard(cardIdx);
@@ -303,7 +302,7 @@ public class TriadDeckInstanceManual : TriadDeckInstance
         availableCardMask &= ~(1 << cardIdx);
         numPlaced++;
 
-        if (cardIdx >= deck.knownCards.Count)
+        if (cardIdx >= deck!.knownCards.Count)
         {
             const int maxCardsToPlace = ((TriadGameSimulationState.boardSize * TriadGameSimulationState.boardSize) / 2) + 1;
             var maxUnknownToPlace = maxCardsToPlace - deck.knownCards.Count;
@@ -318,7 +317,7 @@ public class TriadDeckInstanceManual : TriadDeckInstance
 
     public override int GetFirstAvailableCardFast()
     {
-        for (var Idx = 0; Idx < deck.knownCards.Count; Idx++)
+        for (var Idx = 0; Idx < deck!.knownCards.Count; Idx++)
         {
             var bIsAvailable = (availableCardMask & (1 << Idx)) != 0;
             if (bIsAvailable)
@@ -330,11 +329,11 @@ public class TriadDeckInstanceManual : TriadDeckInstance
         return -1;
     }
 
-    public override TriadCard GetCard(int Idx) => deck.GetCard(Idx);
+    public override TriadCard? GetCard(int Idx) => deck!.GetCard(Idx);
 
     public override int GetCardIndex(TriadCard card)
     {
-        var cardIdx = deck.knownCards.IndexOf(card);
+        var cardIdx = deck!.knownCards.IndexOf(card);
         if (cardIdx < 0)
         {
             cardIdx = deck.unknownCardPool.IndexOf(card) + deck.knownCards.Count;
@@ -355,7 +354,7 @@ public class TriadDeckInstanceManual : TriadDeckInstance
                 if (bIsAvailable)
                 {
                     var card = GetCard(Idx);
-                    desc += card.ToShortCodeString() + ", ";
+                    desc += card!.ToShortCodeString() + ", ";
                 }
             }
 
@@ -373,7 +372,7 @@ public class TriadDeckInstanceManual : TriadDeckInstance
 public class TriadDeckInstanceScreen : TriadDeckInstance
 {
     public TriadCard[] cards;
-    public TriadCard swappedCard;
+    public TriadCard? swappedCard;
     public int swappedCardIdx;
     public int unknownPoolMask;
 
@@ -450,7 +449,7 @@ public class TriadDeckInstanceScreen : TriadDeckInstance
         }
     }
 
-    public void SetSwappedCard(TriadCard swappedCard, int swappedCardIdx)
+    public void SetSwappedCard(TriadCard? swappedCard, int swappedCardIdx)
     {
         this.swappedCard = swappedCard;
         this.swappedCardIdx = swappedCardIdx;
@@ -478,7 +477,7 @@ public class TriadDeckInstanceScreen : TriadDeckInstance
         }
     }
 
-    public override TriadCard GetCard(int Idx) =>
+    public override TriadCard? GetCard(int Idx) =>
         (Idx < 0) ? null :
         (Idx == swappedCardIdx) ? swappedCard :
         (Idx < cards.Length) ? cards[Idx] :
@@ -539,14 +538,14 @@ public class TriadDeckInstanceScreen : TriadDeckInstance
             desc += ", Unknown: ";
             if (deck != null)
             {
-                for (var Idx = cards.Length; Idx < maxAvailableCards; Idx++)
+                for (var Idx = cards!.Length; Idx < maxAvailableCards; Idx++)
                 {
                     var bIsAvailable = (availableCardMask & (1 << Idx)) != 0;
                     if (bIsAvailable)
                     {
                         var card = GetCard(Idx);
                         var bIsKnownPool = (unknownPoolMask & (1 << Idx)) == 0;
-                        desc += card.ToShortCodeString() + ":" + Idx + ":" + (bIsKnownPool ? "K" : "U") + (Idx == swappedCardIdx ? ":SWAP" : "") + ", ";
+                        desc += card!.ToShortCodeString() + ":" + Idx + ":" + (bIsKnownPool ? "K" : "U") + (Idx == swappedCardIdx ? ":SWAP" : "") + ", ";
                     }
                 }
 

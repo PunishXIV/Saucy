@@ -188,9 +188,6 @@
   <data name="TripleTriadSolver" xml:space="preserve">
     <value>Solveur Triple Triade</value>
   </data>
-  <data name="SetDalamudSLanguageToX" xml:space="preserve">
-    <value>Réglez la langue de Dalamud sur {0} (ou utilisez Automatique) pour afficher ces caractères.</value>
-  </data>
   <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
     <value>/saucy jumbo go → aller au vendeur du Méga Cactpot</value>
   </data>

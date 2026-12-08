@@ -1,5 +1,4 @@
-﻿#nullable disable
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 namespace Saucy.TripleTriad.Data;
@@ -17,9 +16,9 @@ public class TriadNpc
     public string ClientName = string.Empty;
 
     public readonly uint ENpcId;
-    public Regex NamePartialRegex;
+    public Regex? NamePartialRegex;
 
-    public Regex NameRegex;
+    public Regex? NameRegex;
     public List<TriadGameModifier> Rules;
 
     public TriadNpc(int id, uint dataId, List<TriadGameModifier> rules, int[] cardsAlways, int[] cardsPool)
@@ -54,7 +53,7 @@ public class TriadNpc
 
     public bool IsMatchingBaseID(uint baseId) => baseId != 0 && BaseIDs.Contains(baseId);
 
-    public bool IsMatchingObject(Dalamud.Game.ClientState.Objects.Types.IGameObject obj) =>
+    public bool IsMatchingObject(Dalamud.Game.ClientState.Objects.Types.IGameObject? obj) =>
         obj != null && IsMatchingBaseID(obj.BaseId);
 
     public bool IsMatchingName(string testName)
@@ -100,7 +99,7 @@ public class TriadNpcDB
 
     private TriadNpc[] SnapshotNpcs() => npcs.Count == 0 ? [] : [.. npcs];
 
-    public TriadNpc Find(string Name)
+    public TriadNpc? Find(string Name)
     {
         foreach (var x in SnapshotNpcs())
         {
@@ -113,7 +112,7 @@ public class TriadNpcDB
         return null;
     }
 
-    public TriadNpc FindByNameStart(string Name)
+    public TriadNpc? FindByNameStart(string Name)
     {
         foreach (var x in SnapshotNpcs())
         {
@@ -126,7 +125,7 @@ public class TriadNpcDB
         return null;
     }
 
-    public TriadNpc FindByID(int id)
+    public TriadNpc? FindByID(int id)
     {
         foreach (var x in SnapshotNpcs())
         {
@@ -139,7 +138,7 @@ public class TriadNpcDB
         return null;
     }
 
-    public TriadNpc FindByBaseID(uint baseId)
+    public TriadNpc? FindByBaseID(uint baseId)
     {
         foreach (var x in SnapshotNpcs())
         {
@@ -151,7 +150,7 @@ public class TriadNpcDB
         return null;
     }
 
-    public TriadNpc GetByIndex(int index)
+    public TriadNpc? GetByIndex(int index)
     {
         var snapshot = SnapshotNpcs();
         return index >= 0 && index < snapshot.Length ? snapshot[index] : null;

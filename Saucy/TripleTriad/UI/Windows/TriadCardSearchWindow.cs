@@ -386,8 +386,6 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
         ImGui.SameLine();
 
-        // Wrapped for symmetry with the "Cards" tab even though zh keeps "NPC" verbatim -
-        // an unwrapped sibling is exactly the kind of drift the audit cannot see.
         if (ImGui.Selectable(TriadStrings.NPC, activeTab == 1, ImGuiSelectableFlags.None, ImGui.CalcTextSize(TriadStrings.NPC) + new Vector2(12, 0)))
         {
             activeTab = 1;

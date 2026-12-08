@@ -76,8 +76,6 @@ internal static class TriadNpcQuestUi
 
         if (!string.IsNullOrEmpty(snapshot.StatusMessage))
         {
-            // Not wrapped: the whole payload is Questionable's own status text, already in the
-            // user's language. Only the "[Saucy] " tag is ours, and that is a brand prefix.
             Svc.Chat.PrintError($"[Saucy] {snapshot.StatusMessage}");
         }
         else

@@ -238,8 +238,6 @@ public partial class TriadSession
             return null;
         }
 
-        // Both halves are already localized (or numeric), and " · " reads the same in CJK,
-        // so a key here would be punctuation a translator cannot act on.
         return string.IsNullOrWhiteSpace(deckName) ? winLabel : $"{winLabel} · {deckName}";
     }
 
@@ -276,8 +274,6 @@ public partial class TriadSession
 
         if (OptimizerInProgress && TriadDeckOptimizerJobs.TryGetActive(out var job))
         {
-            // Same two shapes as TriadSession.PremadeOptimizer: one sentence key per shape
-            // beats composing a translated fragment into a punctuation-only hull.
             var best = job.FormatBestWinChance();
             var progress = string.IsNullOrEmpty(best) || best == TriadDeckOptimizerJobSnapshot.PendingWinChance
                 ? Loc.Format(OptimizerStrings.BuildingDeckX, job.ProgressPercent)

@@ -93,10 +93,6 @@ internal static class GoldSaucerArcadeMachineHelper
             var _ => ModuleDisplayNames.TripleTriad
         };
 
-        // Two whole sentences rather than joining a list: CJK wants 、 where English wants
-        // " and ", and a punctuation-only key is not something a translator can act on.
-        // Enabling a machine disables the others first, so more than two entries only happens
-        // if modules were enabled behind this helper's back; the extras get their own line.
         if (disabled.Count == 2)
         {
             DuoLog.Warning(Loc.Format(ChatStrings.DisabledXAndXToEnableX, Loc.T(disabled[0]), Loc.T(disabled[1]), Loc.T(enabledLabel)));

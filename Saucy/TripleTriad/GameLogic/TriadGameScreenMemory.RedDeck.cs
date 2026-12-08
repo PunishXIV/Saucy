@@ -17,7 +17,7 @@ public partial class TriadGameScreenMemory
             redDeck.numUnknownPlaced = 0;
         }
 
-        var maxUnknownToUse = redDeck.cards.Length - redDeck.deck.knownCards.Count;
+        var maxUnknownToUse = redDeck.cards.Length - redDeck.deck!.knownCards.Count;
         var firstUnknownPoolIdx = redDeck.cards.Length + redDeck.deck.knownCards.Count;
         if (redDeck.deck.unknownCardPool.Count > 0)
         {
@@ -99,7 +99,7 @@ public partial class TriadGameScreenMemory
                         numOnHand++;
                         deckRed.availableCardMask |= (1 << Idx);
 
-                        var knownCardIdx = deckRed.deck.knownCards.IndexOf(screenCardsRed[Idx]);
+                        var knownCardIdx = deckRed.deck!.knownCards.IndexOf(screenCardsRed[Idx]);
                         var unknownCardIdx = deckRed.deck.unknownCardPool.IndexOf(screenCardsRed[Idx]);
                         if (knownCardIdx >= 0)
                         {
@@ -159,7 +159,7 @@ public partial class TriadGameScreenMemory
             else if ((deckRed.numUnknownPlaced + numUnknownOnHand) >= maxUnknownToUse ||
                      ((numKnownOnHand >= (numVisibleCards - maxUnknownToUse)) && (numHidden == 0)))
             {
-                deckRed.availableCardMask &= (1 << (numVisibleCards + deckRed.deck.knownCards.Count)) - 1;
+                deckRed.availableCardMask &= (1 << (numVisibleCards + deckRed.deck!.knownCards.Count)) - 1;
             }
         }
         else

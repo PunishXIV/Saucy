@@ -419,7 +419,7 @@ internal static class TriadSettingsUi
 
             if (runTargetNpc != null)
             {
-                ImGui.TextDisabled(Loc.Format(TriadStrings.NPCX2, TriadNpcDB.Get().FindByID(runTargetNpc.npcId).Name));
+                ImGui.TextDisabled(Loc.Format(TriadStrings.NPCX2, TriadNpcDB.Get().FindByID(runTargetNpc.npcId)!.Name));
                 if (onMatchRegistration)
                 {
                     ImGui.TextDisabled(TriadStrings.MatchRegistrationOpen);
@@ -581,8 +581,7 @@ internal static class TriadSettingsUi
         SaucyTheme.TextWarning(Loc.Format(TriadStrings.BuildingDeckForX, job.NpcName));
 
         var openingLabel = job.FormatBestWinChance();
-        // The pending sentinel is not a win chance. Without this it renders as
-        // "Opening win chance: … (updating…)" and the calculating line below is unreachable.
+        // The pending sentinel is not a win chance.
         var hasOpeningLabel = !string.IsNullOrEmpty(openingLabel) &&
                               openingLabel != TriadDeckOptimizerJobSnapshot.PendingWinChance;
         if (hasOpeningLabel)

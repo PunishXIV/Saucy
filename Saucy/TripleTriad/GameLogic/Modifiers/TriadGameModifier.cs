@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 namespace Saucy.TripleTriad.GameLogic;
@@ -37,10 +36,10 @@ public class TriadGameModifier : IComparable
     public string DisplayName = string.Empty;
     protected EFeature Features = EFeature.None;
     protected int RuleIndex;
-    protected string RuleName;
+    protected string RuleName = null!;
     protected ETriadGameSpecialMod SpecialMod = ETriadGameSpecialMod.None;
 
-    public int CompareTo(object obj) => CompareTo((TriadGameModifier)obj);
+    public int CompareTo(object? obj) => CompareTo((TriadGameModifier)obj!);
 
     public virtual string GetCodeName() => RuleName;
     public virtual string GetLocalizedName() => string.IsNullOrEmpty(DisplayName) ? RuleName : DisplayName;
@@ -76,7 +75,7 @@ public class TriadGameModifier : IComparable
 
     public virtual TriadGameModifier Clone() => (TriadGameModifier)MemberwiseClone();
 
-    public override bool Equals(object obj) => (obj is TriadGameModifier otherMod) && (GetLocalizationId() == otherMod.GetLocalizationId());
+    public override bool Equals(object? obj) => (obj is TriadGameModifier otherMod) && (GetLocalizationId() == otherMod.GetLocalizationId());
 
     public override int GetHashCode() => GetLocalizationId();
 }

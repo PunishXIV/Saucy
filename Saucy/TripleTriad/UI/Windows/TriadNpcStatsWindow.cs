@@ -73,16 +73,13 @@ public class TriadNpcStatsWindow : Window, IDisposable
 
             ImGui.Text(TriadStrings.GameStats);
             ImGui.Indent();
-            // One key rather than three fragments: the separators and their order are the
-            // translator's to choose, and CJK does not want an ASCII ", " welded on.
             ImGui.Text(Loc.Format(TriadStrings.XWinsXDrawsXLosses,
                 savedStats.NumWins,
                 savedStats.NumDraws,
                 savedStats.NumLosses));
             if (numMatches > 0)
             {
-                // No "%%" escaping: Dalamud's ImGui.Text* overloads all route to
-                // igTextUnformatted, so a bare '%' is rendered literally.
+                // ImGui.Text* draws unformatted, so '%' needs no escaping.
                 var winPctDesc = (1.0f * savedStats.NumWins / numMatches).ToString("P1");
                 ImGui.TextColored(colorValue, Loc.Format(TriadStrings.WinRateX, winPctDesc));
             }

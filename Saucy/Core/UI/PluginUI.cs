@@ -294,15 +294,14 @@ public unsafe partial class PluginUI : Window
                 foreach (var language in languages)
                 {
                     // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the whole window is boxes.
-                    var drawable = CanDrawLanguage(language.Code);
-                    if (ImGui.Selectable(LanguageLabel(language), language.Code == C.Language, drawable ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+                    if (!CanDrawLanguage(language.Code))
                     {
-                        SetLanguage(language.Code);
+                        continue;
                     }
 
-                    if (!drawable && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    if (ImGui.Selectable(language.Name, language.Code == C.Language))
                     {
-                        ImGui.SetTooltip(Loc.Format(CoreStrings.SetDalamudSLanguageToX, language.EnglishName));
+                        SetLanguage(language.Code);
                     }
                 }
             }

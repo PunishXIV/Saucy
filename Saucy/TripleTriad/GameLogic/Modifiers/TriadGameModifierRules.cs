@@ -1,4 +1,3 @@
-#nullable disable
 using System.Collections.Generic;
 namespace Saucy.TripleTriad.GameLogic;
 
@@ -13,7 +12,7 @@ public class TriadGameModifierNone : TriadGameModifier
 
 public class TriadGameModifierRoulette : TriadGameModifier
 {
-    protected TriadGameModifier RuleInst;
+    protected TriadGameModifier? RuleInst;
 
     public TriadGameModifierRoulette()
     {
@@ -46,9 +45,9 @@ public class TriadGameModifierRoulette : TriadGameModifier
 
     public override void OnMatchInit() => SetRuleInstance(null);
 
-    public void SetRuleInstance(TriadGameModifier RuleInstance) => RuleInst = RuleInstance;
+    public void SetRuleInstance(TriadGameModifier? RuleInstance) => RuleInst = RuleInstance;
 
-    public TriadGameModifier GetResolvedRule() => RuleInst;
+    public TriadGameModifier? GetResolvedRule() => RuleInst;
 }
 
 public class TriadGameModifierAllOpen : TriadGameModifier
@@ -104,12 +103,12 @@ public class TriadGameModifierSuddenDeath : TriadGameModifier
                         redCards.Add(gameData.board[Idx].card);
                     }
 
-                    gameData.board[Idx] = null;
+                    gameData.board[Idx] = null!;
                 }
 
                 if (deckBlueEx.numPlaced < deckRedEx.numPlaced)
                 {
-                    for (var Idx = 0; Idx < deckBlueEx.deck.knownCards.Count; Idx++)
+                    for (var Idx = 0; Idx < deckBlueEx.deck!.knownCards.Count; Idx++)
                     {
                         var bIsAvailable = !deckBlueEx.IsPlaced(Idx);
                         if (bIsAvailable)
@@ -123,7 +122,7 @@ public class TriadGameModifierSuddenDeath : TriadGameModifier
                 }
                 else
                 {
-                    for (var Idx = 0; Idx < deckRedEx.deck.knownCards.Count; Idx++)
+                    for (var Idx = 0; Idx < deckRedEx.deck!.knownCards.Count; Idx++)
                     {
                         var bIsAvailable = !deckRedEx.IsPlaced(Idx);
                         if (bIsAvailable)
@@ -393,7 +392,6 @@ public class TriadGameModifierPlus : TriadGameModifier
     }
 }
 
-// Ascension/Descension: each placed card shifts the score of every card sharing its type by TypeStep.
 public abstract class TriadGameModifierTypeShift : TriadGameModifier
 {
     protected abstract int TypeStep { get; }

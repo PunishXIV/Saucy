@@ -419,7 +419,6 @@ public partial class TriadSession
         return true;
     }
 
-    // Never returns null: every path yields a sentence the caller can show verbatim.
     private string DescribeMissingSimmableDecks()
     {
         if (profileGS == null || profileGS.HasErrors)

@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,7 +8,7 @@ namespace Saucy.TripleTriad.GameLogic;
 
 public partial class TriadDeckOptimizer
 {
-    private void FindDecksScored(List<TriadCard> lockedCards)
+    private void FindDecksScored(List<TriadCard?> lockedCards)
     {
         var stopwatch = new Stopwatch();
         stopwatch.Start();
@@ -19,7 +18,7 @@ public partial class TriadDeckOptimizer
             stopwatch.Stop();
             Logger.WriteLine("Skip deck building, everything was locked");
 
-            optimizedDeck = new(lockedCards);
+            optimizedDeck = new(lockedCards!);
             return;
         }
 
@@ -131,7 +130,7 @@ public partial class TriadDeckOptimizer
                     return;
                 }
 
-                var testScore = GetDeckScore(threadSolvers.Value, decks[idx], seeds[idx], numGamesDiv);
+                var testScore = GetDeckScore(threadSolvers.Value!, decks[idx], seeds[idx], numGamesDiv);
                 // A pause or abort cuts GetDeckScore short; a partial score must not count.
                 if (IsPaused || bAbort)
                 {
@@ -256,14 +255,14 @@ public partial class TriadDeckOptimizer
         private readonly bool[] isSlotCommon = new bool[numSlots];
         public TriadCard[][] slotLists = new TriadCard[numSlots][];
 
-        public SlotIterator(CardPool cardPool, List<TriadCard> lockedCards)
+        public SlotIterator(CardPool cardPool, List<TriadCard?> lockedCards)
         {
             for (var idx = 0; idx < numSlots; idx++)
             {
                 slotLists[idx] =
                     (cardPool.deckSlotTypes[idx] == DeckSlotCommon) ? cardPool.commonList :
                     (cardPool.deckSlotTypes[idx] >= 0) ? cardPool.priorityLists[cardPool.deckSlotTypes[idx]] :
-                    [lockedCards[idx]];
+                    [lockedCards[idx]!];
 
                 isSlotCommon[idx] = (cardPool.deckSlotTypes[idx] == DeckSlotCommon);
             }

@@ -48,9 +48,7 @@ public partial class TriadSession
         {
             if (!string.IsNullOrEmpty(blockReason))
             {
-                // The argument is deliberately pre-localized: blockReason is a runtime key, so
-                // LocText cannot defer it. Safe because this value is printed immediately and
-                // its English form is never read.
+                // Pre-localized: blockReason is a runtime key LocText cannot defer.
                 TriadDeckLog.Print(LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.X), Loc.T(blockReason)));
             }
 

@@ -1,6 +1,6 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 namespace Saucy.TripleTriad.UI;
@@ -10,7 +10,7 @@ internal static class TriadDeckOptimizerJobs
     private static readonly object Sync = new();
     private static readonly TimeSpan StalePausedCancelAfter = TimeSpan.FromMinutes(3);
     private static int passId;
-    private static TriadDeckOptimizerJob activeJob;
+    private static TriadDeckOptimizerJob? activeJob;
 
     public static bool InProgressAny
     {
@@ -300,10 +300,10 @@ internal static class TriadDeckOptimizerJobs
             job.BestEstWinChance);
     }
 
-    private static bool IsJobRunningLocked(TriadDeckOptimizerJob job) =>
+    private static bool IsJobRunningLocked([NotNullWhen(true)] TriadDeckOptimizerJob? job) =>
         job != null && !job.CompletionSignaled;
 
-    private static void CancelJobLocked(TriadDeckOptimizerJob job, bool markTimedOut)
+    private static void CancelJobLocked(TriadDeckOptimizerJob? job, bool markTimedOut)
     {
         if (job == null || job.CompletionSignaled)
         {
@@ -394,18 +394,18 @@ internal static class TriadDeckOptimizerJobs
         public float? BestEstWinChance;
         public SolverResult BestOpeningChance;
         public bool CompletionSignaled;
-        public CancellationTokenSource Cts;
+        public CancellationTokenSource Cts = null!;
         public DateTime LastStatsPollUtc;
-        public TriadDeck LatestCandidateDeck;
-        public List<TriadCard> LockedCards;
+        public TriadDeck? LatestCandidateDeck;
+        public List<TriadCard?> LockedCards = null!;
         public bool NavigationRequest;
-        public TriadNpc Npc;
+        public TriadNpc Npc = null!;
         public int OpeningEvalDebounceVersion;
         public bool OpeningEvalInFlight;
-        public TriadDeckOptimizer Optimizer;
+        public TriadDeckOptimizer Optimizer = null!;
         public int PassId;
         public DateTime? PausedSinceUtc;
-        public TriadGameModifier[] RegionMods;
+        public TriadGameModifier[] RegionMods = null!;
         public string SessionKey = string.Empty;
         public DateTime StartUtc;
         public bool TimedOut;
@@ -452,14 +452,14 @@ internal readonly struct TriadDeckOptimizerStartRequest
     string sessionKey,
     TriadNpc npc,
     TriadGameModifier[] regionMods,
-    List<TriadCard> lockedCards,
+    List<TriadCard?> lockedCards,
     bool navigationRequest,
     int timeoutMinutes)
 {
     public string SessionKey { get; } = sessionKey;
     public TriadNpc Npc { get; } = npc;
     public TriadGameModifier[] RegionMods { get; } = regionMods;
-    public List<TriadCard> LockedCards { get; } = lockedCards;
+    public List<TriadCard?> LockedCards { get; } = lockedCards;
     public bool NavigationRequest { get; } = navigationRequest;
     public int TimeoutMinutes { get; } = timeoutMinutes;
 }
@@ -501,7 +501,7 @@ internal readonly struct TriadDeckOptimizerJobSnapshot
     // Not localized: callers compare against it to decide whether to show a win chance.
     public const string PendingWinChance = "…";
 
-    public string FormatBestWinChance()
+    public string? FormatBestWinChance()
     {
         var opening = TriadDeckEvalDisplay.FormatWinChanceLabel(BestOpeningChance);
         if (!string.IsNullOrEmpty(opening))
@@ -548,7 +548,7 @@ internal readonly struct TriadDeckOptimizerResult
     bool timedOut,
     bool userCancelled,
     bool aborted,
-    TriadDeck deck,
+    TriadDeck? deck,
     float? bestEstWinChance)
 {
     public int PassId { get; } = passId;
@@ -558,6 +558,6 @@ internal readonly struct TriadDeckOptimizerResult
     public bool TimedOut { get; } = timedOut;
     public bool UserCancelled { get; } = userCancelled;
     public bool Aborted { get; } = aborted;
-    public TriadDeck Deck { get; } = deck;
+    public TriadDeck? Deck { get; } = deck;
     public float? BestEstWinChance { get; } = bestEstWinChance;
 }

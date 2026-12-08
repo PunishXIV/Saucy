@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 namespace Saucy.TripleTriad.GameLogic;
@@ -104,7 +103,7 @@ public partial class TriadDeckOptimizer
         }
     }
 
-    private bool FindCardPool(List<TriadCard> allCards, List<TriadGameModifier> modifiers, List<TriadCard> lockedCards)
+    private bool FindCardPool(List<TriadCard> allCards, List<TriadGameModifier> modifiers, List<TriadCard?> lockedCards)
     {
         currentPool = new();
 
@@ -128,13 +127,13 @@ public partial class TriadDeckOptimizer
         {
             hasAscensionMod = false;
             modifiersCopy.RemoveAt(ascensionModIdx);
-            modifiersCopy.Add(TriadGameModifierDB.Get().mods.Find(mod => mod is TriadGameModifierDescension));
+            modifiersCopy.Add(TriadGameModifierDB.Get().mods.Find(mod => mod is TriadGameModifierDescension)!);
         }
         else if (hasReverseMod && hasDescensionMod)
         {
             hasAscensionMod = true;
             modifiersCopy.RemoveAt(descensionModIdx);
-            modifiersCopy.Add(TriadGameModifierDB.Get().mods.Find(mod => mod is TriadGameModifierAscension));
+            modifiersCopy.Add(TriadGameModifierDB.Get().mods.Find(mod => mod is TriadGameModifierAscension)!);
         }
 
         List<ETriadCardRarity> priRarityThr = [];

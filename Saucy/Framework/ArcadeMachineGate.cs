@@ -20,7 +20,7 @@ internal static class ArcadeMachineBaseIds
 
     internal static readonly uint[] Miner = [2006037u, 197372u];
 
-    // Not automated yet. First id is the Gold Saucer cabinet (EObj), second the housing furniture.
+    // Not automated yet.
     internal static readonly uint[] MonsterToss = [2004804u, 197369u];
 
     internal static readonly uint[] MooglesPaw = [2005036u, 197368u];

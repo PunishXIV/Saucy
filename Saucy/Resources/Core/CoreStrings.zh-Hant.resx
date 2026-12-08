@@ -188,9 +188,6 @@
   <data name="TripleTriadSolver" xml:space="preserve">
     <value>九宮幻卡求解器</value>
   </data>
-  <data name="SetDalamudSLanguageToX" xml:space="preserve">
-    <value>請將 Dalamud 本身的語言設為{0}（或使用自動），才能顯示這些字元。</value>
-  </data>
   <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
     <value>/saucy jumbo go → 前往仙人彩大型彩票售票員</value>
   </data>

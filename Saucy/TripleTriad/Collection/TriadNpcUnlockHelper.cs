@@ -101,9 +101,6 @@ internal static class TriadNpcUnlockHelper
             return FormatLockedMessage(npcName, quests[0].QuestId, quests[0].QuestName);
         }
 
-        // The separator and the quote marks are keys of their own: CJK wants 、 and “”
-        // where English wants ", " and "". Their English values are the fallback, so the
-        // untranslated rendering is unchanged.
         var labels = string.Join(ChatStrings.Text, quests.Select(q => FormatQuestLabel(q.QuestId, q.QuestName)));
         return Loc.Format(ChatStrings.XSTripleTriadIsnTUnlockedYetCompleteOneOfX, npcName, labels);
     }

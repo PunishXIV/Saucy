@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-#nullable disable
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -7,7 +6,7 @@ namespace Saucy.TripleTriad.GameLogic;
 
 public abstract class TriadGameAgent
 {
-    public virtual void Initialize(TriadGameSolver solver, int sessionSeed) { }
+    public virtual void Initialize(TriadGameSolver? solver, int sessionSeed) { }
     public virtual bool IsInitialized() => true;
     public virtual void OnSimulationStart() { }
 
@@ -16,11 +15,11 @@ public abstract class TriadGameAgent
 
 public class TriadGameAgentRandom : TriadGameAgent
 {
-    private Random randGen;
+    private Random randGen = null!;
 
-    public TriadGameAgentRandom(TriadGameSolver solver, int sessionSeed) => Initialize(solver, sessionSeed);
+    public TriadGameAgentRandom(TriadGameSolver? solver, int sessionSeed) => Initialize(solver, sessionSeed);
 
-    public override void Initialize(TriadGameSolver solver, int sessionSeed) => randGen = new(sessionSeed);
+    public override void Initialize(TriadGameSolver? solver, int sessionSeed) => randGen = new(sessionSeed);
 
     public override bool IsInitialized() => randGen != null;
 
@@ -97,9 +96,9 @@ public class TriadGameAgentDerpyCarlo : TriadGameAgentGraphExplorer
     private const int BackgroundMaxWorkers = 2000;
     private const int RolloutBatchSize = 64;
 
-    protected TriadGameAgentRandom[] workerAgents;
+    protected TriadGameAgentRandom[] workerAgents = null!;
 
-    public override void Initialize(TriadGameSolver solver, int sessionSeed)
+    public override void Initialize(TriadGameSolver? solver, int sessionSeed)
     {
         base.Initialize(solver, sessionSeed);
         EnsureWorkers(sessionSeed);
@@ -164,8 +163,8 @@ public class TriadGameAgentDerpyCarlo : TriadGameAgentGraphExplorer
             {
                 var gameStateCopy = new TriadGameSimulationState(gameState);
                 var rolloutAgent = threadAgents.Value!;
-                rolloutAgent.Initialize(threadSolvers.Value, sessionSeed + workerIdx);
-                threadSolvers.Value.RunSimulation(gameStateCopy, rolloutAgent, rolloutAgent);
+                rolloutAgent.Initialize(threadSolvers.Value!, sessionSeed + workerIdx);
+                threadSolvers.Value!.RunSimulation(gameStateCopy, rolloutAgent, rolloutAgent);
 
                 if (gameStateCopy.state == ETriadGameState.BlueWins)
                 {
@@ -189,7 +188,7 @@ public class TriadGameAgentCarloTheExplorer : TriadGameAgentDerpyCarlo
     private int minPlacedToExplore = 10;
     private int minPlacedToExploreWithForced = 10;
 
-    public override void Initialize(TriadGameSolver solver, int sessionSeed)
+    public override void Initialize(TriadGameSolver? solver, int sessionSeed)
     {
         base.Initialize(solver, sessionSeed);
 
@@ -228,12 +227,12 @@ public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
     // Sudden Death can recurse; cap depth so Chaos matches cannot 0xC00000FD the game thread.
     private const int MaxSearchDepth = 20;
 
-    private Random failsafeRandStream;
+    private Random? failsafeRandStream;
     protected int sessionSeed;
 
-    public List<(int CardIdx, int BoardPos, SolverResult Result)> RootActions;
+    public List<(int CardIdx, int BoardPos, SolverResult Result)>? RootActions;
 
-    public override void Initialize(TriadGameSolver solver, int sessionSeed) => this.sessionSeed = sessionSeed;
+    public override void Initialize(TriadGameSolver? solver, int sessionSeed) => this.sessionSeed = sessionSeed;
 
     public override bool FindNextMove(TriadGameSolver solver, TriadGameSimulationState gameState, out int cardIdx, out int boardPos, out SolverResult solverResult)
     {

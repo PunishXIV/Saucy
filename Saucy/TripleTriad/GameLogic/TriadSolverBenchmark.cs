@@ -56,10 +56,10 @@ internal static class TriadSolverBenchmark
                 var estimate = 0f;
                 optimizer.OnFoundDeck += (_, chance) => estimate = chance;
                 // Five free slots; an empty list reads as "every card locked" and skips the search.
-                List<TriadCard> freeSlots = [null!, null!, null!, null!, null!];
+                List<TriadCard?> freeSlots = [null, null, null, null, null];
                 optimizer.Initialize(rulesFrom, [], freeSlots, TriadGenericOpponent.CreateDecks(GenericDeckCount, Random.Shared));
                 await optimizer.Process(freeSlots).ConfigureAwait(false);
-                var deck = optimizer.optimizedDeck;
+                var deck = optimizer.optimizedDeck!;
                 onBuilt(deck);
                 Status = $"Generic deck ({estimate:P0} vs guessed opponents): {string.Join(", ", deck.knownCards.ConvertAll(card => card.Name))}. Compare now uses it.";
                 PluginLog.Information($"[SolverBenchmark] {Status}");

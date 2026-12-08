@@ -196,7 +196,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
 
         for (var idx = 0; idx < board.Length; idx++)
         {
-            screenOb.board[idx] = board[idx].ToTriadCard(ctx, markFailed);
+            screenOb.board[idx] = board[idx].ToTriadCard(ctx, markFailed)!;
             screenOb.boardOwner[idx] =
                 (board[idx].owner == 1) ? ETriadCardOwner.Blue :
                 (board[idx].owner == 2) ? ETriadCardOwner.Red :
@@ -220,8 +220,8 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
 
         for (var idx = 0; idx < blueDeck.Length; idx++)
         {
-            screenOb.blueDeck[idx] = blueDeck[idx].ToTriadCard(ctx, markFailed);
-            screenOb.redDeck[idx] = redDeck[idx].ToTriadCard(ctx, markFailed);
+            screenOb.blueDeck[idx] = blueDeck[idx].ToTriadCard(ctx, markFailed)!;
+            screenOb.redDeck[idx] = redDeck[idx].ToTriadCard(ctx, markFailed)!;
         }
 
         return screenOb;

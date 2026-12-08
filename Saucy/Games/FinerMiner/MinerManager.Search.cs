@@ -4,23 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 namespace Saucy.FinerMiner;
 
-// Picks where to swing next. Results holds only what was actually swung at this round.
-// A miss rules out the whole band around it, not just the one position, so each swing
-// that misses removes as much of the bar as the hit zone is wide.
 public unsafe partial class MinerManager
 {
     private const int PositionMax = 100;
 
-    /// <summary>Kept off a learned radius so jitter in where a swing lands cannot overstate it.</summary>
     private const float LearnedRadiusMargin = 0.5f;
 
     private float LearnedHitRadius => Cfg.LearnedHitRadius.GetValueOrDefault(Cfg.Difficulty);
 
-    /// <summary>
-    ///     Positions within this distance of a miss cannot hold the sweet spot. The learned value
-    ///     is a lower bound of the real radius, so using it never rules out too much; half a step
-    ///     is the floor so the first rounds behave like the old grid.
-    /// </summary>
     private float MissRadius => Math.Max(LearnedHitRadius, Math.Max(1, Cfg.Step) / 2f);
 
     private int GetNextTargetCursorPos()
@@ -35,7 +26,6 @@ public unsafe partial class MinerManager
         var candidates = GetCandidates(radius);
         if (!candidates.Contains(true))
         {
-            // Everything is ruled out, so the radius was too big for this round.
             ShrinkLearnedHitRadius();
             radius = 0f;
             candidates = GetCandidates(radius);
@@ -71,10 +61,6 @@ public unsafe partial class MinerManager
         return candidates;
     }
 
-    /// <summary>
-    ///     With weak hits on the board the sweet spot is near them. Splits the widest untested gap
-    ///     around the hits, so each swing halves the stretch still worth trying.
-    /// </summary>
     private int? RefineAroundHits(bool[] candidates, float missRadius)
     {
         int[] hits = [.. Results.Where(x => x.Power == HitPower.Weak).Select(x => x.Position)];
@@ -83,8 +69,6 @@ public unsafe partial class MinerManager
             return null;
         }
 
-        // The sweet spot is within the hit radius of every hit. The radius is only known from
-        // below, so reach a bit further than that.
         var reach = (int)Math.Ceiling(Math.Max(2f * missRadius, Math.Max(1, Cfg.Step)));
         var left = Math.Max(0, hits.Max() - reach);
         var right = Math.Min(PositionMax, hits.Min() + reach);
@@ -114,11 +98,6 @@ public unsafe partial class MinerManager
         return best < 0 ? null : best;
     }
 
-    /// <summary>
-    ///     Nothing hit yet. Swings at the middle of the longest stretch still possible. In a
-    ///     simulation this found the zone sooner than packing miss bands edge to edge, most of all
-    ///     before the radius has been learned.
-    /// </summary>
     private static int CoverLongestRun(bool[] candidates)
     {
         var bestStart = 0;

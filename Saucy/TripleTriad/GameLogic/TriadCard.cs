@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 namespace Saucy.TripleTriad.GameLogic;
 
@@ -75,9 +74,9 @@ public class TriadCard : IEquatable<TriadCard>
         OptimizerScore = TriadDeckOptimizer.GetCardScore(this);
     }
 
-    public bool Equals(TriadCard other) => (other != null) && (Id == other.Id);
+    public bool Equals(TriadCard? other) => (other != null) && (Id == other.Id);
 
-    public override bool Equals(object obj) => Equals(obj as TriadCard);
+    public override bool Equals(object? obj) => Equals(obj as TriadCard);
 
     public override int GetHashCode() => 2108858624 + Id.GetHashCode();
 

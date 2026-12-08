@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +16,7 @@ public class TriadBoardScanner
         public TriadCard[] blueDeck = new TriadCard[5];
         public TriadCard[] board = new TriadCard[9];
         public ETriadCardOwner[] boardOwner = new ETriadCardOwner[9];
-        public TriadCard forcedBlueCard = null;
+        public TriadCard? forcedBlueCard = null;
         public List<TriadGameModifier> mods = [];
         public TriadCard[] redDeck = new TriadCard[5];
         public ETurnState turnState = ETurnState.Waiting;
@@ -48,8 +47,8 @@ public partial class TriadGameScreenMemory
     public TriadGameSolver gameSolver;
 
     public TriadGameSimulationState gameState;
-    private TriadNpc lastScanNpc;
-    private TriadCard[] playerDeckPattern;
+    private TriadNpc? lastScanNpc;
+    private TriadCard[]? playerDeckPattern;
     public int swappedBlueCardIdx;
 
     public TriadGameScreenMemory()
@@ -192,7 +191,7 @@ public partial class TriadGameScreenMemory
             else if (!bWasNull && bIsNull)
             {
                 bBoardChanged = true;
-                gameState.board[Idx] = null;
+                gameState.board[Idx] = null!;
             }
             else if (!bWasNull && !bIsNull)
             {

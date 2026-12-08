@@ -1,11 +1,10 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 namespace Saucy.TripleTriad.GameLogic;
 
 public partial class TriadGameScreenMemory
 {
-    private bool FindSwappedCard(TriadCard[] screenCards, TriadCard[] expectedCards, TriadDeckInstanceScreen otherDeck, out int swappedCardIdx, out int swappedOtherIdx, out TriadCard swappedCard)
+    private bool FindSwappedCard(TriadCard[] screenCards, TriadCard[] expectedCards, TriadDeckInstanceScreen otherDeck, out int swappedCardIdx, out int swappedOtherIdx, out TriadCard? swappedCard)
     {
         swappedCardIdx = -1;
         swappedOtherIdx = -1;
@@ -16,7 +15,7 @@ public partial class TriadGameScreenMemory
             return false;
         }
 
-        TriadCard swappedBlueCard = null;
+        TriadCard? swappedBlueCard = null;
 
         var numDiffs = 0;
         var numPotentialSwaps = 0;
@@ -52,7 +51,7 @@ public partial class TriadGameScreenMemory
         return bHasSwapped;
     }
 
-    private bool FindSwappedCardVisible(TriadCard[] screenCards, TriadCardInstance[] board, TriadDeckInstanceScreen otherDeck, out int swappedCardIdx, out int swappedOtherIdx, out TriadCard swappedCard)
+    private bool FindSwappedCardVisible(TriadCard[] screenCards, TriadCardInstance[] board, TriadDeckInstanceScreen otherDeck, out int swappedCardIdx, out int swappedOtherIdx, out TriadCard? swappedCard)
     {
         swappedCardIdx = -1;
         swappedOtherIdx = -1;
@@ -66,7 +65,7 @@ public partial class TriadGameScreenMemory
         {
             if (otherDeck.cards[Idx] != null && otherDeck.cards[Idx].Id != hiddenCardId)
             {
-                var cardIdx = otherDeck.deck.GetCardIndex(otherDeck.cards[Idx]);
+                var cardIdx = otherDeck.deck!.GetCardIndex(otherDeck.cards[Idx]);
                 if (cardIdx < 0)
                 {
                     swappedOtherIdx = Idx;
@@ -93,7 +92,7 @@ public partial class TriadGameScreenMemory
             {
                 if (board[Idx] != null && board[Idx].owner == ETriadCardOwner.Red)
                 {
-                    var cardIdx = otherDeck.deck.GetCardIndex(board[Idx].card);
+                    var cardIdx = otherDeck.deck!.GetCardIndex(board[Idx].card);
                     if (cardIdx < 0)
                     {
                         swappedCard = board[Idx].card;
@@ -125,16 +124,16 @@ public partial class TriadGameScreenMemory
         return bHasSwapped;
     }
 
-    private TriadCard[] FindCommonCards(List<TriadCard[]> deckHistory)
+    private TriadCard[]? FindCommonCards(List<TriadCard[]> deckHistory)
     {
-        TriadCard[] result = null;
+        TriadCard[]? result = null;
         if (deckHistory.Count > 1)
         {
             result = new TriadCard[deckHistory[0].Length];
             for (var SlotIdx = 0; SlotIdx < result.Length; SlotIdx++)
             {
                 Dictionary<TriadCard, int> slotCounter = [];
-                TriadCard bestSlotCard = null;
+                TriadCard? bestSlotCard = null;
                 var bestSlotCount = 0;
 
                 for (var HistoryIdx = 0; HistoryIdx < deckHistory.Count; HistoryIdx++)
@@ -259,7 +258,7 @@ public partial class TriadGameScreenMemory
 
         for (var Idx = 0; Idx < deck.cards.Length; Idx++)
         {
-            var npcCardIdx = deck.deck.GetCardIndex(deck.cards[Idx]);
+            var npcCardIdx = deck.deck!.GetCardIndex(deck.cards[Idx]);
             if (npcCardIdx < 0)
             {
                 numMismatchedCards++;

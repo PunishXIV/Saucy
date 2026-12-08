@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 namespace Saucy.TripleTriad.GameLogic;
@@ -18,8 +17,8 @@ public class TriadGameSimulationState
     public const int boardSizeSq = boardSize * boardSize;
     public bool bDebugRules;
     public TriadCardInstance[] board;
-    public TriadDeckInstance deckBlue;
-    public TriadDeckInstance deckRed;
+    public TriadDeckInstance deckBlue = null!;
+    public TriadDeckInstance deckRed = null!;
     public int forcedCardIdx;
     public int numCardsPlaced;
     public int numRestarts;
@@ -49,7 +48,10 @@ public class TriadGameSimulationState
         board = new TriadCardInstance[copyFrom.board.Length];
         for (var Idx = 0; Idx < board.Length; Idx++)
         {
-            board[Idx] = (copyFrom.board[Idx] == null) ? null : new TriadCardInstance(copyFrom.board[Idx]);
+            if (copyFrom.board[Idx] != null)
+            {
+                board[Idx] = new TriadCardInstance(copyFrom.board[Idx]);
+            }
         }
 
         typeMods = new int[copyFrom.typeMods.Length];
@@ -89,7 +91,7 @@ public class TriadGameSimulation
         };
     }
 
-    public void Initialize(IEnumerable<TriadGameModifier> modsA, IEnumerable<TriadGameModifier> modsB = null)
+    public void Initialize(IEnumerable<TriadGameModifier> modsA, IEnumerable<TriadGameModifier>? modsB = null)
     {
         modifiers.Clear();
 

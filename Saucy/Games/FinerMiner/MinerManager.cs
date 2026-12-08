@@ -30,13 +30,8 @@ public class MinerConfig
     public LimbDifficulty Difficulty = LimbDifficulty.Titan;
     public int Step = 10;
 
-    /// <summary>Take the reward once this many rounds are won in one game. At least 1.</summary>
     public int MaxRoundsPerGame = 1;
 
-    /// <summary>
-    ///     Largest half-distance seen between two hits in one round, per difficulty. Both hits are
-    ///     within the hit zone's radius of the sweet spot, so the radius is at least this.
-    /// </summary>
     public Dictionary<LimbDifficulty, float> LearnedHitRadius = [];
 }
 
@@ -200,8 +195,7 @@ public unsafe partial class MinerManager(MinerConfig cfg)
         var ret = false;
         if (TryGetAddonByName<AtkUnitBase>("MiniGameAimg", out var addon) && IsAddonReady(addon))
         {
-            // The aim addon has two layouts with different button ids (9 when AtkValues[1] == 4,
-            // otherwise 37, which is the one Out on a Limb gets). Both store the button here.
+            // The aim addon has two layouts with different button ids; both store the button here.
             var button = *(AtkComponentButton**)((byte*)addon + FinerMinerInfo.AimButtonOffset);
             if (button != null && button->IsEnabled)
             {

@@ -170,7 +170,6 @@ internal static class SaucyTheme
         ImGui.TextWrapped(text);
     }
 
-    /// <summary>Greyed description text that wraps at the edge of the card or window.</summary>
     public static void TextDisabledWrapped(string text)
     {
         using var color = ImRaii.PushColor(ImGuiCol.Text, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);

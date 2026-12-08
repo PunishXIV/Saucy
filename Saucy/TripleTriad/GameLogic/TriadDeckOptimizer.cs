@@ -1,4 +1,3 @@
-#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -29,7 +28,7 @@ public partial class TriadDeckOptimizer
     private readonly int[][] permutationList;
     private volatile bool bAbort;
     private CardPool currentPool;
-    private TriadGameSolver currentSolver;
+    private TriadGameSolver currentSolver = null!;
     private bool isOrderImportant;
 
     public volatile bool IsPaused;
@@ -38,7 +37,7 @@ public partial class TriadDeckOptimizer
     private long numMsElapsed;
     private long numPossibleDecks;
     private long numTestedDecks;
-    public TriadDeck optimizedDeck;
+    public TriadDeck? optimizedDeck;
 
     public TriadDeckOptimizer()
     {
@@ -89,9 +88,9 @@ public partial class TriadDeckOptimizer
             }
         }
     }
-    public event FoundDeckDelegate OnFoundDeck;
+    public event FoundDeckDelegate? OnFoundDeck;
 
-    public void Initialize(TriadNpc npc, TriadGameModifier[] regionMods, List<TriadCard> lockedCards, TriadDeck[] opponentDecks = null)
+    public void Initialize(TriadNpc npc, TriadGameModifier[] regionMods, List<TriadCard?> lockedCards, TriadDeck[]? opponentDecks = null)
     {
         redDecks = opponentDecks is { Length: > 0 } ? opponentDecks
             : npc?.Deck != null ? [new TriadDeck(npc.Deck.knownCards, npc.Deck.unknownCardPool)]
@@ -118,7 +117,7 @@ public partial class TriadDeckOptimizer
         }
     }
 
-    public Task Process(List<TriadCard> lockedCards)
+    public Task Process(List<TriadCard?> lockedCards)
     {
         numTestedDecks = 0;
         bAbort = false;
@@ -130,13 +129,13 @@ public partial class TriadDeckOptimizer
 
     public bool IsAborted() => bAbort;
 
-    public void GuessDeck(List<TriadCard> lockedCards)
+    public void GuessDeck(List<TriadCard?> lockedCards)
     {
         if (currentPool.commonList == null && currentPool.priorityLists == null)
         {
             Logger.WriteLine("Skip deck building, everything was locked");
 
-            optimizedDeck = new(lockedCards);
+            optimizedDeck = new(lockedCards!);
         }
         else
         {
