@@ -86,6 +86,12 @@
   <data name="ComingUp" xml:space="preserve">
     <value>Als Nächstes</value>
   </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>Pause zwischen Rennen (Sekunden)</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>Nur Siege zählen</value>
+  </data>
   <data name="CuffACurBetweenGATEs" xml:space="preserve">
     <value>Hau den Gilli zwischen GATEs</value>
   </data>
@@ -134,8 +140,23 @@
   <data name="FinishingTheCurrentRound" xml:space="preserve">
     <value>Aktuelle Runde wird beendet</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
     <value>Angenommene Breite der Trefferzone. Bei einem Fehlschlag wird auf jeder Seite die halbe Breite ausgeschlossen. Verringere den Wert, wenn Runden ohne Treffer enden.</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>In der Warteschlange</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Gegenstände</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>Latenzausgleich</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>Springt nach fliegenden Truhen und lenkt etwas früher. Erhöhe den Wert bei hohem Ping.</value>
   </data>
   <data name="LeapOfFaith" xml:space="preserve">
     <value>Kaktor-Kletterwand</value>
@@ -143,11 +164,20 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>Lass ein Ticket leer, um diese Zahl zufällig zu wählen.</value>
   </data>
+  <data name="Low" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>Eigene Eingabe erkannt, Steuerung pausiert ({0:F1} s)</value>
+  </data>
   <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
     <value>MappingTheRealm und vnavmesh sind erforderlich. Boss Mod ist optional und hilft beim Ausweichen in Der große Yojinbo. AutoRetainer ist optional, für Besuche an der Krämerklingel.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Max. Tippzeit pro Zeichen (ms)</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Mittel</value>
   </data>
   <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Min. Tippzeit pro Zeichen (ms)</value>
@@ -182,6 +212,9 @@
   <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>Kein Axt-im-Wald-Automat in der Nähe. Geh näher an den Automaten.</value>
   </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>Keine bevorzugte Spur</value>
+  </data>
   <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
     <value>Bei Anmeldungsbeginn im Chat benachrichtigen</value>
   </data>
@@ -190,6 +223,12 @@
   </data>
   <data name="NumberSelection" xml:space="preserve">
     <value>Zahlenauswahl</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>Angriffsgegenstände</value>
+  </data>
+  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
+    <value>Nur Siege zählen zur Anzahl der Rennen.</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>Fenster bei Spielbeginn öffnen</value>
@@ -230,14 +269,38 @@
   <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
     <value>Prognostizierter GATE-Zeitplan im Gold Saucer</value>
   </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>Bevorzugte Spuren</value>
+  </data>
   <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
     <value>Liefert das Boss-Mod-Modul für Der große Yojinbo (Gefahrenzonen) und das von Saucy aktivierte VBM-AI-Profil. Lass das Gold-Saucer-Modul für Der große Yojinbo in den Boss-Mod-Einstellungen aktiviert.</value>
   </data>
   <data name="PunchTheCactuar" xml:space="preserve">
     <value>Auf den Sabotender hauen</value>
   </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>Meldet an</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>Renneinstellungen</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>Wartet</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>Verbleibende Rennen in dieser Sitzung: {0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>Anzahl Rennen</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>Rennen läuft</value>
+  </data>
   <data name="Random" xml:space="preserve">
     <value>Zufällig</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>Seltene Gegenstände</value>
   </data>
   <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
     <value>Erforderlich. Ermittelt die Laufwege von MappingTheRealm und geht in Hungaaa, Hungaaa! zum sicheren Punkt.</value>
@@ -272,8 +335,23 @@
   <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
     <value>Läuft nach Aktivierung automatisch. Starte das Spiel am Boxautomaten im Gold Saucer.</value>
   </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucy versucht, auf oder zwischen diesen Spuren zu bleiben.</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucy setzt aktivierte Gegenstände ein, wenn sie helfen, zum Beispiel Angriffsgegenstände nur, wenn du nicht vorne liegst.</value>
+  </data>
+  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
+    <value>Saucy versucht nicht, eine bestimmte Spur zu halten.</value>
+  </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>Wähle oben mindestens ein GATE aus.</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>Eigene Verstärkungen</value>
+  </data>
+  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>Belege diese Tasten ohne Zusatztaste: {0}</value>
   </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>Zeigt während des GATEs den statistisch sichersten Punkt.</value>
@@ -335,6 +413,9 @@
   <data name="Titan" xml:space="preserve">
     <value>Titan</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>Strecke</value>
+  </data>
   <data name="TravellingToGATE" xml:space="preserve">
     <value>Auf dem Weg zum GATE</value>
   </data>
@@ -356,6 +437,9 @@
   <data name="WaitBetweenGATEs" xml:space="preserve">
     <value>Zwischen GATEs warten</value>
   </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>Warte auf den Rennstart</value>
+  </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>Geh zum Axt-im-Wald-Automaten, leg die Spielanzahl fest und Saucy spielt die Runden.</value>
   </data>
@@ -367,6 +451,9 @@
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>Wöchentliche 4-stellige Lotterie</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>Verbleibende Siege in dieser Sitzung: {0}</value>
   </data>
   <data name="WonderSquareEast" xml:space="preserve">
     <value>Platz der Wunder (Ost)</value>
@@ -385,5 +472,29 @@
   </data>
   <data name="BellTripHelp" xml:space="preserve">
     <value>Benötigt AutoRetainer. Nur wenn das nächste GATE mindestens 10 Minuten entfernt ist: Die aktuelle Runde wird beendet, MappingTheRealm bringt dich zur nächsten Krämerklingel in der Stadt, AutoRetainer kümmert sich um deine Gehilfen, danach geht es zurück zum Gold Saucer.</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>Endspurt ab</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucy teilt die Ausdauer so ein, dass sie für das ganze Rennen reicht, und sprintet ab diesem Fortschritt mit voller Kraft.</value>
+  </data>
+  <data name="EaseOffWhenLathered" xml:space="preserve">
+    <value>Bei Erschöpfung kurz Gas wegnehmen</value>
+  </data>
+  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
+    <value>Solange dein Chocobo erschöpft ist, lässt Saucy alle paar Sekunden kurz das Gas los, um Ausdauer zu sparen.</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>Fähigkeiten</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>Fähigkeiten einsetzen</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucy setzt die aktivierten Fähigkeiten aus deiner Rennleiste ein, wenn sie helfen. Passive Fähigkeiten wirken von selbst und stehen nicht in der Liste.</value>
   </data>
 </root>

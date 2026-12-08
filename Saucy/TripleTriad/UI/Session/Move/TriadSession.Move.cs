@@ -13,7 +13,8 @@ public partial class TriadSession
 
     private TriadNpc? ResolveSolverOpponent(UIStateTriadGame? stateOb)
     {
-        if (!ForceGenericOpponent || currentNpc == null || stateOb == null)
+        var unknownOpponent = currentNpc == null && status is Status.NoErrors or Status.FailedToParseNpc;
+        if ((!ForceGenericOpponent || currentNpc == null) && !unknownOpponent || stateOb == null)
         {
             genericOpponent = null;
             return currentNpc;
@@ -180,7 +181,6 @@ public partial class TriadSession
 
     private static bool IsBlueTurnReadyForSolver(UIStateTriadGame? stateOb) =>
         stateOb != null &&
-        !stateOb.isPvP &&
         TriadTurnState.CanBlueAct(stateOb.move, stateOb.isPlayerTurn) &&
         !(TriadTurnState.IsBoardPickPhase(stateOb.move) && stateOb.animationPending);
 

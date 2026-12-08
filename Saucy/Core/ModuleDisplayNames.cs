@@ -16,6 +16,7 @@ public static class ModuleDisplayNames
     public const string KeyboundBrawler = "Keybound Brawler";
     public const string MiniCactpot = "Mini-Cactpot";
     public const string JumboCactpot = "Jumbo Cactpot";
+    public const string ChocoboRacing = "Chocobo Racing";
     public const string GateRunner = "GATE runner";
 
     public const string Idle = "Idle";

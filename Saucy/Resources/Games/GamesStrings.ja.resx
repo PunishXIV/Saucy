@@ -86,6 +86,12 @@
   <data name="ComingUp" xml:space="preserve">
     <value>次回</value>
   </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>レース間の待ち時間（秒）</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>勝利のみ数える</value>
+  </data>
   <data name="CuffACurBetweenGATEs" xml:space="preserve">
     <value>G.A.T.E.の合間にカフ ア カー</value>
   </data>
@@ -134,8 +140,23 @@
   <data name="FinishingTheCurrentRound" xml:space="preserve">
     <value>現在のラウンドを終了中</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
     <value>当たり判定の幅の想定値です。外れると左右それぞれこの半分の範囲を除外します。当たりがないままラウンドが終わる場合は値を下げてください。</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>申請中</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>アイテム</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>遅延補正</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>空中の宝箱へのジャンプと進路変更を少し早めます。Pingが高い場合は上げてください。</value>
   </data>
   <data name="LeapOfFaith" xml:space="preserve">
     <value>挑戦！ ジャンピングアスレチック</value>
@@ -143,11 +164,20 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>空欄の券は購入時にランダムな番号になります。</value>
   </data>
+  <data name="Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>手動入力を検出、操作を一時停止中（{0:F1}秒）</value>
+  </data>
   <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
     <value>MappingTheRealmとvnavmeshが必要です。Boss Modは任意で、一閃！ 斬魔・デ・三昧での回避に使います。AutoRetainerは任意で、呼び鈴へ立ち寄るときに使います。</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>1文字あたりの最大入力時間（ms）</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中</value>
   </data>
   <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
     <value>1文字あたりの最小入力時間（ms）</value>
@@ -182,6 +212,9 @@
   <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>近くにアウト・オン・ア・リムの筐体がありません。筐体に近づいてください。</value>
   </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>希望レーンなし</value>
+  </data>
   <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
     <value>受付開始時にチャットで通知</value>
   </data>
@@ -190,6 +223,12 @@
   </data>
   <data name="NumberSelection" xml:space="preserve">
     <value>番号選択</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>攻撃アイテム</value>
+  </data>
+  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
+    <value>勝利したレースだけを回数に数えます。</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>対戦開始時にウィンドウを開く</value>
@@ -230,14 +269,38 @@
   <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
     <value>ゴールドソーサーG.A.T.E.の予測スケジュール</value>
   </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>希望レーン</value>
+  </data>
   <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
     <value>一閃！ 斬魔・デ・三昧のボスモジュール（危険地帯）と、G.A.T.E.中にSaucyが有効化するVBM AIプリセットを提供します。Boss Modの設定でゴールドソーサーの一閃！ 斬魔・デ・三昧モジュールを有効にしてください。</value>
   </data>
   <data name="PunchTheCactuar" xml:space="preserve">
     <value>サボテンダーを殴る</value>
   </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>申請しています</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>レース設定</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>このセッションの残りレース：{0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>レース回数</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>レース中</value>
+  </data>
   <data name="Random" xml:space="preserve">
     <value>ランダム</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>レアアイテム</value>
   </data>
   <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
     <value>必須。MappingTheRealm が使用する徒歩経路を探し、暴風！ はないきフンガーで安全地帯まで移動します。</value>
@@ -272,8 +335,23 @@
   <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
     <value>有効にすると自動でプレイします。ゴールドソーサーのパンチングマシンでミニゲームを開始してください。</value>
   </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucyはこのレーン上かその間にとどまろうとします。</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucyは有効にしたアイテムを役立つときに使います。例えば攻撃アイテムは1位でないときだけ使います。</value>
+  </data>
+  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
+    <value>Saucyは特定のレーンを維持しようとしません。</value>
+  </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>上からG.A.T.E.を1つ以上選択してください。</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>自己強化</value>
+  </data>
+  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>次のキーを修飾キーなしで割り当ててください：{0}</value>
   </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>G.A.T.E.中に統計上の安全地帯を表示します。</value>
@@ -335,6 +413,9 @@
   <data name="Titan" xml:space="preserve">
     <value>タイタン</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>コース</value>
+  </data>
   <data name="TravellingToGATE" xml:space="preserve">
     <value>G.A.T.E.会場へ移動中</value>
   </data>
@@ -356,6 +437,9 @@
   <data name="WaitBetweenGATEs" xml:space="preserve">
     <value>G.A.T.E.の合間に待機</value>
   </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>レース開始待ち</value>
+  </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>アウト・オン・ア・リムの筐体まで歩き、プレイ数を設定するとSaucyが自動で進行します。</value>
   </data>
@@ -367,6 +451,9 @@
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>週1回の4桁くじ</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>このセッションの残り勝利数：{0}</value>
   </data>
   <data name="WonderSquareEast" xml:space="preserve">
     <value>ワンダースクウェア東（ドマ式麻雀）</value>
@@ -385,5 +472,29 @@
   </data>
   <data name="BellTripHelp" xml:space="preserve">
     <value>AutoRetainerが必要です。次のG.A.T.E.まで10分以上ある場合のみ：現在のラウンドを終えてから、MappingTheRealmで最寄りの街の呼び鈴へ移動し、AutoRetainerがリテイナーを処理した後、ゴールドソーサーへ戻ります。</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>ペース配分</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>ラストスパート開始</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucyはレース全体でスタミナが持つように配分し、レースがここまで進んだら全力で走ります。</value>
+  </data>
+  <data name="EaseOffWhenLathered" xml:space="preserve">
+    <value>疲労時に少し加速を緩める</value>
+  </data>
+  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
+    <value>チョコボが疲れている間、スタミナ節約のため数秒ごとに一瞬加速を止めます。</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>アビリティ</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>アビリティを使う</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucyは有効にしたレース用ホットバーのアビリティを、役立つときに使います。パッシブアビリティは自動で効果があるため一覧にありません。</value>
   </data>
 </root>

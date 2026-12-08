@@ -51,6 +51,13 @@ internal static class GoldSaucerArcadeMachineHelper
 
     public static void DisableConflictingModules(GoldSaucerArcadeMachine? keeping = null)
     {
+        ChocoboRacing.ChocoboRacingSession.StopForConflict(keeping switch
+        {
+            GoldSaucerArcadeMachine.Cuff => ModuleDisplayNames.CuffACur,
+            GoldSaucerArcadeMachine.Limb => ModuleDisplayNames.OutOnALimb,
+            GoldSaucerArcadeMachine.Miner => ModuleDisplayNames.FinerMiner,
+            var _ => ModuleDisplayNames.TripleTriad
+        });
         var disabled = new List<string>();
 
         if (keeping != GoldSaucerArcadeMachine.Cuff &&

@@ -69,6 +69,7 @@ internal static unsafe class GoldSaucerGateRunner
             return false;
         }
 
+        ChocoboRacing.ChocoboRacingSession.StopForConflict(ModuleDisplayNames.GateRunner);
         var activity = C.GoldSaucerGates.BetweenGates;
         if (TriadRunSession.ModuleEnabled ||
             activity != BetweenGatesActivity.OutOnALimb && GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb) ||

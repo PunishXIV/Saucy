@@ -22,6 +22,7 @@ public partial class PluginUI
         DrawStatsCard(Loc.T(ModuleDisplayNames.FinerMiner), MinerHeadline(life), () => DrawMinerRows(life, sess));
         DrawStatsCard(CoreStrings.AirForceOne, AirForceHeadline(life), () => DrawAirForceRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.KeyboundBrawler), BrawlerHeadline(life), () => DrawBrawlerRows(life, sess));
+        DrawStatsCard(Loc.T(ModuleDisplayNames.ChocoboRacing), ChocoboRacingHeadline(life), () => DrawChocoboRacingRows(life, sess));
     }
 
     private static void DrawStatsToolbar()
@@ -79,6 +80,9 @@ public partial class PluginUI
 
     private static string BrawlerHeadline(Stats s) =>
         s.BrawlerGamesPlayed == 0 ? StatsStrings.NoGamesPlayed : Loc.Format(StatsStrings.XGames, s.BrawlerGamesPlayed.ToString("N0"));
+
+    private static string ChocoboRacingHeadline(Stats s) =>
+        s.ChocoboRacesRun == 0 ? StatsStrings.NoRacesRun : Loc.Format(StatsStrings.XRaces, s.ChocoboRacesRun.ToString("N0"));
 
     private static void DrawTriadRows(Stats life, Stats sess)
     {
@@ -183,6 +187,20 @@ public partial class PluginUI
             perHour: SessionMgpPerHour(sess.BrawlerMGP, hours));
         StatsRow(StatsStrings.MGCWon, life.BrawlerMGC, sess.BrawlerMGC, true,
             perHour: SessionCountPerHour(sess.BrawlerMGC, hours));
+    }
+
+    private static void DrawChocoboRacingRows(Stats life, Stats sess)
+    {
+        using var table = ImRaii.Table("##stats_chocobo_racing", 4, ImGuiTableFlags.NoBordersInBody | ImGuiTableFlags.SizingStretchProp);
+        if (!table) return;
+        StatsHeader();
+        var hours = StatsSessionClock.GetChocoboRacingElapsedHours();
+        StatsRow(StatsStrings.Races, life.ChocoboRacesRun, sess.ChocoboRacesRun,
+            perHour: SessionCountPerHour(sess.ChocoboRacesRun, hours));
+        StatsRow(StatsStrings.Wins, life.ChocoboRaceWins, sess.ChocoboRaceWins,
+            perHour: SessionCountPerHour(sess.ChocoboRaceWins, hours));
+        StatsRow(StatsStrings.MGPWon, life.ChocoboRaceMGP, sess.ChocoboRaceMGP, true,
+            perHour: SessionMgpPerHour(sess.ChocoboRaceMGP, hours));
     }
 
     private static (string display, string? tooltip) TopNpcCell(Stats s)

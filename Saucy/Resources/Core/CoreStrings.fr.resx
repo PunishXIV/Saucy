@@ -56,6 +56,9 @@
   <data name="Cache" xml:space="preserve">
     <value>Cache</value>
   </data>
+  <data name="ChocoboRacing" xml:space="preserve">
+    <value>Courses de chocobos</value>
+  </data>
   <data name="CollapseMenu" xml:space="preserve">
     <value>Réduire le menu</value>
   </data>
@@ -130,6 +133,9 @@
   </data>
   <data name="Play" xml:space="preserve">
     <value>Jouer</value>
+  </data>
+  <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
+    <value>courses contre des PNJ ou des amis</value>
   </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → activer/désactiver les panneaux de débogage</value>

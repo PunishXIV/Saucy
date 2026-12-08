@@ -56,6 +56,9 @@
   <data name="Cache" xml:space="preserve">
     <value>缓存</value>
   </data>
+  <data name="ChocoboRacing" xml:space="preserve">
+    <value>陆行鸟竞赛</value>
+  </data>
   <data name="CollapseMenu" xml:space="preserve">
     <value>收起菜单</value>
   </data>
@@ -130,6 +133,9 @@
   </data>
   <data name="Play" xml:space="preserve">
     <value>对局</value>
+  </data>
+  <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
+    <value>与NPC或好友比赛</value>
   </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → 切换调试面板</value>

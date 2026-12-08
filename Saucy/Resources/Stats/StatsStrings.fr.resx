@@ -83,11 +83,17 @@
   <data name="NoGamesPlayed" xml:space="preserve">
     <value>aucune partie jouée</value>
   </data>
+  <data name="NoRacesRun" xml:space="preserve">
+    <value>Aucune course</value>
+  </data>
   <data name="PerHour" xml:space="preserve">
     <value>Par heure</value>
   </data>
   <data name="Punishings" xml:space="preserve">
     <value>Coups de qualité</value>
+  </data>
+  <data name="Races" xml:space="preserve">
+    <value>Courses</value>
   </data>
   <data name="ResetLifetime" xml:space="preserve">
     <value>Réinitialiser le total</value>
@@ -112,6 +118,9 @@
   </data>
   <data name="XGamesXWin" xml:space="preserve">
     <value>{0} parties · {1}% de victoires</value>
+  </data>
+  <data name="XRaces" xml:space="preserve">
+    <value>{0} courses</value>
   </data>
   <data name="XWonX" xml:space="preserve">
     <value>{0} obtenu {1} fois</value>

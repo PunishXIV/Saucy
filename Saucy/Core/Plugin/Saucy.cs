@@ -228,6 +228,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
         C.SetModuleEnabled(ModuleNames.FinerMiner, false);
         KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
+        C.SetModuleEnabled(ModuleNames.ChocoboRacing, false);
         C.Save();
         Svc.Chat.Print(ChatStrings.StoppedAllNavigationAndAutomation);
     }

@@ -55,8 +55,14 @@
   <data name="MostPlayedNPC" xml:space="preserve"><value>對戰次數最多的 NPC</value></data>
   <data name="MostWonCard" xml:space="preserve"><value>獲得最多的卡片</value></data>
   <data name="NoGamesPlayed" xml:space="preserve"><value>尚無對局紀錄</value></data>
+  <data name="NoRacesRun" xml:space="preserve">
+    <value>尚無比賽</value>
+  </data>
   <data name="PerHour" xml:space="preserve"><value>每小時</value></data>
   <data name="Punishings" xml:space="preserve"><value>精準命中</value></data>
+  <data name="Races" xml:space="preserve">
+    <value>比賽</value>
+  </data>
   <data name="ResetLifetime" xml:space="preserve"><value>重設累計</value></data>
   <data name="ResetSession" xml:space="preserve"><value>重設本次</value></data>
   <data name="Session" xml:space="preserve"><value>本次</value></data>
@@ -65,5 +71,8 @@
   <data name="XGames" xml:space="preserve"><value>{0} 場</value></data>
   <data name="XGamesVsX" xml:space="preserve"><value>與 {1} 對戰 {0} 場</value></data>
   <data name="XGamesXWin" xml:space="preserve"><value>{0} 場 · 勝率 {1}%</value></data>
+  <data name="XRaces" xml:space="preserve">
+    <value>{0} 場比賽</value>
+  </data>
   <data name="XWonX" xml:space="preserve"><value>{0} 獲得 {1} 次</value></data>
 </root>

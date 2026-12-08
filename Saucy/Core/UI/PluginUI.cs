@@ -6,6 +6,7 @@ using Dalamud.Interface.Windowing;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
 using PunishLib.ImGuiMethods;
+using Saucy.ChocoboRacing;
 using Saucy.CuffACur;
 using Saucy.Framework;
 using Saucy.Resources.Core;
@@ -66,7 +67,18 @@ public unsafe partial class PluginUI : Window
             new(static () => TriadRunSession.ModuleEnabled, TriadSettingsUi.SetEnabled, TriadSettingsUi.CommitDraftMatchCount,
                 "Accepts match invites, selects a deck, and plays through rematches. Turn on before or during match prep.")),
         new(NavItem.KeyboundBrawler, "OTHER GAMES", ModuleDisplayNames.KeyboundBrawler, FontAwesomeIcon.Keyboard, "word action minigame",
-            ModuleSwitch(ModuleNames.KeyboundBrawler)),
+            new(static () => C.IsModuleEnabled(ModuleNames.KeyboundBrawler), static on =>
+            {
+                if (on)
+                {
+                    ChocoboRacingSession.StopForConflict(ModuleDisplayNames.KeyboundBrawler);
+                }
+
+                C.SetModuleEnabled(ModuleNames.KeyboundBrawler, on);
+                C.Save();
+            })),
+        new(NavItem.ChocoboRacing, "OTHER GAMES", ModuleDisplayNames.ChocoboRacing, FontAwesomeIcon.FlagCheckered, "race against NPCs or friends",
+            new(static () => ChocoboRacingSession.IsEnabled, ChocoboRacingSession.SetEnabled)),
         new(NavItem.MiniCactpot, "OTHER GAMES", ModuleDisplayNames.MiniCactpot, FontAwesomeIcon.Th, "daily 3\u00d73 scratcher",
             ModuleSwitch(ModuleNames.MiniCactpot)),
         new(NavItem.JumboCactpot, "OTHER GAMES", ModuleDisplayNames.JumboCactpot, FontAwesomeIcon.TicketAlt, "weekly 4-digit raffle",
@@ -364,6 +376,7 @@ public unsafe partial class PluginUI : Window
             case NavItem.Settings: DrawSettingsPanel(); break;
             case NavItem.TripleTriad: DrawTriadPanel(); break;
             case NavItem.KeyboundBrawler: DrawKeyboundBrawlerPanel(); break;
+            case NavItem.ChocoboRacing: DrawChocoboRacingPanel(); break;
             case NavItem.CuffACur: DrawCuffPanel(); break;
             case NavItem.OutOnALimb: DrawLimbPanel(); break;
             case NavItem.FinerMiner: DrawMinerPanel(); break;
@@ -488,6 +501,7 @@ public unsafe partial class PluginUI : Window
         Settings,
         TripleTriad,
         KeyboundBrawler,
+        ChocoboRacing,
         CuffACur,
         OutOnALimb,
         FinerMiner,

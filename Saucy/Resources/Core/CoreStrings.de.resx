@@ -56,6 +56,9 @@
   <data name="Cache" xml:space="preserve">
     <value>Cache</value>
   </data>
+  <data name="ChocoboRacing" xml:space="preserve">
+    <value>Chocobo-Rennen</value>
+  </data>
   <data name="CollapseMenu" xml:space="preserve">
     <value>Menü einklappen</value>
   </data>
@@ -130,6 +133,9 @@
   </data>
   <data name="Play" xml:space="preserve">
     <value>Spielen</value>
+  </data>
+  <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
+    <value>Rennen gegen NPCs oder Freunde</value>
   </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → Debug-Fenster umschalten</value>

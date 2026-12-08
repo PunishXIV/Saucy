@@ -83,6 +83,12 @@
   <data name="ComingUp" xml:space="preserve">
     <value>即将开始</value>
   </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>比赛间隔（秒）</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>只计胜场</value>
+  </data>
   <data name="CuffACurBetweenGATEs" xml:space="preserve">
     <value>机遇任务间隙游玩重击伽美什</value>
   </data>
@@ -128,17 +134,41 @@
   <data name="FinishingTheCurrentRound" xml:space="preserve">
     <value>正在打完当前这一局</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>排队中</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>道具</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>延迟补偿</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>稍早跳向空中宝箱并转向。延迟较高时请调高。</value>
+  </data>
   <data name="LeapOfFaith" xml:space="preserve">
     <value>虚景跳跳乐大挑战</value>
   </data>
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>留空则该张彩票随机选号。</value>
   </data>
+  <data name="Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>检测到手动输入，控制已暂停（{0:F1} 秒）</value>
+  </data>
   <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
     <value>必须安装 MappingTheRealm 和 vnavmesh。Boss Mod 为可选，用于在快刀斩魔中躲避。AutoRetainer 为可选，用于前往传唤铃。</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>每字符最长输入时间（毫秒）</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中</value>
   </data>
   <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
     <value>每字符最短输入时间（毫秒）</value>
@@ -170,6 +200,9 @@
   <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>附近没有孤树无援街机，请靠近街机。</value>
   </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>不指定赛道线</value>
+  </data>
   <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
     <value>开放报名时在聊天栏提醒</value>
   </data>
@@ -178,6 +211,12 @@
   </data>
   <data name="NumberSelection" xml:space="preserve">
     <value>号码选择</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>攻击道具</value>
+  </data>
+  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
+    <value>只有胜场计入比赛次数。</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>比赛开始时打开窗口</value>
@@ -218,14 +257,38 @@
   <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
     <value>金碟机遇任务预测时间表</value>
   </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>偏好赛道线</value>
+  </data>
   <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
     <value>提供快刀斩魔的 Boss 模块（危险区域），以及 Saucy 在机遇任务期间启用的 VBM AI 预设。请在 Boss Mod 设置中保持金碟游乐场的快刀斩魔模块启用。</value>
   </data>
   <data name="PunchTheCactuar" xml:space="preserve">
     <value>痛击仙人刺</value>
   </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>正在申请</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>比赛设置</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>本次剩余比赛：{0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>比赛次数</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>比赛中</value>
+  </data>
   <data name="Random" xml:space="preserve">
     <value>随机</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>稀有道具</value>
   </data>
   <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
     <value>必需。为 MappingTheRealm 计算步行路线，并在喷风中的幸存者中走到安全点。</value>
@@ -257,8 +320,23 @@
   <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
     <value>启用后自动运行。请在金碟游乐场的重击伽美什街机处开始小游戏。</value>
   </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucy 会尽量保持在这些赛道线上或其之间。</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucy 会在有用时使用已启用的道具，例如攻击道具只在你不是第一名时使用。</value>
+  </data>
+  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
+    <value>Saucy 不会尝试保持特定赛道线。</value>
+  </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>请在上方至少选择一个机遇任务。</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>自我增益</value>
+  </data>
+  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>请将以下按键设置为不带修饰键：{0}</value>
   </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>在机遇任务期间显示统计学安全点。</value>
@@ -317,6 +395,9 @@
   <data name="Titan" xml:space="preserve">
     <value>泰坦</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>赛道</value>
+  </data>
   <data name="TravellingToGATE" xml:space="preserve">
     <value>正在前往机遇任务</value>
   </data>
@@ -338,6 +419,9 @@
   <data name="WaitBetweenGATEs" xml:space="preserve">
     <value>机遇任务间隙原地等待</value>
   </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>等待比赛开始</value>
+  </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>走到孤树无援街机旁，设置要玩的局数，Saucy 会自动完成。</value>
   </data>
@@ -349,6 +433,9 @@
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>每周 4 位数字抽奖</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>本次剩余胜场：{0}</value>
   </data>
   <data name="WonderSquareEast" xml:space="preserve">
     <value>奇妙广场东区</value>
@@ -367,5 +454,29 @@
   </data>
   <data name="BellTripHelp" xml:space="preserve">
     <value>需要 AutoRetainer。仅在下一场机遇任务至少还有 10 分钟时：先打完当前这一局，MappingTheRealm 带你前往最近的城市传唤铃，由 AutoRetainer 处理雇员，然后返回金碟游乐场。</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>节奏</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>最终冲刺起点</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucy 会分配耐力让它撑完整场比赛，比赛进行到这里后全力冲刺。</value>
+  </data>
+  <data name="EaseOffWhenLathered" xml:space="preserve">
+    <value>疲劳时短暂减速</value>
+  </data>
+  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
+    <value>陆行鸟疲劳时，Saucy 每隔几秒短暂松开加速以节省耐力。</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>技能</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>使用技能</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucy 会在有用时使用比赛热键栏上已启用的技能。被动技能会自动生效，不在列表中。</value>
   </data>
 </root>

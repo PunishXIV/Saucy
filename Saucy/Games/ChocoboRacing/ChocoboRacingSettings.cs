@@ -1,0 +1,34 @@
+using System;
+using System.Collections.Generic;
+
+namespace Saucy.ChocoboRacing;
+
+public enum ChocoboRaceRoulette : byte
+{
+    SagoliiRoad = 18,
+    CostaDelSol = 19,
+    TranquilPaths = 20,
+    Random = 21,
+    SagoliiRoadNpc = 22,
+    CostaDelSolNpc = 23,
+    TranquilPathsNpc = 24,
+    RandomNpc = 25,
+}
+
+[Serializable]
+public class ChocoboRacingSettings
+{
+    public ChocoboRaceRoulette Roulette { get; set; } = ChocoboRaceRoulette.RandomNpc;
+    public int RaceCount { get; set; } = 1;
+    public bool WinsOnly { get; set; }
+    public int PingCorrection { get; set; }
+    public int CooldownSeconds { get; set; } = 1;
+    public bool FreeLane { get; set; }
+    public int PreferredLaneMin { get; set; } = 3;
+    public int PreferredLaneMax { get; set; } = 4;
+    public int FinalSprintPercent { get; set; } = 92;
+    public bool EaseWhenLathered { get; set; }
+    public List<uint> ExcludedItems { get; set; } = [];
+    public bool UseAbilities { get; set; } = true;
+    public List<uint> ExcludedAbilities { get; set; } = [];
+}

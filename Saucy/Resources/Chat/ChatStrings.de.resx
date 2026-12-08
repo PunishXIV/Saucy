@@ -44,6 +44,12 @@
   <data name="ArrivedAtXStartingTripleTriad" xml:space="preserve"><value>[Saucy] {0} erreicht. Triple Triad wird gestartet...</value></data>
   <data name="AutoRetainerFinishedResumingAutomation" xml:space="preserve"><value>[Saucy] AutoRetainer abgeschlossen; Automatisierung wird fortgesetzt.</value></data>
   <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve"><value>[Saucy] Zeitüberschreitung bei AutoRetainer-Pause; Automatisierung wird fortgesetzt.</value></data>
+  <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Chocobo-Rennen hat {0} Rennen beendet und wird ausgeschaltet.</value>
+  </data>
+  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>[Saucy] Chocobo-Rennen braucht diese Tastenbelegungen ohne Zusatztaste: {0}.</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve"><value>[Saucy] Dieses GATE konnte nicht betreten werden. Warte auf das nächste.</value></data>
   <data name="CouldNotFindDeckXInTheSelectionList" xml:space="preserve"><value>[Saucy] Deck {0} nicht in der Auswahlliste gefunden.</value></data>
   <data name="CouldNotOpenTripleTriadWithThisNPC" xml:space="preserve"><value>[Saucy] Triple Triad mit diesem NPC konnte nicht gestartet werden.</value></data>

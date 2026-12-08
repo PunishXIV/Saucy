@@ -86,6 +86,12 @@
   <data name="ComingUp" xml:space="preserve">
     <value>Coming up</value>
   </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>Cooldown between races (seconds)</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>Count wins only</value>
+  </data>
   <data name="CuffACurBetweenGATEs" xml:space="preserve">
     <value>Cuff-a-Cur between GATEs</value>
   </data>
@@ -134,8 +140,23 @@
   <data name="FinishingTheCurrentRound" xml:space="preserve">
     <value>Finishing the current round</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>High</value>
+  </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
     <value>How wide the hit zone is assumed to be. A miss rules out half this much on each side. Lower it if rounds end without any hit.</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>In queue</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>Latency compensation</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>Jumps for flying chests and steers a little earlier. Raise it if you have high ping.</value>
   </data>
   <data name="LeapOfFaith" xml:space="preserve">
     <value>Leap of Faith</value>
@@ -143,11 +164,20 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>Leave a ticket blank to randomize that purchase.</value>
   </data>
+  <data name="Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>Manual input detected, control paused ({0:F1}s)</value>
+  </data>
   <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
     <value>MappingTheRealm and vnavmesh are required. Boss Mod is optional, for dodging in Slice is Right. AutoRetainer is optional, for summoning bell visits.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Maximum typing time per character (ms)</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medium</value>
   </data>
   <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Minimum typing time per character (ms)</value>
@@ -182,6 +212,9 @@
   <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>No Out on a Limb machine nearby. Move closer to the machine.</value>
   </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>No preferred lane</value>
+  </data>
   <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
     <value>Notify in chat when entry opens</value>
   </data>
@@ -190,6 +223,12 @@
   </data>
   <data name="NumberSelection" xml:space="preserve">
     <value>Number selection</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>Offensive items</value>
+  </data>
+  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
+    <value>Only wins count toward the number of races.</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>Open window when a match starts</value>
@@ -230,14 +269,38 @@
   <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
     <value>predicted Gold Saucer GATE schedule</value>
   </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>Preferred lanes</value>
+  </data>
   <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
     <value>Provides the Slice is Right boss module (hazard zones) and the VBM AI preset Saucy activates during the GATE. Keep the Gold Saucer Slice is Right module enabled in Boss Mod settings.</value>
   </data>
   <data name="PunchTheCactuar" xml:space="preserve">
     <value>punch the cactuar</value>
   </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>Queuing</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>Race settings</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>Races left this session: {0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>Races to run</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>Racing</value>
+  </data>
   <data name="Random" xml:space="preserve">
     <value>Random</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>Rare items</value>
   </data>
   <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
     <value>Required. Finds the walking paths MappingTheRealm uses, and walks to the safe spot in Any Way the Wind Blows.</value>
@@ -272,8 +335,23 @@
   <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
     <value>Runs automatically when enabled. Start the minigame at the Gold Saucer punching machine.</value>
   </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucy tries to stay in or between these lanes.</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucy uses the enabled items when they help, for example attack items only when you're not in first place.</value>
+  </data>
+  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
+    <value>Saucy won't try to keep any particular lane.</value>
+  </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>Select at least one GATE above.</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>Self buffs</value>
+  </data>
+  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>Set these keybinds without a modifier key: {0}</value>
   </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>Shows the statistical safe spot during the GATE.</value>
@@ -335,6 +413,9 @@
   <data name="Titan" xml:space="preserve">
     <value>Titan</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>Track</value>
+  </data>
   <data name="TravellingToGATE" xml:space="preserve">
     <value>Travelling to GATE</value>
   </data>
@@ -356,6 +437,9 @@
   <data name="WaitBetweenGATEs" xml:space="preserve">
     <value>Wait between GATEs</value>
   </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>Waiting for the race to start</value>
+  </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them.</value>
   </data>
@@ -367,6 +451,9 @@
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>weekly 4-digit raffle</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>Wins left this session: {0}</value>
   </data>
   <data name="WonderSquareEast" xml:space="preserve">
     <value>Wonder Square East</value>
@@ -385,5 +472,29 @@
   </data>
   <data name="BellTripHelp" xml:space="preserve">
     <value>Needs AutoRetainer. Only when the next GATE is at least 10 minutes away: finishes the current round, MappingTheRealm walks you to the nearest city summoning bell, AutoRetainer handles your retainers, then you return to the Gold Saucer.</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>Pacing</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>Final sprint from</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucy spends stamina so it lasts the whole race, then sprints flat out once the race is this far along.</value>
+  </data>
+  <data name="EaseOffWhenLathered" xml:space="preserve">
+    <value>Ease off when lathered</value>
+  </data>
+  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
+    <value>While your chocobo is lathered, Saucy lets go of the accelerator for a moment every few seconds to save stamina.</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>Abilities</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>Use abilities</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucy uses the enabled abilities on your race hotbar when they help. Passive abilities work on their own and aren't listed.</value>
   </data>
 </root>

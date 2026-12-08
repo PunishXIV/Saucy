@@ -75,6 +75,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string ChocoboRacing {
+            get {
+                return ResourceManager.GetString("ChocoboRacing", resourceCulture);
+            }
+        }
+
         internal static string CollapseMenu {
             get {
                 return ResourceManager.GetString("CollapseMenu", resourceCulture);
@@ -222,6 +228,12 @@ namespace Saucy.Resources.Core {
         internal static string Play {
             get {
                 return ResourceManager.GetString("Play", resourceCulture);
+            }
+        }
+
+        internal static string RaceAgainstNPCsOrFriends {
+            get {
+                return ResourceManager.GetString("RaceAgainstNPCsOrFriends", resourceCulture);
             }
         }
 

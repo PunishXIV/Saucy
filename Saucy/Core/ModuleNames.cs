@@ -11,4 +11,5 @@ public static class ModuleNames
     public const string FinerMiner = "FinerMinerModule";
     public const string AirForceOne = "AirForceOne";
     public const string KeyboundBrawler = "KeyboundBrawler";
+    public const string ChocoboRacing = "ChocoboRacing";
 }

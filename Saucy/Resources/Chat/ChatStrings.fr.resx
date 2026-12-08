@@ -50,6 +50,12 @@
   <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve">
     <value>[Saucy] Pause AutoRetainer expirée ; reprise de l’automatisation.</value>
   </data>
+  <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Courses de chocobos a terminé {0} courses. Désactivation.</value>
+  </data>
+  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>[Saucy] Courses de chocobos a besoin de ces raccourcis sans touche de modification : {0}.</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
     <value>[Saucy] Impossible d’entrer dans ce JACTA. En attente du prochain.</value>
   </data>

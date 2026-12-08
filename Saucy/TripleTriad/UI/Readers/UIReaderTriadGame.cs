@@ -13,7 +13,6 @@ public class UIReaderTriadGame : IUIReader
         NoErrors,
         AddonNotFound,
         AddonNotVisible,
-        PvPMatch,
         FailedToReadMove,
         FailedToReadRules,
         FailedToReadRedPlayer,
@@ -53,11 +52,6 @@ public class UIReaderTriadGame : IUIReader
 
         var newState = BuildState(addon);
         SetCurrentState(newState);
-
-        if (newState.isPvP)
-        {
-            SetStatus(Status.PvPMatch);
-        }
     }
 
     public unsafe void SyncCurrentFromAddon(nint addonPtr)
@@ -94,8 +88,6 @@ public class UIReaderTriadGame : IUIReader
         var redName = ReadText(&addon->AtkUnitBase, RedNameAtkValueIndex);
         newState.redPlayerDesc = string.IsNullOrEmpty(redName) ? [] : [redName];
         newState.rules = ReadRules(&addon->AtkUnitBase);
-        // Every NPC match runs through that NPC's Triple Triad event; a player match has none.
-        newState.isPvP = TriadTargetNpc.FromActiveMatch() == null;
         LogSeats(&addon->AtkUnitBase);
 
         for (var idx = 0; idx < 5; idx++)

@@ -129,6 +129,12 @@ namespace Saucy.Resources.Stats {
             }
         }
 
+        internal static string NoRacesRun {
+            get {
+                return ResourceManager.GetString("NoRacesRun", resourceCulture);
+            }
+        }
+
         internal static string PerHour {
             get {
                 return ResourceManager.GetString("PerHour", resourceCulture);
@@ -138,6 +144,12 @@ namespace Saucy.Resources.Stats {
         internal static string Punishings {
             get {
                 return ResourceManager.GetString("Punishings", resourceCulture);
+            }
+        }
+
+        internal static string Races {
+            get {
+                return ResourceManager.GetString("Races", resourceCulture);
             }
         }
 
@@ -186,6 +198,12 @@ namespace Saucy.Resources.Stats {
         internal static string XGamesXWin {
             get {
                 return ResourceManager.GetString("XGamesXWin", resourceCulture);
+            }
+        }
+
+        internal static string XRaces {
+            get {
+                return ResourceManager.GetString("XRaces", resourceCulture);
             }
         }
 

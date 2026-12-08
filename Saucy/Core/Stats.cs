@@ -11,6 +11,9 @@ public class Stats
     public int BrawlerGamesPlayed = 0;
     public int BrawlerMGP = 0;
     public int BrawlerMGC = 0;
+    public int ChocoboRaceMGP = 0;
+    public int ChocoboRacesRun = 0;
+    public int ChocoboRaceWins = 0;
     public int CardsDroppedWithSaucy = 0;
 
     public Dictionary<uint, int> CardsWon = [];
@@ -79,6 +82,7 @@ internal static class StatsSessionClock
     private static DateTime? minerSinceUtc;
     private static DateTime? airForceSinceUtc;
     private static DateTime? brawlerSinceUtc;
+    private static DateTime? chocoboRacingSinceUtc;
 
     public static void MarkTriadActive() => Mark(ref triadSinceUtc);
 
@@ -90,6 +94,7 @@ internal static class StatsSessionClock
 
     public static void MarkAirForceActive() => Mark(ref airForceSinceUtc);
     public static void MarkBrawlerActive() => Mark(ref brawlerSinceUtc);
+    public static void MarkChocoboRacingActive() => Mark(ref chocoboRacingSinceUtc);
 
     public static void ResetAll()
     {
@@ -99,6 +104,7 @@ internal static class StatsSessionClock
         minerSinceUtc = null;
         airForceSinceUtc = null;
         brawlerSinceUtc = null;
+        chocoboRacingSinceUtc = null;
     }
 
     public static double GetTriadElapsedHours() => GetElapsedHours(triadSinceUtc);
@@ -111,6 +117,7 @@ internal static class StatsSessionClock
 
     public static double GetAirForceElapsedHours() => GetElapsedHours(airForceSinceUtc);
     public static double GetBrawlerElapsedHours() => GetElapsedHours(brawlerSinceUtc);
+    public static double GetChocoboRacingElapsedHours() => GetElapsedHours(chocoboRacingSinceUtc);
 
     private static void Mark(ref DateTime? sinceUtc) => sinceUtc ??= DateTime.UtcNow;
 

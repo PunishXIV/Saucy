@@ -56,6 +56,9 @@
   <data name="Cache" xml:space="preserve">
     <value>Cache</value>
   </data>
+  <data name="ChocoboRacing" xml:space="preserve">
+    <value>Chocobo Racing</value>
+  </data>
   <data name="CollapseMenu" xml:space="preserve">
     <value>Collapse menu</value>
   </data>
@@ -130,6 +133,9 @@
   </data>
   <data name="Play" xml:space="preserve">
     <value>Play</value>
+  </data>
+  <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
+    <value>race against NPCs or friends</value>
   </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → toggle debug panels</value>

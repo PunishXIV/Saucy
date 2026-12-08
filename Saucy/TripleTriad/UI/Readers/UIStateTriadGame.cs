@@ -72,7 +72,6 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
     public UIStateTriadCard[] blueDeck = new UIStateTriadCard[5];
     public UIStateTriadCard[] board = new UIStateTriadCard[9];
     public bool isPlayerTurn;
-    public bool isPvP;
     public byte move;
     public UIStateTriadCard[] redDeck = new UIStateTriadCard[5];
     public List<string> redPlayerDesc = [];

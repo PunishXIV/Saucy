@@ -83,11 +83,17 @@
   <data name="NoGamesPlayed" xml:space="preserve">
     <value>플레이한 게임 없음</value>
   </data>
+  <data name="NoRacesRun" xml:space="preserve">
+    <value>레이스 기록 없음</value>
+  </data>
   <data name="PerHour" xml:space="preserve">
     <value>시간당</value>
   </data>
   <data name="Punishings" xml:space="preserve">
     <value>강한 타격</value>
+  </data>
+  <data name="Races" xml:space="preserve">
+    <value>레이스</value>
   </data>
   <data name="ResetLifetime" xml:space="preserve">
     <value>누적 초기화</value>
@@ -112,6 +118,9 @@
   </data>
   <data name="XGamesXWin" xml:space="preserve">
     <value>{0}게임 · 승률 {1}%</value>
+  </data>
+  <data name="XRaces" xml:space="preserve">
+    <value>{0}회 레이스</value>
   </data>
   <data name="XWonX" xml:space="preserve">
     <value>{0} 획득 {1}회</value>

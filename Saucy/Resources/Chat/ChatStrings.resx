@@ -50,6 +50,12 @@
   <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve">
     <value>[Saucy] AutoRetainer pause timed out; resuming automation.</value>
   </data>
+  <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Chocobo Racing finished {0} races. Turning it off.</value>
+  </data>
+  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>[Saucy] Chocobo Racing needs these keybinds set without a modifier key: {0}.</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
     <value>[Saucy] Could not enter this GATE. Waiting for the next one.</value>
   </data>

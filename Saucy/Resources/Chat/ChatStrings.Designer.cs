@@ -63,6 +63,18 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string ChocoboRacingFinishedXRacesTurningItOff {
+            get {
+                return ResourceManager.GetString("ChocoboRacingFinishedXRacesTurningItOff", resourceCulture);
+            }
+        }
+
+        internal static string ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX {
+            get {
+                return ResourceManager.GetString("ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX", resourceCulture);
+            }
+        }
+
         internal static string CouldNotEnterThisGATEWaitingForTheNextOne {
             get {
                 return ResourceManager.GetString("CouldNotEnterThisGATEWaitingForTheNextOne", resourceCulture);

@@ -56,6 +56,9 @@
   <data name="Cache" xml:space="preserve">
     <value>キャッシュ</value>
   </data>
+  <data name="ChocoboRacing" xml:space="preserve">
+    <value>チョコボレース</value>
+  </data>
   <data name="CollapseMenu" xml:space="preserve">
     <value>メニューを折りたたむ</value>
   </data>
@@ -130,6 +133,9 @@
   </data>
   <data name="Play" xml:space="preserve">
     <value>プレイ</value>
+  </data>
+  <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
+    <value>NPCや友達とレース</value>
   </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → デバッグパネルを切り替え</value>

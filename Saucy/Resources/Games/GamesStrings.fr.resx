@@ -86,6 +86,12 @@
   <data name="ComingUp" xml:space="preserve">
     <value>À venir</value>
   </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>Pause entre les courses (secondes)</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>Compter seulement les victoires</value>
+  </data>
   <data name="CuffACurBetweenGATEs" xml:space="preserve">
     <value>Gilg-a-Moche entre les JACTA</value>
   </data>
@@ -134,8 +140,23 @@
   <data name="FinishingTheCurrentRound" xml:space="preserve">
     <value>Termine la manche en cours</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Élevé</value>
+  </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
     <value>Largeur supposée de la zone de frappe. Un coup manqué élimine la moitié de cette valeur de chaque côté. Réduisez-la si les manches se terminent sans aucune frappe.</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>En file d'attente</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Objets</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>Compensation de latence</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>Saute vers les coffres volants et dirige un peu plus tôt. Augmentez-la si votre ping est élevé.</value>
   </data>
   <data name="LeapOfFaith" xml:space="preserve">
     <value>Haute voltige</value>
@@ -143,11 +164,20 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>Laissez un billet vide pour rendre cet achat aléatoire.</value>
   </data>
+  <data name="Low" xml:space="preserve">
+    <value>Faible</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>Saisie manuelle détectée, contrôle en pause ({0:F1} s)</value>
+  </data>
   <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
     <value>MappingTheRealm et vnavmesh sont requis. Boss Mod est facultatif, pour éviter les obstacles de La coupe est pleine. AutoRetainer est facultatif, pour les passages à la sonnette.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Temps de saisie maximal par caractère (ms)</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Moyen</value>
   </data>
   <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Temps de saisie minimal par caractère (ms)</value>
@@ -182,6 +212,9 @@
   <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>Aucune machine Oh, la hache ! à proximité. Approchez-vous de la machine.</value>
   </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>Aucune voie préférée</value>
+  </data>
   <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
     <value>Avertir dans le chat à l’ouverture des inscriptions</value>
   </data>
@@ -190,6 +223,12 @@
   </data>
   <data name="NumberSelection" xml:space="preserve">
     <value>Sélection des numéros</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>Objets offensifs</value>
+  </data>
+  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
+    <value>Seules les victoires comptent dans le nombre de courses.</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>Ouvrir la fenêtre au début d’un match</value>
@@ -230,14 +269,38 @@
   <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
     <value>programme prévisionnel des JACTA du Gold Saucer</value>
   </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>Voies préférées</value>
+  </data>
   <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
     <value>Fournit le module de Boss Mod pour La coupe est pleine (zones dangereuses) et le préréglage d’IA VBM activé par Saucy pendant le JACTA. Laissez le module La coupe est pleine du Gold Saucer activé dans les paramètres de Boss Mod.</value>
   </data>
   <data name="PunchTheCactuar" xml:space="preserve">
     <value>frapper le Pampa</value>
   </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>Inscription</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>Réglages de course</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>En attente</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>Courses restantes pour cette session : {0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>Nombre de courses</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>Course en cours</value>
+  </data>
   <data name="Random" xml:space="preserve">
     <value>Aléatoire</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>Objets rares</value>
   </data>
   <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
     <value>Requis. Détecte les itinéraires à pied utilisés par MappingTheRealm et rejoint la zone sûre dans Un sacré courant d’air.</value>
@@ -272,8 +335,23 @@
   <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
     <value>S’exécute automatiquement une fois activé. Lancez le mini-jeu à la machine à frapper du Gold Saucer.</value>
   </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucy essaie de rester sur ces voies ou entre elles.</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucy utilise les objets activés quand ils sont utiles, par exemple les objets offensifs seulement si vous n'êtes pas en tête.</value>
+  </data>
+  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
+    <value>Saucy n'essaiera pas de garder une voie précise.</value>
+  </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>Sélectionnez au moins un JACTA ci-dessus.</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>Bonus personnels</value>
+  </data>
+  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>Définissez ces raccourcis sans touche de modification : {0}</value>
   </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>Affiche la zone sûre statistique pendant le JACTA.</value>
@@ -335,6 +413,9 @@
   <data name="Titan" xml:space="preserve">
     <value>Titan</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>Parcours</value>
+  </data>
   <data name="TravellingToGATE" xml:space="preserve">
     <value>Déplacement vers un JACTA</value>
   </data>
@@ -356,6 +437,9 @@
   <data name="WaitBetweenGATEs" xml:space="preserve">
     <value>Attendre entre les JACTA</value>
   </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>En attente du départ</value>
+  </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>Approchez-vous de la machine Oh, la hache !, choisissez le nombre de parties, puis Saucy les enchaîne.</value>
   </data>
@@ -367,6 +451,9 @@
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>tirage hebdomadaire à 4 chiffres</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>Victoires restantes pour cette session : {0}</value>
   </data>
   <data name="WonderSquareEast" xml:space="preserve">
     <value>Square des merveilles est</value>
@@ -385,5 +472,29 @@
   </data>
   <data name="BellTripHelp" xml:space="preserve">
     <value>Nécessite AutoRetainer. Seulement si la prochaine JACTA est dans au moins 10 minutes : la partie en cours se termine, MappingTheRealm vous mène à la sonnette de ville la plus proche, AutoRetainer gère vos servants, puis retour au Gold Saucer.</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>Rythme</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>Sprint final à partir de</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucy répartit l'endurance pour qu'elle dure toute la course, puis sprinte à fond une fois la course arrivée à ce point.</value>
+  </data>
+  <data name="EaseOffWhenLathered" xml:space="preserve">
+    <value>Ralentir en cas d'épuisement</value>
+  </data>
+  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
+    <value>Tant que ton chocobo est épuisé, Saucy relâche l'accélérateur un instant toutes les quelques secondes pour économiser l'endurance.</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>Capacités</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>Utiliser les capacités</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucy utilise les capacités activées de ta barre de course quand elles aident. Les capacités passives agissent seules et ne sont pas listées.</value>
   </data>
 </root>

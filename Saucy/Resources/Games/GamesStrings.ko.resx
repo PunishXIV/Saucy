@@ -86,6 +86,12 @@
   <data name="ComingUp" xml:space="preserve">
     <value>곧 시작</value>
   </data>
+  <data name="CooldownBetweenRacesSeconds" xml:space="preserve">
+    <value>레이스 간 대기 시간(초)</value>
+  </data>
+  <data name="CountWinsOnly" xml:space="preserve">
+    <value>승리만 계산</value>
+  </data>
   <data name="CuffACurBetweenGATEs" xml:space="preserve">
     <value>GATE 사이에 커프 어 커</value>
   </data>
@@ -134,8 +140,23 @@
   <data name="FinishingTheCurrentRound" xml:space="preserve">
     <value>현재 라운드 마무리 중</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>높음</value>
+  </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
     <value>판정 구역의 예상 너비입니다. 빗나가면 양쪽에서 이 값의 절반만큼 범위를 제외합니다. 맞히지 못한 채 라운드가 끝나면 값을 낮추세요.</value>
+  </data>
+  <data name="InQueue" xml:space="preserve">
+    <value>신청 중</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>아이템</value>
+  </data>
+  <data name="LatencyCompensation" xml:space="preserve">
+    <value>지연 보정</value>
+  </data>
+  <data name="LatencyCompensationHelp" xml:space="preserve">
+    <value>공중 보물상자 점프와 조향을 조금 일찍 합니다. 핑이 높으면 올리세요.</value>
   </data>
   <data name="LeapOfFaith" xml:space="preserve">
     <value>믿음의 도약</value>
@@ -143,11 +164,20 @@
   <data name="LeaveATicketBlankToRandomizeThatPurchase" xml:space="preserve">
     <value>복권을 비워 두면 해당 구매 번호를 무작위로 정합니다.</value>
   </data>
+  <data name="Low" xml:space="preserve">
+    <value>낮음</value>
+  </data>
+  <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
+    <value>수동 입력 감지, 조종 일시 정지 ({0:F1}초)</value>
+  </data>
   <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
     <value>MappingTheRealm과 vnavmesh가 필요합니다. Boss Mod는 선택 사항이며 Slice is Right에서 회피할 때 사용합니다. AutoRetainer는 선택 사항이며 호출벨 방문에 사용합니다.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>글자당 최대 입력 시간 (ms)</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>보통</value>
   </data>
   <data name="MinimumTypingTimePerCharacterMs" xml:space="preserve">
     <value>글자당 최소 입력 시간 (ms)</value>
@@ -182,6 +212,9 @@
   <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>근처에 아슬아슬한 나무타기 기계가 없습니다. 기계에 가까이 가세요.</value>
   </data>
+  <data name="NoPreferredLane" xml:space="preserve">
+    <value>선호 레인 없음</value>
+  </data>
   <data name="NotifyInChatWhenEntryOpens" xml:space="preserve">
     <value>참가가 시작되면 채팅으로 알림</value>
   </data>
@@ -190,6 +223,12 @@
   </data>
   <data name="NumberSelection" xml:space="preserve">
     <value>번호 선택</value>
+  </data>
+  <data name="OffensiveItems" xml:space="preserve">
+    <value>공격 아이템</value>
+  </data>
+  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
+    <value>승리한 레이스만 횟수에 포함합니다.</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>대전 시작 시 창 열기</value>
@@ -230,14 +269,38 @@
   <data name="PredictedGoldSaucerGATESchedule" xml:space="preserve">
     <value>골드 소서 예상 GATE 일정</value>
   </data>
+  <data name="PreferredLanes" xml:space="preserve">
+    <value>선호 레인</value>
+  </data>
   <data name="ProvidesTheSliceIsRightBossModuleHazardZonesAndTheVBMAIPrese" xml:space="preserve">
     <value>Slice is Right 보스 모듈(위험 구역)과 GATE 중 Saucy가 활성화하는 VBM AI 프리셋을 제공합니다. Boss Mod 설정에서 골드 소서 Slice is Right 모듈을 활성화하세요.</value>
   </data>
   <data name="PunchTheCactuar" xml:space="preserve">
     <value>사보텐더 펀치</value>
   </data>
+  <data name="Queuing" xml:space="preserve">
+    <value>신청하는 중</value>
+  </data>
+  <data name="RaceSettings" xml:space="preserve">
+    <value>레이스 설정</value>
+  </data>
+  <data name="RaceStatusWaiting" xml:space="preserve">
+    <value>대기 중</value>
+  </data>
+  <data name="RacesLeftThisSessionX" xml:space="preserve">
+    <value>이번 세션 남은 레이스: {0}</value>
+  </data>
+  <data name="RacesToRun" xml:space="preserve">
+    <value>레이스 횟수</value>
+  </data>
+  <data name="Racing" xml:space="preserve">
+    <value>레이스 중</value>
+  </data>
   <data name="Random" xml:space="preserve">
     <value>무작위</value>
+  </data>
+  <data name="RareItems" xml:space="preserve">
+    <value>희귀 아이템</value>
   </data>
   <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
     <value>필수. MappingTheRealm이 사용할 이동 경로를 찾고, Any Way the Wind Blows에서 안전 지점으로 이동합니다.</value>
@@ -272,8 +335,23 @@
   <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
     <value>활성화하면 자동으로 실행합니다. 골드 소서 펀칭 기계에서 미니게임을 시작하세요.</value>
   </data>
+  <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
+    <value>Saucy가 이 레인 안이나 사이에 머무르려고 합니다.</value>
+  </data>
+  <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
+    <value>Saucy는 활성화한 아이템을 도움이 될 때 사용합니다. 예를 들어 공격 아이템은 1위가 아닐 때만 사용합니다.</value>
+  </data>
+  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
+    <value>Saucy가 특정 레인을 유지하려 하지 않습니다.</value>
+  </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>위에서 GATE를 하나 이상 선택하세요.</value>
+  </data>
+  <data name="SelfBuffs" xml:space="preserve">
+    <value>자기 강화</value>
+  </data>
+  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>다음 키를 보조 키 없이 설정하세요: {0}</value>
   </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>GATE 중 통계상 안전한 지점을 표시합니다.</value>
@@ -335,6 +413,9 @@
   <data name="Titan" xml:space="preserve">
     <value>타이탄</value>
   </data>
+  <data name="Track" xml:space="preserve">
+    <value>코스</value>
+  </data>
   <data name="TravellingToGATE" xml:space="preserve">
     <value>GATE로 이동 중</value>
   </data>
@@ -356,6 +437,9 @@
   <data name="WaitBetweenGATEs" xml:space="preserve">
     <value>GATE 사이 대기</value>
   </data>
+  <data name="WaitingForTheRaceToStart" xml:space="preserve">
+    <value>레이스 시작 대기 중</value>
+  </data>
   <data name="WalkUpToTheOutOnALimbMachineSetHowManyGamesToPlayAndSaucyRun" xml:space="preserve">
     <value>아슬아슬한 나무타기 기계로 가서 진행할 게임 수를 설정하면 Saucy가 실행합니다.</value>
   </data>
@@ -367,6 +451,9 @@
   </data>
   <data name="Weekly4DigitRaffle" xml:space="preserve">
     <value>주간 4자리 복권</value>
+  </data>
+  <data name="WinsLeftThisSessionX" xml:space="preserve">
+    <value>이번 세션 남은 승리: {0}</value>
   </data>
   <data name="WonderSquareEast" xml:space="preserve">
     <value>원더 스퀘어 동쪽</value>
@@ -385,5 +472,29 @@
   </data>
   <data name="BellTripHelp" xml:space="preserve">
     <value>AutoRetainer가 필요합니다. 다음 G.A.T.E.까지 10분 이상 남았을 때만: 현재 라운드를 마치고 MappingTheRealm으로 가장 가까운 도시 호출벨로 이동해 AutoRetainer가 집사를 처리한 뒤 골드 소서로 돌아옵니다.</value>
+  </data>
+  <data name="Pacing" xml:space="preserve">
+    <value>페이스 조절</value>
+  </data>
+  <data name="FinalSprintFrom" xml:space="preserve">
+    <value>마지막 스퍼트 시작</value>
+  </data>
+  <data name="FinalSprintFromHelp" xml:space="preserve">
+    <value>Saucy는 경주 내내 스태미나가 버티도록 조절하고, 경주가 이만큼 진행되면 전력으로 달립니다.</value>
+  </data>
+  <data name="EaseOffWhenLathered" xml:space="preserve">
+    <value>지쳤을 때 잠깐 속도 늦추기</value>
+  </data>
+  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
+    <value>초코보가 지친 동안 스태미나를 아끼려고 몇 초마다 잠깐 가속을 멈춥니다.</value>
+  </data>
+  <data name="Abilities" xml:space="preserve">
+    <value>어빌리티</value>
+  </data>
+  <data name="UseAbilities" xml:space="preserve">
+    <value>어빌리티 사용</value>
+  </data>
+  <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
+    <value>Saucy는 경주 단축바에서 켜 둔 어빌리티를 도움이 될 때 사용합니다. 패시브 어빌리티는 자동으로 적용되어 목록에 없습니다.</value>
   </data>
 </root>

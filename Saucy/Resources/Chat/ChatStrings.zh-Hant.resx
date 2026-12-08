@@ -50,6 +50,12 @@
   <data name="AutoRetainerPauseTimedOutResumingAutomation" xml:space="preserve">
     <value>[Saucy] AutoRetainer 暫停逾時，恢復自動化。</value>
   </data>
+  <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
+    <value>[Saucy] 陸行鳥競賽已完成 {0} 場，現已關閉。</value>
+  </data>
+  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
+    <value>[Saucy] 陸行鳥競賽需要以下按鍵設定不帶修飾鍵：{0}。</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
     <value>[Saucy] 無法進入這場機遇任務，等待下一場。</value>
   </data>

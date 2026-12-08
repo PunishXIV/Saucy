@@ -393,6 +393,10 @@ public unsafe partial class PluginUI
         {
             status = ModuleDisplayNames.KeyboundBrawler;
         }
+        else if (ChocoboRacing.ChocoboRacingSession.IsEnabled)
+        {
+            status = ModuleDisplayNames.ChocoboRacing;
+        }
         else if (CuffACurAutomation.IsEnabled)
         {
             status = ModuleDisplayNames.CuffACur;

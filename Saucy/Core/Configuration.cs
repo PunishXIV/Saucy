@@ -101,6 +101,8 @@ public class Configuration : IPluginConfiguration
 
     public JumboCactpotSettings JumboCactpot { get; set; } = new();
 
+    public ChocoboRacing.ChocoboRacingSettings ChocoboRacing { get; set; } = new();
+
     // Only read to migrate.
     public bool PauseForAutoRetainer { get; set; }
 
