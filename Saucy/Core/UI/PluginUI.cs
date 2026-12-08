@@ -480,6 +480,8 @@ public unsafe partial class PluginUI : Window
             }
         });
 
+        ImGuiLayout.DrawCollapsingSection("Mahjong", "SaucyDebugMahjong", ImGuiTreeNodeFlags.None, DrawMahjongDebug);
+
         ImGuiLayout.DrawCollapsingSection(CoreStrings.TripleTriadNPCMenu, "SaucyDebugTriadMenu", ImGuiTreeNodeFlags.DefaultOpen, () =>
         {
             ImGui.Text($"Navigation active: {TriadMapNavigation.IsNavigationActive}");
