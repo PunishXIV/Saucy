@@ -3,6 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 namespace Saucy.TripleTriad.GameLogic;
 
+internal enum TriadUnknownOpponentSolver
+{
+    Guessing,
+    LookAhead
+}
+
 internal static class TriadGenericOpponent
 {
     public const int PoolSize = 10;
@@ -64,16 +70,85 @@ internal static class TriadGenericOpponent
         return cardIdx >= 0;
     }
 
-    public static TriadGameSimulationState WithFreshGuess(TriadGameSimulationState state, IEnumerable<TriadCard?> seen, Random random)
+    public static TriadUnknownOpponentSolver Solver = TriadUnknownOpponentSolver.Guessing;
+
+    private const int HandSize = 5;
+    private const int LookAheadPoolSize = 6;
+
+    public static bool FindMove(TriadGameSolver solver, TriadGameSimulationState state, IReadOnlyCollection<TriadCard> blueHand,
+        IReadOnlyList<TriadCard> redRevealed, int redPlaced, TriadUnknownOpponentSolver kind, Random random, out int cardIdx, out int boardPos)
     {
-        var view = new TriadGameSimulationState(state);
-        if (view.deckRed.deck is { } guessed)
+        var redPlayed = state.board.Where(cell => cell != null && !blueHand.Contains(cell.card)).Select(cell => cell.card).ToList();
+        var shown = redRevealed.Concat(redPlayed).ToList();
+        var excluded = blueHand.Concat(shown).ToList();
+        var unknownLeft = HandSize - redPlaced - redRevealed.Count;
+
+        if (kind == TriadUnknownOpponentSolver.LookAhead)
         {
-            var pool = BuildPool(seen, random, guessed.unknownCardPool.Count);
-            view.deckRed.deck = new TriadDeck([], pool);
+            var pool = unknownLeft > 0 ? DealHand(excluded, shown, LookAheadPoolSize, random) : [];
+            return TriadLookAhead.FindMove(solver, WithRedView(state, redRevealed, pool, redPlaced), out cardIdx, out boardPos);
         }
 
+        return FindNextMoveAcrossGuesses(solver, GuessesPerMove,
+            _ => WithRedView(state, redRevealed, unknownLeft > 0 ? DealHand(excluded, shown, unknownLeft, random) : [], redPlaced),
+            out cardIdx, out boardPos);
+    }
+
+    public static TriadGameSimulationState WithRedView(TriadGameSimulationState state, IReadOnlyList<TriadCard> known, List<TriadCard> pool, int placed)
+    {
+        var view = new TriadGameSimulationState(state);
+        var deck = new TriadDeckInstanceManual(new TriadDeck([.. known], pool)) { numPlaced = placed, numUnknownPlaced = placed };
+        if (HandSize - known.Count - placed <= 0)
+        {
+            deck.availableCardMask &= (1 << known.Count) - 1;
+        }
+
+        view.deckRed = deck;
         return view;
+    }
+
+    // Deck rules: at most one 5-star and at most two cards of 4 stars or more.
+    public static List<TriadCard> DealHand(IEnumerable<TriadCard> excludedCards, IEnumerable<TriadCard> fixedCards, int count, Random random)
+    {
+        var excluded = new HashSet<int>(excludedCards.Select(card => card.Id));
+        var fiveStars = fixedCards.Count(card => card.Rarity == ETriadCardRarity.Legendary);
+        var fourPlus = fixedCards.Count(card => card.Rarity >= ETriadCardRarity.Epic);
+        var remaining = TriadCardDB.Get().cards
+            .Where(card => card != null && card.IsValid() && card.Id > 0 && !excluded.Contains(card.Id))
+            .Cast<TriadCard>()
+            .Select(card => (card, weight: Math.Pow(TriadDeckOptimizer.GetCardScore(card), StrengthBias)))
+            .ToList();
+
+        var hand = new List<TriadCard>(count);
+        while (hand.Count < count)
+        {
+            var allowed = remaining.Where(entry =>
+                entry.card.Rarity < ETriadCardRarity.Epic ||
+                (fourPlus < 2 && (entry.card.Rarity == ETriadCardRarity.Epic || fiveStars < 1))).ToList();
+            if (allowed.Count == 0)
+            {
+                break;
+            }
+
+            var roll = random.NextDouble() * allowed.Sum(entry => entry.weight);
+            var pick = allowed[^1];
+            foreach (var entry in allowed)
+            {
+                roll -= entry.weight;
+                if (roll <= 0)
+                {
+                    pick = entry;
+                    break;
+                }
+            }
+
+            hand.Add(pick.card);
+            remaining.Remove(pick);
+            fourPlus += pick.card.Rarity >= ETriadCardRarity.Epic ? 1 : 0;
+            fiveStars += pick.card.Rarity == ETriadCardRarity.Legendary ? 1 : 0;
+        }
+
+        return hand;
     }
 
     public static TriadDeck[] CreateDecks(int count, Random random) =>

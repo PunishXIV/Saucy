@@ -430,13 +430,35 @@ public unsafe partial class PluginUI : Window
             ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
             ImGui.SliderInt("Guesses per move###SaucyGenericGuesses", ref TriadGenericOpponent.GuessesPerMove, 1, 8);
 
+            ImGui.TextUnformatted("Solver for unknown opponents:");
+            ImGui.SameLine();
+            if (ImGui.RadioButton("Guessing###SaucyUnknownGuess", TriadGenericOpponent.Solver == TriadUnknownOpponentSolver.Guessing))
+            {
+                TriadGenericOpponent.Solver = TriadUnknownOpponentSolver.Guessing;
+            }
+
+            ImGui.SameLine();
+            if (ImGui.RadioButton("Look-ahead###SaucyUnknownLook", TriadGenericOpponent.Solver == TriadUnknownOpponentSolver.LookAhead))
+            {
+                TriadGenericOpponent.Solver = TriadUnknownOpponentSolver.LookAhead;
+            }
+
             var npc = TriadRun.lastGameNpc;
             var deck = TriadRun.LastMatchBlueDeck;
-            using (ImRaii.Disabled(npc == null || deck == null || TriadSolverBenchmark.Running))
+            using (ImRaii.Disabled(deck == null || TriadSolverBenchmark.Running))
             {
-                if (ImGui.Button("Compare known vs generic solver###SaucyBenchRun") && npc != null && deck != null)
+                if (ImGui.Button("Compare solvers on the hardest NPCs###SaucyBenchRun") && deck != null)
                 {
-                    TriadSolverBenchmark.Start(npc, deck, _benchmarkGames);
+                    TriadSolverBenchmark.Start(deck, _benchmarkGames);
+                }
+            }
+
+            if (TriadSolverBenchmark.Running)
+            {
+                ImGui.SameLine();
+                if (ImGui.Button("Cancel###SaucyBenchCancel"))
+                {
+                    TriadSolverBenchmark.CancelRequested = true;
                 }
             }
 
@@ -450,7 +472,7 @@ public unsafe partial class PluginUI : Window
             }
 
             ImGui.TextWrapped(npc == null || deck == null
-                ? "Play one match first: it uses the last NPC and your hand from that match."
+                ? "Play one match first: the comparison uses your hand from that match. Use your strongest deck."
                 : $"Last NPC: {npc.Name}");
             if (!string.IsNullOrEmpty(TriadSolverBenchmark.Status))
             {

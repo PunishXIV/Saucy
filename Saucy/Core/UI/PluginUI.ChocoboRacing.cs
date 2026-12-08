@@ -7,6 +7,7 @@ using Lumina.Excel.Sheets;
 using Saucy.ChocoboRacing;
 using Saucy.Resources.Games;
 using System;
+using System.Collections.Generic;
 
 namespace Saucy;
 
@@ -206,6 +207,39 @@ public unsafe partial class PluginUI
             return;
         }
 
+        using var table = ImRaii.Table("###SaucyRaceAbilities", 3);
+        if (!table)
+        {
+            return;
+        }
+
+        foreach (var (name, ids, description) in abilityFamilies ??= BuildAbilityFamilies())
+        {
+            ImGui.TableNextColumn();
+            var enabled = !ids.Exists(RaceCfg.ExcludedAbilities.Contains);
+            if (ImGui.Checkbox($"{name}###SaucyRaceAbility{ids[0]}", ref enabled))
+            {
+                RaceCfg.ExcludedAbilities.RemoveAll(ids.Contains);
+                if (!enabled)
+                {
+                    RaceCfg.ExcludedAbilities.AddRange(ids);
+                }
+
+                C.Save();
+            }
+
+            if (description.Length > 0 && ImGui.IsItemHovered())
+            {
+                ImGui.SetTooltip(description);
+            }
+        }
+    }
+
+    private static List<(string Name, List<uint> Ids, string Description)>? abilityFamilies;
+
+    private static List<(string Name, List<uint> Ids, string Description)> BuildAbilityFamilies()
+    {
+        var families = new List<(string Name, List<uint> Ids, string Description)>();
         foreach (var row in Svc.Data.GetExcelSheet<ChocoboRaceAbility>())
         {
             var name = row.Name.ToString();
@@ -214,36 +248,35 @@ public unsafe partial class PluginUI
                 continue;
             }
 
-            var enabled = !RaceCfg.ExcludedAbilities.Contains(row.RowId);
-            if (ImGui.Checkbox($"{name}###SaucyRaceAbility{row.RowId}", ref enabled))
+            if (families.Count > 0 && name.StartsWith(families[^1].Name, StringComparison.Ordinal))
             {
-                if (enabled)
-                {
-                    RaceCfg.ExcludedAbilities.Remove(row.RowId);
-                }
-                else
-                {
-                    RaceCfg.ExcludedAbilities.Add(row.RowId);
-                }
-
-                C.Save();
+                families[^1].Ids.Add(row.RowId);
             }
-
-            if (row.Description.ToString() is { Length: > 0 } description && ImGui.IsItemHovered())
+            else
             {
-                ImGui.SetTooltip(description);
+                families.Add((name, [row.RowId], row.Description.ToString()));
             }
         }
+
+        return families;
     }
 
     private static void DrawChocoboRaceItems()
     {
         SaucyTheme.TextDisabledWrapped(GamesStrings.SaucyUsesTheEnabledItemsWhenTheyHelp);
         var sheet = Svc.Data.GetExcelSheet<ChocoboRaceItem>();
+        using var table = ImRaii.Table("###SaucyRaceItems", 3);
+        if (!table)
+        {
+            return;
+        }
+
         foreach (var (id, header) in RaceItemLayout)
         {
             if (header)
             {
+                ImGui.TableNextRow();
+                ImGui.TableNextColumn();
                 ImGui.Spacing();
                 ImGui.TextColored(SaucyTheme.SectionTitle, id switch
                 {
@@ -251,9 +284,11 @@ public unsafe partial class PluginUI
                     1 => GamesStrings.OffensiveItems,
                     _ => GamesStrings.RareItems
                 });
+                ImGui.TableNextRow();
                 continue;
             }
 
+            ImGui.TableNextColumn();
             var row = sheet.GetRowOrDefault(id);
             var name = row?.Name.ToString() is { Length: > 0 } n ? n : id.ToString();
             var enabled = !RaceCfg.ExcludedItems.Contains(id);

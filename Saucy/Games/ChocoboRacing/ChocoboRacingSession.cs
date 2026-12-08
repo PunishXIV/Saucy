@@ -1,7 +1,6 @@
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.Automation.UIInput;
 using ECommons.GameHelpers;
-using ECommons.PartyFunctions;
 using ECommons.Throttlers;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
@@ -253,7 +252,6 @@ internal static unsafe class ChocoboRacingSession
             Svc.Condition[ConditionFlag.BetweenAreas] ||
             Svc.Condition[ConditionFlag.BetweenAreas51] ||
             Svc.Condition[ConditionFlag.WaitingForDuty] ||
-            UniversalParty.Members.Count > 1 ||
             Environment.TickCount64 < nextQueueAt)
         {
             Status = "Waiting";
