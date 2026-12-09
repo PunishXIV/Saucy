@@ -1,4 +1,5 @@
 using ECommons;
+using FFXIVClientStructs.FFXIV.Client.Game.Emj;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using System;
@@ -29,10 +30,12 @@ internal static unsafe class MahjongAutoPlay
     private const uint TsumoOption = 1;
     private const uint RonOption = 2;
     private const long ThinkMs = 700;
+    private const uint RedFlag = 0x100;
 
     private static uint lastState;
     private static long actAt;
     private static int riichiSlot = NoRiichi;
+    private static int chiChoice;
 
     public static string LastDecision { get; private set; } = string.Empty;
 
@@ -81,6 +84,7 @@ internal static unsafe class MahjongAutoPlay
         }
 
         var game = agent->Game;
+        TrackRiichi(game);
         var state = MahjongGame.GetState(game);
         if (state != lastState)
         {
@@ -148,8 +152,9 @@ internal static unsafe class MahjongAutoPlay
             }
             else if (state == CallChoiceState)
             {
-                Decide("call: taking the first choice");
-                MahjongGame.SendInput(agent, PickTile, 0);
+                Decide($"call: taking choice {chiChoice}");
+                MahjongGame.SendInput(agent, PickTile, chiChoice);
+                chiChoice = 0;
             }
             else if (state == CallPromptState)
             {
@@ -202,20 +207,27 @@ internal static unsafe class MahjongAutoPlay
             return;
         }
 
-        var valued = ValuedTiles(board, seat);
-        var visible = VisibleCounts(board, all);
-        var unseen = visible.Select(v => Math.Max(0, 4 - v)).ToArray();
-        var riichiDiscards = RiichiDiscards(board, (int)seat);
+        var reds = raw.Count(t => (t & RedFlag) != 0) + (hasDrawn && (table->DrawnTile.Tile & RedFlag) != 0 ? 1 : 0);
+        var view = Read(board, (int)seat, all, reds);
         var counts = MahjongBrain.Counts(all);
-        var attack = MahjongBrain.ChooseDiscard(counts, melds, unseen, t => MahjongBrain.Danger(t, riichiDiscards, visible), false, valued);
-        var fold = riichiDiscards.Count > 0 && attack.Shanten >= 1;
-        var pick = fold
-            ? MahjongBrain.ChooseDiscard(counts, melds, unseen, t => MahjongBrain.Danger(t, riichiDiscards, visible), true)
-            : attack;
+        var closed = view.Melds.Count == 0;
+        int danger(int t) => MahjongBrain.Danger(t, view.Threats, view.Visible, view.Dora);
+        var attack = MahjongBrain.ChooseDiscard(counts, melds, view.Unseen, danger, false, view.Valued, view.OwnPond, view.Dora);
 
-        var slot = hasDrawn && pick.Tile == drawn && !hand.Contains(pick.Tile) ? -1 : hand.IndexOf(pick.Tile);
-        var riichi = !fold && pick.Shanten == 0 && melds == 0 && me.CanRiichi && options.Contains(RiichiOption);
-        Decide($"{(fold ? "fold" : "attack")} tile {pick.Tile} (shanten {pick.Shanten}, ukeire {pick.Ukeire}, danger {pick.Danger}) slot {slot}" +
+        counts[attack.Tile]--;
+        var tenpaiWithYaku = attack.Shanten == 0 && (closed || MahjongBrain.OpenYakuRoute(counts, view.Melds, view.Valued));
+        var otherYaku = MahjongBrain.ClosedYakuBesidesRiichi(counts, view.Valued);
+        counts[attack.Tile]++;
+        var points = MahjongBrain.EstimatePoints(MahjongBrain.EstimateHan(counts, view.Melds, view.Valued, view.DoraCount, closed), view.Dealer);
+        var foldWhy = MahjongBrain.FoldReason(attack.Shanten, view.Threats.Count > 0, tenpaiWithYaku, view.Turn, points, attack.Danger, view.Standing);
+        var fold = foldWhy.Length > 0;
+        var pick = fold ? MahjongBrain.ChooseDiscard(counts, melds, view.Unseen, danger, true) : attack;
+
+        var slot = PickSlot(hand, raw, hasDrawn, drawn, (table->DrawnTile.Tile & RedFlag) != 0, pick.Tile);
+        var riichi = !fold && pick.Shanten == 0 && closed && me.CanRiichi && options.Contains(RiichiOption)
+            && ShouldRiichi(pick, otherYaku, view);
+        Decide($"{(fold ? $"fold ({foldWhy})" : "attack")} tile {pick.Tile} (shanten {pick.Shanten}, ukeire {pick.Ukeire}, danger {pick.Danger}" +
+               $"{(pick.Furiten ? ", furiten" : string.Empty)}) slot {slot}, ~{points} pts, turn {view.Turn}, threats {view.Threats.Count}" +
                $"{(riichi ? " with riichi" : string.Empty)}, options [{string.Join(", ", options)}], hand [{string.Join(" ", all)}]");
 
         if (riichi)
@@ -257,9 +269,9 @@ internal static unsafe class MahjongAutoPlay
 
         var melds = board->MeldLists[(int)seat].Count;
         var counts = MahjongBrain.Counts(hand);
-        var valued = ValuedTiles(board, seat);
+        var reds = me.HandTiles[..Math.Clamp(me.HandTileCount, 0, me.HandTiles.Length)].ToArray().Count(t => (t & RedFlag) != 0);
+        var view = Read(board, (int)seat, hand, reds);
         var current = MahjongBrain.Shanten(counts, melds);
-        var openWithYaku = OpenWithValuedMeld(board, (int)seat, valued);
 
         counts[tile]++;
         var wins = MahjongBrain.Shanten(counts, melds) == -1;
@@ -271,39 +283,68 @@ internal static unsafe class MahjongAutoPlay
             return;
         }
 
+        var closed = view.Melds.Count == 0;
+        var points = MahjongBrain.EstimatePoints(MahjongBrain.EstimateHan(counts, view.Melds, view.Valued, view.DoraCount, closed), view.Dealer);
+        var foldWhy = MahjongBrain.FoldReason(current, view.Threats.Count > 0, false, view.Turn, points, MahjongBrain.LowRisk, view.Standing);
+        if (current >= 1 && foldWhy.Length > 0)
+        {
+            Decide($"call: passing on tile {tile}, folding ({foldWhy}), options [{string.Join(", ", options)}]");
+            MahjongGame.SendInput(agent, (int)PassOrDrawnTile);
+            return;
+        }
+
         if (options.Contains(PonOption) && counts[tile] >= 2)
         {
             counts[tile] -= 2;
-            var after = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
+            List<MahjongBrain.MeldInfo> after = [.. view.Melds, new(tile, false)];
+            var shanten = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
+            var yaku = MahjongBrain.OpenYakuRoute(counts, after, view.Valued);
+            var worth = WorthCalling(counts, after, view, tile);
             counts[tile] += 2;
-            if (valued.Contains(tile) || (openWithYaku && after < current))
+            if (yaku && worth && (view.Valued.Contains(tile) || shanten < current))
             {
-                Decide($"call: pon tile {tile} (shanten {current} -> {after}), options [{string.Join(", ", options)}]");
+                Decide($"call: pon tile {tile} (shanten {current} -> {shanten}), options [{string.Join(", ", options)}]");
                 MahjongGame.SendInput(agent, PickOption, options.IndexOf(PonOption));
                 return;
             }
         }
 
-        if (options.Contains(ChiOption) && openWithYaku && tile < 27)
+        if (options.Contains(ChiOption) && tile < 27)
         {
+            var shapes = new List<(int Low, int High)>();
             foreach (var (low, high) in new[] { (tile - 2, tile - 1), (tile - 1, tile + 1), (tile + 1, tile + 2) })
             {
-                if (low < 0 || high >= 27 || low / 9 != tile / 9 || high / 9 != tile / 9 || counts[low] == 0 || counts[high] == 0)
+                if (low >= 0 && high < 27 && low / 9 == tile / 9 && high / 9 == tile / 9 && counts[low] > 0 && counts[high] > 0)
                 {
-                    continue;
+                    shapes.Add((low, high));
                 }
+            }
 
+            var best = -1;
+            var bestShanten = current;
+            for (var i = 0; i < shapes.Count; i++)
+            {
+                var (low, high) = shapes[i];
                 counts[low]--;
                 counts[high]--;
-                var after = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
+                List<MahjongBrain.MeldInfo> after = [.. view.Melds, new(Math.Min(low, tile), true)];
+                var shanten = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
+                if (shanten < bestShanten && MahjongBrain.OpenYakuRoute(counts, after, view.Valued) && WorthCalling(counts, after, view, tile))
+                {
+                    best = i;
+                    bestShanten = shanten;
+                }
+
                 counts[low]++;
                 counts[high]++;
-                if (after < current)
-                {
-                    Decide($"call: chi tile {tile} with {low}/{high} (shanten {current} -> {after}), options [{string.Join(", ", options)}]");
-                    MahjongGame.SendInput(agent, PickOption, options.IndexOf(ChiOption));
-                    return;
-                }
+            }
+
+            if (best >= 0)
+            {
+                chiChoice = best;
+                Decide($"call: chi tile {tile} with {shapes[best].Low}/{shapes[best].High} (shape {best + 1} of {shapes.Count}, shanten {current} -> {bestShanten}), options [{string.Join(", ", options)}]");
+                MahjongGame.SendInput(agent, PickOption, options.IndexOf(ChiOption));
+                return;
             }
         }
 
@@ -311,23 +352,212 @@ internal static unsafe class MahjongAutoPlay
         MahjongGame.SendInput(agent, (int)PassOrDrawnTile);
     }
 
-    // Seat 0-3 is the seat wind (east to north); dragons and both winds give a yaku as a triplet.
-    private static HashSet<int> ValuedTiles(FFXIVClientStructs.FFXIV.Client.Game.Emj.Board* board, uint seat) =>
-        [31, 32, 33, 27 + (int)(seat & 3), 27 + (board->RoundState.RoundWind & 3)];
-
-    private static bool OpenWithValuedMeld(FFXIVClientStructs.FFXIV.Client.Game.Emj.Board* board, int index, HashSet<int> valued)
+    private static bool WorthCalling(int[] counts, List<MahjongBrain.MeldInfo> melds, View view, int tile)
     {
-        var list = board->MeldLists[index];
-        for (var i = 0; i < Math.Clamp(list.Count, 0, list.Melds.Length); i++)
+        if (!view.Standing.Chasing)
         {
-            if (valued.Contains(MahjongBrain.Normalize(list.Melds[i].Tiles[0])))
+            return true;
+        }
+
+        var han = MahjongBrain.EstimateHan(counts, melds, view.Valued, view.DoraCount, false);
+        return MahjongBrain.EstimatePoints(han, view.Dealer) >= view.Standing.GapToThird;
+    }
+
+    private static bool ShouldRiichi(MahjongBrain.Choice pick, bool otherYaku, View view)
+    {
+        var why = pick.Furiten ? "furiten"
+            : pick.Ukeire == 0 ? "no winning tiles left"
+            : !otherYaku ? string.Empty
+            : view.Standing.Leading ? "leading, staying quiet"
+            : pick.Ukeire <= 2 && view.Turn >= 9 && !view.Standing.Chasing ? "thin wait late"
+            : string.Empty;
+        if (why.Length > 0)
+        {
+            Decide($"no riichi: {why}");
+        }
+
+        return why.Length == 0;
+    }
+
+    private static int PickSlot(List<int> hand, uint[] raw, bool hasDrawn, int drawn, bool drawnRed, int tile)
+    {
+        var slots = Enumerable.Range(0, hand.Count).Where(i => hand[i] == tile).ToList();
+        var plain = slots.Where(i => (raw[i] & RedFlag) == 0).ToList();
+        if (plain.Count > 0)
+        {
+            return plain[0];
+        }
+
+        if (hasDrawn && drawn == tile && (!drawnRed || slots.Count == 0))
+        {
+            return -1;
+        }
+
+        return slots.Count > 0 ? slots[0] : -1;
+    }
+
+    private sealed record View(
+        List<MahjongBrain.Threat> Threats,
+        int[] Visible,
+        int[] Unseen,
+        int[] Dora,
+        int DoraCount,
+        HashSet<int> Valued,
+        HashSet<int> OwnPond,
+        List<MahjongBrain.MeldInfo> Melds,
+        int Turn,
+        bool Dealer,
+        MahjongBrain.Standing Standing);
+
+    private static View Read(Board* board, int seat, List<int> concealed, int redsInHand)
+    {
+        var visible = VisibleCounts(board, concealed);
+        var dora = new int[MahjongBrain.Kinds];
+        for (var i = 0; i < Math.Clamp(board->RoundState.DoraIndicatorCount, 0, board->RoundState.DoraIndicators.Length); i++)
+        {
+            var indicator = MahjongBrain.Normalize(board->RoundState.DoraIndicators[i]);
+            if (indicator >= 0)
             {
-                return true;
+                dora[MahjongBrain.DoraFromIndicator(indicator)]++;
             }
         }
 
-        return false;
+        var melds = new List<MahjongBrain.MeldInfo>();
+        var doraCount = redsInHand + concealed.Sum(t => dora[t]);
+        var list = board->MeldLists[seat];
+        for (var i = 0; i < Math.Clamp(list.Count, 0, list.Melds.Length); i++)
+        {
+            var meld = list.Melds[i];
+            var size = (meld.Type & (MeldType.Quad | MeldType.AddedQuad | MeldType.ConcealedQuad)) != 0 ? 4 : 3;
+            var kinds = meld.Tiles[..size].ToArray().Select(MahjongBrain.Normalize).Where(t => t >= 0).ToList();
+            if (kinds.Count == 0)
+            {
+                continue;
+            }
+
+            melds.Add(new MahjongBrain.MeldInfo(kinds.Min(), (meld.Type & MeldType.Sequence) != 0));
+            doraCount += kinds.Sum(t => dora[t]) + meld.Tiles[..size].ToArray().Count(t => (t & RedFlag) != 0);
+        }
+
+        var pile = board->DiscardPiles[seat];
+        var ownPond = Pond(board, seat);
+        return new View(
+            Threats(board, seat),
+            visible,
+            [.. visible.Select(v => Math.Max(0, 4 - v))],
+            dora,
+            doraCount,
+            ValuedTiles(board, (uint)seat),
+            ownPond,
+            melds,
+            Math.Clamp(pile.Count, 0, pile.Tiles.Length) + 1,
+            board->RoundState.Dealer == seat,
+            ReadStanding(board, seat));
     }
+
+    private static HashSet<int> Pond(Board* board, int seat, int from = 0)
+    {
+        var pile = board->DiscardPiles[seat];
+        var count = Math.Clamp(pile.Count, 0, pile.Tiles.Length);
+        var pond = new HashSet<int>();
+        for (var i = Math.Clamp(from, 0, count); i < count; i++)
+        {
+            var tile = MahjongBrain.Normalize(pile.Tiles[i]);
+            if (tile >= 0)
+            {
+                pond.Add(tile);
+            }
+        }
+
+        return pond;
+    }
+
+    private static List<MahjongBrain.Threat> Threats(Board* board, int me)
+    {
+        var threats = new List<MahjongBrain.Threat>();
+        for (var seat = 0; seat < 4; seat++)
+        {
+            if (seat == me)
+            {
+                continue;
+            }
+
+            var riichi = board->RoundState.IsRiichi[seat] != 0;
+            var list = board->MeldLists[seat];
+            var calls = 0;
+            for (var i = 0; i < Math.Clamp(list.Count, 0, list.Melds.Length); i++)
+            {
+                calls += (list.Melds[i].Type & MeldType.ConcealedQuad) == 0 ? 1 : 0;
+            }
+
+            if (!riichi && calls < 2)
+            {
+                continue;
+            }
+
+            var pond = Pond(board, seat);
+            var safe = new HashSet<int>(pond);
+            if (riichi && riichiMarks[seat] is { } mark)
+            {
+                for (var other = 0; other < 4; other++)
+                {
+                    safe.UnionWith(Pond(board, other, mark[other]));
+                }
+            }
+
+            threats.Add(new MahjongBrain.Threat(seat, riichi, pond, safe));
+        }
+
+        return threats;
+    }
+
+    private static readonly int[]?[] riichiMarks = new int[]?[4];
+
+    private static void TrackRiichi(AgentEmj.EmjGame* game)
+    {
+        var table = MahjongGame.GetTable(game);
+        if (table == null || table->Table.Board == null)
+        {
+            return;
+        }
+
+        var board = table->Table.Board;
+        for (var seat = 0; seat < 4; seat++)
+        {
+            if (board->RoundState.IsRiichi[seat] == 0)
+            {
+                riichiMarks[seat] = null;
+            }
+            else if (riichiMarks[seat] == null)
+            {
+                var mark = new int[4];
+                for (var other = 0; other < 4; other++)
+                {
+                    mark[other] = board->DiscardPiles[other].Count;
+                }
+
+                riichiMarks[seat] = mark;
+            }
+        }
+    }
+
+    private static MahjongBrain.Standing ReadStanding(Board* board, int seat)
+    {
+        var points = board->RoundState.Points.ToArray();
+        var mine = points[seat];
+        var others = points.Where((_, i) => i != seat).OrderByDescending(p => p).ToArray();
+        var place = 1 + others.Count(p => p > mine);
+        var south = (board->RoundState.RoundWind & 3) >= 1;
+        return new MahjongBrain.Standing(
+            Leading: south && place == 1 && mine - others[0] >= 8000,
+            Chasing: south && place == 4 && others[^1] - mine >= 8000,
+            Fragile: mine < 8000,
+            GapToThird: Math.Max(0, others[^1] - mine));
+    }
+
+    // Seat 0-3 is the seat wind (east to north); dragons and both winds give a yaku as a triplet.
+    private static HashSet<int> ValuedTiles(Board* board, uint seat) =>
+        [31, 32, 33, 27 + (int)(seat & 3), 27 + (board->RoundState.RoundWind & 3)];
 
     private static int Placement(AgentEmj.EmjGame* game, out string scores)
     {
@@ -350,7 +580,7 @@ internal static unsafe class MahjongAutoPlay
         return place;
     }
 
-    private static int[] VisibleCounts(FFXIVClientStructs.FFXIV.Client.Game.Emj.Board* board, List<int> hand)
+    private static int[] VisibleCounts(Board* board, List<int> hand)
     {
         var visible = MahjongBrain.Counts(hand);
         foreach (var pile in board->DiscardPiles)
@@ -380,29 +610,12 @@ internal static unsafe class MahjongAutoPlay
         return visible;
     }
 
-    // shortcut: every discard of a riichi player counts as safe against them, not only the ones after riichi; fine for folding.
-    private static List<int> RiichiDiscards(FFXIVClientStructs.FFXIV.Client.Game.Emj.Board* board, int me)
-    {
-        var safe = new List<int>();
-        for (var seat = 0; seat < board->DiscardPiles.Length && seat < board->RoundState.IsRiichi.Length; seat++)
-        {
-            if (seat == me || board->RoundState.IsRiichi[seat] == 0)
-            {
-                continue;
-            }
-
-            var pile = board->DiscardPiles[seat];
-            safe.AddRange(pile.Tiles[..Math.Clamp(pile.Count, 0, pile.Tiles.Length)].ToArray().Where(t => t < MahjongBrain.Kinds).Select(t => (int)t));
-        }
-
-        return safe;
-    }
-
     private static void Add(int[] visible, uint tile)
     {
-        if (tile < MahjongBrain.Kinds)
+        var kind = MahjongBrain.Normalize(tile);
+        if (kind >= 0)
         {
-            visible[tile]++;
+            visible[kind]++;
         }
     }
 

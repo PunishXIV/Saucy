@@ -45,9 +45,10 @@ internal static class MahjongBrain
         return total;
     }
 
-    public readonly record struct Choice(int Tile, int Shanten, int Ukeire, int Danger, bool BreaksValuedPair);
+    public readonly record struct Choice(int Tile, int Shanten, int Ukeire, int Danger, bool BreaksValuedPair, bool Furiten);
 
-    public static Choice ChooseDiscard(int[] hand, int melds, int[] unseen, Func<int, int> danger, bool fold, IReadOnlyCollection<int>? valued = null)
+    public static Choice ChooseDiscard(int[] hand, int melds, int[] unseen, Func<int, int> danger, bool fold,
+        IReadOnlyCollection<int>? valued = null, IReadOnlyCollection<int>? ownPond = null, int[]? dora = null)
     {
         var choices = new List<Choice>();
         for (var tile = 0; tile < Kinds; tile++)
@@ -59,14 +60,140 @@ internal static class MahjongBrain
 
             var breaksPair = valued != null && valued.Contains(tile) && hand[tile] >= 2;
             hand[tile]--;
-            choices.Add(new Choice(tile, Shanten(hand, melds), Ukeire(hand, melds, unseen), danger(tile), breaksPair));
+            var shanten = Shanten(hand, melds);
+            var furiten = shanten == 0 && ownPond != null && Waits(hand, melds).Any(ownPond.Contains);
+            choices.Add(new Choice(tile, shanten, Ukeire(hand, melds, unseen), danger(tile), breaksPair, furiten));
             hand[tile]++;
         }
 
         var ordered = fold
             ? choices.OrderBy(c => c.Danger).ThenBy(c => c.Shanten).ThenByDescending(c => c.Ukeire)
-            : choices.OrderBy(c => c.Shanten).ThenBy(c => c.BreaksValuedPair).ThenByDescending(c => c.Ukeire).ThenBy(c => c.Danger).ThenBy(c => KeepValue(c.Tile));
+            : choices.OrderBy(c => c.Shanten).ThenBy(c => c.Furiten).ThenBy(c => c.BreaksValuedPair).ThenByDescending(c => c.Ukeire)
+                .ThenBy(c => c.Danger).ThenBy(c => dora?[c.Tile] ?? 0).ThenBy(c => KeepValue(c.Tile));
         return ordered.First();
+    }
+
+    public static List<int> Waits(int[] hand, int melds)
+    {
+        var waits = new List<int>();
+        for (var tile = 0; tile < Kinds; tile++)
+        {
+            if (hand[tile] >= 4)
+            {
+                continue;
+            }
+
+            hand[tile]++;
+            if (Shanten(hand, melds) == -1)
+            {
+                waits.Add(tile);
+            }
+
+            hand[tile]--;
+        }
+
+        return waits;
+    }
+
+    public static int DoraFromIndicator(int indicator) => indicator switch
+    {
+        < 27 => indicator - (indicator % 9) + ((indicator % 9) + 1) % 9,
+        < 31 => 27 + ((indicator - 27 + 1) % 4),
+        _ => 31 + ((indicator - 31 + 1) % 3),
+    };
+
+    public readonly record struct MeldInfo(int Tile, bool Sequence);
+
+    private static bool Simple(int tile) => tile < 27 && tile % 9 is not (0 or 8);
+
+    public static bool Tanyao(int[] hand, IReadOnlyList<MeldInfo> melds, int allowedTerminals) =>
+        melds.All(m => Simple(m.Tile) && (!m.Sequence || Simple(m.Tile + 2))) && Terminals.Sum(t => hand[t]) <= allowedTerminals;
+
+    public static bool Honitsu(int[] hand, IReadOnlyList<MeldInfo> melds, int allowedOffSuit)
+    {
+        for (var suit = 0; suit < 3; suit++)
+        {
+            var offSuit = 0;
+            for (var tile = 0; tile < 27; tile++)
+            {
+                offSuit += tile / 9 == suit ? 0 : hand[tile];
+            }
+
+            if (offSuit <= allowedOffSuit && melds.All(m => m.Tile >= 27 || m.Tile / 9 == suit))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static bool Toitoi(int[] hand, IReadOnlyList<MeldInfo> melds) =>
+        melds.All(m => !m.Sequence) && melds.Count + hand.Count(c => c >= 2) >= 4;
+
+    public static bool OpenYakuRoute(int[] hand, IReadOnlyList<MeldInfo> melds, IReadOnlyCollection<int> valued) =>
+        valued.Any(v => hand[v] >= 2 || melds.Any(m => !m.Sequence && m.Tile == v))
+        || Tanyao(hand, melds, 3) || Honitsu(hand, melds, 2) || Toitoi(hand, melds);
+
+    public static bool ClosedYakuBesidesRiichi(int[] hand, IReadOnlyCollection<int> valued) =>
+        valued.Any(v => hand[v] >= 3) || Tanyao(hand, [], 0) || Honitsu(hand, [], 0) || SevenPairsShanten(hand) == 0;
+
+    public static int EstimateHan(int[] all, IReadOnlyList<MeldInfo> melds, IReadOnlyCollection<int> valued, int doraCount, bool closed)
+    {
+        var han = valued.Count(v => all[v] >= 3 || melds.Any(m => !m.Sequence && m.Tile == v));
+        han += Tanyao(all, melds, 1) ? 1 : 0;
+        han += Honitsu(all, melds, 1) ? (closed ? 3 : 2) : 0;
+        han += closed ? 1 : 0;
+        return han > 0 ? han + doraCount : 0;
+    }
+
+    // shortcut: assumes 30 fu and no yaku beyond the ones EstimateHan sees; good enough to tell cheap hands from mangan.
+    public static int EstimatePoints(int han, bool dealer)
+    {
+        var points = han >= 5 ? 8000 : han == 4 ? 7700 : han == 3 ? 3900 : han == 2 ? 2000 : han == 1 ? 1000 : 0;
+        return dealer ? points * 3 / 2 : points;
+    }
+
+    public readonly record struct Standing(bool Leading, bool Chasing, bool Fragile, int GapToThird);
+
+    public const int SafeRisk = 0;
+    public const int LowRisk = 15;
+    public const int HighRisk = 35;
+
+    // Push/fold rules from wahjong (wahtf/wahjong, used with permission); returns why we fold, or empty to push.
+    public static string FoldReason(int shanten, bool threats, bool tenpaiWithYaku, int turn, int points, int risk, Standing standing)
+    {
+        if (!threats)
+        {
+            return string.Empty;
+        }
+
+        if (shanten <= 0)
+        {
+            return tenpaiWithYaku || turn >= 13 ? string.Empty : "open tenpai without a yaku";
+        }
+
+        if (standing.Leading)
+        {
+            return "leading late, protecting the lead";
+        }
+
+        if (standing.Fragile && !standing.Chasing && risk > SafeRisk)
+        {
+            return "too few points to risk a deal-in";
+        }
+
+        if (shanten == 1)
+        {
+            if (risk == SafeRisk || (points >= 7700 && turn <= 8 && risk < HighRisk) || (turn >= 13 && risk < HighRisk))
+            {
+                return string.Empty;
+            }
+
+            return "one away against a threat";
+        }
+
+        return standing.Chasing && turn <= 8 && points >= 7700 ? string.Empty : "too far from tenpai against a threat";
     }
 
     public static int BestShantenAfterDiscard(int[] hand, int melds)
@@ -92,26 +219,64 @@ internal static class MahjongBrain
 
     private static int KeepValue(int tile) => tile >= 27 ? 0 : (tile % 9) is 0 or 8 ? 1 : (tile % 9) is 1 or 7 ? 2 : 3;
 
-    public static int Danger(int tile, IReadOnlyCollection<int> riichiDiscards, int[] visible)
+    public sealed record Threat(int Seat, bool Riichi, HashSet<int> Pond, HashSet<int> Safe);
+
+    public static int Danger(int tile, IReadOnlyList<Threat> threats, int[] visible, int[] dora)
     {
-        if (riichiDiscards.Contains(tile))
+        var worst = 0;
+        foreach (var threat in threats)
+        {
+            worst = Math.Max(worst, Risk(tile, threat, visible, dora[tile] > 0));
+        }
+
+        return worst;
+    }
+
+    // Danger table from wahjong (wahtf/wahjong, used with permission).
+    public static int Risk(int tile, Threat threat, int[] visible, bool isDora)
+    {
+        if (threat.Safe.Contains(tile))
         {
             return 0;
         }
 
+        double risk;
         if (tile >= 27)
         {
-            return visible[tile] >= 3 ? 1 : visible[tile] == 2 ? 2 : 4;
+            risk = visible[tile] >= 3 ? 5 : visible[tile] == 2 ? 12 : 25;
         }
-
-        var rank = tile % 9;
-        var suji = (rank >= 3 && riichiDiscards.Contains(tile - 3)) || (rank <= 5 && riichiDiscards.Contains(tile + 3));
-        if (suji)
+        else
         {
-            return rank is 0 or 8 ? 2 : 3;
+            var rank = tile % 9;
+            risk = rank is >= 3 and <= 5 ? 55 : rank is 2 or 6 ? 50 : rank is 1 or 7 ? 45 : 33;
+            var low = rank >= 3 && threat.Pond.Contains(tile - 3);
+            var high = rank <= 5 && threat.Pond.Contains(tile + 3);
+            if (rank is >= 3 and <= 5)
+            {
+                risk *= low && high ? 0.15 : low || high ? 0.6 : 1;
+            }
+            else if (low || high)
+            {
+                risk *= rank is 0 or 8 ? 0.25 : 0.55;
+            }
+
+            if ((rank == 0 || visible[tile - 1] >= 4) && (rank == 8 || visible[tile + 1] >= 4))
+            {
+                risk *= 0.4;
+            }
         }
 
-        return rank is 0 or 8 ? 5 : rank is 1 or 7 ? 6 : 7;
+        if (isDora)
+        {
+            risk *= tile >= 27 || tile % 9 is 0 or 8 ? 1.85 : 1.6;
+        }
+
+        if (!threat.Riichi)
+        {
+            risk *= 0.5;
+        }
+
+        return Math.Max(1, (int)Math.Round(risk));
     }
 
     private static int RegularShanten(int[] counts, int melds)
@@ -243,11 +408,47 @@ internal static class MahjongBrain
             failures.Add($"discard: expected a lone honour at tenpai, got tile {pick.Tile} shanten {pick.Shanten}");
         }
 
+        var riichi = new Threat(1, true, [4], [4]);
+        var noDora = new int[Kinds];
         var safe = ChooseDiscard(Counts([0, 4, 13, 27, 27, 27, 9, 10, 11, 18, 19, 20, 22, 23]), 0, unseen,
-            tile => Danger(tile, [4], new int[Kinds]), true);
+            tile => Danger(tile, [riichi], new int[Kinds], noDora), true);
         if (safe.Tile != 4)
         {
             failures.Add($"fold: expected tile 4 (riichi player's own discard), got {safe.Tile}");
+        }
+
+        var other = new Threat(2, true, [], []);
+        if (Danger(4, [riichi, other], new int[Kinds], noDora) == 0)
+        {
+            failures.Add("fold: a tile safe against one riichi player must not count as safe against another");
+        }
+
+        var suji = new Threat(1, true, [0, 6], [0, 6]);
+        if (Risk(3, suji, new int[Kinds], false) >= Risk(12, suji, new int[Kinds], false))
+        {
+            failures.Add("danger: a both-sides suji 4 should be safer than a bare 4");
+        }
+
+        if (DoraFromIndicator(8) != 0 || DoraFromIndicator(30) != 27 || DoraFromIndicator(33) != 31)
+        {
+            failures.Add("dora: indicator wrap-around is wrong");
+        }
+
+        var furitenHand = Counts([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 27, 31]);
+        var avoid = ChooseDiscard(furitenHand, 0, unseen, _ => 0, false, ownPond: [27]);
+        if (avoid.Tile != 27 || avoid.Furiten)
+        {
+            failures.Add($"furiten: expected to drop the honour already in our pond's wait, got tile {avoid.Tile}");
+        }
+
+        if (!OpenYakuRoute(Counts([1, 2, 3, 12, 13, 14, 21, 22]), [new MeldInfo(4, false)], []))
+        {
+            failures.Add("calls: an all-simples hand should have an open yaku route");
+        }
+
+        if (FoldReason(1, true, false, 5, 1000, 50, default).Length == 0 || FoldReason(0, true, true, 5, 1000, 50, default).Length != 0)
+        {
+            failures.Add("push/fold: expected fold at one-away with a cheap hand, push at tenpai with a yaku");
         }
 
         return failures.Count == 0 ? "Mahjong self-check passed." : "Mahjong self-check failed: " + string.Join("; ", failures);
