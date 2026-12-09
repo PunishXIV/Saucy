@@ -216,4 +216,7 @@
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] キーバウンド・ブロウラーの受付NPCへ移動します。</value>
   </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] ドマ式麻雀を{0}回終えました。オフにします。</value>
+  </data>
 </root>

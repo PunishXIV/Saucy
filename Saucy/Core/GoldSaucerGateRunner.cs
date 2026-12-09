@@ -70,6 +70,7 @@ internal static unsafe class GoldSaucerGateRunner
         }
 
         ChocoboRacing.ChocoboRacingSession.StopForConflict(ModuleDisplayNames.GateRunner);
+        Mahjong.MahjongSession.StopForConflict(ModuleDisplayNames.GateRunner);
         var activity = C.GoldSaucerGates.BetweenGates;
         if (TriadRunSession.ModuleEnabled ||
             activity != BetweenGatesActivity.OutOnALimb && GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb) ||

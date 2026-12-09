@@ -72,6 +72,7 @@ public unsafe partial class PluginUI : Window
                 if (on)
                 {
                     ChocoboRacingSession.StopForConflict(ModuleDisplayNames.KeyboundBrawler);
+                    Mahjong.MahjongSession.StopForConflict(ModuleDisplayNames.KeyboundBrawler);
                 }
 
                 C.SetModuleEnabled(ModuleNames.KeyboundBrawler, on);
@@ -79,6 +80,8 @@ public unsafe partial class PluginUI : Window
             })),
         new(NavItem.ChocoboRacing, "OTHER GAMES", ModuleDisplayNames.ChocoboRacing, FontAwesomeIcon.FlagCheckered, "race against NPCs or friends",
             new(static () => ChocoboRacingSession.IsEnabled, ChocoboRacingSession.SetEnabled)),
+        new(NavItem.Mahjong, "OTHER GAMES", ModuleDisplayNames.Mahjong, FontAwesomeIcon.Dice, "NPC tables or Duty Finder matches",
+            new(static () => Mahjong.MahjongSession.IsEnabled, Mahjong.MahjongSession.SetEnabled)),
         new(NavItem.MiniCactpot, "OTHER GAMES", ModuleDisplayNames.MiniCactpot, FontAwesomeIcon.Th, "daily 3\u00d73 scratcher",
             ModuleSwitch(ModuleNames.MiniCactpot)),
         new(NavItem.JumboCactpot, "OTHER GAMES", ModuleDisplayNames.JumboCactpot, FontAwesomeIcon.TicketAlt, "weekly 4-digit raffle",
@@ -377,6 +380,7 @@ public unsafe partial class PluginUI : Window
             case NavItem.TripleTriad: DrawTriadPanel(); break;
             case NavItem.KeyboundBrawler: DrawKeyboundBrawlerPanel(); break;
             case NavItem.ChocoboRacing: DrawChocoboRacingPanel(); break;
+            case NavItem.Mahjong: DrawMahjongPanel(); break;
             case NavItem.CuffACur: DrawCuffPanel(); break;
             case NavItem.OutOnALimb: DrawLimbPanel(); break;
             case NavItem.FinerMiner: DrawMinerPanel(); break;
@@ -482,6 +486,17 @@ public unsafe partial class PluginUI : Window
 
         ImGuiLayout.DrawCollapsingSection("Mahjong", "SaucyDebugMahjong", ImGuiTreeNodeFlags.None, DrawMahjongDebug);
 
+        ImGuiLayout.DrawCollapsingSection("Lord of Verminion", "SaucyDebugVerminion", ImGuiTreeNodeFlags.None, () =>
+        {
+            var logging = Verminion.VerminionCommandLogger.Enabled;
+            if (ImGui.Checkbox("Log commands and actions to the Dalamud log###SaucyVerminionLog", ref logging))
+            {
+                Verminion.VerminionCommandLogger.SetEnabled(logging);
+            }
+
+            ImGui.TextDisabled("Lines start with [Verminion]. Turn it off after the match.");
+        });
+
         ImGuiLayout.DrawCollapsingSection(CoreStrings.TripleTriadNPCMenu, "SaucyDebugTriadMenu", ImGuiTreeNodeFlags.DefaultOpen, () =>
         {
             ImGui.Text($"Navigation active: {TriadMapNavigation.IsNavigationActive}");
@@ -526,6 +541,7 @@ public unsafe partial class PluginUI : Window
         TripleTriad,
         KeyboundBrawler,
         ChocoboRacing,
+        Mahjong,
         CuffACur,
         OutOnALimb,
         FinerMiner,

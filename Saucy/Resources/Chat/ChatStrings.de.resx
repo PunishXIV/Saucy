@@ -113,4 +113,7 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] Reise zum Anmelde-NPC des Tastenschlägers.</value>
   </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Domanisches Mahjong hat {0} Partien beendet und wird ausgeschaltet.</value>
+  </data>
 </root>

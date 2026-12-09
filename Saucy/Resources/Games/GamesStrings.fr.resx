@@ -497,4 +497,34 @@
   <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
     <value>Saucy utilise les capacités activées de ta barre de course quand elles aident. Les capacités passives agissent seules et ne sont pas listées.</value>
   </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>Table ou partie</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>Parties à jouer</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>Seules les parties terminées à la première place comptent.</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>Parties restantes cette session : {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>En jeu</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>Rendez-vous au Gold Saucer</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>Rendez-vous aux tables de mahjong</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>Déplacement vers la table</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>Installation à la table</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>Acceptation du défi</value>
+  </data>
 </root>

@@ -17,6 +17,7 @@ public static class ModuleDisplayNames
     public const string MiniCactpot = "Mini-Cactpot";
     public const string JumboCactpot = "Jumbo Cactpot";
     public const string ChocoboRacing = "Chocobo Racing";
+    public const string Mahjong = "Doman Mahjong";
     public const string GateRunner = "GATE runner";
 
     public const string Idle = "Idle";

@@ -216,4 +216,7 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] 正在前往 Keybound Brawler 报名 NPC。</value>
   </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] 多玛方城战已完成{0}局，正在关闭。</value>
+  </data>
 </root>

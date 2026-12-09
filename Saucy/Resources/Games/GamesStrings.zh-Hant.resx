@@ -497,4 +497,34 @@
   <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
     <value>Saucy 會在有用時使用比賽快捷列上已啟用的技能。被動技能會自動生效，不在清單中。</value>
   </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>牌桌或對局</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>對局次數</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>只有以第一名結束的對局才計入次數。</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>本次剩餘對局：{0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>對局中</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>請前往金碟遊樂場</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>請前往麻將牌桌</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>正在前往牌桌</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>正在入座</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>正在接受對局</value>
+  </data>
 </root>

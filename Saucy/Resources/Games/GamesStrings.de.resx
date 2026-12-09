@@ -497,4 +497,34 @@
   <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
     <value>Saucy setzt die aktivierten Fähigkeiten aus deiner Rennleiste ein, wenn sie helfen. Passive Fähigkeiten wirken von selbst und stehen nicht in der Liste.</value>
   </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>Tisch oder Partie</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>Zu spielende Partien</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>Nur Partien, die du als Erster beendest, zählen zur Anzahl.</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>Verbleibende Partien in dieser Sitzung: {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>Spielt</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>Geh zum Gold Saucer</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>Geh zu den Mahjong-Tischen</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>Läuft zum Tisch</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>Setzt sich</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>Nimmt die Herausforderung an</value>
+  </data>
 </root>

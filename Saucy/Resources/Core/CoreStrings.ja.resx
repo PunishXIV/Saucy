@@ -200,4 +200,7 @@
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → キーバウンド・ブロウラーの受付NPCへ移動</value>
   </data>
+  <data name="DomanMahjong" xml:space="preserve">
+    <value>ドマ式麻雀</value>
+  </data>
 </root>

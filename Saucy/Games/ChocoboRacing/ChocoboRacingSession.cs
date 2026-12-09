@@ -300,6 +300,7 @@ internal static unsafe class ChocoboRacingSession
         }
 
         KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
+        Mahjong.MahjongSession.StopForConflict(label);
         if (TriadRunSession.ModuleEnabled)
         {
             TriadRunSession.ModuleEnabled = false;

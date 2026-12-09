@@ -106,6 +106,7 @@ public class ModuleManager : IDisposable
             () => new AirForce.AirForceOne(),
             () => new KeyboundBrawler.KeyboundBrawlerModule(),
             () => new ChocoboRacing.ChocoboRacingModule(),
+            () => new Mahjong.MahjongModule(),
         ];
         foreach (var factory in factories)
         {

@@ -216,4 +216,7 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] Travelling to the Keybound Brawler entry NPC.</value>
   </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Doman Mahjong finished {0} matches. Turning it off.</value>
+  </data>
 </root>

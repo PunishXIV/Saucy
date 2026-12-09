@@ -216,4 +216,7 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] Direction le PNJ d'inscription de Frappe Fatale.</value>
   </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] Mahjong domien a terminé {0} parties. Désactivation.</value>
+  </data>
 </root>

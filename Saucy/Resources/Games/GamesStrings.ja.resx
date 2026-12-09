@@ -497,4 +497,34 @@
   <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
     <value>Saucyは有効にしたレース用ホットバーのアビリティを、役立つときに使います。パッシブアビリティは自動で効果があるため一覧にありません。</value>
   </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>卓・対局</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>対局数</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>1位で終えた対局だけを回数に数えます。</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>このセッションの残り対局数: {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>対局中</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>ゴールドソーサーへ移動してください</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>麻雀卓へ移動してください</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>卓へ移動中</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>着席中</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>対局を受けています</value>
+  </data>
 </root>

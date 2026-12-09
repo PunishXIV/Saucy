@@ -497,4 +497,34 @@
   <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
     <value>Saucy는 경주 단축바에서 켜 둔 어빌리티를 도움이 될 때 사용합니다. 패시브 어빌리티는 자동으로 적용되어 목록에 없습니다.</value>
   </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>탁자 또는 대국</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>대국 수</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>1위로 끝낸 대국만 횟수에 셉니다.</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>이번 세션 남은 대국: {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>대국 중</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>골드 소서로 이동하세요</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>마작 탁자로 이동하세요</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>탁자로 이동 중</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>착석 중</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>대국 수락 중</value>
+  </data>
 </root>

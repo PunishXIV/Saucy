@@ -200,4 +200,7 @@
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → aller au PNJ d'inscription de Frappe Fatale</value>
   </data>
+  <data name="DomanMahjong" xml:space="preserve">
+    <value>Mahjong domien</value>
+  </data>
 </root>

@@ -45,6 +45,66 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string MahjongTableOrMatch {
+            get {
+                return ResourceManager.GetString("MahjongTableOrMatch", resourceCulture);
+            }
+        }
+
+        internal static string MatchesToPlay {
+            get {
+                return ResourceManager.GetString("MatchesToPlay", resourceCulture);
+            }
+        }
+
+        internal static string OnlyFirstPlaceCountsTowardTheNumberOfMatches {
+            get {
+                return ResourceManager.GetString("OnlyFirstPlaceCountsTowardTheNumberOfMatches", resourceCulture);
+            }
+        }
+
+        internal static string MatchesLeftThisSessionX {
+            get {
+                return ResourceManager.GetString("MatchesLeftThisSessionX", resourceCulture);
+            }
+        }
+
+        internal static string Playing {
+            get {
+                return ResourceManager.GetString("Playing", resourceCulture);
+            }
+        }
+
+        internal static string GoToTheGoldSaucer {
+            get {
+                return ResourceManager.GetString("GoToTheGoldSaucer", resourceCulture);
+            }
+        }
+
+        internal static string GoToTheMahjongTables {
+            get {
+                return ResourceManager.GetString("GoToTheMahjongTables", resourceCulture);
+            }
+        }
+
+        internal static string MovingToTheTable {
+            get {
+                return ResourceManager.GetString("MovingToTheTable", resourceCulture);
+            }
+        }
+
+        internal static string SittingDown {
+            get {
+                return ResourceManager.GetString("SittingDown", resourceCulture);
+            }
+        }
+
+        internal static string AcceptingTheChallenge {
+            get {
+                return ResourceManager.GetString("AcceptingTheChallenge", resourceCulture);
+            }
+        }
+
         internal static string Pacing {
             get {
                 return ResourceManager.GetString("Pacing", resourceCulture);

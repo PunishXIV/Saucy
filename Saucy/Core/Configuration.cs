@@ -103,6 +103,8 @@ public class Configuration : IPluginConfiguration
 
     public ChocoboRacing.ChocoboRacingSettings ChocoboRacing { get; set; } = new();
 
+    public Mahjong.MahjongSettings Mahjong { get; set; } = new();
+
     // Only read to migrate.
     public bool PauseForAutoRetainer { get; set; }
 

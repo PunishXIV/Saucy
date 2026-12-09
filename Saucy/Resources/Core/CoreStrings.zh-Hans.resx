@@ -197,4 +197,7 @@
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → 前往 Keybound Brawler 报名 NPC</value>
   </data>
+  <data name="DomanMahjong" xml:space="preserve">
+    <value>多玛方城战</value>
+  </data>
 </root>

@@ -45,6 +45,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string DomanMahjong {
+            get {
+                return ResourceManager.GetString("DomanMahjong", resourceCulture);
+            }
+        }
+
         internal static string About {
             get {
                 return ResourceManager.GetString("About", resourceCulture);

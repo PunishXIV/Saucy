@@ -497,4 +497,34 @@
   <data name="SaucyUsesTheEnabledAbilitiesWhenTheyHelp" xml:space="preserve">
     <value>Saucy uses the enabled abilities on your race hotbar when they help. Passive abilities work on their own and aren't listed.</value>
   </data>
+  <data name="MahjongTableOrMatch" xml:space="preserve">
+    <value>Table or match</value>
+  </data>
+  <data name="MatchesToPlay" xml:space="preserve">
+    <value>Matches to play</value>
+  </data>
+  <data name="OnlyFirstPlaceCountsTowardTheNumberOfMatches" xml:space="preserve">
+    <value>Only matches you finish in first place count toward the number of matches.</value>
+  </data>
+  <data name="MatchesLeftThisSessionX" xml:space="preserve">
+    <value>Matches left this session: {0}</value>
+  </data>
+  <data name="Playing" xml:space="preserve">
+    <value>Playing</value>
+  </data>
+  <data name="GoToTheGoldSaucer" xml:space="preserve">
+    <value>Go to the Gold Saucer</value>
+  </data>
+  <data name="GoToTheMahjongTables" xml:space="preserve">
+    <value>Go to the Mahjong tables</value>
+  </data>
+  <data name="MovingToTheTable" xml:space="preserve">
+    <value>Moving to the table</value>
+  </data>
+  <data name="SittingDown" xml:space="preserve">
+    <value>Sitting down</value>
+  </data>
+  <data name="AcceptingTheChallenge" xml:space="preserve">
+    <value>Accepting the challenge</value>
+  </data>
 </root>

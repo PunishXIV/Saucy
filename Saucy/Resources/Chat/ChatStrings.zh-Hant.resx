@@ -215,4 +215,7 @@
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] 正在前往 Keybound Brawler 報名 NPC。</value>
   </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] 多瑪方城戰已完成{0}局，正在關閉。</value>
+  </data>
 </root>

@@ -216,4 +216,7 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] Keybound Brawler 참가 NPC에게 이동합니다.</value>
   </data>
+  <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
+    <value>[Saucy] 도마 마작 {0}판을 마쳤습니다. 끕니다.</value>
+  </data>
 </root>

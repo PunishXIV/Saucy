@@ -397,6 +397,10 @@ public unsafe partial class PluginUI
         {
             status = ModuleDisplayNames.ChocoboRacing;
         }
+        else if (Mahjong.MahjongSession.IsEnabled)
+        {
+            status = ModuleDisplayNames.Mahjong;
+        }
         else if (CuffACurAutomation.IsEnabled)
         {
             status = ModuleDisplayNames.CuffACur;
