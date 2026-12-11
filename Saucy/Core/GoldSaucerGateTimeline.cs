@@ -86,6 +86,15 @@ internal static class GoldSaucerGateTimeline
                      4);
     }
 
+    public static long Now
+    {
+        get
+        {
+            var server = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework.GetServerTime();
+            return server > 0 ? server : DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        }
+    }
+
     public static TimelineGate Predict(long slot)
     {
         var x = unchecked((uint)slot);
@@ -157,7 +166,7 @@ internal static class GoldSaucerGateTimeline
             return;
         }
 
-        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var now = Now;
         if (now == lastCheckedSecond)
         {
             return;

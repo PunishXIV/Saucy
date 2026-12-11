@@ -187,6 +187,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             lock (_lockObj) { DisposeAudio(); }
             ModuleManager.Dispose();
             Verminion.VerminionCommandLogger.Disable();
+            GateDirectorLogger.Disable();
         }
 
         if (_ecommonsReady)

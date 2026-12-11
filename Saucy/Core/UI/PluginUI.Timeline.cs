@@ -12,7 +12,7 @@ public partial class PluginUI
 
     private void DrawTimelinePanel()
     {
-        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var now = GoldSaucerGateTimeline.Now;
         var pinned = GoldSaucerGateTimeline.Current(now);
 
         DrawGateCard();
@@ -59,7 +59,7 @@ public partial class PluginUI
 
     private static void DrawGateCard()
     {
-        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var now = GoldSaucerGateTimeline.Now;
         var pinned = GoldSaucerGateTimeline.Current(now);
         SaucyTheme.DrawCard(pinned.State == TimelineState.Coming ? GamesStrings.ComingUp : GamesStrings.Now, null, () =>
         {

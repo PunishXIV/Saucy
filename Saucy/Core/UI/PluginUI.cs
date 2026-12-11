@@ -137,9 +137,17 @@ public unsafe partial class PluginUI : Window
             _selectedNav = NavItem.Debug;
             IsOpen = true;
         }
-        else if (_selectedNav == NavItem.Debug)
+        else
         {
-            _selectedNav = NavItem.Home;
+            if (_selectedNav is NavItem.Debug or NavItem.Mahjong)
+            {
+                _selectedNav = NavItem.Home;
+            }
+
+            if (Mahjong.MahjongSession.IsEnabled)
+            {
+                Mahjong.MahjongSession.SetEnabled(false);
+            }
         }
     }
 
@@ -216,7 +224,7 @@ public unsafe partial class PluginUI : Window
         var group = "";
         foreach (var page in Pages)
         {
-            if (page.Item == NavItem.Debug && !C.ShowDebugUi)
+            if (page.Item is NavItem.Debug or NavItem.Mahjong && !C.ShowDebugUi)
             {
                 continue;
             }
@@ -421,6 +429,15 @@ public unsafe partial class PluginUI : Window
             {
                 ImGui.TextDisabled(CoreStrings.NoActiveGateDirector);
             }
+
+            ImGui.TextWrapped(GateDirectorLogger.Describe());
+            var logging = GateDirectorLogger.Enabled;
+            if (ImGui.Checkbox("Log changes to the Dalamud log###SaucyGateDirectorLog", ref logging))
+            {
+                GateDirectorLogger.SetEnabled(logging);
+            }
+
+            ImGui.TextDisabled("Lines start with [GateDirector]. Turn it off after the GATE.");
         });
 
         ImGuiLayout.DrawCollapsingSection(CoreStrings.TripleTriadSolver, "SaucyDebugTriadSolver", ImGuiTreeNodeFlags.None, () =>

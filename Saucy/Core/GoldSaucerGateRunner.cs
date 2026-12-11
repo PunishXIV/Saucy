@@ -129,9 +129,10 @@ internal static unsafe class GoldSaucerGateRunner
             return;
         }
 
-        if (Svc.Condition[ConditionFlag.WaitingForDutyFinder] && phase is not (Phase.Joining or Phase.Playing))
+        if (Svc.Condition[ConditionFlag.WaitingForDutyFinder] && phase is not (Phase.Joining or Phase.Playing) ||
+            phase == Phase.Waiting && !GateDirector.InSaucer && !GateDirector.InChocoboSquare)
         {
-            Stop();
+            PauseWhileAway();
             return;
         }
 
@@ -143,12 +144,6 @@ internal static unsafe class GoldSaucerGateRunner
         var now = DateTime.UtcNow;
         if (phase == Phase.Waiting)
         {
-            if (!GateDirector.InSaucer && !GateDirector.InChocoboSquare)
-            {
-                Stop();
-                return;
-            }
-
             TickWaiting(now);
             return;
         }
@@ -213,7 +208,8 @@ internal static unsafe class GoldSaucerGateRunner
                 }
 
                 phase = Phase.Joining;
-                deadlineUtc = now.AddSeconds(30);
+                // A flat 30 s ran out before the GATE NPC opened entry and the slot was never retried.
+                deadlineUtc = now.AddSeconds(Math.Max(30, handledSlot + GoldSaucerGateTimeline.Predict(handledSlot).EntrySeconds - GoldSaucerGateTimeline.Now));
                 return;
 
             case Phase.Joining:
@@ -280,7 +276,7 @@ internal static unsafe class GoldSaucerGateRunner
 
     private static void TickWaiting(DateTime now)
     {
-        var seconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var seconds = GoldSaucerGateTimeline.Now;
         var slot = seconds / GoldSaucerGateTimeline.SlotSeconds * GoldSaucerGateTimeline.SlotSeconds;
         var current = GoldSaucerGateTimeline.Predict(slot);
         var liveGate = GateDirector.GetCurrentGate();
@@ -342,6 +338,21 @@ internal static unsafe class GoldSaucerGateRunner
         }
 
         StartActivity(now);
+    }
+
+    private static void PauseWhileAway()
+    {
+        StopRoute();
+        if (phase == Phase.Bell)
+        {
+            RetainerBellTrip.Stop();
+        }
+
+        phase = Phase.Waiting;
+        if (!IsArcadeMinigameActive())
+        {
+            StopActivity();
+        }
     }
 
     private static bool HasLeftGate() =>

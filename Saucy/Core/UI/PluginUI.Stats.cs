@@ -23,9 +23,12 @@ public partial class PluginUI
         DrawStatsCard(CoreStrings.AirForceOne, AirForceHeadline(life), () => DrawAirForceRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.KeyboundBrawler), BrawlerHeadline(life), () => DrawBrawlerRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.ChocoboRacing), ChocoboRacingHeadline(life), () => DrawChocoboRacingRows(life, sess));
-        DrawStatsCard(Loc.T(ModuleDisplayNames.Mahjong),
-            life.MahjongMatches == 0 ? StatsStrings.NoGamesPlayed : Loc.Format(StatsStrings.XGames, life.MahjongMatches.ToString("N0")),
-            () => DrawMahjongRows(life, sess));
+        if (C.ShowDebugUi)
+        {
+            DrawStatsCard(Loc.T(ModuleDisplayNames.Mahjong),
+                life.MahjongMatches == 0 ? StatsStrings.NoGamesPlayed : Loc.Format(StatsStrings.XGames, life.MahjongMatches.ToString("N0")),
+                () => DrawMahjongRows(life, sess));
+        }
     }
 
     private static void DrawStatsToolbar()
