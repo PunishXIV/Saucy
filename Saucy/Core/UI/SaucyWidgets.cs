@@ -73,12 +73,19 @@ internal static class SaucyWidgets
                 ImGui.GetColorU32(SaucyTheme.SectionTitle), 2f * scale);
         }
 
+        if (running)
+        {
+            var inset = new Vector2(2f * scale);
+            drawList.AddRectFilled(pos + inset, pos + new Vector2(height) - inset,
+                ImGui.GetColorU32(SaucyTheme.MenuRunning), 5f * scale);
+        }
+
         var textColor = ImGui.GetColorU32(selected || hovered ? SaucyTheme.BodyText : SaucyTheme.TextMutedColor);
         using (ImRaii.PushFont(UiBuilder.IconFont))
         {
             var glyph = icon.ToIconString();
             drawList.AddText(pos + (new Vector2(height) - ImGui.CalcTextSize(glyph)) / 2f,
-                selected ? ImGui.GetColorU32(SaucyTheme.SectionTitle) : textColor, glyph);
+                selected || running ? ImGui.GetColorU32(SaucyTheme.SectionTitle) : textColor, glyph);
         }
 
         if (!iconsOnly)
@@ -88,13 +95,6 @@ internal static class SaucyWidgets
         else if (hovered)
         {
             ImGui.SetTooltip(label);
-        }
-
-        if (running)
-        {
-            drawList.AddCircleFilled(
-                iconsOnly ? pos + new Vector2(size.X - 5f * scale, 7f * scale) : pos + new Vector2(size.X - 10f * scale, height / 2f),
-                3f * scale, ImGui.GetColorU32(SaucyTheme.RunningDot));
         }
 
         return clicked;

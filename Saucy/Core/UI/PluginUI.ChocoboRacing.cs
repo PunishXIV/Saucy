@@ -174,7 +174,7 @@ public unsafe partial class PluginUI
     {
         var finalSprint = RaceCfg.FinalSprintPercent;
         ImGui.SetNextItemWidth(150 * ImGuiHelpers.GlobalScale);
-        if (ImGui.SliderInt($"{GamesStrings.FinalSprintFrom}###SaucyRaceFinalSprint", ref finalSprint, 50, 100, "%d%%"))
+        if (ImGui.SliderInt($"{GamesStrings.FinalSprintFrom}###SaucyRaceFinalSprint", ref finalSprint, 0, 100, "%d%%"))
         {
             RaceCfg.FinalSprintPercent = finalSprint;
             C.Save();

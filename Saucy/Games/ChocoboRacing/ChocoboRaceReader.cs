@@ -39,7 +39,11 @@ internal static unsafe class ChocoboRaceReader
         return true;
     }
 
-    public static float GetProgress() => TryGetDirector(out var director) ? director->Progress : 0f;
+    public static float GetProgressPercent() => TryGetDirector(out var director) ? director->Progress * 100f : 0f;
+
+    public static float GetStaminaPercent(RaceChocoboDirector.Racer racer) => racer.Stamina * 100f;
+
+    public static int GetPlace(RaceChocoboDirector.Racer racer) => racer.CurrentPlace + 1;
 
     private static (int Row, uint Status)[]? raceStatuses;
 
@@ -67,7 +71,7 @@ internal static unsafe class ChocoboRaceReader
     public static bool TryGetRacerAhead(out RaceChocoboDirector.Racer ahead)
     {
         ahead = default;
-        if (!TryGetDirector(out var director) || !TryGetLocalRacer(out var local) || local.CurrentPlace <= 1)
+        if (!TryGetDirector(out var director) || !TryGetLocalRacer(out var local) || GetPlace(local) <= 1)
         {
             return false;
         }

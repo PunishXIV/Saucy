@@ -1,4 +1,5 @@
 using Dalamud.Game.ClientState.Conditions;
+using ECommons.Automation;
 using ECommons.Automation.UIInput;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
@@ -174,8 +175,8 @@ internal static unsafe class ChocoboRacingSession
             return;
         }
 
-        var won = ChocoboRaceReader.TryGetLocalRacer(out var racer) && racer.CurrentPlace == 1;
-        Svc.Log.Information($"[ChocoboRacing] Result: place {racer.CurrentPlace}, finished {racer.HasFinished}");
+        var won = ChocoboRaceReader.TryGetLocalRacer(out var racer) && ChocoboRaceReader.GetPlace(racer) == 1;
+        Svc.Log.Information($"[ChocoboRacing] Result: place {ChocoboRaceReader.GetPlace(racer)}, finished {racer.HasFinished}");
         if (raceStarted)
         {
             rewardUntil = Environment.TickCount64 + 15000;
@@ -232,7 +233,7 @@ internal static unsafe class ChocoboRacingSession
         }
 
         var popped = ContentsFinder.Instance()->QueueInfo.PoppedQueueEntry;
-        if (popped.ContentType == ContentsType.Roulette && popped.Id == (uint)Cfg.Roulette &&
+        if (popped.ContentType == ContentsType.Roulette && Enum.IsDefined((ChocoboRaceRoulette)popped.Id) &&
             EzThrottler.Throttle("Saucy.ChocoboRacing.Commence", 2000))
         {
             confirm.Commence();
@@ -260,9 +261,7 @@ internal static unsafe class ChocoboRacingSession
 
         Status = "Queuing";
         var agent = AgentContentsFinder.Instance();
-        var selected = agent->SelectedDuty;
-        var isSelected = selected.ContentType == ContentsType.Roulette && selected.Id == (uint)Cfg.Roulette;
-        if (!TryGetAddonByName<AtkUnitBase>("ContentsFinder", out var finder) || !finder->IsReady() || !isSelected)
+        if (!TryGetAddonByName<AtkUnitBase>("ContentsFinder", out var finder) || !finder->IsReady() || !IsConfiguredRace(agent->SelectedDuty))
         {
             if (EzThrottler.Throttle("Saucy.ChocoboRacing.OpenFinder", 2500))
             {
@@ -272,10 +271,36 @@ internal static unsafe class ChocoboRacingSession
             return;
         }
 
+        if (agent->SelectedContent.Count != 1 || !IsConfiguredRace(agent->SelectedContent[0]))
+        {
+            if (EzThrottler.Throttle("Saucy.ChocoboRacing.TickRace", 1000))
+            {
+                TickRaceCheckbox(agent, finder);
+            }
+
+            return;
+        }
+
         var join = finder->GetComponentButtonById(JoinButtonNodeId);
         if (join != null && join->IsEnabled && join->AtkResNode->IsVisible() && EzThrottler.Throttle("Saucy.ChocoboRacing.Join", 5000))
         {
             join->ClickAddonButton(finder);
+        }
+    }
+
+    private static bool IsConfiguredRace(ContentsId duty) =>
+        duty.ContentType == ContentsType.Roulette && duty.Id == (uint)Cfg.Roulette;
+
+    private static void TickRaceCheckbox(AgentContentsFinder* agent, AtkUnitBase* finder)
+    {
+        for (var i = 0; i < agent->ContentList.Count; i++)
+        {
+            var entry = agent->ContentList[i].Value;
+            if (entry != null && IsConfiguredRace(entry->Id))
+            {
+                Callback.Fire(finder, true, 3, (uint)(i + 1));
+                return;
+            }
         }
     }
 

@@ -57,7 +57,7 @@ internal static class SaucyTheme
     public static Vector4 MenuSelected { get; } = BgInput;
     public static Vector4 MenuHovered { get; } = BgPanel;
     public static Vector4 Track { get; } = BgInputActive;
-    public static Vector4 RunningDot { get; } = Signal;
+    public static Vector4 MenuRunning { get; } = Accent with { W = 0.25f };
 
     public static Vector4 TextMutedColor { get; } = TextDim;
     private static Vector4 TextWarningColor { get; } = AccentBright;

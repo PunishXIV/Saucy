@@ -133,13 +133,14 @@ internal static unsafe class ChocoboRaceDriver
     // Pacing from wahcobo by wah.
     private static bool ShouldSprint(RaceChocoboDirector.Racer racer)
     {
-        var progress = ChocoboRaceReader.GetProgress() * 100f;
+        var progress = ChocoboRaceReader.GetProgressPercent();
+        var stamina = ChocoboRaceReader.GetStaminaPercent(racer);
         if (ChocoboRaceReader.HasStatus(racer, Tireless) || ChocoboRaceReader.HasStatus(racer, SuperSprint) || progress >= Cfg.FinalSprintPercent)
         {
             return true;
         }
 
-        if (Cfg.EaseWhenLathered && racer.Stamina > 10 && ChocoboRaceReader.IsLathered())
+        if (Cfg.EaseWhenLathered && stamina > 10 && ChocoboRaceReader.IsLathered())
         {
             if (EzThrottler.Throttle("Saucy.ChocoboRacing.Lather", 4000))
             {
@@ -153,12 +154,12 @@ internal static unsafe class ChocoboRaceDriver
             }
         }
 
-        if (racer.Stamina <= 3)
+        if (stamina <= 3)
         {
             return false;
         }
 
-        var budget = racer.Stamina + progress;
+        var budget = stamina + progress;
         var run = progress / 100f;
         var ease = ConserveBudget + (99f - ConserveBudget) * run * run;
         sprinting = budget >= (sprinting ? ease : MathF.Max(ease, SprintBudget));
@@ -328,16 +329,17 @@ internal static unsafe class ChocoboRaceDriver
             return false;
         }
 
-        var progress = ChocoboRaceReader.GetProgress() * 100f;
+        var progress = ChocoboRaceReader.GetProgressPercent();
+        var stamina = ChocoboRaceReader.GetStaminaPercent(racer);
         return abilityId switch
         {
-            >= 1 and <= 3 => racer.Stamina < 40 || progress > 60,
-            >= 4 and <= 6 => racer.Stamina < 60,
+            >= 1 and <= 3 => stamina < 40 || progress > 60,
+            >= 4 and <= 6 => stamina < 60,
             >= 7 and <= 9 => Enfeebled.Any(status => ChocoboRaceReader.HasStatus(racer, status)),
-            >= 10 and <= 12 => ChocoboRaceReader.HasStatus(racer, Heavy) || racer.Stamina < 60,
-            >= 13 and <= 15 => ChocoboRaceReader.HasStatus(racer, Frenzied) || racer.Stamina < 60,
+            >= 10 and <= 12 => ChocoboRaceReader.HasStatus(racer, Heavy) || stamina < 60,
+            >= 13 and <= 15 => ChocoboRaceReader.HasStatus(racer, Frenzied) || stamina < 60,
             >= 16 and <= 18 or >= 22 and <= 27 or >= 48 and <= 50 or >= 55 and <= 57 => RivalsWithin(CrowdRange) >= 1,
-            >= 19 and <= 21 or >= 52 and <= 54 => racer.CurrentPlace > 1,
+            >= 19 and <= 21 or >= 52 and <= 54 => ChocoboRaceReader.GetPlace(racer) > 1,
             58 => progress > 80,
             _ => true
         };
@@ -348,16 +350,17 @@ internal static unsafe class ChocoboRaceDriver
 
     private static bool ShouldUseItem(uint itemId, RaceChocoboDirector.Racer racer)
     {
+        var stamina = ChocoboRaceReader.GetStaminaPercent(racer);
         return itemId switch
         {
-            1 => racer.Stamina < 85,
-            2 => racer.Stamina < 60,
+            1 => stamina < 85,
+            2 => stamina < 60,
             3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || lastLane < 0 ||
                  !ChocoboRaceTrack.IsRacerAhead(lanes[lastLane], Player.Position, 6f),
-            5 or 6 or 9 => racer.CurrentPlace > 1, // Bacchus's Water, Graviball, Choco Meteor
+            5 or 6 or 9 => ChocoboRaceReader.GetPlace(racer) > 1, // Bacchus's Water, Graviball, Choco Meteor
             7 => Svc.Objects.Count(o => o.BaseId == ChocoboRaceTrack.RacingChocoboDataId && Player.DistanceTo(o) < 6f) > 1, // Briar Caltrop
             10 => ChocoboRaceReader.TryGetRacerAhead(out var ahead) && ahead.Stamina > racer.Stamina, // Stamina Swapper
-            11 => ChocoboRaceReader.TryGetDirector(out var director) && racer.CurrentPlace < director->RacerCount, // Spiderweb
+            11 => ChocoboRaceReader.TryGetDirector(out var director) && ChocoboRaceReader.GetPlace(racer) < director->RacerCount, // Spiderweb
             _ => true
         };
     }
