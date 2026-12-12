@@ -77,8 +77,8 @@
   <data name="Cliffhanger" xml:space="preserve">
     <value>小雏鸟的营救者</value>
   </data>
-  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
-    <value>请自行到仙人彩兑换员处领取奖金。之后 Saucy 会带你前往仙人彩售票员，并自动处理购票对话与确认。</value>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>使用 /saucy jumbo go，或自行与仙人彩奖品兑换员对话。Saucy 会领取奖品，然后带你前往仙人彩售票员，并自动处理购票对话与确认。</value>
   </data>
   <data name="ComingUp" xml:space="preserve">
     <value>即将开始</value>

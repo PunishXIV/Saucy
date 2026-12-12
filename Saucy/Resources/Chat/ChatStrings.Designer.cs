@@ -303,9 +303,9 @@ namespace Saucy.Resources.Chat {
             }
         }
 
-        internal static string TravellingToTheJumboCactpotBroker {
+        internal static string TravellingToTheCactpotCashier {
             get {
-                return ResourceManager.GetString("TravellingToTheJumboCactpotBroker", resourceCulture);
+                return ResourceManager.GetString("TravellingToTheCactpotCashier", resourceCulture);
             }
         }
 

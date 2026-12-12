@@ -34,6 +34,7 @@ public unsafe class JumboCactpot : Module
     private readonly TimedFlowWindow ticketFlow = new(TimeSpan.FromSeconds(30));
     private bool brokerPathArmed;
     private bool cashierDialogueSeen;
+    private bool startedCashierTalk;
     private DateTime? cashierHandoffDismissedUtc;
     private DateTime? lastCashierRewardClosedUtc;
     private bool cashierRewardOpen;
@@ -71,6 +72,7 @@ public unsafe class JumboCactpot : Module
         ticketFlow.Clear();
         ticketPurchaseIndex = 0;
         JumboCactpotBrokerPath.Reset();
+        JumboCactpotBrokerPath.CancelCashierTalk();
     }
 
     private void UnsubscribeEvents()
@@ -164,6 +166,7 @@ public unsafe class JumboCactpot : Module
 
         if (InSaucer && !betweenAreas)
         {
+            startedCashierTalk |= JumboCactpotBrokerPath.TryStartCashierTalk();
             TickCashierHandoff();
             JumboCactpotBrokerPath.Tick();
             RefreshTicketFlow();
@@ -255,7 +258,8 @@ public unsafe class JumboCactpot : Module
             return;
         }
 
-        if (!IsTargetingCashier() &&
+        if (!cashierDialogueSeen &&
+            !IsTargetingCashier() &&
             !HasTicketFlowUi() &&
             !JumboCactpotBrokerPath.IsActive &&
             !brokerPathArmed)
@@ -336,6 +340,7 @@ public unsafe class JumboCactpot : Module
     {
         cashierRewardOpen = false;
         cashierDialogueSeen = false;
+        startedCashierTalk = false;
         brokerPathArmed = false;
         cashierHandoffDismissedUtc = null;
         lastCashierRewardClosedUtc = null;
@@ -344,6 +349,7 @@ public unsafe class JumboCactpot : Module
     private void ResetCashierHandoffState()
     {
         cashierDialogueSeen = false;
+        startedCashierTalk = false;
         cashierHandoffDismissedUtc = null;
         lastCashierRewardClosedUtc = null;
     }
@@ -371,7 +377,15 @@ public unsafe class JumboCactpot : Module
             return;
         }
 
-        if (cashierRewardOpen || IsJumboAddonReady(RewardAddonName))
+        // The game can drop the target mid-talk, so only the occupied state tells when the cashier is done.
+        if (IsOccupied())
+        {
+            cashierDialogueSeen |= IsTargetingCashier() || IsJumboAddonReady(RewardAddonName);
+            cashierHandoffDismissedUtc = null;
+            return;
+        }
+
+        if (IsJumboAddonReady(RewardAddonName))
         {
             return;
         }
@@ -409,8 +423,13 @@ public unsafe class JumboCactpot : Module
 
         if (IsTargetingCashier())
         {
-            cashierHandoffDismissedUtc = null;
-            return;
+            if (!startedCashierTalk)
+            {
+                cashierHandoffDismissedUtc = null;
+                return;
+            }
+
+            Svc.Targets.Target = null;
         }
 
         cashierHandoffDismissedUtc ??= DateTime.UtcNow;

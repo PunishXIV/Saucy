@@ -210,8 +210,8 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
     <value>[Saucy] Travelling needs MappingTheRealm.</value>
   </data>
-  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
-    <value>[Saucy] Travelling to the Jumbo Cactpot broker.</value>
+  <data name="TravellingToTheCactpotCashier" xml:space="preserve">
+    <value>[Saucy] Travelling to the Cactpot cashier.</value>
   </data>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] Travelling to the Keybound Brawler entry NPC.</value>

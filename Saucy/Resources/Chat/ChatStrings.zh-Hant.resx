@@ -209,8 +209,8 @@
   <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
     <value>[Saucy] 移動需要 MappingTheRealm。</value>
   </data>
-  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
-    <value>[Saucy] 正在前往仙人彩大型彩票售票員。</value>
+  <data name="TravellingToTheCactpotCashier" xml:space="preserve">
+    <value>[Saucy] 正在前往仙人彩獎品兌換員。</value>
   </data>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] 正在前往 Keybound Brawler 報名 NPC。</value>

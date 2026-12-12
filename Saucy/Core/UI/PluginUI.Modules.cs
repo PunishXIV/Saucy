@@ -292,7 +292,7 @@ public unsafe partial class PluginUI
 
     private static void DrawJumboCactpotPanelBody()
     {
-        ImGui.TextWrapped(GamesStrings.CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT);
+        ImGui.TextWrapped(GamesStrings.UseSaucyJumboGoOrTalkToTheCactpotCashierYourself);
 
         ImGui.Spacing();
         ImGui.TextUnformatted(GamesStrings.NumberSelection);

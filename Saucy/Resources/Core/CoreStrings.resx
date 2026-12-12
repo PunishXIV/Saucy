@@ -194,8 +194,8 @@
   <data name="TripleTriadSolver" xml:space="preserve">
     <value>Triple Triad solver</value>
   </data>
-  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
-    <value>/saucy jumbo go → travel to the Jumbo Cactpot broker</value>
+  <data name="SaucyJumboGoTravelToTheCactpotCashier" xml:space="preserve">
+    <value>/saucy jumbo go → travel to the Cactpot cashier</value>
   </data>
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → travel to the Keybound Brawler entry NPC</value>

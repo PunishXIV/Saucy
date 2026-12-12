@@ -237,9 +237,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT {
+        internal static string UseSaucyJumboGoOrTalkToTheCactpotCashierYourself {
             get {
-                return ResourceManager.GetString("CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT", resourceCulture);
+                return ResourceManager.GetString("UseSaucyJumboGoOrTalkToTheCactpotCashierYourself", resourceCulture);
             }
         }
 

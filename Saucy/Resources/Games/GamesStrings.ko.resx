@@ -80,8 +80,8 @@
   <data name="Cliffhanger" xml:space="preserve">
     <value>절벽 위의 사투</value>
   </data>
-  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
-    <value>카프 포트 창구에서 직접 상품을 수령하세요. 이후 Saucy가 점보 복권 교환원까지 이동하고, 복권 구매 대화와 확인을 처리합니다.</value>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>/saucy jumbo go를 사용하거나 당첨복권 교환원에게 직접 말을 거세요. Saucy가 상품을 수령한 뒤 점보 선인장복권 판매원까지 이동하고, 복권 구매 대화와 확인을 처리합니다.</value>
   </data>
   <data name="ComingUp" xml:space="preserve">
     <value>곧 시작</value>

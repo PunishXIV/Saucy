@@ -80,8 +80,8 @@
   <data name="Cliffhanger" xml:space="preserve">
     <value>Mascotte en détresse</value>
   </data>
-  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
-    <value>Récupérez vous-même vos gains au guichet du Méga Cactpot. Saucy vous conduit ensuite au courtier du Méga Cactpot et gère le dialogue d’achat des billets et les confirmations.</value>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>Utilisez /saucy jumbo go ou parlez vous-même à l’hôtesse du Méga Cactpot. Saucy récupère vos gains, vous conduit ensuite au vendeur du Méga Cactpot et gère le dialogue d’achat des billets et les confirmations.</value>
   </data>
   <data name="ComingUp" xml:space="preserve">
     <value>À venir</value>

@@ -255,9 +255,9 @@ namespace Saucy.Resources.Core {
             }
         }
 
-        internal static string SaucyJumboGoTravelToTheJumboCactpotBroker {
+        internal static string SaucyJumboGoTravelToTheCactpotCashier {
             get {
-                return ResourceManager.GetString("SaucyJumboGoTravelToTheJumboCactpotBroker", resourceCulture);
+                return ResourceManager.GetString("SaucyJumboGoTravelToTheCactpotCashier", resourceCulture);
             }
         }
 

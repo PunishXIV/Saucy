@@ -210,8 +210,8 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
     <value>[Saucy] 移动需要 MappingTheRealm。</value>
   </data>
-  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
-    <value>[Saucy] 正在前往仙人彩大型彩票售票员。</value>
+  <data name="TravellingToTheCactpotCashier" xml:space="preserve">
+    <value>[Saucy] 正在前往仙人彩奖品兑换员。</value>
   </data>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] 正在前往 Keybound Brawler 报名 NPC。</value>

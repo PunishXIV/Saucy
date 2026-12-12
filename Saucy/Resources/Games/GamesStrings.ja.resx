@@ -80,8 +80,8 @@
   <data name="Cliffhanger" xml:space="preserve">
     <value>救出！ ミニオンレスキュー</value>
   </data>
-  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
-    <value>くじテンダーの賞品は自分で交換してください。その後Saucyがジャンボくじテンダーの販売員まで移動し、購入時の会話と確認を処理します。</value>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>/saucy jumbo go を使うか、自分で当選くじ交換窓口に話しかけてください。Saucyが賞品を受け取り、その後ジャンボくじテンダーの販売員まで移動して、購入時の会話と確認を処理します。</value>
   </data>
   <data name="ComingUp" xml:space="preserve">
     <value>次回</value>

@@ -66,7 +66,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 CoreStrings.SaucyTtPlayNFixedMatchCount,
                 CoreStrings.SaucyTtCardsAnyStopAfterFirstCardDrop,
                 CoreStrings.SaucyTtCardsAllFarmAllNPCCardsOnce,
-                CoreStrings.SaucyJumboGoTravelToTheJumboCactpotBroker,
+                CoreStrings.SaucyJumboGoTravelToTheCactpotCashier,
                 CoreStrings.SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC,
                 CoreStrings.SaucyDToggleDebugPanels)
         });
@@ -221,6 +221,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
     {
         GoldSaucerGateRunner.Stop();
         RetainerBellTrip.Stop();
+        JumboCactpot.JumboCactpotBrokerPath.CancelCashierTalk();
         if (travelCommandRoute is { IsCompleted: false })
         {
             MappingTheRealm.Stop();
@@ -273,8 +274,8 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             }
 
             var jumbo = args[0].Equals("jumbo", StringComparison.OrdinalIgnoreCase);
-            travelCommandRoute = jumbo ? JumboCactpot.JumboCactpotBrokerPath.TravelToBroker() : KeyboundBrawlerAutomation.TravelToEntryNpc();
-            Svc.Chat.Print(jumbo ? ChatStrings.TravellingToTheJumboCactpotBroker : ChatStrings.TravellingToTheKeyboundBrawlerEntryNPC);
+            travelCommandRoute = jumbo ? JumboCactpot.JumboCactpotBrokerPath.TravelToCashier() : KeyboundBrawlerAutomation.TravelToEntryNpc();
+            Svc.Chat.Print(jumbo ? ChatStrings.TravellingToTheCactpotCashier : ChatStrings.TravellingToTheKeyboundBrawlerEntryNPC);
             return;
         }
 

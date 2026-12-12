@@ -191,8 +191,8 @@
   <data name="TripleTriadSolver" xml:space="preserve">
     <value>九宫幻卡求解器</value>
   </data>
-  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
-    <value>/saucy jumbo go → 前往仙人彩大型彩票售票员</value>
+  <data name="SaucyJumboGoTravelToTheCactpotCashier" xml:space="preserve">
+    <value>/saucy jumbo go → 前往仙人彩奖品兑换员</value>
   </data>
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → 前往 Keybound Brawler 报名 NPC</value>

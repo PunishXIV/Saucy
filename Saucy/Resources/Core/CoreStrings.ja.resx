@@ -194,8 +194,8 @@
   <data name="TripleTriadSolver" xml:space="preserve">
     <value>トリプルトライアド ソルバー</value>
   </data>
-  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
-    <value>/saucy jumbo go → ジャンボくじテンダーの販売員へ移動</value>
+  <data name="SaucyJumboGoTravelToTheCactpotCashier" xml:space="preserve">
+    <value>/saucy jumbo go → 当選くじ交換窓口へ移動</value>
   </data>
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → キーバウンド・ブロウラーの受付NPCへ移動</value>

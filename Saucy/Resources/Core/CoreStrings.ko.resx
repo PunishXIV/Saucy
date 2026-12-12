@@ -195,8 +195,8 @@
   <data name="TripleTriadSolver" xml:space="preserve">
     <value>트리플 트라이어드 솔버</value>
   </data>
-  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
-    <value>/saucy jumbo go → 점보 선인장복권 판매원에게 이동</value>
+  <data name="SaucyJumboGoTravelToTheCactpotCashier" xml:space="preserve">
+    <value>/saucy jumbo go → 당첨복권 교환원에게 이동</value>
   </data>
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → Keybound Brawler 참가 NPC에게 이동</value>

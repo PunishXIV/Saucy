@@ -194,8 +194,8 @@
   <data name="TripleTriadSolver" xml:space="preserve">
     <value>Solveur Triple Triade</value>
   </data>
-  <data name="SaucyJumboGoTravelToTheJumboCactpotBroker" xml:space="preserve">
-    <value>/saucy jumbo go → aller au vendeur du Méga Cactpot</value>
+  <data name="SaucyJumboGoTravelToTheCactpotCashier" xml:space="preserve">
+    <value>/saucy jumbo go → aller à l’hôtesse du Méga Cactpot</value>
   </data>
   <data name="SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>/saucy brawler go → aller au PNJ d'inscription de Frappe Fatale</value>

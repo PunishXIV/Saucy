@@ -80,8 +80,8 @@
   <data name="Cliffhanger" xml:space="preserve">
     <value>懸崖絕境</value>
   </data>
-  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
-    <value>請自行到仙人彩兌換員領取獎品。接著 Saucy 會帶你前往仙人彩售票員，並處理購票對話與確認。</value>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>使用 /saucy jumbo go，或自行與仙人彩獎品兌換員對話。Saucy 會領取獎品，接著帶你前往仙人彩售票員，並處理購票對話與確認。</value>
   </data>
   <data name="ComingUp" xml:space="preserve">
     <value>即將開始</value>

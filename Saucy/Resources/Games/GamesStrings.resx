@@ -80,8 +80,8 @@
   <data name="Cliffhanger" xml:space="preserve">
     <value>Cliffhanger</value>
   </data>
-  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
-    <value>Collect prizes at the Cactpot cashier yourself. Saucy then paths you to the Jumbo broker and handles ticket purchase dialogue and confirms.</value>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>Use /saucy jumbo go, or talk to the Cactpot cashier yourself. Saucy collects your prizes, then paths you to the Jumbo broker and handles ticket purchase dialogue and confirms.</value>
   </data>
   <data name="ComingUp" xml:space="preserve">
     <value>Coming up</value>

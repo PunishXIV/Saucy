@@ -210,8 +210,8 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
     <value>[Saucy] Le déplacement nécessite MappingTheRealm.</value>
   </data>
-  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
-    <value>[Saucy] Direction le vendeur du Méga Cactpot.</value>
+  <data name="TravellingToTheCactpotCashier" xml:space="preserve">
+    <value>[Saucy] Direction l’hôtesse du Méga Cactpot.</value>
   </data>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] Direction le PNJ d'inscription de Frappe Fatale.</value>

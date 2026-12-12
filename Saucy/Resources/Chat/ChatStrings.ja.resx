@@ -210,8 +210,8 @@
   <data name="TravelNeedsMappingTheRealm" xml:space="preserve">
     <value>[Saucy] 移動にはMappingTheRealmが必要です。</value>
   </data>
-  <data name="TravellingToTheJumboCactpotBroker" xml:space="preserve">
-    <value>[Saucy] ジャンボくじテンダーの販売員へ移動します。</value>
+  <data name="TravellingToTheCactpotCashier" xml:space="preserve">
+    <value>[Saucy] 当選くじ交換窓口へ移動します。</value>
   </data>
   <data name="TravellingToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>[Saucy] キーバウンド・ブロウラーの受付NPCへ移動します。</value>

@@ -80,8 +80,8 @@
   <data name="Cliffhanger" xml:space="preserve">
     <value>Rettet meinen Begleiter!</value>
   </data>
-  <data name="CollectPrizesAtTheCactpotCashierYourselfSaucyThenPathsYouToT" xml:space="preserve">
-    <value>Hol deine Gewinne selbst am Mini-Glückskaktor-Schalter ab. Saucy bringt dich dann zum Jumbo-Glückskaktor-Schalter und übernimmt Ticketdialog und Bestätigung.</value>
+  <data name="UseSaucyJumboGoOrTalkToTheCactpotCashierYourself" xml:space="preserve">
+    <value>Nutze /saucy jumbo go oder sprich selbst mit der Glückskaktor-Kassiererin. Saucy holt deine Gewinne ab, bringt dich dann zum Jumbo-Glückskaktor-Verkäufer und übernimmt Ticketdialog und Bestätigung.</value>
   </data>
   <data name="ComingUp" xml:space="preserve">
     <value>Als Nächstes</value>
