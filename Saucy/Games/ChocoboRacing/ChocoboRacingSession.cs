@@ -233,7 +233,8 @@ internal static unsafe class ChocoboRacingSession
         }
 
         var popped = ContentsFinder.Instance()->QueueInfo.PoppedQueueEntry;
-        if (popped.ContentType == ContentsType.Roulette && Enum.IsDefined((ChocoboRaceRoulette)popped.Id) &&
+        // The server swaps the queued race for a hidden "Chocobo Race: Random" roulette (26-38), so the enum alone misses the pop.
+        if (popped.ContentType == ContentsType.Roulette && popped.Id is >= (uint)ChocoboRaceRoulette.SagoliiRoad and <= 38 &&
             EzThrottler.Throttle("Saucy.ChocoboRacing.Commence", 2000))
         {
             confirm.Commence();
