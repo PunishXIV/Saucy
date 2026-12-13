@@ -41,6 +41,22 @@ public unsafe partial class PluginUI
         SaucyTheme.DrawCard(GamesStrings.Pacing, null, DrawChocoboRacePacing);
         SaucyTheme.DrawCard(GamesStrings.Items, null, DrawChocoboRaceItems);
         SaucyTheme.DrawCard(GamesStrings.Abilities, null, DrawChocoboRaceAbilities);
+        if (C.ShowDebugUi)
+        {
+            SaucyTheme.DrawCard("Debug", null, DrawChocoboRaceDebug);
+        }
+    }
+
+    private static void DrawChocoboRaceDebug()
+    {
+        var overlay = RaceCfg.ShowSteeringOverlay;
+        if (ImGui.Checkbox("Show steering overlay###SaucyRaceSteeringOverlay", ref overlay))
+        {
+            RaceCfg.ShowSteeringOverlay = overlay;
+            C.Save();
+        }
+
+        ImGuiComponents.HelpMarker("Draws the lanes ahead, where the steering is heading, where the chocobo would stop if it let go now, and the panel or box it has picked. Only while the debug UI is on.");
     }
 
     private static string RouletteName(ChocoboRaceRoulette roulette) =>
@@ -95,12 +111,6 @@ public unsafe partial class PluginUI
         if (ChocoboRaceDriver.IsPausedForManualInput)
         {
             ImGui.TextColored(ImGuiColors.DalamudYellow, Loc.Format(GamesStrings.ManualInputDetectedControlPausedX, ChocoboRaceDriver.ManualPauseSecondsLeft));
-        }
-
-        if (ChocoboRaceDriver.MissingKeybinds.Count > 0)
-        {
-            ImGui.TextColored(ImGuiColors.DalamudRed,
-                Loc.Format(GamesStrings.SetTheseKeybindsWithoutAModifierKeyX, string.Join(", ", ChocoboRaceDriver.MissingKeybinds)));
         }
     }
 

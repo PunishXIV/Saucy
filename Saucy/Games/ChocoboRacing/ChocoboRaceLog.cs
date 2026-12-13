@@ -19,6 +19,7 @@ internal static unsafe class ChocoboRaceLog
 
     private static readonly StringBuilder Lines = new();
     private static bool requested;
+    private static (bool Left, bool Right, int Turn) lastTurn;
 
     public static void RequestChocobo()
     {
@@ -29,14 +30,27 @@ internal static unsafe class ChocoboRaceLog
         }
     }
 
-    public static void Reset() => Lines.Clear();
+    public static void Reset()
+    {
+        Lines.Clear();
+        lastTurn = default;
+    }
 
     public static void Record()
     {
         if (!C.ShowDebugUi || !ChocoboRaceReader.TryGetDirector(out var director) ||
             director->State != RaceChocoboDirector.RaceState.Racing ||
-            !ChocoboRaceReader.TryGetLocalRacer(out var racer) || racer.HasFinished ||
-            !EzThrottler.Throttle("Saucy.ChocoboRacing.Log", 200))
+            !ChocoboRaceReader.TryGetLocalRacer(out var racer) || racer.HasFinished)
+        {
+            return;
+        }
+
+        // A row every 0.2 s, and one on every frame the turn sent or the server's turn for this chocobo changes, so the
+        // time between the two can be read to the frame.
+        var turn = (director->IsTurningLeft, director->IsTurningRight, (int)racer.Turn);
+        var turnChanged = turn != lastTurn;
+        lastTurn = turn;
+        if (!EzThrottler.Throttle("Saucy.ChocoboRacing.Log", 200) && !turnChanged)
         {
             return;
         }
@@ -47,11 +61,11 @@ internal static unsafe class ChocoboRaceLog
             Lines.AppendLine(Invariant($"# race {Svc.ClientState.TerritoryType} duty {GameMain.Instance()->CurrentContentFinderConditionId} track {cfg.Roulette}"));
             Lines.AppendLine(Invariant($"# settings sprintFrom={cfg.FinalSprintPercent} easeLathered={cfg.EaseWhenLathered} freeLane={cfg.FreeLane} lanes={cfg.PreferredLaneMin}-{cfg.PreferredLaneMax} ping={cfg.PingCorrection}"));
             Lines.AppendLine("# before " + DescribeChocobo());
-            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,braking,item,x,y,z,near");
+            Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,near");
         }
 
         var near = string.Join(' ', Svc.Objects.Where(o => o.ObjectKind == ObjectKind.EventObj && Player.DistanceTo(o) < 4f).Select(o => o.BaseId));
-        Lines.AppendLine(Invariant($"{director->StateTimer:F2},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{near}"));
+        Lines.AppendLine(Invariant($"{director->StateTimer:F3},{director->Progress:F4},{racer.Stamina:F3},{ChocoboRaceReader.GetPlace(racer)},{ChocoboRaceDriver.CurrentLane},{ChocoboRaceReader.GetHudState()},{racer.StatusFlags:X},{B(director->IsAccelerating)},{B(director->IsTurningLeft)},{B(director->IsTurningRight)},{(int)racer.Turn},{B(director->IsDecelerating)},{director->HeldItem},{racer.Position.X:F2},{racer.Position.Y:F2},{racer.Position.Z:F2},{near}"));
     }
 
     public static void Finish()

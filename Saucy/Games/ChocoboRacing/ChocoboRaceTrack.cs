@@ -14,9 +14,13 @@ internal static class ChocoboRaceTrack
 {
     public const uint RacingChocoboDataId = 3705;
 
-    public static readonly uint[] GroundTreasures = [2005038, 2005041];
-    public static readonly uint[] FlyingTreasures = [2005025, 2005024];
-    public static readonly uint[] BadTreasures = [2005039, 2005040];
+    // From the shared groups the event objects use (bgcommon/world/chr/shared/for_bg/sgbg_w_chr_00N_01a.sgb).
+    public static readonly uint[] GroundTreasures = [2005038, 2005041]; // blue panel, green panel
+    public static readonly uint[] FlyingTreasures = [2005025, 2005024]; // silver treasure box, gold treasure box
+    public static readonly uint[] BadTreasures = [2005039, 2005040]; // purple panel, red panel
+
+    // A projection outside the course section is only used when it is this much closer than the best one inside it.
+    private const float OutsideSectionPreference = 3f;
 
     private static readonly Dictionary<uint, (Vector2 Point, float Radius)> NoSteerAreas = new()
     {
@@ -60,6 +64,14 @@ internal static class ChocoboRaceTrack
                     break;
                 }
 
+                // 391_7.json used to be a copy of 391_1.json, which made steering on Tranquil Paths treat one lane as two.
+                // An old copy can still sit in the output folder.
+                if (trackLanes.Any(existing => existing.SequenceEqual(points)))
+                {
+                    Svc.Log.Warning($"[ChocoboRacing] Skipped {Path.GetFileName(path)}: it repeats an earlier lane");
+                    continue;
+                }
+
                 trackLanes.Add(points);
             }
 
@@ -69,6 +81,69 @@ internal static class ChocoboRaceTrack
 
         return result;
     }
+
+    // Position across the track in lanes: 0 on the first lane, lanes.Count - 1 on the last, fractions between. Measured
+    // along the line between the closest points on the two outer lanes, so it is smooth where the inner lanes bunch up.
+    public static bool TryGetLateral(List<List<Vector3>> trackLanes, Vector3 position, out float lateral)
+    {
+        lateral = 0f;
+        if (trackLanes.Count < 2)
+        {
+            return false;
+        }
+
+        var first = Project(trackLanes[0], position, float.MinValue).Point;
+        var last = Project(trackLanes[^1], position, float.MinValue).Point;
+        var across = new Vector2(last.X - first.X, last.Z - first.Z);
+        var width = across.LengthSquared();
+        if (width < 1f)
+        {
+            return false; // the outer lanes meet here, so there is no direction to measure along
+        }
+
+        lateral = Vector2.Dot(new Vector2(position.X - first.X, position.Z - first.Z), across) / width * (trackLanes.Count - 1);
+        return true;
+    }
+
+    // Where a lane runs at this point of the track, on the same scale as TryGetLateral. Lanes are not evenly spaced, so
+    // lane 3 can sit at 3.3.
+    public static float GetLaneLateral(List<List<Vector3>> trackLanes, int lane, Vector3 position) =>
+        TryGetLateral(trackLanes, Project(trackLanes[lane], position, float.MinValue).Point, out var lateral) ? lateral : lane;
+
+    // The world point at a position across the track (same scale as TryGetLateral), `ahead` units further along than
+    // `position`. Used to draw the steering.
+    public static Vector3 GetPointAhead(List<List<Vector3>> trackLanes, Vector3 position, float lateral, float ahead)
+    {
+        var first = GetPointAlong(trackLanes[0], Project(trackLanes[0], position, float.MinValue).Along + ahead);
+        var last = GetPointAlong(trackLanes[^1], Project(trackLanes[^1], position, float.MinValue).Along + ahead);
+        return trackLanes.Count < 2 ? first : Vector3.Lerp(first, last, lateral / (trackLanes.Count - 1));
+    }
+
+    public static Vector3 GetPointAlong(List<Vector3> lane, float along)
+    {
+        var cumulative = GetCumulative(lane);
+        if (along <= 0f)
+        {
+            return lane[0];
+        }
+
+        var index = Array.BinarySearch(cumulative, along);
+        if (index >= 0)
+        {
+            return lane[index];
+        }
+
+        index = ~index;
+        if (index >= lane.Count)
+        {
+            return lane[^1];
+        }
+
+        var segment = cumulative[index] - cumulative[index - 1];
+        return segment > 0f ? Vector3.Lerp(lane[index - 1], lane[index], (along - cumulative[index - 1]) / segment) : lane[index];
+    }
+
+    public static float GetDistanceAlong(List<Vector3> lane, Vector3 position) => DistanceAlongLane(lane, position);
 
     public static int GetClosestLaneIndex(List<List<Vector3>> trackLanes, Vector3 position, out bool isPrecise)
     {
@@ -94,13 +169,11 @@ internal static class ChocoboRaceTrack
         return result;
     }
 
-    public static bool FindClosestAhead(List<List<Vector3>> trackLanes, Vector3 from, IReadOnlyList<Vector3> targets,
-        out int laneIndex, out int targetIndex, out bool isInAir, out float distance)
+    // Every target ahead with its lane and how far ahead it is along that lane, nearest first.
+    public static List<(int Index, int Lane, float Gap, float Distance, bool InAir)> GetTargetsAhead(
+        List<List<Vector3>> trackLanes, Vector3 from, IReadOnlyList<Vector3> targets)
     {
-        laneIndex = -1;
-        targetIndex = -1;
-        isInAir = false;
-        distance = float.MaxValue;
+        var result = new List<(int Index, int Lane, float Gap, float Distance, bool InAir)>();
         for (var i = 0; i < targets.Count; i++)
         {
             var target = targets[i];
@@ -111,24 +184,15 @@ internal static class ChocoboRaceTrack
             }
 
             var points = trackLanes[lane];
-            if (DistanceAlongLane(points, target) <= DistanceAlongLane(points, from))
+            var gap = DistanceAlongLane(points, target) - DistanceAlongLane(points, from);
+            if (gap > 0f)
             {
-                continue;
+                result.Add((i, lane, gap, Vector3.Distance(from, target), IsAboveLane(points, target)));
             }
-
-            var d = Vector3.Distance(from, target);
-            if (d >= distance)
-            {
-                continue;
-            }
-
-            distance = d;
-            laneIndex = lane;
-            targetIndex = i;
-            isInAir = IsAboveLane(points, target);
         }
 
-        return targetIndex >= 0;
+        result.Sort((a, b) => a.Gap.CompareTo(b.Gap));
+        return result;
     }
 
     public static bool IsRacerAhead(List<Vector3> lane, Vector3 from, float range)
@@ -164,69 +228,75 @@ internal static class ChocoboRaceTrack
             .Where(row => row.ChocoboRaceAbilityType.ValueNullable?.IsActive == true)
             .Select(row => row.RowId)]).Contains(abilityId);
 
-    private static float DistanceToLane(List<Vector3> lane, Vector3 position)
+    private static float DistanceToLane(List<Vector3> lane, Vector3 position) => Project(lane, position, float.MinValue).Distance;
+
+    private static float DistanceAlongLane(List<Vector3> lane, Vector3 position) => Project(lane, position, float.MinValue).Along;
+
+    // Distance along the lane, only considering the lane from minAlong on.
+    public static float DistanceAlongLaneFrom(List<Vector3> lane, Vector3 position, float minAlong) =>
+        Project(lane, position, minAlong, useSection: false).Along;
+
+    private static bool IsAboveLane(List<Vector3> lane, Vector3 position) => position.Y > Project(lane, position, float.MinValue).Point.Y + 2f;
+
+    // The closest point on the lane. While the course section is known, points in it win unless a point outside it is
+    // clearly closer, so a part of the course that passes nearby is not mistaken for the current one.
+    private static (Vector3 Point, float Distance, float Along) Project(List<Vector3> lane, Vector3 position, float minAlong, bool useSection = true)
     {
-        var best = float.MaxValue;
+        var cumulative = GetCumulative(lane);
+        var sectionMin = float.MinValue;
+        var sectionMax = float.MaxValue;
+        var hasSection = useSection && ChocoboRaceCourse.TryGetWindow(lane, out sectionMin, out sectionMax);
+        (Vector3 Point, float Distance, float Along) best = (lane[0], float.MaxValue, 0f);
+        var bestInSection = best;
         for (var i = 0; i < lane.Count - 1; i++)
         {
-            best = Math.Min(best, Vector3.Distance(position, ProjectOntoSegment(position, lane[i], lane[i + 1])));
+            if (cumulative[i + 1] < minAlong)
+            {
+                continue;
+            }
+
+            var point = ProjectOntoSegment(position, lane[i], lane[i + 1]);
+            var distance = Vector3.Distance(position, point);
+            if (distance >= best.Distance && (!hasSection || distance >= bestInSection.Distance))
+            {
+                continue;
+            }
+
+            var candidate = (point, distance, cumulative[i] + Vector3.Distance(lane[i], point));
+            if (distance < best.Distance)
+            {
+                best = candidate;
+            }
+
+            if (hasSection && distance < bestInSection.Distance && cumulative[i + 1] >= sectionMin && cumulative[i] <= sectionMax)
+            {
+                bestInSection = candidate;
+            }
         }
 
-        return best;
+        return hasSection && bestInSection.Distance < float.MaxValue && best.Distance + OutsideSectionPreference >= bestInSection.Distance
+            ? bestInSection
+            : best;
     }
 
-    private static float DistanceAlongLane(List<Vector3> lane, Vector3 position)
+    private static readonly Dictionary<List<Vector3>, float[]> Cumulative = [];
+
+    public static float GetLaneLength(List<Vector3> lane) => GetCumulative(lane)[^1];
+
+    private static float[] GetCumulative(List<Vector3> lane)
     {
-        var best = float.MaxValue;
-        var result = 0f;
-        var travelled = 0f;
-        for (var i = 0; i < lane.Count - 1; i++)
+        if (!Cumulative.TryGetValue(lane, out var cumulative))
         {
-            var a = lane[i];
-            var b = lane[i + 1];
-            var projected = ProjectOntoSegment(position, a, b);
-            var segment = Vector3.Distance(a, b);
-            var d = Vector3.DistanceSquared(position, projected);
-            if (d < best)
+            cumulative = new float[lane.Count];
+            for (var i = 1; i < lane.Count; i++)
             {
-                best = d;
-                result = travelled + Vector3.Distance(a, projected);
+                cumulative[i] = cumulative[i - 1] + Vector3.Distance(lane[i - 1], lane[i]);
             }
 
-            travelled += segment;
+            Cumulative[lane] = cumulative;
         }
 
-        return result;
-    }
-
-    private static bool IsAboveLane(List<Vector3> lane, Vector3 position)
-    {
-        var best = float.MaxValue;
-        var projected = Vector3.Zero;
-        for (var i = 0; i < lane.Count - 1; i++)
-        {
-            var p = ProjectOntoSegment(position, lane[i], lane[i + 1]);
-            var d = Vector3.DistanceSquared(position, p);
-            if (d < best)
-            {
-                best = d;
-                projected = p;
-            }
-        }
-
-        var height = 0f;
-        best = float.MaxValue;
-        foreach (var point in lane)
-        {
-            var d = Vector2.DistanceSquared(new(projected.X, projected.Z), new(point.X, point.Z));
-            if (d < best)
-            {
-                best = d;
-                height = point.Y;
-            }
-        }
-
-        return position.Y > height + 2f;
+        return cumulative;
     }
 
     private static Vector3 ProjectOntoSegment(Vector3 point, Vector3 a, Vector3 b)

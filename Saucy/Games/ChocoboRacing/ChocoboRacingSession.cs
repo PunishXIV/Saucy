@@ -22,12 +22,19 @@ public sealed class ChocoboRacingModule : Module
     public override string InternalName => ModuleNames.ChocoboRacing;
     public override string Name => "Chocobo Racing";
 
-    public override void Enable() => Svc.Framework.Update += OnFrameworkUpdate;
+    public override void Enable()
+    {
+        ChocoboRaceDriver.EnableHook();
+        Svc.Framework.Update += OnFrameworkUpdate;
+        Svc.PluginInterface.UiBuilder.Draw += ChocoboRaceOverlay.Draw;
+    }
 
     public override void Disable()
     {
         Svc.Framework.Update -= OnFrameworkUpdate;
+        Svc.PluginInterface.UiBuilder.Draw -= ChocoboRaceOverlay.Draw;
         ChocoboRacingSession.Reset();
+        ChocoboRaceDriver.DisableHook();
     }
 
     private static void OnFrameworkUpdate(IFramework _) => ChocoboRacingSession.Tick();
@@ -44,7 +51,6 @@ internal static unsafe class ChocoboRacingSession
     private static long rewardUntil;
     private static int lastMgp = -1;
     private static uint lastTerritory;
-    private static bool keybindWarningShown;
 
     public static string Status { get; private set; } = "Waiting";
 
@@ -65,7 +71,6 @@ internal static unsafe class ChocoboRacingSession
             DisableConflictingModules();
             racesDone = 0;
             nextQueueAt = 0;
-            keybindWarningShown = false;
         }
 
         C.SetModuleEnabled(ModuleNames.ChocoboRacing, on);
@@ -86,6 +91,7 @@ internal static unsafe class ChocoboRacingSession
     public static void Reset()
     {
         ChocoboRaceDriver.Release();
+        ChocoboRaceCourse.Reset();
         raceStarted = false;
         resultHandled = false;
         rewardUntil = 0;
@@ -126,6 +132,7 @@ internal static unsafe class ChocoboRacingSession
 
         lastTerritory = territory;
         ChocoboRaceLog.Reset();
+        ChocoboRaceCourse.Reset();
         raceStarted = false;
         resultHandled = false;
         if (cooldownArmed)
@@ -142,11 +149,11 @@ internal static unsafe class ChocoboRacingSession
         {
             raceStarted = true;
             lastMgp = ChocoboRaceReader.GetMgp();
+            ChocoboRaceCourse.Reset(); // the course and gates passed belong to the previous race until now
         }
 
         if (raceStarted)
         {
-            WarnMissingKeybinds();
             ChocoboRaceDriver.Drive();
             ChocoboRaceLog.Record();
             Status = state == RaceChocoboDirector.RaceState.Racing ? "Racing" : "Waiting for the race to start";
@@ -158,17 +165,6 @@ internal static unsafe class ChocoboRacingSession
         }
 
         TickResult();
-    }
-
-    private static void WarnMissingKeybinds()
-    {
-        if (keybindWarningShown || ChocoboRaceDriver.MissingKeybinds.Count == 0)
-        {
-            return;
-        }
-
-        keybindWarningShown = true;
-        DuoLog.Warning(Loc.Format(ChatStrings.ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX, string.Join(", ", ChocoboRaceDriver.MissingKeybinds)));
     }
 
     private static void TickResult()

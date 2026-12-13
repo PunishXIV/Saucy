@@ -1,7 +1,5 @@
-using Dalamud.Game.ClientState.Keys;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
-using FFXIVClientStructs.FFXIV.Client.System.Input;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
@@ -88,33 +86,6 @@ internal static unsafe class ChocoboRaceReader
             if (director->Racers[i].CurrentPlace == local.CurrentPlace - 1)
             {
                 ahead = director->Racers[i];
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public static bool TryGetKey(InputId input, out VirtualKey key)
-    {
-        key = VirtualKey.NO_KEY;
-        var inputData = UIInputData.Instance();
-        if (inputData == null)
-        {
-            return false;
-        }
-
-        var keybind = inputData->GetKeybind(input);
-        if (keybind == null)
-        {
-            return false;
-        }
-
-        foreach (var setting in keybind->KeySettings)
-        {
-            if (setting.Key != 0 && setting.KeyModifier == 0)
-            {
-                key = (VirtualKey)setting.Key;
                 return true;
             }
         }
