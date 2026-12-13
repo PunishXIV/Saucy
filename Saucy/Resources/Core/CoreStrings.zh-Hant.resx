@@ -137,6 +137,9 @@
   <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
     <value>與NPC或好友比賽</value>
   </data>
+  <data name="NPCTablesOrDutyFinderMatches" xml:space="preserve">
+    <value>NPC 牌桌或任務搜尋器對局</value>
+  </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → 切換除錯面板</value>
   </data>

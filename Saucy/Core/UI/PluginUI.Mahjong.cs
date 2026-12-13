@@ -81,7 +81,7 @@ public partial class PluginUI
         ImGui.TextDisabled(Loc.T(MahjongSession.Status));
         ImGui.TextDisabled(Loc.Format(MahjongCfg.WinsOnly ? GamesStrings.WinsLeftThisSessionX : GamesStrings.MatchesLeftThisSessionX,
             MahjongSession.RemainingMatches));
-        if (MahjongAutoPlay.LastDecision.Length > 0)
+        if (C.ShowDebugUi && MahjongAutoPlay.LastDecision.Length > 0)
         {
             ImGui.TextColored(ImGuiColors.DalamudGrey, MahjongAutoPlay.LastDecision);
         }

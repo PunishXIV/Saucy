@@ -137,17 +137,9 @@ public unsafe partial class PluginUI : Window
             _selectedNav = NavItem.Debug;
             IsOpen = true;
         }
-        else
+        else if (_selectedNav == NavItem.Debug)
         {
-            if (_selectedNav is NavItem.Debug or NavItem.Mahjong)
-            {
-                _selectedNav = NavItem.Home;
-            }
-
-            if (Mahjong.MahjongSession.IsEnabled)
-            {
-                Mahjong.MahjongSession.SetEnabled(false);
-            }
+            _selectedNav = NavItem.Home;
         }
     }
 
@@ -219,7 +211,7 @@ public unsafe partial class PluginUI : Window
     }
 
     private static bool IsVisible(Page page) =>
-        C.ShowDebugUi || page.Item is not (NavItem.Debug or NavItem.Mahjong);
+        C.ShowDebugUi || page.Item != NavItem.Debug;
 
     private void DrawMenu(bool iconsOnly, bool narrow)
     {

@@ -137,6 +137,9 @@
   <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
     <value>courses contre des PNJ ou des amis</value>
   </data>
+  <data name="NPCTablesOrDutyFinderMatches" xml:space="preserve">
+    <value>tables de PNJ ou parties via l'outil de mission</value>
+  </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → activer/désactiver les panneaux de débogage</value>
   </data>
