@@ -228,4 +228,10 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
     <value>[Saucy] Your chocobo reached rank {0}. Chocobo Racing is off. Next: {1}</value>
   </data>
+  <data name="ChocoboErrandStopped" xml:space="preserve">
+    <value>[Saucy] Something unexpected happened, so Saucy stopped. Nothing more will be bought.</value>
+  </data>
+  <data name="ChocoboRetireYourTurn" xml:space="preserve">
+    <value>[Saucy] Your turn: answer the trainer yourself. Retiring cannot be undone.</value>
+  </data>
 </root>

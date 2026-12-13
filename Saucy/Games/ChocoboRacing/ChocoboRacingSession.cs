@@ -81,7 +81,8 @@ internal static unsafe class ChocoboRacingSession
         rankCheckUntil = 0;
         if (on)
         {
-            DisableConflictingModules();
+            StableErrand.Stop();
+            DisableConflictingModules(ModuleDisplayNames.ChocoboRacing);
             racesDone = 0;
             nextQueueAt = 0;
         }
@@ -375,9 +376,8 @@ internal static unsafe class ChocoboRacingSession
         }
     }
 
-    private static void DisableConflictingModules()
+    public static void DisableConflictingModules(string label)
     {
-        var label = ModuleDisplayNames.ChocoboRacing;
         void Disabled(string name) => DuoLog.Warning(Loc.Format(ChatStrings.DisabledXToEnableX, Loc.T(name), Loc.T(label)));
 
         foreach (var (module, name) in new[]

@@ -334,6 +334,7 @@ internal static unsafe class MahjongSession
 
     private static void DisableConflictingModules()
     {
+        ChocoboBreeding.StableErrand.Stop();
         var label = ModuleDisplayNames.Mahjong;
         void Disabled(string name) => DuoLog.Warning(Loc.Format(ChatStrings.DisabledXToEnableX, Loc.T(name), Loc.T(label)));
 

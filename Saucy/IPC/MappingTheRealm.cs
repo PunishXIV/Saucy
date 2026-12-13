@@ -33,7 +33,7 @@ internal static class MappingTheRealm
         IsPathingRpc.TryInvoke(out var pathing) &&
         pathing;
 
-    public static Task PathToInteractable(uint territoryId, Vector3 position, uint baseId, float range)
+    public static Task PathToInteractable(uint territoryId, Vector3 position, uint baseId, float range = 0f)
     {
         try
         {

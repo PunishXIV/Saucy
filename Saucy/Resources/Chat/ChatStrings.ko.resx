@@ -228,4 +228,10 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
     <value>[Saucy] 초코보가 랭크 {0}에 도달했습니다. 초코보 레이스를 껐습니다. 다음: {1}</value>
   </data>
+  <data name="ChocoboErrandStopped" xml:space="preserve">
+    <value>[Saucy] 예상치 못한 일이 생겨 중지했습니다. 더 이상 구입하지 않습니다.</value>
+  </data>
+  <data name="ChocoboRetireYourTurn" xml:space="preserve">
+    <value>[Saucy] 조련사의 질문에 직접 대답하세요. 은퇴는 되돌릴 수 없습니다.</value>
+  </data>
 </root>

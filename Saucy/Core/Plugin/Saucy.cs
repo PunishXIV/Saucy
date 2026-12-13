@@ -197,6 +197,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             Svc.ClientState.Login -= AnnounceRaceRewards;
             Svc.Framework.Update -= RunBot;
             GoldSaucerGateRunner.Stop();
+            ChocoboBreeding.StableErrand.Stop();
             PrepareTriadSessionForPluginUnload();
             _triadCollectionHost?.Dispose();
             YesAlready.ResumeIfPausedBySaucy();
@@ -245,6 +246,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
     internal static void StopEverything()
     {
         GoldSaucerGateRunner.Stop();
+        ChocoboBreeding.StableErrand.Stop();
         RetainerBellTrip.Stop();
         JumboCactpot.JumboCactpotBrokerPath.CancelCashierTalk();
         if (travelCommandRoute is { IsCompleted: false })

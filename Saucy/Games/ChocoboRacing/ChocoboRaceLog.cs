@@ -57,7 +57,7 @@ internal static unsafe class ChocoboRaceLog
         {
             var cfg = C.ChocoboRacing;
             Lines.AppendLine(Invariant($"# race {Svc.ClientState.TerritoryType} duty {GameMain.Instance()->CurrentContentFinderConditionId} track {cfg.Roulette} rankGoal {cfg.RankGoal}"));
-            Lines.AppendLine(Invariant($"# settings sprintFrom={cfg.FinalSprintPercent} easeLathered={cfg.EaseWhenLathered} freeLane={cfg.FreeLane} lanes={cfg.PreferredLaneMin}-{cfg.PreferredLaneMax} ping={cfg.PingCorrection}"));
+            Lines.AppendLine(Invariant($"# settings sprintFrom={cfg.FinalSprintPercent} freeLane={cfg.FreeLane} lanes={cfg.PreferredLaneMin}-{cfg.PreferredLaneMax} ping={cfg.PingCorrection}"));
             Lines.AppendLine("# before " + DescribeChocobo());
             Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,near");
         }

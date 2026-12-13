@@ -13,9 +13,9 @@ namespace Saucy.ChocoboBreeding;
 internal static unsafe class RaceChocobo
 {
     private const uint DressageType = 14;
-    private const uint DressageManual = 9897; // Dressage III
-    private const uint LetheWater = 9899;
-    private const uint FirstForm = 9561; // Fledgling Chocobo Registration G1-M
+    public const uint DressageManual = 9897; // Dressage III
+    public const uint LetheWater = 9899;
+    public const uint FirstForm = 9561; // Fledgling Chocobo Registration G1-M
 
     private static readonly InventoryType[] Bags =
         [InventoryType.Inventory1, InventoryType.Inventory2, InventoryType.Inventory3, InventoryType.Inventory4];
@@ -35,6 +35,60 @@ internal static unsafe class RaceChocobo
     public static bool CanRequest => Svc.PlayerState.IsLoaded && !Svc.Condition[ConditionFlag.BoundByDuty56];
 
     public static (int Rank, int Experience) Progress => IsLoaded ? (Manager->Rank, Manager->ExperienceCurrent) : default;
+
+    public static byte LearnedAbility => IsLoaded ? Manager->AbilityLearned : (byte)0;
+
+    public static bool HasLearnedDressage => AbilityType(LearnedAbility) == DressageType;
+
+    public static string ManualAbilityName(uint manual) =>
+        AbilityName(Svc.Data.GetExcelSheet<RacingChocoboItem>().FirstOrDefault(row => row.Item.RowId == manual).Unknown0);
+
+    public static bool TryFindSlot(uint item, out InventoryType bag, out int slot)
+    {
+        foreach (var candidate in Bags)
+        {
+            var container = InventoryManager.Instance()->GetInventoryContainer(candidate);
+            for (var i = 0; container != null && i < container->Size; i++)
+            {
+                var entry = container->GetInventorySlot(i);
+                if (entry != null && entry->GetBaseItemId() == item)
+                {
+                    bag = candidate;
+                    slot = i;
+                    return true;
+                }
+            }
+        }
+
+        bag = default;
+        slot = -1;
+        return false;
+    }
+
+    public static bool TryFindSlotKey(uint form, out uint key)
+    {
+        foreach (var bag in Bags)
+        {
+            var container = InventoryManager.Instance()->GetInventoryContainer(bag);
+            for (var i = 0; container != null && i < container->Size; i++)
+            {
+                var entry = container->GetInventorySlot(i);
+                if (entry != null && entry->GetBaseItemId() == form && entry->GetCondition() > 0)
+                {
+                    key = ((uint)bag << 16) | (uint)i;
+                    return true;
+                }
+            }
+        }
+
+        key = 0;
+        return false;
+    }
+
+    public static bool IsFemaleForm(uint form) => FormRows.TryGetValue(form, out var row) && IsFemale(row);
+
+    public static int CoveringFee(uint form, uint mate) =>
+        Svc.Data.GetExcelSheet<RacingChocoboGrade>().GetRow((uint)Math.Max(Pedigree(FormRows[form]), Pedigree(FormRows[mate]))).Unknown0;
 
     public static void RequestOnce()
     {
@@ -85,6 +139,8 @@ internal static unsafe class RaceChocobo
         return forms;
     }
 
+    public static void RefreshForms() => forms = ReadForms();
+
     public static string ItemName(uint itemId) => Svc.Data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.Name.ToString() ?? itemId.ToString();
 
     public static string AbilityName(byte ability) =>
@@ -109,7 +165,7 @@ internal static unsafe class RaceChocobo
     private static uint AbilityType(byte ability) =>
         Svc.Data.GetExcelSheet<ChocoboRaceAbility>().GetRowOrDefault(ability)?.ChocoboRaceAbilityType.RowId ?? 0;
 
-    private static uint PermissionId(int pedigree, bool female) =>
+    public static uint PermissionId(int pedigree, bool female) =>
         FormRows.Values.FirstOrDefault(row => row.Category == (byte)FormKind.Permission && IsFemale(row) == female && Pedigree(row) == pedigree).Item.RowId;
 
     private static bool IsFemale(RacingChocoboItem row) => row.Unknown0 == 1;

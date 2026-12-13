@@ -227,4 +227,10 @@
   <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
     <value>[Saucy] 你的陸行鳥已達到等級 {0}，陸行鳥競賽已關閉。下一步：{1}</value>
   </data>
+  <data name="ChocoboErrandStopped" xml:space="preserve">
+    <value>[Saucy] 發生了意外情況，Saucy 已停止，不會再購買任何物品。</value>
+  </data>
+  <data name="ChocoboRetireYourTurn" xml:space="preserve">
+    <value>[Saucy] 輪到你了：請自己回答訓練師。退役後無法復原。</value>
+  </data>
 </root>

@@ -306,21 +306,6 @@ internal static unsafe class ChocoboRaceDriver
             return true;
         }
 
-        if (Cfg.EaseWhenLathered && stamina > 10 && ChocoboRaceReader.GetHudState() == RaceHudState.Lathered)
-        {
-            if (EzThrottler.Throttle("Saucy.ChocoboRacing.Lather", 4000))
-            {
-                EzThrottler.Throttle("Saucy.ChocoboRacing.LatherEase", 900, true);
-            }
-
-            // A short let-off. sprinting is left alone so the pacing carries on afterward instead of waiting for the
-            // budget to climb back to the start threshold.
-            if (!EzThrottler.Check("Saucy.ChocoboRacing.LatherEase"))
-            {
-                return false;
-            }
-        }
-
         if (stamina <= 3)
         {
             return false;

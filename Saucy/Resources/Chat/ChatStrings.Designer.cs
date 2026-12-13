@@ -416,5 +416,17 @@ namespace Saucy.Resources.Chat {
                 return ResourceManager.GetString("YourChocoboReachedRankXChocoboRacingIsOffNextY", resourceCulture);
             }
         }
+
+        internal static string ChocoboErrandStopped {
+            get {
+                return ResourceManager.GetString("ChocoboErrandStopped", resourceCulture);
+            }
+        }
+
+        internal static string ChocoboRetireYourTurn {
+            get {
+                return ResourceManager.GetString("ChocoboRetireYourTurn", resourceCulture);
+            }
+        }
     }
 }

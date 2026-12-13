@@ -125,4 +125,10 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
     <value>[Saucy] Dein Chocobo hat Rang {0} erreicht. Chocobo-Rennen ist aus. Als Nächstes: {1}</value>
   </data>
+  <data name="ChocoboErrandStopped" xml:space="preserve">
+    <value>[Saucy] Es ist etwas Unerwartetes passiert, daher hat Saucy angehalten. Es wird nichts mehr gekauft.</value>
+  </data>
+  <data name="ChocoboRetireYourTurn" xml:space="preserve">
+    <value>[Saucy] Du bist dran: Antworte der Trainerin selbst. Der Ruhestand kann nicht rückgängig gemacht werden.</value>
+  </data>
 </root>

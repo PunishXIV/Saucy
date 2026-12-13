@@ -482,12 +482,6 @@
   <data name="FinalSprintFromHelp" xml:space="preserve">
     <value>Saucyはレース全体でスタミナが持つように配分し、レースがここまで進んだら全力で走ります。</value>
   </data>
-  <data name="EaseOffWhenLathered" xml:space="preserve">
-    <value>疲労時に少し加速を緩める</value>
-  </data>
-  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
-    <value>チョコボが疲れている間、スタミナ節約のため数秒ごとに一瞬加速を止めます。</value>
-  </data>
   <data name="Abilities" xml:space="preserve">
     <value>アビリティ</value>
   </data>
@@ -601,5 +595,62 @@
   </data>
   <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
     <value>チョコボ調教師に「{1}」を渡して「{0}」を忘れさせます。レースで覚えたアビリティが枠を使っています。</value>
+  </data>
+  <data name="DoThisForMeXMGP" xml:space="preserve">
+    <value>代わりに実行（{0} MGP）</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="TravellingToChocoboSquare" xml:space="preserve">
+    <value>チョコボスクウェアへ移動中</value>
+  </data>
+  <data name="BuyingAtTheTackAndFeedTrader" xml:space="preserve">
+    <value>チョコボ用具商で購入中</value>
+  </data>
+  <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>チョコボ調教師と会話中</value>
+  </data>
+  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
+    <value>使用するのは最大{0} MGPです。</value>
+  </data>
+  <data name="ThisCannotBeUndone" xml:space="preserve">
+    <value>この操作は取り消せません。</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>確認</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="TakeMeToTheTrainer" xml:space="preserve">
+    <value>調教師のところへ移動</value>
+  </data>
+  <data name="YourTurnAnswerTheTrainer" xml:space="preserve">
+    <value>調教師の質問に自分で答えてください</value>
+  </data>
+  <data name="DoThisForMe" xml:space="preserve">
+    <value>代わりに実行</value>
+  </data>
+  <data name="DoThisForMeXGil" xml:space="preserve">
+    <value>代わりに実行（{0}ギル）</value>
+  </data>
+  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
+    <value>使用するのは最大{0}ギルです。</value>
+  </data>
+  <data name="TravellingToKatering" xml:space="preserve">
+    <value>ケイトリングのところへ移動中</value>
+  </data>
+  <data name="TalkingToKatering" xml:space="preserve">
+    <value>ケイトリングと会話中</value>
+  </data>
+  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
+    <value>名前はランダムに決まります。後で調教師のところで変更できます。</value>
+  </data>
+  <data name="TravellingToTheFeathertrader" xml:space="preserve">
+    <value>チョコボ博労のところへ移動中</value>
+  </data>
+  <data name="BuyingAtTheFeathertrader" xml:space="preserve">
+    <value>チョコボ博労で購入中</value>
   </data>
 </root>

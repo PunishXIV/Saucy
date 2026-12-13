@@ -464,12 +464,6 @@
   <data name="FinalSprintFromHelp" xml:space="preserve">
     <value>Saucy 会分配耐力让它撑完整场比赛，比赛进行到这里后全力冲刺。</value>
   </data>
-  <data name="EaseOffWhenLathered" xml:space="preserve">
-    <value>疲劳时短暂减速</value>
-  </data>
-  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
-    <value>陆行鸟疲劳时，Saucy 每隔几秒短暂松开加速以节省耐力。</value>
-  </data>
   <data name="Abilities" xml:space="preserve">
     <value>技能</value>
   </data>
@@ -583,5 +577,62 @@
   </data>
   <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
     <value>请竞赛陆行鸟训练师用{1}遗忘{0}。比赛中学会的技能占用了这个位置。</value>
+  </data>
+  <data name="DoThisForMeXMGP" xml:space="preserve">
+    <value>替我完成（{0} MGP）</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="TravellingToChocoboSquare" xml:space="preserve">
+    <value>正在前往陆行鸟广场</value>
+  </data>
+  <data name="BuyingAtTheTackAndFeedTrader" xml:space="preserve">
+    <value>正在饲料商人处购买</value>
+  </data>
+  <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>正在与竞赛陆行鸟训练师交谈</value>
+  </data>
+  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
+    <value>最多花费 {0} MGP。</value>
+  </data>
+  <data name="ThisCannotBeUndone" xml:space="preserve">
+    <value>此操作无法撤销。</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="TakeMeToTheTrainer" xml:space="preserve">
+    <value>带我去找训练师</value>
+  </data>
+  <data name="YourTurnAnswerTheTrainer" xml:space="preserve">
+    <value>轮到你了：请回答训练师</value>
+  </data>
+  <data name="DoThisForMe" xml:space="preserve">
+    <value>替我完成</value>
+  </data>
+  <data name="DoThisForMeXGil" xml:space="preserve">
+    <value>替我完成（{0} 金币）</value>
+  </data>
+  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
+    <value>最多花费 {0} 金币。</value>
+  </data>
+  <data name="TravellingToKatering" xml:space="preserve">
+    <value>正在前往 Katering 处</value>
+  </data>
+  <data name="TalkingToKatering" xml:space="preserve">
+    <value>正在与 Katering 交谈</value>
+  </data>
+  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
+    <value>名字会随机选择，之后可以在训练师处更改。</value>
+  </data>
+  <data name="TravellingToTheFeathertrader" xml:space="preserve">
+    <value>正在前往陆行鸟商人处</value>
+  </data>
+  <data name="BuyingAtTheFeathertrader" xml:space="preserve">
+    <value>正在陆行鸟商人处购买</value>
   </data>
 </root>

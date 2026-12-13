@@ -206,15 +206,6 @@ public partial class PluginUI
         }
 
         ImGuiComponents.HelpMarker(GamesStrings.FinalSprintFromHelp);
-
-        var lathered = RaceCfg.EaseWhenLathered;
-        if (ImGui.Checkbox($"{GamesStrings.EaseOffWhenLathered}###SaucyRaceLathered", ref lathered))
-        {
-            RaceCfg.EaseWhenLathered = lathered;
-            C.Save();
-        }
-
-        ImGuiComponents.HelpMarker(GamesStrings.EaseOffWhenLatheredHelp);
     }
 
     private static void DrawChocoboRaceAbilities()

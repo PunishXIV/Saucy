@@ -1,4 +1,5 @@
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -35,11 +36,28 @@ public unsafe partial class PluginUI
             return;
         }
 
+        if (StableErrand.IsRunning)
+        {
+            ImGui.TextUnformatted(Loc.T(StableErrand.Status));
+            if (ImGui.Button($"{GamesStrings.Stop}###SaucyStableStop"))
+            {
+                StableErrand.Stop();
+            }
+
+            return;
+        }
+
+        var offered = false;
         foreach (var step in RaceChocobo.GetSteps())
         {
             if (step.Kind != BreedingStepKind.Race)
             {
                 ImGui.TextWrapped(RaceChocobo.Describe(step));
+                if (!offered && StableErrand.TryGetCost(step, out var cost))
+                {
+                    offered = true;
+                    DrawStableErrand(step, cost);
+                }
             }
             else if (ChocoboRacingSession.IsEnabled && RaceCfg.RankGoal > 0)
             {
@@ -51,6 +69,74 @@ public unsafe partial class PluginUI
             {
                 ChocoboRacingSession.SetEnabled(true, step.Number);
             }
+        }
+    }
+
+    private static void DrawStableErrand(BreedingStep step, int cost)
+    {
+        if (step.Kind is BreedingStepKind.Retire or BreedingStepKind.Collect)
+        {
+            using var disabled = ImRaii.Disabled(!StableErrand.CanStart);
+            if (ImGui.Button($"{(step.Kind == BreedingStepKind.Retire ? GamesStrings.TakeMeToTheTrainer : GamesStrings.DoThisForMe)}###SaucyStableDirect"))
+            {
+                StableErrand.Start(step);
+            }
+
+            return;
+        }
+
+        const string popupId = "###SaucyStableConfirm";
+        var inGil = StableErrand.IsPaidInGil(step);
+        var label = cost == 0
+            ? GamesStrings.DoThisForMe
+            : Loc.Format(inGil ? GamesStrings.DoThisForMeXGil : GamesStrings.DoThisForMeXMGP, cost.ToString("N0"));
+        using (ImRaii.Disabled(!StableErrand.CanStart || !StableErrand.CanAfford(step, cost)))
+        {
+            if (ImGui.Button($"{label}###SaucyStableErrand"))
+            {
+                ImGui.OpenPopup(popupId);
+            }
+        }
+
+        using var popup = ImRaii.Popup(popupId);
+        if (!popup)
+        {
+            return;
+        }
+
+        ImGui.PushTextWrapPos(ImGui.GetFontSize() * 28);
+        ImGui.TextUnformatted(RaceChocobo.Describe(step));
+        if (step.Kind == BreedingStepKind.UnlearnAbility)
+        {
+            ImGui.TextUnformatted(RaceChocobo.Describe(step with { Kind = BreedingStepKind.TeachDressage }));
+        }
+
+        if (step.Kind == BreedingStepKind.Register)
+        {
+            ImGui.TextUnformatted(GamesStrings.TheNameIsPickedAtRandom);
+        }
+
+        if (cost > 0)
+        {
+            ImGui.TextUnformatted(Loc.Format(inGil ? GamesStrings.SaucySpendsAtMostXGil : GamesStrings.SaucySpendsAtMostXMGP, cost.ToString("N0")));
+        }
+
+        if (step.Kind is not (BreedingStepKind.BuyPermission or BreedingStepKind.BuyFirstForm))
+        {
+            ImGui.TextColored(ImGuiColors.DalamudOrange, GamesStrings.ThisCannotBeUndone);
+        }
+
+        ImGui.PopTextWrapPos();
+        if (ImGui.Button($"{GamesStrings.Confirm}###SaucyStableYes"))
+        {
+            StableErrand.Start(step);
+            ImGui.CloseCurrentPopup();
+        }
+
+        ImGui.SameLine();
+        if (ImGui.Button($"{GamesStrings.Cancel}###SaucyStableNo"))
+        {
+            ImGui.CloseCurrentPopup();
         }
     }
 

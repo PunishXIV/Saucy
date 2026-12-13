@@ -29,6 +29,21 @@ internal enum BreedingStepKind
     Done,
 }
 
+internal enum StableAction
+{
+    Done,
+    BuyLethe,
+    BuyManual,
+    BuyPermission,
+    Unlearn,
+    Teach,
+    OpenRetiring,
+    Cover,
+    Collect,
+    BuyForm,
+    Register,
+}
+
 internal sealed record BreedingForm(
     uint ItemId,
     FormKind Kind,
@@ -60,6 +75,13 @@ internal static class ChocoboBreedingPlan
 
     public static List<BreedingStep> GetSteps(OwnChocobo? own, IReadOnlyCollection<BreedingForm> forms, DateTime now) =>
         own != null ? OwnSteps(own) : [FormStep(forms, now)];
+
+    public static StableAction NextStableAction(bool slotTaken, bool hasDressage, bool hasLethe, bool hasManual) =>
+        hasDressage ? StableAction.Done
+        : slotTaken && !hasLethe ? StableAction.BuyLethe
+        : !hasManual ? StableAction.BuyManual
+        : slotTaken ? StableAction.Unlearn
+        : StableAction.Teach;
 
     private static List<BreedingStep> OwnSteps(OwnChocobo own)
     {
@@ -127,12 +149,19 @@ internal static class ChocoboBreedingPlan
         }
 
         var mate = forms
-            .Where(f => f.Kind is FormKind.Retired or FormKind.Permission && f.Capacity > 0 && f.Female != parent.Female && f.Pedigree >= parent.Pedigree)
+            .Where(f => f.Capacity > 0 && f.Female != parent.Female && IsWorthUsing(f, parent.Pedigree))
             .MinBy(f => f.Pedigree);
         return mate != null
             ? new(BreedingStepKind.Cover, parent.ItemId, mate.ItemId, Math.Min(parent.Pedigree + 1, MaxPedigree))
             : new(BreedingStepKind.BuyPermission, parent.ItemId, Number: parent.Pedigree, Female: !parent.Female);
     }
+
+    private static bool IsWorthUsing(BreedingForm mate, int pedigree) => mate.Kind switch
+    {
+        FormKind.Retired => mate.Pedigree >= pedigree,
+        FormKind.Permission => mate.Pedigree == pedigree || (pedigree == MaxPedigree - 1 && mate.Pedigree == MaxPedigree),
+        _ => false
+    };
 
 #if DEBUG
     public static bool SelfCheck()
@@ -167,8 +196,18 @@ internal static class ChocoboBreedingPlan
                Bags(Retired(2, false), Permission(2, false)) == "BuyPermission2F" &&
                Bags(Retired(2, false), Permission(2, true)) == "Cover3" &&
                Bags(Retired(9, false), Permission(9, true)) == "Cover9" &&
+               Bags(Retired(1, false), Permission(9, true), Permission(9, false)) == "BuyPermission1F" &&
+               Bags(Retired(1, false), Permission(9, true), Permission(1, true)) == "Cover2" &&
+               Bags(Retired(8, false), Permission(9, true)) == "Cover9" &&
+               Bags(Retired(1, false), Retired(5, true)) == "BuyPermission5" &&
                Bags(Retired(2, false, 0)) == "BuyFirstForm0" &&
-               Bags(Permission(5, true)) == "BuyFirstForm0";
+               Bags(Permission(5, true)) == "BuyFirstForm0" &&
+               NextStableAction(true, false, false, false) == StableAction.BuyLethe &&
+               NextStableAction(true, false, true, false) == StableAction.BuyManual &&
+               NextStableAction(true, false, true, true) == StableAction.Unlearn &&
+               NextStableAction(false, false, false, false) == StableAction.BuyManual &&
+               NextStableAction(false, false, false, true) == StableAction.Teach &&
+               NextStableAction(true, true, false, false) == StableAction.Done;
     }
 #endif
 }

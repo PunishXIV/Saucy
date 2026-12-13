@@ -228,4 +228,10 @@
   <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
     <value>[Saucy] チョコボがランク{0}になりました。チョコボレースをオフにしました。次：{1}</value>
   </data>
+  <data name="ChocoboErrandStopped" xml:space="preserve">
+    <value>[Saucy] 想定外のことが起きたため停止しました。これ以上購入しません。</value>
+  </data>
+  <data name="ChocoboRetireYourTurn" xml:space="preserve">
+    <value>[Saucy] 調教師の質問には自分で答えてください。引退は取り消せません。</value>
+  </data>
 </root>

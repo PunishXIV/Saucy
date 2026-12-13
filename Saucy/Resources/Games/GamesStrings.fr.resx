@@ -482,12 +482,6 @@
   <data name="FinalSprintFromHelp" xml:space="preserve">
     <value>Saucy répartit l'endurance pour qu'elle dure toute la course, puis sprinte à fond une fois la course arrivée à ce point.</value>
   </data>
-  <data name="EaseOffWhenLathered" xml:space="preserve">
-    <value>Ralentir en cas d'épuisement</value>
-  </data>
-  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
-    <value>Tant que ton chocobo est épuisé, Saucy relâche l'accélérateur un instant toutes les quelques secondes pour économiser l'endurance.</value>
-  </data>
   <data name="Abilities" xml:space="preserve">
     <value>Capacités</value>
   </data>
@@ -601,5 +595,62 @@
   </data>
   <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
     <value>Faites oublier « {0} » par la dresseuse avec « {1} ». Les courses enseignent des compétences, et celle-ci occupe la place.</value>
+  </data>
+  <data name="DoThisForMeXMGP" xml:space="preserve">
+    <value>Le faire pour moi ({0} MGP)</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="TravellingToChocoboSquare" xml:space="preserve">
+    <value>En route vers le Square des chocobos</value>
+  </data>
+  <data name="BuyingAtTheTackAndFeedTrader" xml:space="preserve">
+    <value>Achat auprès de la marchande</value>
+  </data>
+  <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Auprès de la dresseuse</value>
+  </data>
+  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
+    <value>Saucy dépensera au plus {0} MGP.</value>
+  </data>
+  <data name="ThisCannotBeUndone" xml:space="preserve">
+    <value>Cette action est irréversible.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirmer</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="TakeMeToTheTrainer" xml:space="preserve">
+    <value>M’emmener à la dresseuse</value>
+  </data>
+  <data name="YourTurnAnswerTheTrainer" xml:space="preserve">
+    <value>À vous de jouer : répondez à la dresseuse</value>
+  </data>
+  <data name="DoThisForMe" xml:space="preserve">
+    <value>Le faire pour moi</value>
+  </data>
+  <data name="DoThisForMeXGil" xml:space="preserve">
+    <value>Le faire pour moi ({0} gils)</value>
+  </data>
+  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
+    <value>Saucy dépensera au plus {0} gils.</value>
+  </data>
+  <data name="TravellingToKatering" xml:space="preserve">
+    <value>En route vers Katering</value>
+  </data>
+  <data name="TalkingToKatering" xml:space="preserve">
+    <value>En conversation avec Katering</value>
+  </data>
+  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
+    <value>Le nom est choisi au hasard. Vous pourrez le changer plus tard auprès de la dresseuse.</value>
+  </data>
+  <data name="TravellingToTheFeathertrader" xml:space="preserve">
+    <value>En route vers la maquignonne</value>
+  </data>
+  <data name="BuyingAtTheFeathertrader" xml:space="preserve">
+    <value>Achat auprès de la maquignonne</value>
   </data>
 </root>

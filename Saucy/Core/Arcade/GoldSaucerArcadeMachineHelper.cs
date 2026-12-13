@@ -51,6 +51,7 @@ internal static class GoldSaucerArcadeMachineHelper
 
     public static void DisableConflictingModules(GoldSaucerArcadeMachine? keeping = null)
     {
+        ChocoboBreeding.StableErrand.Stop();
         var enabling = keeping switch
         {
             GoldSaucerArcadeMachine.Cuff => ModuleDisplayNames.CuffACur,

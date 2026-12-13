@@ -123,18 +123,6 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string EaseOffWhenLathered {
-            get {
-                return ResourceManager.GetString("EaseOffWhenLathered", resourceCulture);
-            }
-        }
-
-        internal static string EaseOffWhenLatheredHelp {
-            get {
-                return ResourceManager.GetString("EaseOffWhenLatheredHelp", resourceCulture);
-            }
-        }
-
         internal static string Abilities {
             get {
                 return ResourceManager.GetString("Abilities", resourceCulture);
@@ -1164,6 +1152,120 @@ namespace Saucy.Resources.Games {
         internal static string HaveTheRaceChocoboTrainerRemoveXWithY {
             get {
                 return ResourceManager.GetString("HaveTheRaceChocoboTrainerRemoveXWithY", resourceCulture);
+            }
+        }
+
+        internal static string DoThisForMeXMGP {
+            get {
+                return ResourceManager.GetString("DoThisForMeXMGP", resourceCulture);
+            }
+        }
+
+        internal static string Stop {
+            get {
+                return ResourceManager.GetString("Stop", resourceCulture);
+            }
+        }
+
+        internal static string TravellingToChocoboSquare {
+            get {
+                return ResourceManager.GetString("TravellingToChocoboSquare", resourceCulture);
+            }
+        }
+
+        internal static string BuyingAtTheTackAndFeedTrader {
+            get {
+                return ResourceManager.GetString("BuyingAtTheTackAndFeedTrader", resourceCulture);
+            }
+        }
+
+        internal static string AtTheRaceChocoboTrainer {
+            get {
+                return ResourceManager.GetString("AtTheRaceChocoboTrainer", resourceCulture);
+            }
+        }
+
+        internal static string SaucySpendsAtMostXMGP {
+            get {
+                return ResourceManager.GetString("SaucySpendsAtMostXMGP", resourceCulture);
+            }
+        }
+
+        internal static string ThisCannotBeUndone {
+            get {
+                return ResourceManager.GetString("ThisCannotBeUndone", resourceCulture);
+            }
+        }
+
+        internal static string Confirm {
+            get {
+                return ResourceManager.GetString("Confirm", resourceCulture);
+            }
+        }
+
+        internal static string Cancel {
+            get {
+                return ResourceManager.GetString("Cancel", resourceCulture);
+            }
+        }
+
+        internal static string TakeMeToTheTrainer {
+            get {
+                return ResourceManager.GetString("TakeMeToTheTrainer", resourceCulture);
+            }
+        }
+
+        internal static string YourTurnAnswerTheTrainer {
+            get {
+                return ResourceManager.GetString("YourTurnAnswerTheTrainer", resourceCulture);
+            }
+        }
+
+        internal static string DoThisForMe {
+            get {
+                return ResourceManager.GetString("DoThisForMe", resourceCulture);
+            }
+        }
+
+        internal static string DoThisForMeXGil {
+            get {
+                return ResourceManager.GetString("DoThisForMeXGil", resourceCulture);
+            }
+        }
+
+        internal static string SaucySpendsAtMostXGil {
+            get {
+                return ResourceManager.GetString("SaucySpendsAtMostXGil", resourceCulture);
+            }
+        }
+
+        internal static string TravellingToKatering {
+            get {
+                return ResourceManager.GetString("TravellingToKatering", resourceCulture);
+            }
+        }
+
+        internal static string TalkingToKatering {
+            get {
+                return ResourceManager.GetString("TalkingToKatering", resourceCulture);
+            }
+        }
+
+        internal static string TheNameIsPickedAtRandom {
+            get {
+                return ResourceManager.GetString("TheNameIsPickedAtRandom", resourceCulture);
+            }
+        }
+
+        internal static string TravellingToTheFeathertrader {
+            get {
+                return ResourceManager.GetString("TravellingToTheFeathertrader", resourceCulture);
+            }
+        }
+
+        internal static string BuyingAtTheFeathertrader {
+            get {
+                return ResourceManager.GetString("BuyingAtTheFeathertrader", resourceCulture);
             }
         }
     }

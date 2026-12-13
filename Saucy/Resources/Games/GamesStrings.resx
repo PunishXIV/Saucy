@@ -482,12 +482,6 @@
   <data name="FinalSprintFromHelp" xml:space="preserve">
     <value>Saucy spends stamina so it lasts the whole race, then sprints flat out once the race is this far along.</value>
   </data>
-  <data name="EaseOffWhenLathered" xml:space="preserve">
-    <value>Ease off when lathered</value>
-  </data>
-  <data name="EaseOffWhenLatheredHelp" xml:space="preserve">
-    <value>While your chocobo is lathered, Saucy lets go of the accelerator for a moment every few seconds to save stamina.</value>
-  </data>
   <data name="Abilities" xml:space="preserve">
     <value>Abilities</value>
   </data>
@@ -601,5 +595,62 @@
   </data>
   <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
     <value>Have the race chocobo trainer remove {0} with {1}. Races teach abilities, and this one takes the slot.</value>
+  </data>
+  <data name="DoThisForMeXMGP" xml:space="preserve">
+    <value>Do this for me ({0} MGP)</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="TravellingToChocoboSquare" xml:space="preserve">
+    <value>Travelling to Chocobo Square</value>
+  </data>
+  <data name="BuyingAtTheTackAndFeedTrader" xml:space="preserve">
+    <value>Buying at the tack &amp; feed trader</value>
+  </data>
+  <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>At the race chocobo trainer</value>
+  </data>
+  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
+    <value>Saucy spends at most {0} MGP on this.</value>
+  </data>
+  <data name="ThisCannotBeUndone" xml:space="preserve">
+    <value>This cannot be undone.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="TakeMeToTheTrainer" xml:space="preserve">
+    <value>Take me to the trainer</value>
+  </data>
+  <data name="YourTurnAnswerTheTrainer" xml:space="preserve">
+    <value>Your turn: answer the trainer</value>
+  </data>
+  <data name="DoThisForMe" xml:space="preserve">
+    <value>Do this for me</value>
+  </data>
+  <data name="DoThisForMeXGil" xml:space="preserve">
+    <value>Do this for me ({0} gil)</value>
+  </data>
+  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
+    <value>Saucy spends at most {0} gil on this.</value>
+  </data>
+  <data name="TravellingToKatering" xml:space="preserve">
+    <value>Travelling to Katering</value>
+  </data>
+  <data name="TalkingToKatering" xml:space="preserve">
+    <value>Talking to Katering</value>
+  </data>
+  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
+    <value>The name is picked at random. You can change it at the trainer later.</value>
+  </data>
+  <data name="TravellingToTheFeathertrader" xml:space="preserve">
+    <value>Travelling to the feathertrader</value>
+  </data>
+  <data name="BuyingAtTheFeathertrader" xml:space="preserve">
+    <value>Buying at the feathertrader</value>
   </data>
 </root>
