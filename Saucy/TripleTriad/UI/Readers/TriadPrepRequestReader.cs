@@ -56,7 +56,7 @@ internal static unsafe class TriadPrepRequestReader
 
         for (var idx = 0; idx < rowIds.Length; idx++)
         {
-            state.rules[idx] = Data.GameDataLoader.FindRuleByRowId(rowIds[idx])?.GetCodeName() ?? string.Empty;
+            state.rules[idx] = GameDataLoader.FindRuleByRowId(rowIds[idx])?.GetCodeName() ?? string.Empty;
         }
     }
 

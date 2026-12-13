@@ -48,7 +48,7 @@ internal static class Localization
         }
 
         global::Saucy.Saucy.RefreshCommandHelp();
-        TripleTriad.Data.GameDataLoader.ApplyNameLanguage();
+        GameDataLoader.ApplyNameLanguage();
     }
 
     private static readonly Lazy<PropertyInfo[]> CultureProperties = new(() =>

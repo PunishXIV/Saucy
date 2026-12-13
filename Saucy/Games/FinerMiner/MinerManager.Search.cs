@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 namespace Saucy.FinerMiner;
 
-public unsafe partial class MinerManager
+public partial class MinerManager
 {
     private const int PositionMax = 100;
 

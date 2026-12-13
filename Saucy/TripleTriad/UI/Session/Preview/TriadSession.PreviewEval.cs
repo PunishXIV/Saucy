@@ -9,7 +9,7 @@ public partial class TriadSession
         string cacheKey,
         DeckData deckData,
         TriadNpc npc,
-        IEnumerable<TriadGameModifier> regionMods,
+        IReadOnlyCollection<TriadGameModifier> regionMods,
         bool syncPreGameDeck,
         bool forceResim = false)
     {

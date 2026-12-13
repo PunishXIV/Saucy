@@ -226,7 +226,7 @@ public partial class TriadSession
             deckData = TryGetDeckPreviewDataLocked(npc, deckId, previewRules);
             deckName = deckData?.name;
             if (string.IsNullOrWhiteSpace(deckName) && profileGS?.GetPlayerDecks() is { } profileDecks &&
-                deckId >= 0 && deckId < profileDecks.Length)
+                deckId < profileDecks.Length)
             {
                 deckName = profileDecks[deckId]?.name;
             }

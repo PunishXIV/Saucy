@@ -81,7 +81,7 @@ public partial class TriadGameScreenMemory
             return updateFlags;
         }
 
-        var bContinuesPrevState = (deckRed.deck == selectedNpc.Deck) && (lastScanNpc == selectedNpc);
+        var bContinuesPrevState = ReferenceEquals(deckRed.deck, selectedNpc.Deck) && (lastScanNpc == selectedNpc);
         if (bContinuesPrevState)
         {
             for (var Idx = 0; Idx < gameState.board.Length; Idx++)
@@ -139,7 +139,7 @@ public partial class TriadGameScreenMemory
             bSwapStartChecked = false;
         }
 
-        var bRedDeckChanged = (lastScanNpc != selectedNpc) || !IsDeckMatching(deckRed, screenGame.redDeck) || (deckRed.deck != selectedNpc.Deck);
+        var bRedDeckChanged = (lastScanNpc != selectedNpc) || !IsDeckMatching(deckRed, screenGame.redDeck) || !ReferenceEquals(deckRed.deck, selectedNpc.Deck);
         var bNpcChanged = lastScanNpc != selectedNpc;
         if (bRedDeckChanged)
         {
@@ -196,7 +196,7 @@ public partial class TriadGameScreenMemory
             else if (!bWasNull && !bIsNull)
             {
                 if (gameState.board[Idx].owner != screenGame.boardOwner[Idx] ||
-                    gameState.board[Idx].card != screenGame.board[Idx])
+                    !ReferenceEquals(gameState.board[Idx].card, screenGame.board[Idx]))
                 {
                     bBoardChanged = true;
                     gameState.board[Idx] = new(screenGame.board[Idx], screenGame.boardOwner[Idx]);
@@ -233,7 +233,7 @@ public partial class TriadGameScreenMemory
             bIsMatching = true;
             for (var Idx = 0; Idx < cards.Length; Idx++)
             {
-                bIsMatching = bIsMatching && (cards[Idx] == deckInstance.cards[Idx]);
+                bIsMatching = bIsMatching && ReferenceEquals(cards[Idx], deckInstance.cards[Idx]);
             }
         }
 

@@ -5,6 +5,7 @@ using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using Saucy.Resources.Triad;
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.Numerics;
 namespace Saucy.TripleTriad;
@@ -662,7 +663,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
                 ImGui.SameLine();
                 ImGui.Text(TriadStrings.MGPPerMatch);
                 ImGui.SameLine();
-                ImGui.Text(avgRewardPerMatch.ToString("0.#"));
+                ImGui.Text(avgRewardPerMatch.ToString("0.#", CultureInfo.CurrentCulture));
             }
         });
 
@@ -726,7 +727,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
     private static bool PassesTextFilter(ImGuiTextFilterPtr filter, ImU8String text)
     {
-        var ret = false;
+        bool ret;
         fixed (byte* textPtr = text)
         {
             ret = ImGuiNative.PassFilter(filter.Handle, textPtr, textPtr + text.Length) != 0;
@@ -778,7 +779,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
         if (listNpcs.Count > 1)
         {
-            listNpcs.Sort((a, b) => a.Item1.Name.CompareTo(b.Item1.Name));
+            listNpcs.Sort((a, b) => string.Compare(a.Item1.Name, b.Item1.Name, StringComparison.CurrentCulture));
         }
 
         selectedNpcIdx = -1;
@@ -811,7 +812,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
         if (listNpcReward.Count > 1)
         {
-            listNpcReward.Sort((a, b) => a.Item1.Name.CompareTo(b.Item1.Name));
+            listNpcReward.Sort((a, b) => string.Compare(a.Item1.Name, b.Item1.Name, StringComparison.CurrentCulture));
         }
     }
 

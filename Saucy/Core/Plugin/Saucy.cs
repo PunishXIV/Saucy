@@ -240,7 +240,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         Svc.Chat.Print(ChatStrings.ChocoboRacingNowRunsRacesWithRewards);
     }
 
-    private static System.Threading.Tasks.Task? travelCommandRoute;
+    private static Task? travelCommandRoute;
 
     internal static void StopEverything()
     {

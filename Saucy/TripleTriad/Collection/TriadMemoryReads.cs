@@ -74,7 +74,7 @@ public static class TriadMemoryReads
         {
             yield return questRowId - QuestRowIdOffset;
         }
-        else if (questRowId + QuestRowIdOffset != questRowId)
+        else
         {
             yield return questRowId + QuestRowIdOffset;
         }

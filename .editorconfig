@@ -267,6 +267,13 @@ csharp_style_allow_blank_line_after_token_in_conditional_expression_experimental
 csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:warning
 csharp_style_allow_embedded_statements_on_same_line_experimental = true:warning
 dotnet_diagnostic.IDE1006.severity = warning
+resharper_inconsistent_naming_highlighting = none
+resharper_check_namespace_highlighting = none
+resharper_member_hides_static_from_outer_class_highlighting = none
+# Values typed as never null can still be null here (empty board cells, sheets, P during startup), so these checks stay.
+resharper_condition_is_always_true_or_false_according_to_nullable_api_contract_highlighting = none
+resharper_conditional_access_qualifier_is_non_nullable_according_to_api_contract_highlighting = none
+resharper_null_coalescing_condition_is_always_not_null_according_to_api_contract_highlighting = none
 dotnet_naming_rule.interface_should_be_begins_with_i.severity = warning
 dotnet_naming_rule.interface_should_be_begins_with_i.symbols = interface
 dotnet_naming_rule.interface_should_be_begins_with_i.style = begins_with_i
@@ -303,3 +310,12 @@ dotnet_diagnostic.IDE0044.severity = none
 
 [Saucy/IPC/MappingTheRealm.cs]
 dotnet_diagnostic.IDE0044.severity = none
+
+[Saucy/TripleTriad/GameLogic/TriadSolverBenchmark.cs]
+resharper_unused_member_local_highlighting = none
+
+[Saucy/TripleTriad/UI/Session/Optimizer/TriadDeckOptimizerJobs.cs]
+resharper_constant_conditional_access_qualifier_highlighting = none
+
+[Saucy/TripleTriad/GameLogic/TriadGameAgents.cs]
+resharper_access_to_disposed_closure_highlighting = none

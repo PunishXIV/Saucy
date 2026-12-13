@@ -6,20 +6,20 @@ namespace Saucy.TripleTriad.GameLogic;
 
 public abstract class TriadGameAgent
 {
-    public virtual void Initialize(TriadGameSolver? solver, int sessionSeed) { }
+    public virtual void Initialize(TriadGameSolver? solver, int seed) { }
     public virtual bool IsInitialized() => true;
     public virtual void OnSimulationStart() { }
 
     public abstract bool FindNextMove(TriadGameSolver solver, TriadGameSimulationState gameState, out int cardIdx, out int boardPos, out SolverResult solverResult);
 }
 
-public class TriadGameAgentRandom : TriadGameAgent
+public sealed class TriadGameAgentRandom : TriadGameAgent
 {
     private Random randGen = null!;
 
     public TriadGameAgentRandom(TriadGameSolver? solver, int sessionSeed) => Initialize(solver, sessionSeed);
 
-    public override void Initialize(TriadGameSolver? solver, int sessionSeed) => randGen = new(sessionSeed);
+    public override void Initialize(TriadGameSolver? solver, int seed) => randGen = new(seed);
 
     public override bool IsInitialized() => randGen != null;
 
@@ -98,17 +98,17 @@ public class TriadGameAgentDerpyCarlo : TriadGameAgentGraphExplorer
 
     protected TriadGameAgentRandom[] workerAgents = null!;
 
-    public override void Initialize(TriadGameSolver? solver, int sessionSeed)
+    public override void Initialize(TriadGameSolver? solver, int seed)
     {
-        base.Initialize(solver, sessionSeed);
-        EnsureWorkers(sessionSeed);
+        base.Initialize(solver, seed);
+        EnsureWorkers(seed);
         for (var idx = 0; idx < workerAgents.Length; idx++)
         {
-            workerAgents[idx].Initialize(solver, sessionSeed + idx);
+            workerAgents[idx].Initialize(solver, seed + idx);
         }
     }
 
-    protected void EnsureWorkers(int sessionSeed)
+    protected void EnsureWorkers(int seed)
     {
         var workerCount = Math.Max(RolloutBatchSize, BackgroundMaxWorkers);
         if (workerAgents != null && workerAgents.Length == workerCount)
@@ -119,7 +119,7 @@ public class TriadGameAgentDerpyCarlo : TriadGameAgentGraphExplorer
         workerAgents = new TriadGameAgentRandom[workerCount];
         for (var idx = 0; idx < workerCount; idx++)
         {
-            workerAgents[idx] = new(null, sessionSeed + idx);
+            workerAgents[idx] = new(null, seed + idx);
         }
     }
 
@@ -188,9 +188,9 @@ public class TriadGameAgentCarloTheExplorer : TriadGameAgentDerpyCarlo
     private int minPlacedToExplore = 10;
     private int minPlacedToExploreWithForced = 10;
 
-    public override void Initialize(TriadGameSolver? solver, int sessionSeed)
+    public override void Initialize(TriadGameSolver? solver, int seed)
     {
-        base.Initialize(solver, sessionSeed);
+        base.Initialize(solver, seed);
 
         long numStatesForced = 1;
         long numStates = 1;
@@ -232,7 +232,7 @@ public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
 
     public List<(int CardIdx, int BoardPos, SolverResult Result)>? RootActions;
 
-    public override void Initialize(TriadGameSolver? solver, int sessionSeed) => this.sessionSeed = sessionSeed;
+    public override void Initialize(TriadGameSolver? solver, int seed) => sessionSeed = seed;
 
     public override bool FindNextMove(TriadGameSolver solver, TriadGameSimulationState gameState, out int cardIdx, out int boardPos, out SolverResult solverResult)
     {

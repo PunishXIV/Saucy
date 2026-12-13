@@ -331,10 +331,10 @@ public partial class TriadDeckOptimizer
             }
 
             public readonly bool IsValid() =>
-                (Cards[0] != Cards[1]) && (Cards[0] != Cards[2]) && (Cards[0] != Cards[3]) && (Cards[0] != Cards[4]) &&
-                (Cards[1] != Cards[2]) && (Cards[1] != Cards[3]) && (Cards[1] != Cards[4]) &&
-                (Cards[2] != Cards[3]) && (Cards[2] != Cards[4]) &&
-                (Cards[3] != Cards[4]);
+                !ReferenceEquals(Cards[0], Cards[1]) && !ReferenceEquals(Cards[0], Cards[2]) && !ReferenceEquals(Cards[0], Cards[3]) && !ReferenceEquals(Cards[0], Cards[4]) &&
+                !ReferenceEquals(Cards[1], Cards[2]) && !ReferenceEquals(Cards[1], Cards[3]) && !ReferenceEquals(Cards[1], Cards[4]) &&
+                !ReferenceEquals(Cards[2], Cards[3]) && !ReferenceEquals(Cards[2], Cards[4]) &&
+                !ReferenceEquals(Cards[3], Cards[4]);
         }
     }
 }

@@ -108,7 +108,7 @@ internal static class TriadGenericOpponent
     }
 
     // Deck rules: at most one 5-star and at most two cards of 4 stars or more.
-    public static List<TriadCard> DealHand(IEnumerable<TriadCard> excludedCards, IEnumerable<TriadCard> fixedCards, int count, Random random)
+    public static List<TriadCard> DealHand(IEnumerable<TriadCard> excludedCards, IReadOnlyCollection<TriadCard> fixedCards, int count, Random random)
     {
         var excluded = new HashSet<int>(excludedCards.Select(card => card.Id));
         var fiveStars = fixedCards.Count(card => card.Rarity == ETriadCardRarity.Legendary);

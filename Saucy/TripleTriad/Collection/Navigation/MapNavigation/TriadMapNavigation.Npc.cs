@@ -178,19 +178,14 @@ internal static unsafe partial class TriadMapNavigation
         }
     }
 
-    private static bool TryBackoffFromNpc(Vector3 npcPos)
+    private static void TryBackoffFromNpc(Vector3 npcPos)
     {
-        if (Vnavmesh.IsMoving())
+        if (Vnavmesh.IsMoving() || !EzThrottler.Throttle("SaucyNavNpcBackoff", 2000))
         {
-            return true;
+            return;
         }
 
-        if (!EzThrottler.Throttle("SaucyNavNpcBackoff", 2000))
-        {
-            return false;
-        }
-
-        return Vnavmesh.TryPathfindAndMoveTo(SnapDestinationNearPlayerFloor(GetNpcBackoffPoint(npcPos)));
+        Vnavmesh.TryPathfindAndMoveTo(SnapDestinationNearPlayerFloor(GetNpcBackoffPoint(npcPos)));
     }
 
     private static bool EnsureDismountedForNpcInteraction()

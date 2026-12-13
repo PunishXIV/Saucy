@@ -14,8 +14,8 @@ public enum ETriadDeckState
 public class TriadDeck
 {
     public string? deckId;
-    public List<TriadCard> knownCards;
-    public List<TriadCard> unknownCardPool;
+    public readonly List<TriadCard> knownCards;
+    public readonly List<TriadCard> unknownCardPool;
 
     public TriadDeck()
     {
@@ -449,11 +449,11 @@ public class TriadDeckInstanceScreen : TriadDeckInstance
         }
     }
 
-    public void SetSwappedCard(TriadCard? swappedCard, int swappedCardIdx)
+    public void SetSwappedCard(TriadCard? card, int cardIdx)
     {
-        this.swappedCard = swappedCard;
-        this.swappedCardIdx = swappedCardIdx;
-        unknownPoolMask &= ~(1 << swappedCardIdx);
+        swappedCard = card;
+        swappedCardIdx = cardIdx;
+        unknownPoolMask &= ~(1 << cardIdx);
     }
 
     public override void OnCardPlacedFast(int cardIdx)
@@ -490,7 +490,7 @@ public class TriadDeckInstanceScreen : TriadDeckInstance
             return -1;
         }
 
-        if (card == swappedCard)
+        if (ReferenceEquals(card, swappedCard))
         {
             return swappedCardIdx;
         }

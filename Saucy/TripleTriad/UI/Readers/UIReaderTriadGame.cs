@@ -19,8 +19,6 @@ public class UIReaderTriadGame : IUIReader
         FailedToReadCards
     }
 
-    private nint addonPtr;
-
     public UIStateTriadGame? currentState;
     public Status status = Status.AddonNotFound;
     public bool HasErrors => status >= Status.FailedToReadMove;
@@ -32,18 +30,15 @@ public class UIReaderTriadGame : IUIReader
     {
         SetStatus(Status.AddonNotFound);
         SetCurrentState(null);
-        addonPtr = nint.Zero;
     }
 
     public void OnAddonShown(nint addonPtr)
     {
-        this.addonPtr = addonPtr;
         TriadMgpTracker.SnapshotAtMatchStart();
     }
 
     public unsafe void OnAddonUpdate(nint addonPtr)
     {
-        this.addonPtr = addonPtr;
         var addon = (AddonTripleTriad*)addonPtr;
         if (addon is null)
         {
@@ -73,7 +68,6 @@ public class UIReaderTriadGame : IUIReader
             return;
         }
 
-        addonPtr = (nint)addon;
         SyncCurrentFromAddon((nint)addon);
     }
 
@@ -161,7 +155,7 @@ public class UIReaderTriadGame : IUIReader
         {
             for (var idx = 0; idx < 4; idx++)
             {
-                if (Data.GameDataLoader.FindRuleByRowId(((byte*)agent)[AgentRuleIdsOffset + idx]) is { } rule)
+                if (GameDataLoader.FindRuleByRowId(((byte*)agent)[AgentRuleIdsOffset + idx]) is { } rule)
                 {
                     rules.Add(rule.GetCodeName());
                 }

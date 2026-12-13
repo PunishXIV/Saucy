@@ -62,17 +62,17 @@ internal static class TriadDeckOptimizerJobs
         }
     }
 
-    public static bool TryGetActivePassIdForNpc(int npcId, out int passId)
+    public static bool TryGetActivePassIdForNpc(int npcId, out int activePassId)
     {
         lock (Sync)
         {
             if (!IsJobRunningLocked(activeJob) || activeJob.Npc?.Id != npcId)
             {
-                passId = 0;
+                activePassId = 0;
                 return false;
             }
 
-            passId = activeJob.PassId;
+            activePassId = activeJob.PassId;
             return true;
         }
     }
@@ -173,8 +173,9 @@ internal static class TriadDeckOptimizerJobs
                     {
                         optimizer.AbortProcess();
                     }
-                    catch
+                    catch (Exception ex)
                     {
+                        Svc.Log.Verbose(ex, "[Saucy] Optimizer abort failed");
                     }
                 });
             }
@@ -319,8 +320,9 @@ internal static class TriadDeckOptimizerJobs
         {
             job.Cts.Cancel();
         }
-        catch
+        catch (Exception ex)
         {
+            Svc.Log.Verbose(ex, "[Saucy] Optimizer cancel failed");
         }
 
         job.Optimizer.AbortProcess();
@@ -329,7 +331,7 @@ internal static class TriadDeckOptimizerJobs
     private static void QueueOpeningEvalLocked(TriadDeckOptimizerJob job)
     {
         var debounceVersion = ++job.OpeningEvalDebounceVersion;
-        var passId = job.PassId;
+        var jobPassId = job.PassId;
         var npc = job.Npc;
         var regionMods = job.RegionMods;
 
@@ -340,7 +342,7 @@ internal static class TriadDeckOptimizerJobs
             TriadDeck deckToEval;
             lock (Sync)
             {
-                if (activeJob?.PassId != passId ||
+                if (activeJob?.PassId != jobPassId ||
                     job.OpeningEvalDebounceVersion != debounceVersion ||
                     job.LatestCandidateDeck == null)
                 {
@@ -361,7 +363,7 @@ internal static class TriadDeckOptimizerJobs
                 var chance = TriadDeckEvaluator.EvaluateOpeningMoveThrottled(deckToEval, npc, regionMods);
                 lock (Sync)
                 {
-                    if (activeJob?.PassId != passId || job.OpeningEvalDebounceVersion != debounceVersion)
+                    if (activeJob?.PassId != jobPassId || job.OpeningEvalDebounceVersion != debounceVersion)
                     {
                         return;
                     }
@@ -514,7 +516,7 @@ internal readonly struct TriadDeckOptimizerJobSnapshot
             return PendingWinChance;
         }
 
-        return BestEstWinChance is float chance ? $"{chance * 100f:F0}%" : null;
+        return BestEstWinChance is { } chance ? $"{chance * 100f:F0}%" : null;
     }
 
     public string FormatTimeLeftDesc()

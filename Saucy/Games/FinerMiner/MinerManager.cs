@@ -190,9 +190,8 @@ public unsafe partial class MinerManager(MinerConfig cfg)
 
     private static int GetCursor() => FinerMinerInfo.GetDrawnCursorPercent() ?? 0;
 
-    private bool SafeClickButtonAimg()
+    private void SafeClickButtonAimg()
     {
-        var ret = false;
         if (TryGetAddonByName<AtkUnitBase>("MiniGameAimg", out var addon) && IsAddonReady(addon))
         {
             // The aim addon has two layouts with different button ids; both store the button here.
@@ -201,13 +200,10 @@ public unsafe partial class MinerManager(MinerConfig cfg)
             {
                 if (EzThrottler.Throttle("Saucy.FinerMiner.ClickAimg"))
                 {
-                    ret = true;
                     button->ClickAddonButton(addon);
                 }
             }
         }
-
-        return ret;
     }
 
     private bool SafeClickButtonMiner(int cursor)

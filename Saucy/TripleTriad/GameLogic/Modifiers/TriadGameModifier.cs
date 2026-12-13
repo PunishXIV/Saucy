@@ -68,7 +68,7 @@ public class TriadGameModifier : IComparable
         {
             var locStrA = GetLocalizedName();
             var locStrB = otherMod.GetLocalizedName();
-            return locStrA.CompareTo(locStrB);
+            return string.Compare(locStrA, locStrB, StringComparison.CurrentCulture);
         }
         return 0;
     }

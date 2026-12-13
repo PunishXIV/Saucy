@@ -52,11 +52,11 @@ internal static unsafe class TriadBoardAutomation
         return false;
     }
 
-    private static bool PlaceCard(int which, int slot)
+    private static void PlaceCard(int which, int slot)
     {
         if (placingCard)
         {
-            return false;
+            return;
         }
 
         placingCard = true;
@@ -64,18 +64,16 @@ internal static unsafe class TriadBoardAutomation
         {
             if (!TriadLocalClientStructs.TryGetBoard(out var addon, false))
             {
-                return false;
+                return;
             }
 
             Callback.Fire(&addon->AtkUnitBase, true, 14, (uint)slot + ((uint)which << 16));
             addon->AtkUnitBase.Update(0);
             addon->TurnState = 0;
-            return true;
         }
         catch (Exception ex)
         {
             Svc.Log.Error(ex, "[TriadBoardAutomation] PlaceCard failed");
-            return false;
         }
         finally
         {

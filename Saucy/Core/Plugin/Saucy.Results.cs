@@ -124,7 +124,7 @@ public sealed partial class Saucy
                 stats.MGPWon += StatsBonusHelper.ApplyMgpBonus(obj.numMGP);
 
                 var npcName = TriadRun.lastGameNpc?.ClientName ?? "Unknown";
-                if (stats.NPCsPlayed.TryGetValue(npcName, out var plays))
+                if (stats.NPCsPlayed.ContainsKey(npcName))
                 {
                     stats.NPCsPlayed[npcName] += 1;
                 }

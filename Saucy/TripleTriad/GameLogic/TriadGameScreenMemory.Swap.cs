@@ -24,7 +24,7 @@ public partial class TriadGameScreenMemory
         {
             var screenCard = screenCards[Idx];
             var expectedCard = expectedCards[Idx];
-            if (screenCard == expectedCard || screenCard == null)
+            if (ReferenceEquals(screenCard, expectedCard) || screenCard == null)
             {
                 continue;
             }

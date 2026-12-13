@@ -46,7 +46,7 @@ internal static class ImGuiLayout
 
     public static void DrawStatusIconText(FontAwesomeIcon icon, Vector4 color, string text)
     {
-        using (var iconFont = ImRaii.PushFont(UiBuilder.IconFont))
+        using (ImRaii.PushFont(UiBuilder.IconFont))
         {
             ImGui.TextColored(color, icon.ToIconString());
         }

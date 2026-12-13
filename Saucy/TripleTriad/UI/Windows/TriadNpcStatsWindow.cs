@@ -3,6 +3,7 @@ using Dalamud.Interface.Components;
 using Dalamud.Interface.Windowing;
 using Saucy.Resources.Triad;
 using System;
+using System.Globalization;
 namespace Saucy.TripleTriad;
 
 public class TriadNpcStatsWindow : Window, IDisposable
@@ -33,16 +34,16 @@ public class TriadNpcStatsWindow : Window, IDisposable
 
     public void SetupAndOpen(TriadNpc? triadNpc)
     {
-        this.npcInfo = null;
+        npcInfo = null;
 
         if (triadNpc == null)
         {
             return;
         }
 
-        if (GameNpcDB.Get().mapNpcs.TryGetValue(triadNpc.Id, out var npcInfo))
+        if (GameNpcDB.Get().mapNpcs.TryGetValue(triadNpc.Id, out var info))
         {
-            this.npcInfo = npcInfo;
+            npcInfo = info;
             npcName = triadNpc.Name;
 
             IsOpen = true;
@@ -80,7 +81,7 @@ public class TriadNpcStatsWindow : Window, IDisposable
             if (numMatches > 0)
             {
                 // ImGui.Text* draws unformatted, so '%' needs no escaping.
-                var winPctDesc = (1.0f * savedStats.NumWins / numMatches).ToString("P1");
+                var winPctDesc = (1.0f * savedStats.NumWins / numMatches).ToString("P1", CultureInfo.CurrentCulture);
                 ImGui.TextColored(colorValue, Loc.Format(TriadStrings.WinRateX, winPctDesc));
             }
             ImGui.Unindent();
@@ -105,7 +106,7 @@ public class TriadNpcStatsWindow : Window, IDisposable
                             var dropPct = 1.0f * kvp.Value / savedStats.NumWins;
 
                             ImGui.SameLine();
-                            ImGui.TextColored(colorValue, dropPct.ToString("P1"));
+                            ImGui.TextColored(colorValue, dropPct.ToString("P1", CultureInfo.CurrentCulture));
                         }
                     }
                 }

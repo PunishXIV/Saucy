@@ -98,7 +98,7 @@ internal static class GoldSaucerRunSettingsUi
         ImGui.SameLine();
         ImGui.SetNextItemWidth(CompactCountInputWidth * 2 * ImGuiHelpers.GlobalScale);
         var target = settings.Target;
-        if (ImGui.InputInt($"###{id}MgpTarget", ref target, 0, 0))
+        if (ImGui.InputInt($"###{id}MgpTarget", ref target))
         {
             settings.Target = Math.Clamp(target, 1, MgpStopSettings.MaxMgp);
             C.Save();

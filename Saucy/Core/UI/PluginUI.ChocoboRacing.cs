@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
@@ -12,7 +11,7 @@ using System.Collections.Generic;
 
 namespace Saucy;
 
-public unsafe partial class PluginUI
+public partial class PluginUI
 {
     private static readonly ChocoboRaceRoulette[] RaceRoulettes =
     [

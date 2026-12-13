@@ -1,6 +1,7 @@
 using Dalamud.Utility;
 using Lumina.Excel.Sheets;
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.Linq;
 using TriadNpcSheet = Lumina.Excel.Sheets.TripleTriad;
@@ -10,8 +11,6 @@ public partial class GameDataLoader
 {
     private bool ParseNpcs()
     {
-        var npcDB = TriadNpcDB.Get();
-
         var cardDB = TriadCardDB.Get();
         var modDB = TriadGameModifierDB.Get();
 
@@ -497,7 +496,7 @@ public partial class GameDataLoader
     }
 
     // Regional clients only ship their own language sheets.
-    private static Dalamud.Game.ClientLanguage ResolveSheetLanguage(System.Globalization.CultureInfo culture)
+    private static Dalamud.Game.ClientLanguage ResolveSheetLanguage(CultureInfo culture)
     {
         var client = Svc.ClientState.ClientLanguage;
         if (client is not (Dalamud.Game.ClientLanguage.Japanese or Dalamud.Game.ClientLanguage.English or Dalamud.Game.ClientLanguage.German or Dalamud.Game.ClientLanguage.French))
@@ -574,7 +573,7 @@ public partial class GameDataLoader
 
                 if (char.IsLower(tokens[idx], 0))
                 {
-                    tokens[idx] = tokens[idx][..1].ToUpper() + tokens[idx][1..];
+                    tokens[idx] = tokens[idx][..1].ToUpper(CultureInfo.CurrentCulture) + tokens[idx][1..];
                     numChangedTokens++;
                 }
             }

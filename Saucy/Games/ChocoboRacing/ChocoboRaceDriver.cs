@@ -1,7 +1,6 @@
 using Dalamud.Hooking;
 using ECommons;
 using ECommons.GameHelpers;
-using ECommons.MathHelpers;
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
@@ -246,7 +245,7 @@ internal static unsafe class ChocoboRaceDriver
             if (jumpWanted)
             {
                 jumpWanted = false;
-                director->SendEventCommand(JumpCommand, 0, 0);
+                director->SendEventCommand(JumpCommand);
             }
         }
         catch (Exception ex)
@@ -263,7 +262,7 @@ internal static unsafe class ChocoboRaceDriver
             return;
         }
 
-        director->SendEventCommand(wanted ? on : off, 0, 0);
+        director->SendEventCommand(wanted ? on : off);
         active = wanted;
     }
 

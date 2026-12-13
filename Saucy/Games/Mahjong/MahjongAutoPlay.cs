@@ -301,7 +301,7 @@ internal static unsafe class MahjongAutoPlay
             List<MahjongBrain.MeldInfo> after = [.. view.Melds, new(tile, false)];
             var shanten = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
             var yaku = MahjongBrain.CallKeepsYaku(counts, after, view.Valued);
-            var worth = WorthCalling(counts, after, view, tile);
+            var worth = WorthCalling(counts, after, view);
             counts[tile] += 2;
             if (yaku && worth && (view.Valued.Contains(tile) || shanten < current))
             {
@@ -331,7 +331,7 @@ internal static unsafe class MahjongAutoPlay
                 counts[high]--;
                 List<MahjongBrain.MeldInfo> after = [.. view.Melds, new(Math.Min(low, tile), true)];
                 var shanten = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
-                if (shanten < bestShanten && MahjongBrain.CallKeepsYaku(counts, after, view.Valued) && WorthCalling(counts, after, view, tile))
+                if (shanten < bestShanten && MahjongBrain.CallKeepsYaku(counts, after, view.Valued) && WorthCalling(counts, after, view))
                 {
                     best = i;
                     bestShanten = shanten;
@@ -354,7 +354,7 @@ internal static unsafe class MahjongAutoPlay
         MahjongGame.SendInput(agent, (int)PassOrDrawnTile);
     }
 
-    private static bool WorthCalling(int[] counts, List<MahjongBrain.MeldInfo> melds, View view, int tile)
+    private static bool WorthCalling(int[] counts, List<MahjongBrain.MeldInfo> melds, View view)
     {
         if (!view.Standing.Chasing)
         {
@@ -507,7 +507,7 @@ internal static unsafe class MahjongAutoPlay
                 }
             }
 
-            threats.Add(new MahjongBrain.Threat(seat, riichi, pond, safe));
+            threats.Add(new MahjongBrain.Threat(riichi, pond, safe));
         }
 
         return threats;

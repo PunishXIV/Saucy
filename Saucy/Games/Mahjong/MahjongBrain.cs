@@ -265,7 +265,7 @@ internal static class MahjongBrain
 
     private static int KeepValue(int tile) => tile >= 27 ? 0 : (tile % 9) is 0 or 8 ? 1 : (tile % 9) is 1 or 7 ? 2 : 3;
 
-    public sealed record Threat(int Seat, bool Riichi, HashSet<int> Pond, HashSet<int> Safe);
+    public sealed record Threat(bool Riichi, HashSet<int> Pond, HashSet<int> Safe);
 
     public static int Danger(int tile, IReadOnlyList<Threat> threats, int[] visible, int[] dora)
     {
@@ -454,7 +454,7 @@ internal static class MahjongBrain
             failures.Add($"discard: expected a lone honour at tenpai, got tile {pick.Tile} shanten {pick.Shanten}");
         }
 
-        var riichi = new Threat(1, true, [4], [4]);
+        var riichi = new Threat(true, [4], [4]);
         var noDora = new int[Kinds];
         var safe = ChooseDiscard(Counts([0, 4, 13, 27, 27, 27, 9, 10, 11, 18, 19, 20, 22, 23]), 0, unseen,
             tile => Danger(tile, [riichi], new int[Kinds], noDora), true);
@@ -463,13 +463,13 @@ internal static class MahjongBrain
             failures.Add($"fold: expected tile 4 (riichi player's own discard), got {safe.Tile}");
         }
 
-        var other = new Threat(2, true, [], []);
+        var other = new Threat(true, [], []);
         if (Danger(4, [riichi, other], new int[Kinds], noDora) == 0)
         {
             failures.Add("fold: a tile safe against one riichi player must not count as safe against another");
         }
 
-        var suji = new Threat(1, true, [0, 6], [0, 6]);
+        var suji = new Threat(true, [0, 6], [0, 6]);
         if (Risk(3, suji, new int[Kinds], false) >= Risk(12, suji, new int[Kinds], false))
         {
             failures.Add("danger: a both-sides suji 4 should be safer than a bare 4");

@@ -223,9 +223,8 @@ public unsafe partial class LimbManager(LimbConfig cfg)
         return 0;
     }
 
-    private bool SafeClickButtonAimg()
+    private void SafeClickButtonAimg()
     {
-        var ret = false;
         if (TryGetAddonByName<AtkUnitBase>("MiniGameAimg", out var addon) && IsAddonReady(addon))
         {
             var button = addon->GetComponentButtonById(37);
@@ -233,13 +232,10 @@ public unsafe partial class LimbManager(LimbConfig cfg)
             {
                 if (EzThrottler.Throttle("ClickAimgGameButton"))
                 {
-                    ret = true;
                     button->ClickAddonButton(addon);
                 }
             }
         }
-
-        return ret;
     }
 
     private bool SafeClickButtonBotanist(int cursor)

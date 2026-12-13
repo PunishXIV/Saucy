@@ -75,7 +75,7 @@ internal static unsafe class KeyboundBrawlerAutomation
     internal static bool ScanFailed => scanAttempted && useWordActionAddress == 0;
     internal static string BrawlerStatus { get; private set; } = "Looking for entry NPC";
 
-    internal static bool KeyboundBrawlerAutoQueue = false;
+    internal static bool KeyboundBrawlerAutoQueue;
     internal static bool IsInActiveMinigame => GetDirector() != 0;
     internal static bool IsAutoQueueFlowActive { get; private set; }
     internal static int RemainingMatches => Math.Max(0, Math.Max(1, C.KeyboundBrawlerMatchCount) - matchesPlayed);
@@ -333,7 +333,7 @@ internal static unsafe class KeyboundBrawlerAutomation
                                    : Vector3.DistanceSquared(player.Position, gameObject->Position);
             if (priority < bestPriority ||
                 priority == bestPriority &&
-                (distance > bestDistance || distance == bestDistance && length >= bestLength))
+                (distance > bestDistance || distance.Equals(bestDistance) && length >= bestLength))
             {
                 continue;
             }
@@ -638,7 +638,7 @@ internal static unsafe class KeyboundBrawlerAutomation
     }
 
     public const uint QueueTerritoryId = 1360;
-    private static readonly System.Numerics.Vector3 QueueNpcPosition = new(-12.099f, 0.333f, -31.283f);
+    private static readonly Vector3 QueueNpcPosition = new(-12.099f, 0.333f, -31.283f);
 
     public static System.Threading.Tasks.Task TravelToEntryNpc() =>
         MappingTheRealm.PathToInteractable(QueueTerritoryId, QueueNpcPosition, QueueNpcBaseId, 3f);

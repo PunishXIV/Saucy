@@ -323,18 +323,16 @@ internal static unsafe class TriadRematchAutomation
         return !addon->IsVisible;
     }
 
-    private static bool TryFireResultRematch(AtkUnitBase* addon)
+    private static void TryFireResultRematch(AtkUnitBase* addon)
     {
         try
         {
             addon->FireCallbackInt(0);
             addon->Update(0);
-            return true;
         }
         catch (Exception ex)
         {
             Svc.Log.Verbose(ex, "[TriadRematchAutomation] Result FireCallbackInt(0) failed");
-            return false;
         }
     }
 

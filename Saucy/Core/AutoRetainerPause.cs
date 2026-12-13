@@ -286,5 +286,5 @@ internal static unsafe class AutoRetainerPause
 
     private static bool IsSummoningBell(IGameObject obj) =>
         (obj.ObjectKind == ObjectKind.HousingEventObject && obj.BaseId == SummoningBellBaseId) ||
-        (obj.ObjectKind == ObjectKind.EventObj && System.Array.IndexOf(CityBellBaseIds, obj.BaseId) >= 0);
+        (obj.ObjectKind == ObjectKind.EventObj && Array.IndexOf(CityBellBaseIds, obj.BaseId) >= 0);
 }

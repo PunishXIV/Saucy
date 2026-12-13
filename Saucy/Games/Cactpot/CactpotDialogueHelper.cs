@@ -250,16 +250,6 @@ internal static unsafe class CactpotDialogueHelper
             return false;
         }
 
-        if (lotteryAgent == AgentId.LotteryDaily && SelectStringHelper.IsLotteryDailyYesnoMenu(menu))
-        {
-            return SelectStringHelper.TrySelectYesEntry(menu);
-        }
-
-        if (lotteryAgent == AgentId.LotteryWeekly && SelectStringHelper.IsLotteryWeeklyYesnoMenu(menu))
-        {
-            return SelectStringHelper.TrySelectYesEntry(menu);
-        }
-
         return SelectStringHelper.TrySelectYesEntry(menu);
     }
 

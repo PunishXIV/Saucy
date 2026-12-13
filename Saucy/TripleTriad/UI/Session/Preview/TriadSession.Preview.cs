@@ -38,7 +38,7 @@ public partial class TriadSession
         return [];
     }
 
-    private IEnumerable<TriadGameModifier> ResolvePreviewRulesForNpc(TriadNpc? npc) =>
+    private IReadOnlyCollection<TriadGameModifier> ResolvePreviewRulesForNpc(TriadNpc? npc) =>
         ResolveRegionModsForNpc(npc);
 
     private void RememberRegionalModsForNpc(TriadNpc npc, List<TriadGameModifier> regionMods)
@@ -270,7 +270,7 @@ public partial class TriadSession
         }
     }
 
-    public void EnsurePreviewEvalForNpc(TriadNpc? npc, IEnumerable<TriadGameModifier>? regionMods = null)
+    public void EnsurePreviewEvalForNpc(TriadNpc? npc, IReadOnlyCollection<TriadGameModifier>? regionMods = null)
     {
         if (npc is null || profileGS == null || profileGS.HasErrors || TriadUiState.IsBoardVisible())
         {

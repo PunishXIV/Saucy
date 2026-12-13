@@ -21,16 +21,16 @@ public class Configuration : IPluginConfiguration
     public const int GameRecommendedDeckIndex = -2;
     public ObservableCollection<string> EnabledModules = [];
 
-    public bool UseSimmedDeck { get; set; } = false;
+    public bool UseSimmedDeck { get; set; }
 
-    public bool AlwaysBuildOptimizedDeck { get; set; } = false;
+    public bool AlwaysBuildOptimizedDeck { get; set; }
 
     public bool SkipOptimizedDeckForBeatenOrCompletedNpcs { get; set; } = true;
 
     public bool PauseOptimizedDeckBuildWhileQuestionable { get; set; } = true;
 
-    public bool UseCachedOptimizedDeckIfAvailable { get; set; } = false;
-    public bool ShowOptimizerChatSpam { get; set; } = false;
+    public bool UseCachedOptimizedDeckIfAvailable { get; set; }
+    public bool ShowOptimizerChatSpam { get; set; }
 
     public Dictionary<int, long> TriadOptimizedDeckBuiltUtcTicksByNpcId { get; set; } = [];
 
@@ -56,11 +56,11 @@ public class Configuration : IPluginConfiguration
     [JsonIgnore]
     public DateTime SessionStartTime { get; set; } = DateTime.UtcNow;
 
-    public bool PlaySound { get; set; } = false;
+    public bool PlaySound { get; set; }
     public string SelectedSound { get; set; } = "Moogle";
-    public bool OnlyUnobtainedCards { get; set; } = false;
-    public bool AutoRegisterTriadCards { get; set; } = false;
-    public bool OpenAutomatically { get; set; } = false;
+    public bool OnlyUnobtainedCards { get; set; }
+    public bool AutoRegisterTriadCards { get; set; }
+    public bool OpenAutomatically { get; set; }
 
     public LimbConfig LimbConfig { get; set; } = new();
 
@@ -77,7 +77,7 @@ public class Configuration : IPluginConfiguration
     public string Language { get; set; } = string.Empty;
 
     // Only read to migrate configs saved before Language existed.
-    public Localization.UiLanguage? UiLanguage { get; set; }
+    public UiLanguage? UiLanguage { get; set; }
 
     public bool CollectionUiEnabled { get; set; } = true;
 
@@ -103,7 +103,7 @@ public class Configuration : IPluginConfiguration
 
     public JumboCactpotSettings JumboCactpot { get; set; } = new();
 
-    public ChocoboRacing.ChocoboRacingSettings ChocoboRacing { get; set; } = new();
+    public ChocoboRacingSettings ChocoboRacing { get; set; } = new();
 
     public Mahjong.MahjongSettings Mahjong { get; set; } = new();
 

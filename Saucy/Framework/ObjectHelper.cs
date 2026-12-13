@@ -51,7 +51,7 @@ public static unsafe class ObjectHelper
     private static bool IsRememberedObject(string scope, IGameObject obj) =>
         LastKnownObjectIds.TryGetValue(scope, out var id) && obj.GameObjectId == id;
 
-    public static bool TryGetRememberedTarget(string scope, out uint baseId, out System.Numerics.Vector3 position)
+    public static bool TryGetRememberedTarget(string scope, out uint baseId, out Vector3 position)
     {
         baseId = 0;
         position = default;
@@ -103,16 +103,6 @@ public static unsafe class ObjectHelper
                 remembered != null &&
                 (Svc.Targets.Target?.GameObjectId == remembered.GameObjectId ||
                  Svc.Targets.SoftTarget?.GameObjectId == remembered.GameObjectId));
-    }
-
-    private static bool MatchesObject(IGameObject? obj, string scope)
-    {
-        if (obj == null || !TrackedScopes.TryGetValue(scope, out var baseIds))
-        {
-            return false;
-        }
-
-        return MatchesObject(scope, obj, baseIds, CustomMatchers.GetValueOrDefault(scope));
     }
 
     public static uint GetActiveEventId(EventHandlerContent content)

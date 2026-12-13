@@ -2,6 +2,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Saucy.Resources.Games;
 using System;
+using System.Globalization;
 namespace Saucy;
 
 public partial class PluginUI
@@ -115,6 +116,6 @@ public partial class PluginUI
     private static string FormatTimelineStart(long slot, long now)
     {
         var local = DateTimeOffset.FromUnixTimeSeconds(slot).ToLocalTime();
-        return slot - now < 86400 ? local.ToString("t") : local.ToString("ddd, MMM d, HH:mm");
+        return slot - now < 86400 ? local.ToString("t", CultureInfo.CurrentCulture) : local.ToString("ddd, MMM d, HH:mm", CultureInfo.CurrentCulture);
     }
 }

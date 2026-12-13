@@ -142,7 +142,7 @@ public partial class TriadSession
                     .Select(card => card.ToTriadCard(parseCtx))
                     .OfType<TriadCard>()
                     .ToList();
-                var blueHand = LastMatchBlueDeck?.knownCards ?? [.. DebugScreenMemory.deckBlue.cards.OfType<TriadCard>()];
+                var blueHand = LastMatchBlueDeck?.knownCards ?? [.. DebugScreenMemory.deckBlue.cards.Where(card => card != null)];
                 TriadGenericOpponent.FindMove(DebugScreenMemory.gameSolver, state, blueHand, redRevealed, stateOb.redDeck.Count(card => !card.isPresent),
                     TriadGenericOpponent.Solver, Random.Shared, out bestCardIdx, out bestBoardPos);
             }

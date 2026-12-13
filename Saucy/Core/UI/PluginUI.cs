@@ -360,7 +360,7 @@ public unsafe partial class PluginUI : Window
         return true;
     }
 
-    private static unsafe bool CanDraw(string text)
+    private static bool CanDraw(string text)
     {
         var font = ImGui.GetFont();
         foreach (var character in text)

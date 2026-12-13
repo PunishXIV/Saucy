@@ -37,7 +37,7 @@ public enum ETriadGameSide
 public class TriadCard : IEquatable<TriadCard>
 {
     public int Group;
-    public int Id;
+    public readonly int Id;
     public string Name = string.Empty;
     public float OptimizerScore;
     public ETriadCardRarity Rarity;
@@ -90,7 +90,7 @@ public class TriadCard : IEquatable<TriadCard>
     public string ToShortCodeString() => "[" + Id + ":" + Name + "]";
 
     public override string ToString() =>
-        string.Format("[{0}] {1} {2} [{3}, {4}, {5}, {6}]",
+        string.Format("[{0}] {1} {2} [{3}, {4}, {5}, {6}]{7}",
             Id, Name,
             new string('*', (int)Rarity + 1),
             Sides[0], Sides[1], Sides[2], Sides[3],

@@ -109,11 +109,9 @@ public unsafe class UIReaderTriadCardList : IUIReader
         var newCardIndex = (byte)ReadSelectedCell(addon);
         var newFilterMode = ToCollectionFilter(CardListFilterMode.All);
 
-        AgentGoldSaucer* agent = null;
         if (cachedAddonAgentPtr != nint.Zero)
         {
-            agent = (AgentGoldSaucer*)cachedAddonAgentPtr;
-            newFilterMode = ToCollectionFilter(agent->CardListFilterMode);
+            newFilterMode = ToCollectionFilter(((AgentGoldSaucer*)cachedAddonAgentPtr)->CardListFilterMode);
         }
 
         var gameSelectedCardId = ReadSelectedCardId(addon);

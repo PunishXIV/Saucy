@@ -1,5 +1,4 @@
 using System;
-using Saucy.Localization;
 
 namespace Saucy.TripleTriad;
 

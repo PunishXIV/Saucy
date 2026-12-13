@@ -4,7 +4,7 @@ using Saucy.Resources.Core;
 using System.Linq;
 namespace Saucy;
 
-public unsafe partial class PluginUI
+public partial class PluginUI
 {
     private void DrawHomePanel()
     {

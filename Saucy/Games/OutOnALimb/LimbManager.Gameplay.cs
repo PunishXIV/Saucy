@@ -279,14 +279,9 @@ public unsafe partial class LimbManager
             }
         }
 
-        foreach (var x in StartingPoints)
+        int[] adjustedPoints = [.. StartingPoints.Where(z => !IsStartingPointChecked(z))];
+        if (adjustedPoints.Length > 0)
         {
-            int[] adjustedPoints = [.. StartingPoints.Where(z => !IsStartingPointChecked(z))];
-            if (adjustedPoints.Length == 0)
-            {
-                break;
-            }
-
             var transformedPoints = adjustedPoints.Select(z => GetClosestResultPoint(z)
                     .Position)
                 .ToArray();

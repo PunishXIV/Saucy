@@ -25,7 +25,6 @@ public partial class TriadDeckOptimizer
 
     private readonly int numGamesToPlay;
     private readonly int numPriorityToBuild;
-    private readonly int[][] permutationList;
     private volatile bool bAbort;
     private CardPool currentPool;
     private TriadGameSolver currentSolver = null!;
@@ -62,32 +61,8 @@ public partial class TriadDeckOptimizer
 #if DEBUG
         debugMode = true;
 #endif
-
-        permutationList = new int[120][];
-        var ListIdx = 0;
-        for (var IdxP0 = 0; IdxP0 < 5; IdxP0++)
-        {
-            for (var IdxP1 = 0; IdxP1 < 5; IdxP1++)
-            {
-                if (IdxP1 == IdxP0) { continue; }
-                for (var IdxP2 = 0; IdxP2 < 5; IdxP2++)
-                {
-                    if (IdxP2 == IdxP0 || IdxP2 == IdxP1) { continue; }
-                    for (var IdxP3 = 0; IdxP3 < 5; IdxP3++)
-                    {
-                        if (IdxP3 == IdxP0 || IdxP3 == IdxP1 || IdxP3 == IdxP2) { continue; }
-                        for (var IdxP4 = 0; IdxP4 < 5; IdxP4++)
-                        {
-                            if (IdxP4 == IdxP0 || IdxP4 == IdxP1 || IdxP4 == IdxP2 || IdxP4 == IdxP3) { continue; }
-
-                            permutationList[ListIdx] = [IdxP0, IdxP1, IdxP2, IdxP3, IdxP4];
-                            ListIdx++;
-                        }
-                    }
-                }
-            }
-        }
     }
+
     public event FoundDeckDelegate? OnFoundDeck;
 
     public void Initialize(TriadNpc npc, TriadGameModifier[] regionMods, List<TriadCard?> lockedCards, TriadDeck[]? opponentDecks = null)

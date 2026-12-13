@@ -44,7 +44,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
         pendingDeckIndex = listIndex;
         pendingSelectMethod = 0;
         awaitingConfirm = true;
-        TryApplyDeckSelection(addon, profileDeckId, listIndex, 0);
+        TryApplyDeckSelection(addon, profileDeckId, 0);
         return true;
     }
 
@@ -80,14 +80,14 @@ internal static unsafe partial class TriadDeckSelectAutomation
             pendingDeckIndex = idx;
             pendingSelectMethod = 0;
             awaitingConfirm = true;
-            TryApplyDeckSelection(addon, profileDeckId, idx, 0);
+            TryApplyDeckSelection(addon, profileDeckId, 0);
             return true;
         }
 
         return false;
     }
 
-    private static void TryApplyDeckSelection(AtkUnitBase* addon, int profileDeckId, int listIndex, int method)
+    private static void TryApplyDeckSelection(AtkUnitBase* addon, int profileDeckId, int method)
     {
         var selectionClosed = false;
         switch (method)

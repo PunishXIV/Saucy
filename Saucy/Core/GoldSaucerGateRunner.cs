@@ -339,7 +339,7 @@ internal static unsafe class GoldSaucerGateRunner
             return;
         }
 
-        StartActivity(now);
+        StartActivity();
     }
 
     private static void PauseWhileAway()
@@ -390,7 +390,7 @@ internal static unsafe class GoldSaucerGateRunner
         CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame || P.MinerManager.IsInActiveMinigame ||
         ArcadeMachineGate.IsUsingMachine();
 
-    private static void StartActivity(DateTime now)
+    private static void StartActivity()
     {
         if (ownedModule != null || AutoRetainerPause.IsBlocking)
         {

@@ -179,7 +179,7 @@ internal static unsafe class ChocoboRaceCourse
             var gate = current.Gates[i];
             var before = Vector2.Dot(Flat(last - gate.Center), gate.Normal);
             var after = Vector2.Dot(Flat(position - gate.Center), gate.Normal);
-            if (before * after > 0f || before == after ||
+            if (before * after > 0f || before.Equals(after) ||
                 MathF.Abs(Vector2.Dot(Flat(position - gate.Center), gate.Across)) > GateHalfWidth ||
                 MathF.Abs(position.Y - gate.Center.Y) > GateHalfHeight)
             {
@@ -219,7 +219,7 @@ internal static unsafe class ChocoboRaceCourse
         try
         {
             var bg = Svc.Data.GetExcelSheet<TerritoryType>().GetRowOrDefault(territory)?.Bg.ExtractText();
-            var level = bg?.IndexOf("/level/") ?? -1;
+            var level = bg?.IndexOf("/level/", StringComparison.Ordinal) ?? -1;
             if (bg == null || level < 0 || !ChocoboRaceTrack.TryGetLanes(territory, out var lanes))
             {
                 return courses;
@@ -263,7 +263,7 @@ internal static unsafe class ChocoboRaceCourse
     }
 
     private static bool IsWall(Lumina.Data.Parsing.Common.Vector3 scale) =>
-        scale.Y == 10f && MathF.Min(scale.X, scale.Z) <= 1.01f && MathF.Max(scale.X, scale.Z) >= 11.9f;
+        MathF.Abs(scale.Y - 10f) < 0.01f && MathF.Min(scale.X, scale.Z) <= 1.01f && MathF.Max(scale.X, scale.Z) >= 11.9f;
 
     private static Gate ToGate(Lumina.Data.Parsing.Common.Transformation transform)
     {

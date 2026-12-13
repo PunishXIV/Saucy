@@ -218,7 +218,7 @@ public partial class TriadSession
 
         for (var idx = 0; idx < testMods.Count; idx++)
         {
-            if (testMods[idx] != preGameMods[idx])
+            if (!ReferenceEquals(testMods[idx], preGameMods[idx]))
             {
                 return true;
             }

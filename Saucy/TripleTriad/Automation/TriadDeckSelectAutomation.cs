@@ -210,7 +210,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
                 if (pendingSelectMethod + 1 < MaxDeckSelectMethods)
                 {
                     pendingSelectMethod++;
-                    TryApplyDeckSelection(addon, pendingProfileDeckId, pendingDeckIndex, pendingSelectMethod);
+                    TryApplyDeckSelection(addon, pendingProfileDeckId, pendingSelectMethod);
                     framesSinceAttempt = DeckSelectRetryCooldownFrames;
                     if (IsSelectionComplete())
                     {
@@ -325,7 +325,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
             pendingDeckIndex = resolvedListIndex;
             pendingSelectMethod = 0;
             awaitingConfirm = true;
-            TryApplyDeckSelection(addon, deck, resolvedListIndex, 0);
+            TryApplyDeckSelection(addon, deck, 0);
             framesSinceAttempt = DeckSelectRetryCooldownFrames;
         }
         catch (Exception ex)

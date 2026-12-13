@@ -47,7 +47,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
         {
             if (pendingProfileDeckId >= 0 && pendingDeckIndex >= 0)
             {
-                TryApplyDeckSelection(addon, pendingProfileDeckId, pendingDeckIndex, pendingSelectMethod);
+                TryApplyDeckSelection(addon, pendingProfileDeckId, pendingSelectMethod);
             }
 
             TryCloseDeckSelectGracefully(addon);

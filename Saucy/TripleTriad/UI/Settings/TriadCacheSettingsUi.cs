@@ -2,6 +2,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Saucy.Resources.Triad;
 using System;
+using System.Globalization;
 using System.Linq;
 namespace Saucy.TripleTriad;
 
@@ -79,7 +80,7 @@ internal static class TriadCacheSettingsUi
         var npcLabel = string.IsNullOrWhiteSpace(entry.NpcName) ? Loc.Format(TriadStrings.NPCX, entry.NpcId) : entry.NpcName;
         var rulesLabel = FormatRulesLabel(entry.SessionKey);
         var builtLabel = entry.BuiltUtcTicks > 0
-            ? new DateTime(entry.BuiltUtcTicks, DateTimeKind.Utc).ToLocalTime().ToString("g")
+            ? new DateTime(entry.BuiltUtcTicks, DateTimeKind.Utc).ToLocalTime().ToString("g", CultureInfo.CurrentCulture)
             : TriadStrings.UnknownTime;
         var winLabel = entry.EstWinChance > 0f
             ? Loc.Format(TriadStrings.XOpening, (entry.EstWinChance * 100f).ToString("F0"))

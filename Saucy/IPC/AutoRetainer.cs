@@ -60,8 +60,9 @@ internal static class AutoRetainerIpc
         {
             AbortAllTasksRpc();
         }
-        catch
+        catch (Exception ex)
         {
+            Svc.Log.Verbose(ex, "[AutoRetainer] Abort failed");
         }
     }
 }

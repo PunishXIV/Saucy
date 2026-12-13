@@ -77,7 +77,7 @@ internal static unsafe class RaceChocobo
 
     public static IReadOnlyList<BreedingForm> GetForms()
     {
-        if (EzThrottler.Throttle("Saucy.ChocoboBreeding.Forms", 500))
+        if (EzThrottler.Throttle("Saucy.ChocoboBreeding.Forms"))
         {
             forms = ReadForms();
         }

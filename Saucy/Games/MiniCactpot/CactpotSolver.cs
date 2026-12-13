@@ -267,7 +267,6 @@ public sealed class CactpotSolver
             numOptions = 8;
         }
 
-        double value;
         var whichToFlip = new bool[numOptions];
 
         switch (numRevealed)
@@ -282,12 +281,12 @@ public sealed class CactpotSolver
                         throw new KeyNotFoundException($"No precalculated opening for state {stateKey}");
                     }
 
-                    (value, whichToFlip) = opening;
+                    (_, whichToFlip) = opening;
                     break;
                 }
 
             default:
-                value = SolveAny(ref state, ref whichToFlip);
+                SolveAny(ref state, ref whichToFlip);
                 break;
         }
 
