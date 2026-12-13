@@ -527,4 +527,79 @@
   <data name="AcceptingTheChallenge" xml:space="preserve">
     <value>対局を受けています</value>
   </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>交配</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>次にすること</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>あなたの競走羽</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>所持品内の登録証</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>所持品に競走羽の登録証はありません。</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>チョコボの情報を取得中...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>コンテンツ中はチョコボの情報を取得できません。</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>ランク{0}、経験値 {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>血統レベル{0}、総合力{1}、クラス{2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>調教可能回数：{0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>交配可能回数：{0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>まずチョコボ博労から「{0}」を購入します。</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>チョコボスクウェアのチョコボ調教師に「{0}」を渡して登録します。</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>新羽チョコボは{0}に受け取れます。時間になったらベントブランチ牧場のケイトリングから受け取ります。</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>ベントブランチ牧場のケイトリングから新羽チョコボを受け取ります。</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>チョコボスクウェアのチョコボ用具商で「{0}」を購入し、「{1}」と交配します。</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>「{0}」と「{1}」をベントブランチ牧場のケイトリングに渡し、血統レベル{2}のチョコボを交配します。</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>チョコボ調教師に「{0}」を渡して覚えさせると、レースで得る経験値が増えます。</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>ランク{0}までレースする</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>チョコボ調教師で、G3の秘製フォダーを使って残り{0}回の調教をします。</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>チョコボスクウェアのチョコボ調教師でチョコボを引退させます。元には戻せません。</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>別れの言葉では、覚えたアビリティを褒めます。新羽チョコボに遺伝することがあります。</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>血統レベル9のチョコボの育成が完了しました。</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>チョコボのランクを確認中</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>チョコボ調教師に「{1}」を渡して「{0}」を忘れさせます。レースで覚えたアビリティが枠を使っています。</value>
+  </data>
 </root>

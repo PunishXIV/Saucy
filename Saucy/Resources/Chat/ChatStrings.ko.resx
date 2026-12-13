@@ -225,4 +225,7 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
     <value>[Saucy] 도마 마작에서 오류가 발생하여 껐습니다. 진행 중인 대국이 있으면 직접 마무리하세요.</value>
   </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] 초코보가 랭크 {0}에 도달했습니다. 초코보 레이스를 껐습니다. 다음: {1}</value>
+  </data>
 </root>

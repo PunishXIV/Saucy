@@ -225,4 +225,7 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
     <value>[Saucy] 多玛方城战发生错误，已关闭。如果对局正在进行，请自行打完。</value>
   </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] 你的陆行鸟已达到等级 {0}，陆行鸟竞赛已关闭。下一步：{1}</value>
+  </data>
 </root>

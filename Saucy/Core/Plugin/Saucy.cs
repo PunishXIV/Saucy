@@ -120,6 +120,11 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         {
             Svc.Log.Error("Triple Triad rules self-check failed");
         }
+
+        if (!ChocoboBreeding.ChocoboBreedingPlan.SelfCheck())
+        {
+            Svc.Log.Error("Chocobo breeding self-check failed");
+        }
 #endif
         P = this;
         ArcadeMachineSession.WireCompleteShutdown(

@@ -527,4 +527,79 @@
   <data name="AcceptingTheChallenge" xml:space="preserve">
     <value>Accepting the challenge</value>
   </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>Breeding</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>Next step</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>Your race chocobo</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>Registration forms in your bags</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>No race chocobo forms in your bags.</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>Reading your chocobo...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>Your chocobo can't be read during a duty.</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>Rank {0}, EXP {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>Pedigree level {0}, rating {1}, class {2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>Training sessions left: {0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>Breeding capacity: {0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>Buy {0} from the feathertrader to start.</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Register {0} with the race chocobo trainer in Chocobo Square.</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>Your fledgling is ready on {0}. Collect it from Katering at Bentbranch Meadows then.</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>Collect your fledgling from Katering at Bentbranch Meadows.</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>Buy {0} from the tack &amp; feed trader in Chocobo Square to breed with {1}.</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>Take {0} and {1} to Katering at Bentbranch Meadows to breed a pedigree level {2} chocobo.</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>Have the race chocobo trainer teach it {0}, so it earns more EXP in races.</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>Race until rank {0}</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>Use your {0} training sessions with Grade 3 feed at the race chocobo trainer.</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Retire your chocobo at the race chocobo trainer in Chocobo Square. This cannot be undone.</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>When asked for parting words, praise its learned ability. A foal may then inherit it.</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>Your pedigree level 9 chocobo is fully raised.</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>Checking your chocobo's rank</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>Have the race chocobo trainer remove {0} with {1}. Races teach abilities, and this one takes the slot.</value>
+  </data>
 </root>

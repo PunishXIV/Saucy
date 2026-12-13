@@ -122,4 +122,7 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
     <value>[Saucy] Domanisches Mahjong wurde wegen eines Fehlers ausgeschaltet. Läuft gerade eine Partie, spiel sie selbst zu Ende.</value>
   </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] Dein Chocobo hat Rang {0} erreicht. Chocobo-Rennen ist aus. Als Nächstes: {1}</value>
+  </data>
 </root>

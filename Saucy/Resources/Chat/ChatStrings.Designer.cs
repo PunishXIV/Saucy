@@ -410,5 +410,11 @@ namespace Saucy.Resources.Chat {
                 return ResourceManager.GetString("YouAlreadyHaveEveryCardFromXFarmingMGPInstead", resourceCulture);
             }
         }
+
+        internal static string YourChocoboReachedRankXChocoboRacingIsOffNextY {
+            get {
+                return ResourceManager.GetString("YourChocoboReachedRankXChocoboRacingIsOffNextY", resourceCulture);
+            }
+        }
     }
 }

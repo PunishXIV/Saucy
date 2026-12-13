@@ -3,6 +3,7 @@ using Dalamud.Interface;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
+using ECommons.ImGuiMethods;
 using Lumina.Excel.Sheets;
 using Saucy.ChocoboRacing;
 using Saucy.Resources.Games;
@@ -33,6 +34,20 @@ public unsafe partial class PluginUI
     ];
 
     private static ChocoboRacingSettings RaceCfg => C.ChocoboRacing;
+
+    private static void DrawChocoboPanel()
+    {
+        if (C.ShowDebugUi)
+        {
+            ImGuiEx.EzTabBar("###Chocobo",
+                ($"{GamesStrings.Racing}###SaucyChocoboRacing", DrawChocoboRacingPanel, null, false),
+                ($"{GamesStrings.Breeding}###SaucyChocoboBreeding", DrawChocoboBreedingPanel, null, false));
+        }
+        else
+        {
+            DrawChocoboRacingPanel();
+        }
+    }
 
     private static void DrawChocoboRacingPanel()
     {
@@ -106,8 +121,9 @@ public unsafe partial class PluginUI
         }
 
         ImGui.TextDisabled(Loc.T(ChocoboRacingSession.Status));
-        ImGui.TextDisabled(Loc.Format(RaceCfg.WinsOnly ? GamesStrings.WinsLeftThisSessionX : GamesStrings.RacesLeftThisSessionX,
-            ChocoboRacingSession.RemainingRaces));
+        ImGui.TextDisabled(RaceCfg.RankGoal > 0
+            ? Loc.Format(GamesStrings.RaceUntilRankX, RaceCfg.RankGoal)
+            : Loc.Format(RaceCfg.WinsOnly ? GamesStrings.WinsLeftThisSessionX : GamesStrings.RacesLeftThisSessionX, ChocoboRacingSession.RemainingRaces));
         if (ChocoboRaceDriver.IsPausedForManualInput)
         {
             ImGui.TextColored(ImGuiColors.DalamudYellow, Loc.Format(GamesStrings.ManualInputDetectedControlPausedX, ChocoboRaceDriver.ManualPauseSecondsLeft));

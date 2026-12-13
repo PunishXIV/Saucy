@@ -21,6 +21,7 @@ public class ChocoboRacingSettings
     public ChocoboRaceRoulette Roulette { get; set; } = ChocoboRaceRoulette.Random;
     public int RaceCount { get; set; } = 1;
     public bool WinsOnly { get; set; }
+    public int RankGoal { get; set; }
     public int PingCorrection { get; set; }
     public int CooldownSeconds { get; set; } = 1;
     public bool FreeLane { get; set; }

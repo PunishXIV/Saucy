@@ -509,4 +509,79 @@
   <data name="AcceptingTheChallenge" xml:space="preserve">
     <value>正在接受对局</value>
   </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>繁殖</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>你的竞赛陆行鸟</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>背包中的登记证</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>背包中没有竞赛陆行鸟登记证。</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>正在读取你的陆行鸟...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>在任务中无法读取陆行鸟信息。</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>等级 {0}，经验值 {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>血统等级 {0}，评分 {1}，级别 {2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>剩余训练次数：{0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>可繁殖次数：{0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>先从陆行鸟商人处购买{0}。</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>在陆行鸟广场的竞赛陆行鸟训练师处登记{0}。</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>雏鸟将于 {0} 准备好，届时到 Bentbranch Meadows 找 Katering 领取。</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>到 Bentbranch Meadows 找 Katering 领取雏鸟。</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>在陆行鸟广场的饲料商人处购买{0}，与{1}繁殖。</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>把{0}和{1}带给 Bentbranch Meadows 的 Katering，繁殖血统等级 {2} 的陆行鸟。</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>请竞赛陆行鸟训练师用{0}教它技能，比赛获得的经验值会增加。</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>比赛直到等级 {0}</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>在竞赛陆行鸟训练师处用 3 级饲料完成剩余的 {0} 次训练。</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>在陆行鸟广场的竞赛陆行鸟训练师处让你的陆行鸟退役。此操作无法撤销。</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>告别时称赞它学会的技能，后代可能会继承。</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>你的血统等级 9 陆行鸟已培养完成。</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>正在确认陆行鸟的等级</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>请竞赛陆行鸟训练师用{1}遗忘{0}。比赛中学会的技能占用了这个位置。</value>
+  </data>
 </root>

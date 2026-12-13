@@ -225,4 +225,7 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
     <value>[Saucy] Mahjong domien a rencontré une erreur et a été désactivé. Si une partie est en cours, terminez-la vous-même.</value>
   </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] Votre chocobo a atteint le rang {0}. Courses de chocobos est désactivé. Ensuite : {1}</value>
+  </data>
 </root>

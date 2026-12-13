@@ -382,7 +382,7 @@ public unsafe partial class PluginUI : Window
             case NavItem.Settings: DrawSettingsPanel(); break;
             case NavItem.TripleTriad: DrawTriadPanel(); break;
             case NavItem.KeyboundBrawler: DrawKeyboundBrawlerPanel(); break;
-            case NavItem.ChocoboRacing: DrawChocoboRacingPanel(); break;
+            case NavItem.ChocoboRacing: DrawChocoboPanel(); break;
             case NavItem.Mahjong: DrawMahjongPanel(); break;
             case NavItem.CuffACur: DrawCuffPanel(); break;
             case NavItem.OutOnALimb: DrawLimbPanel(); break;

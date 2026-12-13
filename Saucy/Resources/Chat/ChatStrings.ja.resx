@@ -225,4 +225,7 @@
   <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
     <value>[Saucy] ドマ式麻雀でエラーが発生したため、オフにしました。対局中の場合は、自分で最後まで打ってください。</value>
   </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] チョコボがランク{0}になりました。チョコボレースをオフにしました。次：{1}</value>
+  </data>
 </root>

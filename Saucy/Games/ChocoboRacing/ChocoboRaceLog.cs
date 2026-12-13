@@ -1,10 +1,10 @@
-using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Enums;
 using ECommons.GameHelpers;
 using ECommons.Schedulers;
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
+using Saucy.ChocoboBreeding;
 using System;
 using System.Globalization;
 using System.IO;
@@ -18,15 +18,13 @@ internal static unsafe class ChocoboRaceLog
     private const int AfterRaceMs = 20000;
 
     private static readonly StringBuilder Lines = new();
-    private static bool requested;
     private static (bool Left, bool Right, int Turn) lastTurn;
 
     public static void RequestChocobo()
     {
-        var manager = RaceChocoboManager.Instance();
-        if (C.ShowDebugUi && !requested && manager != null && manager->State == RaceChocoboManager.RaceChocoboState.Invalid)
+        if (C.ShowDebugUi)
         {
-            requested = manager->RequestParameters();
+            RaceChocobo.RequestOnce();
         }
     }
 
@@ -58,7 +56,7 @@ internal static unsafe class ChocoboRaceLog
         if (Lines.Length == 0)
         {
             var cfg = C.ChocoboRacing;
-            Lines.AppendLine(Invariant($"# race {Svc.ClientState.TerritoryType} duty {GameMain.Instance()->CurrentContentFinderConditionId} track {cfg.Roulette}"));
+            Lines.AppendLine(Invariant($"# race {Svc.ClientState.TerritoryType} duty {GameMain.Instance()->CurrentContentFinderConditionId} track {cfg.Roulette} rankGoal {cfg.RankGoal}"));
             Lines.AppendLine(Invariant($"# settings sprintFrom={cfg.FinalSprintPercent} easeLathered={cfg.EaseWhenLathered} freeLane={cfg.FreeLane} lanes={cfg.PreferredLaneMin}-{cfg.PreferredLaneMax} ping={cfg.PingCorrection}"));
             Lines.AppendLine("# before " + DescribeChocobo());
             Lines.AppendLine("time,progress,stamina,place,lane,hud,statuses,accelerating,left,right,serverTurn,braking,item,x,y,z,near");
@@ -86,7 +84,7 @@ internal static unsafe class ChocoboRaceLog
             var folder = Directory.CreateDirectory(Path.Combine(Svc.PluginInterface.GetPluginConfigDirectory(), "RaceLogs"));
             var path = Path.Combine(folder.FullName, $"{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.csv");
             File.WriteAllText(path, Lines.ToString());
-            _ = new TickScheduler(() => AppendChocobo(path, "after", true), AfterRaceMs);
+            _ = new TickScheduler(() => AppendChocobo(path), AfterRaceMs);
         }
         catch (Exception e)
         {
@@ -96,20 +94,15 @@ internal static unsafe class ChocoboRaceLog
         Lines.Clear();
     }
 
-    private static void AppendChocobo(string path, string label, bool requestNext)
+    private static void AppendChocobo(string path)
     {
         try
         {
-            File.AppendAllText(path, $"# {label} {DescribeChocobo()}{Environment.NewLine}");
+            File.AppendAllText(path, $"# after {DescribeChocobo()}{Environment.NewLine}");
         }
         catch (Exception e)
         {
             Svc.Log.Error(e, "[ChocoboRacing] Could not write the race log");
-        }
-
-        if (requestNext && !Svc.Condition[ConditionFlag.BoundByDuty56] && RaceChocoboManager.Instance()->RequestParameters())
-        {
-            _ = new TickScheduler(() => AppendChocobo(path, "after request", false), 3000);
         }
     }
 

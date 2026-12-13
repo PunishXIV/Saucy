@@ -23,7 +23,7 @@ namespace Saucy.ChocoboRacing;
 // movement and jump binds and sends director event commands when a state changes: 10/11 accelerate on/off, 12/13 turn left
 // on/off, 14/15 turn right on/off, 22/23 brake on/off, 16 jump. The on/off state is kept in IsAccelerating, IsTurningLeft,
 // IsTurningRight and IsDecelerating. While driving, the hook replaces that function and sends the same commands from what
-// Drive() wants. Otherwise it calls the original, so the game handles the player's input and turns off anything still on.
+// Drive() wants. Otherwise, it calls the original, so the game handles the player's input and turns off anything still on.
 internal static unsafe class ChocoboRaceDriver
 {
     private enum Command
@@ -61,7 +61,7 @@ internal static unsafe class ChocoboRaceDriver
     private const long BlockedAfterMs = 700;
     private const float BlockedSpeed = 0.3f; // lanes per second
     private const int BadPanelClearance = 3; // lanes to keep between the chocobo and a purple or red panel
-    private const float PanelHalfWidth = 1.5f; // lanes either side of a panel's centre it can catch the chocobo
+    private const float PanelHalfWidth = 1.5f; // lanes either side of a panel's center it can catch the chocobo
     private const float TrackPerLaneChange = 3f; // track a lane change needs at least; nearer targets in other lanes are skipped
     private const uint Heavy = 630;
     private const uint Tireless = 631;
@@ -76,7 +76,6 @@ internal static unsafe class ChocoboRaceDriver
     private static readonly HashSet<Command> Wanted = [];
     private static bool jumpWanted;
     private static long lastDriveAt;
-    private static int lastLane = -1;
     private static bool sprinting;
     private static int goAroundLane = -1;
     private static long goAroundUntil;
@@ -97,7 +96,7 @@ internal static unsafe class ChocoboRaceDriver
 
     public static float ManualPauseSecondsLeft => EzThrottler.GetRemainingTime("Saucy.ChocoboRacing.ManualInput") / 1000f;
 
-    public static int CurrentLane => lastLane;
+    public static int CurrentLane { get; private set; } = -1;
 
     private static ChocoboRacingSettings Cfg => C.ChocoboRacing;
 
@@ -171,7 +170,7 @@ internal static unsafe class ChocoboRaceDriver
         else if (!ChocoboRaceTrack.IsInNoSteerArea(Svc.ClientState.TerritoryType, Player.Position))
         {
             var currentLane = ChocoboRaceTrack.GetClosestLaneIndex(lanes, Player.Position, out _);
-            lastLane = currentLane;
+            CurrentLane = currentLane;
             UseHotbar();
             if (ChocoboRaceTrack.TryGetLateral(lanes, Player.Position, out var lateral))
             {
@@ -198,7 +197,7 @@ internal static unsafe class ChocoboRaceDriver
         Wanted.Clear();
         jumpWanted = false;
         lastDriveAt = 0;
-        lastLane = -1;
+        CurrentLane = -1;
         sprinting = false;
         goAroundLane = -1;
         goAroundUntil = 0;
@@ -315,7 +314,7 @@ internal static unsafe class ChocoboRaceDriver
                 EzThrottler.Throttle("Saucy.ChocoboRacing.LatherEase", 900, true);
             }
 
-            // A short let-off. sprinting is left alone so the pacing carries on afterwards instead of waiting for the
+            // A short let-off. sprinting is left alone so the pacing carries on afterward instead of waiting for the
             // budget to climb back to the start threshold.
             if (!EzThrottler.Check("Saucy.ChocoboRacing.LatherEase"))
             {
@@ -701,8 +700,8 @@ internal static unsafe class ChocoboRaceDriver
         {
             1 => stamina < 85,
             2 => stamina < 60,
-            3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || lastLane < 0 ||
-                 !ChocoboRaceTrack.IsRacerAhead(lanes[lastLane], Player.Position, 6f),
+            3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || CurrentLane < 0 ||
+                 !ChocoboRaceTrack.IsRacerAhead(lanes[CurrentLane], Player.Position, 6f),
             5 or 6 or 9 => ChocoboRaceReader.GetPlace(racer) > 1, // Bacchus's Water, Graviball, Choco Meteor
             7 => Svc.Objects.Count(o => o.BaseId == ChocoboRaceTrack.RacingChocoboDataId && Player.DistanceTo(o) < 6f) > 1, // Briar Caltrop
             10 => ChocoboRaceReader.TryGetRacerAhead(out var ahead) && ahead.Stamina > racer.Stamina, // Stamina Swapper

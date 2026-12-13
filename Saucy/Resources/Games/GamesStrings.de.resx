@@ -527,4 +527,79 @@
   <data name="AcceptingTheChallenge" xml:space="preserve">
     <value>Nimmt die Herausforderung an</value>
   </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>Zucht</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>Nächster Schritt</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>Dein Renn-Chocobo</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>Chocobo-Papiere in deinem Inventar</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>Keine Renn-Chocobo-Papiere im Inventar.</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>Dein Chocobo wird gelesen ...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>Dein Chocobo kann während eines Inhalts nicht gelesen werden.</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>Rang {0}, Routine {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>Zuchtqualität {0}, Wertung {1}, Klasse {2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>Derzeit mögliche Trainingseinheiten: {0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>Mögliche Paarungen: {0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>Kaufe zum Start „{0}“ bei der Chocobo-Pflegerin.</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Gib „{0}“ bei der Trainerin am Chocobo-Platz ab, um den Chocobo zu registrieren.</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>Dein Jung-Chocobo ist ab {0} bereit. Hole ihn dann bei Kätering auf Gut Zwieselgrund ab.</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>Hole deinen Jung-Chocobo bei Kätering auf Gut Zwieselgrund ab.</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>Kaufe „{0}“ bei der Händlerin am Chocobo-Platz, um mit „{1}“ zu züchten.</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>Bringe „{0}“ und „{1}“ zu Kätering auf Gut Zwieselgrund, um einen Chocobo mit Zuchtqualität {2} zu züchten.</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>Lass ihm von der Trainerin „{0}“ beibringen, damit er in Rennen mehr Routine erhält.</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>Rennen bis Rang {0}</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>Nutze deine {0} Trainingseinheiten bei der Trainerin mit Spezial-Futter III.</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Versetze deinen Chocobo bei der Trainerin am Chocobo-Platz in den Ruhestand. Das kann nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>Lobe beim Abschied die erlernte Fähigkeit. Ein Jung-Chocobo kann sie dann erben.</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>Dein Chocobo mit Zuchtqualität 9 ist voll aufgezogen.</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>Rang deines Chocobos wird geprüft</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>Lass die Trainerin „{0}“ mit „{1}“ entfernen. Rennen bringen Fähigkeiten bei, und diese belegt den Platz.</value>
+  </data>
 </root>

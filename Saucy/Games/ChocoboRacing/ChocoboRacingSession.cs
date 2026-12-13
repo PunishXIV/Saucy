@@ -9,6 +9,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
+using Saucy.ChocoboBreeding;
 using Saucy.Framework;
 using Saucy.KeyboundBrawler;
 using Saucy.Resources.Chat;
@@ -43,6 +44,7 @@ public sealed class ChocoboRacingModule : Module
 internal static unsafe class ChocoboRacingSession
 {
     private const uint JoinButtonNodeId = 74;
+    private const int RankCheckMs = 10000;
     private static int racesDone;
     private static bool raceStarted;
     private static bool resultHandled;
@@ -51,6 +53,9 @@ internal static unsafe class ChocoboRacingSession
     private static long rewardUntil;
     private static int lastMgp = -1;
     private static uint lastTerritory;
+    private static bool rankCheckPending = true;
+    private static long rankCheckUntil;
+    private static (int Rank, int Experience) progressBeforeRace;
 
     public static string Status { get; private set; } = "Waiting";
 
@@ -64,8 +69,16 @@ internal static unsafe class ChocoboRacingSession
 
     private static ChocoboRacingSettings Cfg => C.ChocoboRacing;
 
-    public static void SetEnabled(bool on)
+    private static ChocoboRaceRoulette Track =>
+        Cfg.RankGoal > 0 && Cfg.Roulette >= ChocoboRaceRoulette.SagoliiRoadNpc ? ChocoboRaceRoulette.Random : Cfg.Roulette;
+
+    public static void SetEnabled(bool on) => SetEnabled(on, 0);
+
+    public static void SetEnabled(bool on, int rankGoal)
     {
+        Cfg.RankGoal = on ? rankGoal : 0;
+        rankCheckPending = true;
+        rankCheckUntil = 0;
         if (on)
         {
             DisableConflictingModules();
@@ -149,6 +162,7 @@ internal static unsafe class ChocoboRacingSession
         {
             raceStarted = true;
             lastMgp = ChocoboRaceReader.GetMgp();
+            progressBeforeRace = RaceChocobo.Progress;
             ChocoboRaceCourse.Reset(); // the course and gates passed belong to the previous race until now
         }
 
@@ -200,7 +214,8 @@ internal static unsafe class ChocoboRacingSession
         resultHandled = true;
         addon->LeaveButton->ClickAddonButton(&addon->AtkUnitBase);
         cooldownArmed = true;
-        if (RemainingRaces == 0)
+        rankCheckPending = true;
+        if (Cfg.RankGoal == 0 && RemainingRaces == 0)
         {
             Svc.Chat.Print(Loc.Format(ChatStrings.ChocoboRacingFinishedXRacesTurningItOff, racesDone));
             SetEnabled(false);
@@ -274,6 +289,11 @@ internal static unsafe class ChocoboRacingSession
             return;
         }
 
+        if (Cfg.RankGoal > 0 && !CheckRankGoal())
+        {
+            return;
+        }
+
         ChocoboRaceLog.RequestChocobo();
         Status = "Queuing";
         var agent = AgentContentsFinder.Instance();
@@ -281,7 +301,7 @@ internal static unsafe class ChocoboRacingSession
         {
             if (EzThrottler.Throttle("Saucy.ChocoboRacing.OpenFinder", 2500))
             {
-                agent->OpenRouletteDuty((byte)Cfg.Roulette);
+                agent->OpenRouletteDuty((byte)Track);
             }
 
             return;
@@ -304,8 +324,43 @@ internal static unsafe class ChocoboRacingSession
         }
     }
 
+    private static bool CheckRankGoal()
+    {
+        if (!rankCheckPending)
+        {
+            return true;
+        }
+
+        if (rankCheckUntil == 0)
+        {
+            rankCheckUntil = Environment.TickCount64 + RankCheckMs;
+            if (!RaceChocobo.IsLoaded || RaceChocobo.Progress == progressBeforeRace)
+            {
+                RaceChocobo.Request();
+            }
+        }
+
+        if (!RaceChocobo.IsLoaded && Environment.TickCount64 < rankCheckUntil)
+        {
+            Status = "Checking your chocobo's rank";
+            return false;
+        }
+
+        rankCheckPending = false;
+        rankCheckUntil = 0;
+        if (RaceChocobo.Progress.Rank < Cfg.RankGoal)
+        {
+            return true;
+        }
+
+        Svc.Chat.Print(Loc.Format(ChatStrings.YourChocoboReachedRankXChocoboRacingIsOffNextY, Cfg.RankGoal,
+            RaceChocobo.Describe(RaceChocobo.GetSteps()[0])));
+        SetEnabled(false);
+        return false;
+    }
+
     private static bool IsConfiguredRace(ContentsId duty) =>
-        duty.ContentType == ContentsType.Roulette && duty.Id == (uint)Cfg.Roulette;
+        duty.ContentType == ContentsType.Roulette && duty.Id == (uint)Track;
 
     private static void TickRaceCheckbox(AgentContentsFinder* agent, AtkUnitBase* finder)
     {

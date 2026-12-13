@@ -527,4 +527,79 @@
   <data name="AcceptingTheChallenge" xml:space="preserve">
     <value>Acceptation du défi</value>
   </data>
+  <data name="Breeding" xml:space="preserve">
+    <value>Élevage</value>
+  </data>
+  <data name="NextStep" xml:space="preserve">
+    <value>Prochaine étape</value>
+  </data>
+  <data name="YourChocobo" xml:space="preserve">
+    <value>Votre chocobo de course</value>
+  </data>
+  <data name="FormsInYourBags" xml:space="preserve">
+    <value>Certificats dans votre inventaire</value>
+  </data>
+  <data name="NoRegistrationFormsInYourBags" xml:space="preserve">
+    <value>Aucun certificat de chocobo de course dans votre inventaire.</value>
+  </data>
+  <data name="ReadingYourChocobo" xml:space="preserve">
+    <value>Lecture de votre chocobo...</value>
+  </data>
+  <data name="YourChocoboCannotBeReadDuringADuty" xml:space="preserve">
+    <value>Votre chocobo ne peut pas être lu pendant une mission.</value>
+  </data>
+  <data name="RankXExpYOfZ" xml:space="preserve">
+    <value>Rang {0}, expérience {1}/{2}</value>
+  </data>
+  <data name="PedigreeXRatingYClassZ" xml:space="preserve">
+    <value>Niveau du pedigree {0}, cote {1}, classe {2}</value>
+  </data>
+  <data name="TrainingSessionsLeftX" xml:space="preserve">
+    <value>Sessions restantes : {0}</value>
+  </data>
+  <data name="BreedingCapacityX" xml:space="preserve">
+    <value>Saillies : {0}</value>
+  </data>
+  <data name="BuyXFromTheFeathertrader" xml:space="preserve">
+    <value>Pour commencer, achetez « {0} » à la maquignonne.</value>
+  </data>
+  <data name="RegisterXWithTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Remettez « {0} » à la dresseuse du Square des chocobos pour l’enregistrer.</value>
+  </data>
+  <data name="YourFledglingIsReadyOnX" xml:space="preserve">
+    <value>Votre jeune chocobo sera prêt le {0}. Récupérez-le alors auprès de Katering au Ranch de Brancharquée.</value>
+  </data>
+  <data name="CollectYourFledglingFromKatering" xml:space="preserve">
+    <value>Récupérez votre jeune chocobo auprès de Katering au Ranch de Brancharquée.</value>
+  </data>
+  <data name="BuyXFromTheTackAndFeedTraderToBreedWithY" xml:space="preserve">
+    <value>Achetez « {0} » à la marchande du Square des chocobos pour l’accoupler avec « {1} ».</value>
+  </data>
+  <data name="TakeXAndYToKateringForAPedigreeZChocobo" xml:space="preserve">
+    <value>Apportez « {0} » et « {1} » à Katering au Ranch de Brancharquée pour obtenir un chocobo de pedigree {2}.</value>
+  </data>
+  <data name="TeachXForMoreRaceEXP" xml:space="preserve">
+    <value>Faites-lui apprendre « {0} » par la dresseuse pour gagner plus d’expérience en course.</value>
+  </data>
+  <data name="RaceUntilRankX" xml:space="preserve">
+    <value>Courir jusqu’au rang {0}</value>
+  </data>
+  <data name="UseYourXTrainingSessionsWithGrade3Feed" xml:space="preserve">
+    <value>Utilisez vos {0} sessions auprès de la dresseuse avec du fourrage spécial EX-III.</value>
+  </data>
+  <data name="RetireYourChocoboAtTheRaceChocoboTrainer" xml:space="preserve">
+    <value>Mettez votre chocobo à la retraite auprès de la dresseuse du Square des chocobos. Cette action est irréversible.</value>
+  </data>
+  <data name="PraiseDressageWhenYouRetireIt" xml:space="preserve">
+    <value>Au moment des adieux, félicitez sa compétence apprise. Un jeune chocobo pourra alors en hériter.</value>
+  </data>
+  <data name="YourPedigree9ChocoboIsFullyRaised" xml:space="preserve">
+    <value>Votre chocobo de pedigree 9 est entièrement élevé.</value>
+  </data>
+  <data name="CheckingYourChocobosRank" xml:space="preserve">
+    <value>Vérification du rang de votre chocobo</value>
+  </data>
+  <data name="HaveTheRaceChocoboTrainerRemoveXWithY" xml:space="preserve">
+    <value>Faites oublier « {0} » par la dresseuse avec « {1} ». Les courses enseignent des compétences, et celle-ci occupe la place.</value>
+  </data>
 </root>

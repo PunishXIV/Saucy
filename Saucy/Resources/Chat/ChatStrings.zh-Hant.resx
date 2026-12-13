@@ -224,4 +224,7 @@
   <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
     <value>[Saucy] 多瑪方城戰發生錯誤，已關閉。如果對局正在進行，請自行打完。</value>
   </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] 你的陸行鳥已達到等級 {0}，陸行鳥競賽已關閉。下一步：{1}</value>
+  </data>
 </root>

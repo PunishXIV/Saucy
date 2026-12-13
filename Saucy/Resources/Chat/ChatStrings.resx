@@ -225,4 +225,7 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
     <value>[Saucy] Doman Mahjong hit an error and is turned off. If a match is running, finish it yourself.</value>
   </data>
+  <data name="YourChocoboReachedRankXChocoboRacingIsOffNextY" xml:space="preserve">
+    <value>[Saucy] Your chocobo reached rank {0}. Chocobo Racing is off. Next: {1}</value>
+  </data>
 </root>
