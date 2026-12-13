@@ -1,6 +1,7 @@
 using Dalamud.Configuration;
 using ECommons.Configuration;
 using Newtonsoft.Json;
+using Saucy.ChocoboRacing;
 using Saucy.FinerMiner;
 using Saucy.JumboCactpot;
 using Saucy.OutOnALimb;
@@ -15,6 +16,7 @@ public class Configuration : IPluginConfiguration
     public const int ConfigVersionBackgroundCpuCores = 1;
     public const int ConfigVersionLanguageCode = 2;
     public const int ConfigVersionBellTrips = 3;
+    public const int ConfigVersionRaceRewards = 4;
 
     public const int GameRecommendedDeckIndex = -2;
     public ObservableCollection<string> EnabledModules = [];
@@ -109,6 +111,24 @@ public class Configuration : IPluginConfiguration
     public bool PauseForAutoRetainer { get; set; }
 
     public int Version { get; set; }
+
+    public bool MigrateToRaceRewards()
+    {
+        if (Version >= ConfigVersionRaceRewards)
+        {
+            return false;
+        }
+
+        var moved = ChocoboRacing.Roulette == ChocoboRaceRoulette.RandomNpc;
+        if (moved)
+        {
+            ChocoboRacing.Roulette = ChocoboRaceRoulette.Random;
+        }
+
+        Version = ConfigVersionRaceRewards;
+        Save();
+        return moved;
+    }
 
     public void MigrateToBellTrips()
     {

@@ -49,6 +49,7 @@ internal static unsafe class ChocoboRaceDriver
     private const uint Tireless = 631;
     private const uint Frenzied = 632;
     private const uint SuperSprint = 1058;
+    private const int SprintBoost = 2;
     private static readonly uint[] Enfeebled = [Heavy, Frenzied, 633, 634, 635]; // Lamed, Silenced, Distracted
 
     private static readonly Dictionary<Command, VirtualKey> Keys = [];
@@ -63,6 +64,8 @@ internal static unsafe class ChocoboRaceDriver
     public static bool IsPausedForManualInput => !EzThrottler.Check("Saucy.ChocoboRacing.ManualInput");
 
     public static float ManualPauseSecondsLeft => EzThrottler.GetRemainingTime("Saucy.ChocoboRacing.ManualInput") / 1000f;
+
+    public static int CurrentLane => lastLane;
 
     private static ChocoboRacingSettings Cfg => C.ChocoboRacing;
 
@@ -135,12 +138,13 @@ internal static unsafe class ChocoboRaceDriver
     {
         var progress = ChocoboRaceReader.GetProgressPercent();
         var stamina = ChocoboRaceReader.GetStaminaPercent(racer);
-        if (ChocoboRaceReader.HasStatus(racer, Tireless) || ChocoboRaceReader.HasStatus(racer, SuperSprint) || progress >= Cfg.FinalSprintPercent)
+        if (ChocoboRaceReader.HasStatus(racer, Tireless) || ChocoboRaceReader.HasStatus(racer, SuperSprint) ||
+            racer.HasStatus(SprintBoost) || progress >= Cfg.FinalSprintPercent)
         {
             return true;
         }
 
-        if (Cfg.EaseWhenLathered && stamina > 10 && ChocoboRaceReader.IsLathered())
+        if (Cfg.EaseWhenLathered && stamina > 10 && ChocoboRaceReader.GetHudState() == RaceHudState.Lathered)
         {
             if (EzThrottler.Throttle("Saucy.ChocoboRacing.Lather", 4000))
             {

@@ -50,6 +50,9 @@
   <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
     <value>[Saucy] Chocobo-Rennen braucht diese Tastenbelegungen ohne Zusatztaste: {0}.</value>
   </data>
+  <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
+    <value>[Saucy] Chocobo-Rennen fährt jetzt Rennen mit Belohnungen. Deine bisherige Strecke gab weder Routine noch MGP. Du kannst das auf der Seite „Chocobo-Rennen“ zurückstellen.</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve"><value>[Saucy] Dieses GATE konnte nicht betreten werden. Warte auf das nächste.</value></data>
   <data name="CouldNotFindDeckXInTheSelectionList" xml:space="preserve"><value>[Saucy] Deck {0} nicht in der Auswahlliste gefunden.</value></data>
   <data name="CouldNotOpenTripleTriadWithThisNPC" xml:space="preserve"><value>[Saucy] Triple Triad mit diesem NPC konnte nicht gestartet werden.</value></data>

@@ -87,6 +87,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string ChocoboRacingNowRunsRacesWithRewards {
+            get {
+                return ResourceManager.GetString("ChocoboRacingNowRunsRacesWithRewards", resourceCulture);
+            }
+        }
+
         internal static string CouldNotEnterThisGATEWaitingForTheNextOne {
             get {
                 return ResourceManager.GetString("CouldNotEnterThisGATEWaitingForTheNextOne", resourceCulture);

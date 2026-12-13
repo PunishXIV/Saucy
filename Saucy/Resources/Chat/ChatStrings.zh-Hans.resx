@@ -56,6 +56,9 @@
   <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
     <value>[Saucy] 陆行鸟竞赛需要以下按键设置不带修饰键：{0}。</value>
   </data>
+  <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
+    <value>[Saucy] 陆行鸟竞赛现在会参加有奖励的比赛。之前的赛道不提供经验值和 MGP。你可以在陆行鸟竞赛页面改回来。</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
     <value>[Saucy] 无法进入本场机遇任务，等待下一场。</value>
   </data>

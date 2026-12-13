@@ -9,6 +9,14 @@ using System.Linq;
 
 namespace Saucy.ChocoboRacing;
 
+internal enum RaceHudState
+{
+    None,
+    Lathered,
+    Sprint,
+    Tireless,
+}
+
 internal static unsafe class ChocoboRaceReader
 {
     public static bool TryGetDirector(out RaceChocoboDirector* director)
@@ -61,11 +69,10 @@ internal static unsafe class ChocoboRaceReader
         return false;
     }
 
-    public static bool IsLathered()
+    public static RaceHudState GetHudState()
     {
-        var addon = (AtkUnitBase*)Svc.GameGui.GetAddonByName("_RaceChocoboParameter").Address;
-        var node = addon != null && addon->IsReady ? addon->GetNodeById(3) : null;
-        return node != null && node->IsVisible();
+        var data = AtkStage.Instance()->GetNumberArrayData(NumberArrayType.RaceChocobo);
+        return data != null && data->Size > 6 ? (RaceHudState)data->IntArray[6] : RaceHudState.None;
     }
 
     public static bool TryGetRacerAhead(out RaceChocoboDirector.Racer ahead)

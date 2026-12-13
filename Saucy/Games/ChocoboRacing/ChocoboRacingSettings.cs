@@ -18,7 +18,7 @@ public enum ChocoboRaceRoulette : byte
 [Serializable]
 public class ChocoboRacingSettings
 {
-    public ChocoboRaceRoulette Roulette { get; set; } = ChocoboRaceRoulette.RandomNpc;
+    public ChocoboRaceRoulette Roulette { get; set; } = ChocoboRaceRoulette.Random;
     public int RaceCount { get; set; } = 1;
     public bool WinsOnly { get; set; }
     public int PingCorrection { get; set; }

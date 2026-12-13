@@ -56,6 +56,9 @@
   <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
     <value>[Saucy] Courses de chocobos a besoin de ces raccourcis sans touche de modification : {0}.</value>
   </data>
+  <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
+    <value>[Saucy] Courses de chocobos lance désormais des courses avec récompenses. Votre ancien parcours ne donnait ni expérience ni MGP. Vous pouvez le rétablir sur la page Courses de chocobos.</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
     <value>[Saucy] Impossible d’entrer dans ce JACTA. En attente du prochain.</value>
   </data>

@@ -8,6 +8,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Excel.Sheets;
 using Saucy.Framework;
 using Saucy.KeyboundBrawler;
 using Saucy.Resources.Chat;
@@ -124,6 +125,7 @@ internal static unsafe class ChocoboRacingSession
         }
 
         lastTerritory = territory;
+        ChocoboRaceLog.Reset();
         raceStarted = false;
         resultHandled = false;
         if (cooldownArmed)
@@ -146,6 +148,7 @@ internal static unsafe class ChocoboRacingSession
         {
             WarnMissingKeybinds();
             ChocoboRaceDriver.Drive();
+            ChocoboRaceLog.Record();
             Status = state == RaceChocoboDirector.RaceState.Racing ? "Racing" : "Waiting for the race to start";
         }
         else
@@ -177,6 +180,7 @@ internal static unsafe class ChocoboRacingSession
 
         var won = ChocoboRaceReader.TryGetLocalRacer(out var racer) && ChocoboRaceReader.GetPlace(racer) == 1;
         Svc.Log.Information($"[ChocoboRacing] Result: place {ChocoboRaceReader.GetPlace(racer)}, finished {racer.HasFinished}");
+        ChocoboRaceLog.Finish();
         if (raceStarted)
         {
             rewardUntil = Environment.TickCount64 + 15000;
@@ -233,13 +237,27 @@ internal static unsafe class ChocoboRacingSession
         }
 
         var popped = ContentsFinder.Instance()->QueueInfo.PoppedQueueEntry;
-        // The server swaps the queued race for a hidden "Chocobo Race: Random" roulette (26-38), so the enum alone misses the pop.
-        if (popped.ContentType == ContentsType.Roulette && popped.Id is >= (uint)ChocoboRaceRoulette.SagoliiRoad and <= 38 &&
-            EzThrottler.Throttle("Saucy.ChocoboRacing.Commence", 2000))
+        if (!EzThrottler.Throttle("Saucy.ChocoboRacing.Commence", 2000))
+        {
+            return;
+        }
+
+        var isRace = IsRacePop(popped);
+        Svc.Log.Information($"[ChocoboRacing] Pop-up: {popped.ContentType} {popped.Id}, accepting: {isRace}");
+        if (isRace)
         {
             confirm.Commence();
         }
     }
+
+    // The server swaps the queued race: Random becomes a hidden roulette (26-38), a single track becomes a regular duty, so the enum alone misses the pop.
+    private static bool IsRacePop(ContentsId popped) => popped.ContentType switch
+    {
+        ContentsType.Roulette => popped.Id is >= (uint)ChocoboRaceRoulette.SagoliiRoad and <= 38,
+        ContentsType.Regular => Svc.Data.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(popped.Id) is { } duty &&
+                                ChocoboRaceTrack.IsRaceTerritory(duty.TerritoryType.RowId),
+        _ => false
+    };
 
     private static void TickQueue()
     {
@@ -260,6 +278,7 @@ internal static unsafe class ChocoboRacingSession
             return;
         }
 
+        ChocoboRaceLog.RequestChocobo();
         Status = "Queuing";
         var agent = AgentContentsFinder.Instance();
         if (!TryGetAddonByName<AtkUnitBase>("ContentsFinder", out var finder) || !finder->IsReady() || !IsConfiguredRace(agent->SelectedDuty))

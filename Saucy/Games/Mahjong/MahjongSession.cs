@@ -246,9 +246,15 @@ internal static unsafe class MahjongSession
         if (DutyConfirmHelper.IsVisible())
         {
             Status = "In queue";
-            if (IsMahjongDuty(ContentsFinder.Instance()->QueueInfo.PoppedQueueEntry) && EzThrottler.Throttle("Saucy.Mahjong.Commence", 2000))
+            if (EzThrottler.Throttle("Saucy.Mahjong.Commence", 2000))
             {
-                DutyConfirmHelper.TryCommence();
+                var popped = ContentsFinder.Instance()->QueueInfo.PoppedQueueEntry;
+                var isMahjong = IsMahjongDuty(popped);
+                Svc.Log.Information($"[Mahjong] Pop-up: {popped.ContentType} {popped.Id}, accepting: {isMahjong}");
+                if (isMahjong)
+                {
+                    DutyConfirmHelper.TryCommence();
+                }
             }
 
             return;

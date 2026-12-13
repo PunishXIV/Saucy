@@ -56,6 +56,9 @@
   <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
     <value>[Saucy] 초코보 레이스에는 보조 키 없이 다음 키 설정이 필요합니다: {0}.</value>
   </data>
+  <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
+    <value>[Saucy] 초코보 레이스가 이제 보상이 있는 레이스를 진행합니다. 이전 코스에서는 경험치와 MGP를 받을 수 없었습니다. 초코보 레이스 페이지에서 되돌릴 수 있습니다.</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
     <value>[Saucy] 이번 GATE에 참가할 수 없습니다. 다음 GATE를 기다립니다.</value>
   </data>

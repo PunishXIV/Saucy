@@ -92,8 +92,21 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         C.MigrateToBackgroundCpuCores();
         C.MigrateToLanguageCode();
         C.MigrateToBellTrips();
+        var movedToRaceRewards = C.MigrateToRaceRewards();
         C.SetModuleEnabled(ModuleNames.Mahjong, false);
         Resources.Localization.Init();
+        if (movedToRaceRewards)
+        {
+            if (Svc.ClientState.IsLoggedIn)
+            {
+                AnnounceRaceRewards();
+            }
+            else
+            {
+                Svc.ClientState.Login += AnnounceRaceRewards;
+            }
+        }
+
         TriadRunSession.ModuleEnabled = false;
         TriadCardFarmSession.DeactivateSession(clearProgress: true);
         TriadRunSession.ResetRunModeForPluginLoad();
@@ -176,6 +189,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             Svc.Commands.RemoveHandler(commandName);
             Svc.PluginInterface.UiBuilder.OpenMainUi -= EzConfigGui.Open;
             Resources.Localization.Dispose();
+            Svc.ClientState.Login -= AnnounceRaceRewards;
             Svc.Framework.Update -= RunBot;
             GoldSaucerGateRunner.Stop();
             PrepareTriadSessionForPluginUnload();
@@ -213,6 +227,12 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 m.DisableInternal();
             }
         }
+    }
+
+    private static void AnnounceRaceRewards()
+    {
+        Svc.ClientState.Login -= AnnounceRaceRewards;
+        Svc.Chat.Print(ChatStrings.ChocoboRacingNowRunsRacesWithRewards);
     }
 
     private static System.Threading.Tasks.Task? travelCommandRoute;

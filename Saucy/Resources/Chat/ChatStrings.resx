@@ -56,6 +56,9 @@
   <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
     <value>[Saucy] Chocobo Racing needs these keybinds set without a modifier key: {0}.</value>
   </data>
+  <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
+    <value>[Saucy] Chocobo Racing now runs races with rewards. Your old track gave no EXP or MGP. You can change it back on the Chocobo Racing page.</value>
+  </data>
   <data name="CouldNotEnterThisGATEWaitingForTheNextOne" xml:space="preserve">
     <value>[Saucy] Could not enter this GATE. Waiting for the next one.</value>
   </data>
