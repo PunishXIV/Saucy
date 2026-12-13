@@ -137,6 +137,9 @@
   <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
     <value>NPCや友達とレース</value>
   </data>
+  <data name="NPCTablesOrDutyFinderMatches" xml:space="preserve">
+    <value>NPC卓またはコンテンツファインダーの対局</value>
+  </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → デバッグパネルを切り替え</value>
   </data>

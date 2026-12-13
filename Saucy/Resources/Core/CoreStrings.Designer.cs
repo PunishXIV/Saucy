@@ -243,6 +243,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string NPCTablesOrDutyFinderMatches {
+            get {
+                return ResourceManager.GetString("NPCTablesOrDutyFinderMatches", resourceCulture);
+            }
+        }
+
         internal static string SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC {
             get {
                 return ResourceManager.GetString("SaucyBrawlerGoTravelToTheKeyboundBrawlerEntryNPC", resourceCulture);

@@ -138,6 +138,9 @@
   <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
     <value>NPC나 친구와 레이스</value>
   </data>
+  <data name="NPCTablesOrDutyFinderMatches" xml:space="preserve">
+    <value>NPC 탁자 또는 임무 찾기 대국</value>
+  </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → 디버그 패널 전환</value>
   </data>

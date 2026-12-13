@@ -54,7 +54,6 @@ internal static unsafe class ChocoboRaceDriver
 
     private static readonly Dictionary<Command, VirtualKey> Keys = [];
     private static readonly HashSet<Command> Held = [];
-    private static int lastLane = -1;
     private static bool sprinting;
     private static int goAroundLane = -1;
     private static long goAroundUntil;
@@ -65,7 +64,7 @@ internal static unsafe class ChocoboRaceDriver
 
     public static float ManualPauseSecondsLeft => EzThrottler.GetRemainingTime("Saucy.ChocoboRacing.ManualInput") / 1000f;
 
-    public static int CurrentLane => lastLane;
+    public static int CurrentLane { get; private set; } = -1;
 
     private static ChocoboRacingSettings Cfg => C.ChocoboRacing;
 
@@ -91,13 +90,13 @@ internal static unsafe class ChocoboRaceDriver
         if (!ChocoboRaceTrack.IsInNoSteerArea(Svc.ClientState.TerritoryType, Player.Position))
         {
             var currentLane = ChocoboRaceTrack.GetClosestLaneIndex(lanes, Player.Position, out var isPrecise);
-            if (currentLane != lastLane)
+            if (currentLane != CurrentLane)
             {
                 EzThrottler.Reset("Saucy.ChocoboRacing.Steer");
                 EzThrottler.Throttle("Saucy.ChocoboRacing.Steer", Cfg.PingCorrection * 200 + 200, true);
             }
 
-            lastLane = currentLane;
+            CurrentLane = currentLane;
             UseHotbar();
             var preferred = GetPreferredLane(lanes, currentLane, commands, out var avoiding);
             if (avoiding || isPrecise)
@@ -128,7 +127,7 @@ internal static unsafe class ChocoboRaceDriver
         }
 
         Held.Clear();
-        lastLane = -1;
+        CurrentLane = -1;
         sprinting = false;
         goAroundUntil = 0;
     }
@@ -359,8 +358,8 @@ internal static unsafe class ChocoboRaceDriver
         {
             1 => stamina < 85,
             2 => stamina < 60,
-            3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || lastLane < 0 ||
-                 !ChocoboRaceTrack.IsRacerAhead(lanes[lastLane], Player.Position, 6f),
+            3 => !ChocoboRaceTrack.TryGetLanes(Svc.ClientState.TerritoryType, out var lanes) || CurrentLane < 0 ||
+                 !ChocoboRaceTrack.IsRacerAhead(lanes[CurrentLane], Player.Position, 6f),
             5 or 6 or 9 => ChocoboRaceReader.GetPlace(racer) > 1, // Bacchus's Water, Graviball, Choco Meteor
             7 => Svc.Objects.Count(o => o.BaseId == ChocoboRaceTrack.RacingChocoboDataId && Player.DistanceTo(o) < 6f) > 1, // Briar Caltrop
             10 => ChocoboRaceReader.TryGetRacerAhead(out var ahead) && ahead.Stamina > racer.Stamina, // Stamina Swapper

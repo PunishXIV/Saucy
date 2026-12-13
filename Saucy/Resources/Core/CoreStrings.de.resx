@@ -137,6 +137,9 @@
   <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
     <value>Rennen gegen NPCs oder Freunde</value>
   </data>
+  <data name="NPCTablesOrDutyFinderMatches" xml:space="preserve">
+    <value>NPC-Tische oder Partien über die Inhaltssuche</value>
+  </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → Debug-Fenster umschalten</value>
   </data>

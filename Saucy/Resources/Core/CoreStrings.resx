@@ -137,6 +137,9 @@
   <data name="RaceAgainstNPCsOrFriends" xml:space="preserve">
     <value>race against NPCs or friends</value>
   </data>
+  <data name="NPCTablesOrDutyFinderMatches" xml:space="preserve">
+    <value>NPC tables or Duty Finder matches</value>
+  </data>
   <data name="SaucyDToggleDebugPanels" xml:space="preserve">
     <value>/saucy d → toggle debug panels</value>
   </data>
