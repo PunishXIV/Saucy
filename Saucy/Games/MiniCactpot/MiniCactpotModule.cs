@@ -26,6 +26,7 @@ public unsafe class MiniCactpot : Module
     private readonly CactpotSolver solver = new();
     private readonly TimedFlowWindow ticketFlow = new(TimeSpan.FromSeconds(30));
     private DateTime? lotteryBoardReadyUtc;
+    private bool wasTargetingBroker;
 
     public override string Name => "Mini Cactpot";
 
@@ -122,8 +123,13 @@ public unsafe class MiniCactpot : Module
         ticketFlow.Clear();
     }
 
-    private void SyncYesAlreadyPauseState() =>
-        CactpotSessionActivity.SyncMini(InSaucer, ShouldPauseYesAlready());
+    private void SyncYesAlreadyPauseState()
+    {
+        var targetingBroker = ObjectHelper.IsTargeting(CactpotNpcs.MiniScope);
+        var startsTalking = targetingBroker && !wasTargetingBroker;
+        wasTargetingBroker = targetingBroker;
+        CactpotSessionActivity.SyncMini(InSaucer, startsTalking || ShouldPauseYesAlready());
+    }
 
     private void TryAdvanceDialogue()
     {

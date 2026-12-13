@@ -45,6 +45,8 @@ internal static unsafe class GoldSaucerGateRunner
 
     public static bool IsRunning { get; private set; }
 
+    public static bool IsAtGate => IsRunning && phase is (Phase.Travel or Phase.Joining or Phase.Playing);
+
     public static string Status => !IsRunning ? GamesStrings.Stopped : phase switch
     {
         Phase.Waiting => GamesStrings.BetweenGATEs,

@@ -3,6 +3,7 @@ using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Excel.Sheets;
 using Saucy.Framework;
 using System;
 using static ECommons.GenericHelpers;
@@ -12,6 +13,11 @@ namespace Saucy.Cactpot;
 internal static unsafe class CactpotDialogueHelper
 {
     public const int JumboBrokerEntryCount = 6;
+
+    private const uint BuyMiniTicketTextId = 101; // Purchase a Mini Cactpot ticket
+
+    private static string BuyMiniTicketText =>
+        field ??= Svc.Data.GetExcelSheet<GoldSaucerTextData>().GetRow(BuyMiniTicketTextId).Text.ExtractText();
 
     public static bool HasNpcDialogueUi() =>
         TalkHelper.IsVisible() ||
@@ -224,8 +230,9 @@ internal static unsafe class CactpotDialogueHelper
     private static bool TrySelectLotteryMenu(AgentId lotteryAgent) =>
         lotteryAgent switch
         {
-            AgentId.LotteryDaily => SelectStringHelper.TryGetLotteryDailyMenu(out var dailyMenu) &&
-                                    TrySelectFromMenu(dailyMenu, lotteryAgent),
+            AgentId.LotteryDaily => SelectStringHelper.TrySelectIconStringEntry(BuyMiniTicketText) ||
+                                    (SelectStringHelper.TryGetLotteryDailyMenu(out var dailyMenu) &&
+                                     TrySelectFromMenu(dailyMenu, lotteryAgent)),
             AgentId.LotteryWeekly => SelectStringHelper.TryGetLotteryWeeklyMenu(out var weeklyMenu) &&
                                      TrySelectFromMenu(weeklyMenu, lotteryAgent),
             _ => false

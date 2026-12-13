@@ -238,6 +238,25 @@ public static unsafe class SelectStringHelper
         return TryFireSelectIconStringEntry(menu, index);
     }
 
+    public static bool TrySelectIconStringEntry(string text)
+    {
+        if (!TryGetVisibleSelectIconString(out var menu))
+        {
+            return false;
+        }
+
+        var count = new AddonMaster.SelectIconString(menu).EntryCount;
+        for (var i = 0; i < count; i++)
+        {
+            if (string.Equals(TryGetListEntryText(&menu->AtkUnitBase, i), text, StringComparison.Ordinal))
+            {
+                return TryFireSelectIconStringEntry(menu, i);
+            }
+        }
+
+        return false;
+    }
+
     private static bool TryFireSelectIconStringEntry(AddonSelectIconString* menu, int index)
     {
         if (menu == null || index < 0)
