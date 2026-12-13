@@ -243,7 +243,7 @@
     <value>Optionales Plugin für automatische Bewegung zum sicheren Punkt. Markierungen funktionieren auch ohne.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
-    <value>Optionale Plugins, um zum Jumbo-Glückskaktor-Verkäufer zu laufen; auch für /saucy jumbo go.</value>
+    <value>Optional, nur für den Weg nötig. Damit bringt dich /saucy jumbo go von überall zur Glückskaktor-Kassiererin, und Saucy kann dich danach zum Jumbo-Glückskaktor-Verkäufer bringen.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
     <value>Optionale Plugins, um zum Anmelde-NPC zu laufen; auch für /saucy brawler go.</value>
@@ -444,7 +444,7 @@
     <value>Geh zum Axt-im-Wald-Automaten, leg die Spielanzahl fest und Saucy spielt die Runden.</value>
   </data>
   <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
-    <value>Bringt dich zum Jumbo-Glückskaktor-Verkäufer.</value>
+    <value>Bringt dich von überall zur Glückskaktor-Kassiererin und danach zum Jumbo-Glückskaktor-Verkäufer.</value>
   </data>
   <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>Bringt dich zum Anmelde-NPC des Tastenschlägers.</value>

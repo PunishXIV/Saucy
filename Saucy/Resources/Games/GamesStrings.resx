@@ -243,7 +243,7 @@
     <value>Optional plugin for automatic movement to the safe spot. Overlays still work without it.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
-    <value>Optional plugins for walking to the Jumbo Cactpot broker, also used by /saucy jumbo go.</value>
+    <value>Optional, only needed for travel. With them, /saucy jumbo go takes you to the Cactpot cashier from anywhere, and Saucy can walk you on to the Jumbo Cactpot broker.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
     <value>Optional plugins for walking to the entry NPC, also used by /saucy brawler go.</value>
@@ -444,7 +444,7 @@
     <value>Walk up to the Out on a Limb machine, set how many games to play, and Saucy runs them.</value>
   </data>
   <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
-    <value>Walks you to the Jumbo Cactpot broker.</value>
+    <value>Takes you to the Cactpot cashier from anywhere, then to the Jumbo Cactpot broker.</value>
   </data>
   <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>Walks you to the Keybound Brawler entry NPC.</value>

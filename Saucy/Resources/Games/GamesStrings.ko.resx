@@ -243,7 +243,7 @@
     <value>안전 지점으로 자동 이동하기 위한 선택 플러그인입니다. 오버레이는 플러그인 없이도 작동합니다.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
-    <value>점보 선인장복권 판매원까지 걸어가기 위한 선택 플러그인입니다. /saucy jumbo go에서도 사용합니다.</value>
+    <value>이동에만 필요한 선택 플러그인입니다. 설치하면 /saucy jumbo go로 어디서든 당첨복권 교환원에게 이동하고, 이어서 Saucy가 점보 선인장복권 판매원까지 이동할 수 있습니다.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
     <value>참가 NPC까지 걸어가기 위한 선택 플러그인입니다. /saucy brawler go에서도 사용합니다.</value>
@@ -444,7 +444,7 @@
     <value>아슬아슬한 나무타기 기계로 가서 진행할 게임 수를 설정하면 Saucy가 실행합니다.</value>
   </data>
   <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
-    <value>점보 선인장복권 판매원에게 이동합니다.</value>
+    <value>어디서든 당첨복권 교환원에게 이동한 뒤 점보 선인장복권 판매원에게 이동합니다.</value>
   </data>
   <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>Keybound Brawler 참가 NPC에게 이동합니다.</value>

@@ -231,7 +231,7 @@
     <value>用于自动移动到安全点的可选插件。不安装也可正常显示覆盖层。</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
-    <value>可选插件，用于走到仙人彩大型彩票售票员处，/saucy jumbo go 也会使用。</value>
+    <value>可选插件，仅用于移动。安装后，/saucy jumbo go 可从任何地方带你前往仙人彩奖品兑换员处，之后 Saucy 可带你前往仙人彩大型彩票售票员处。</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
     <value>可选插件，用于走到报名 NPC，/saucy brawler go 也会使用。</value>
@@ -426,7 +426,7 @@
     <value>走到孤树无援街机旁，设置要玩的局数，Saucy 会自动完成。</value>
   </data>
   <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
-    <value>前往仙人彩大型彩票售票员。</value>
+    <value>从任何地方前往仙人彩奖品兑换员处，然后前往仙人彩大型彩票售票员处。</value>
   </data>
   <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>前往 Keybound Brawler 报名 NPC。</value>

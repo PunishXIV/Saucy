@@ -219,8 +219,6 @@ public partial class PluginUI
             perHour: SessionCountPerHour(sess.MahjongMatches, hours));
         StatsRow(StatsStrings.Wins, life.MahjongWins, sess.MahjongWins,
             perHour: SessionCountPerHour(sess.MahjongWins, hours));
-        StatsRow(StatsStrings.MGPWon, life.MahjongMGP, sess.MahjongMGP, true,
-            perHour: SessionMgpPerHour(sess.MahjongMGP, hours));
     }
 
     private static (string display, string? tooltip) TopNpcCell(Stats s)

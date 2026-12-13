@@ -219,4 +219,7 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
     <value>[Saucy] 도마 마작 {0}판을 마쳤습니다. 끕니다.</value>
   </data>
+  <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
+    <value>[Saucy] 도마 마작에서 오류가 발생하여 껐습니다. 진행 중인 대국이 있으면 직접 마무리하세요.</value>
+  </data>
 </root>

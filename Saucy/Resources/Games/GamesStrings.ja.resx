@@ -243,7 +243,7 @@
     <value>安全地帯への自動移動に使う任意のプラグインです。なくてもオーバーレイは表示されます。</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
-    <value>ジャンボくじテンダーの販売員まで歩くための任意のプラグインです。/saucy jumbo go でも使います。</value>
+    <value>移動にのみ必要な任意のプラグインです。導入すると、/saucy jumbo go でどこからでも当選くじ交換窓口へ移動でき、その後ジャンボくじテンダーの販売員までSaucyが移動します。</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
     <value>受付NPCまで歩くための任意のプラグインです。/saucy brawler go でも使います。</value>
@@ -444,7 +444,7 @@
     <value>アウト・オン・ア・リムの筐体まで歩き、プレイ数を設定するとSaucyが自動で進行します。</value>
   </data>
   <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
-    <value>ジャンボくじテンダーの販売員へ移動します。</value>
+    <value>どこからでも当選くじ交換窓口へ移動し、その後ジャンボくじテンダーの販売員へ移動します。</value>
   </data>
   <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>キーバウンド・ブロウラーの受付NPCへ移動します。</value>

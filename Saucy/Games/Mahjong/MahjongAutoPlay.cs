@@ -165,6 +165,7 @@ internal static unsafe class MahjongAutoPlay
         {
             Svc.Log.Error(ex, "[Mahjong] Auto-play failed; turning it off.");
             Enabled = false;
+            MahjongSession.StopForError();
         }
     }
 
@@ -208,14 +209,15 @@ internal static unsafe class MahjongAutoPlay
         }
 
         var reds = raw.Count(t => (t & RedFlag) != 0) + (hasDrawn && (table->DrawnTile.Tile & RedFlag) != 0 ? 1 : 0);
-        var view = Read(board, (int)seat, all, reds);
+        var view = Read(board, (int)seat, index, all, reds);
         var counts = MahjongBrain.Counts(all);
         var closed = view.Melds.Count == 0;
         int danger(int t) => MahjongBrain.Danger(t, view.Threats, view.Visible, view.Dora);
-        var attack = MahjongBrain.ChooseDiscard(counts, melds, view.Unseen, danger, false, view.Valued, view.OwnPond, view.Dora);
+        var attack = MahjongBrain.ChooseDiscard(counts, melds, view.Unseen, danger, false, view.Valued, view.OwnPond, view.Dora,
+            view.Melds, view.Turn >= 13);
 
         counts[attack.Tile]--;
-        var tenpaiWithYaku = attack.Shanten == 0 && (closed || MahjongBrain.OpenYakuRoute(counts, view.Melds, view.Valued));
+        var tenpaiWithYaku = attack.Shanten == 0 && !attack.NoYaku;
         var otherYaku = MahjongBrain.ClosedYakuBesidesRiichi(counts, view.Valued);
         counts[attack.Tile]++;
         var points = MahjongBrain.EstimatePoints(MahjongBrain.EstimateHan(counts, view.Melds, view.Valued, view.DoraCount, closed), view.Dealer);
@@ -227,7 +229,7 @@ internal static unsafe class MahjongAutoPlay
         var riichi = !fold && pick.Shanten == 0 && closed && me.CanRiichi && options.Contains(RiichiOption)
             && ShouldRiichi(pick, otherYaku, view);
         Decide($"{(fold ? $"fold ({foldWhy})" : "attack")} tile {pick.Tile} (shanten {pick.Shanten}, ukeire {pick.Ukeire}, danger {pick.Danger}" +
-               $"{(pick.Furiten ? ", furiten" : string.Empty)}) slot {slot}, ~{points} pts, turn {view.Turn}, threats {view.Threats.Count}" +
+               $"{(pick.Furiten ? ", furiten" : string.Empty)}{(pick.NoYaku ? ", no yaku" : string.Empty)}) slot {slot}, ~{points} pts, turn {view.Turn}, threats {view.Threats.Count}" +
                $"{(riichi ? " with riichi" : string.Empty)}, options [{string.Join(", ", options)}], hand [{string.Join(" ", all)}]");
 
         if (riichi)
@@ -270,7 +272,7 @@ internal static unsafe class MahjongAutoPlay
         var melds = board->MeldLists[(int)seat].Count;
         var counts = MahjongBrain.Counts(hand);
         var reds = me.HandTiles[..Math.Clamp(me.HandTileCount, 0, me.HandTiles.Length)].ToArray().Count(t => (t & RedFlag) != 0);
-        var view = Read(board, (int)seat, hand, reds);
+        var view = Read(board, (int)seat, index, hand, reds);
         var current = MahjongBrain.Shanten(counts, melds);
 
         counts[tile]++;
@@ -298,7 +300,7 @@ internal static unsafe class MahjongAutoPlay
             counts[tile] -= 2;
             List<MahjongBrain.MeldInfo> after = [.. view.Melds, new(tile, false)];
             var shanten = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
-            var yaku = MahjongBrain.OpenYakuRoute(counts, after, view.Valued);
+            var yaku = MahjongBrain.CallKeepsYaku(counts, after, view.Valued);
             var worth = WorthCalling(counts, after, view, tile);
             counts[tile] += 2;
             if (yaku && worth && (view.Valued.Contains(tile) || shanten < current))
@@ -329,7 +331,7 @@ internal static unsafe class MahjongAutoPlay
                 counts[high]--;
                 List<MahjongBrain.MeldInfo> after = [.. view.Melds, new(Math.Min(low, tile), true)];
                 var shanten = MahjongBrain.BestShantenAfterDiscard(counts, melds + 1);
-                if (shanten < bestShanten && MahjongBrain.OpenYakuRoute(counts, after, view.Valued) && WorthCalling(counts, after, view, tile))
+                if (shanten < bestShanten && MahjongBrain.CallKeepsYaku(counts, after, view.Valued) && WorthCalling(counts, after, view, tile))
                 {
                     best = i;
                     bestShanten = shanten;
@@ -409,7 +411,7 @@ internal static unsafe class MahjongAutoPlay
         bool Dealer,
         MahjongBrain.Standing Standing);
 
-    private static View Read(Board* board, int seat, List<int> concealed, int redsInHand)
+    private static View Read(Board* board, int seat, int scoreSeat, List<int> concealed, int redsInHand)
     {
         var visible = VisibleCounts(board, concealed);
         var dora = new int[MahjongBrain.Kinds];
@@ -451,8 +453,8 @@ internal static unsafe class MahjongAutoPlay
             ownPond,
             melds,
             Math.Clamp(pile.Count, 0, pile.Tiles.Length) + 1,
-            board->RoundState.Dealer == seat,
-            ReadStanding(board, seat));
+            seat == 0,
+            ReadStanding(board, scoreSeat));
     }
 
     private static HashSet<int> Pond(Board* board, int seat, int from = 0)
@@ -543,7 +545,8 @@ internal static unsafe class MahjongAutoPlay
 
     private static MahjongBrain.Standing ReadStanding(Board* board, int seat)
     {
-        var points = board->RoundState.Points.ToArray();
+        // Points are in hundreds (25000 = 250) and follow LocalSeat, not the wind seat; otherwise this reads another player's score or folds everything.
+        var points = board->RoundState.Points.ToArray().Select(p => p * 100).ToArray();
         var mine = points[seat];
         var others = points.Where((_, i) => i != seat).OrderByDescending(p => p).ToArray();
         var place = 1 + others.Count(p => p > mine);
@@ -563,14 +566,16 @@ internal static unsafe class MahjongAutoPlay
     {
         scores = string.Empty;
         var table = MahjongGame.GetTable(game);
-        if (table == null || table->Table.Board == null || !MahjongGame.TryGetLocalSeat(game, out var seat))
+        if (table == null || table->Table.Board == null)
         {
             return 0;
         }
 
+        var seat = (int)table->LocalSeat;
+
         var points = table->Table.Board->RoundState.Points;
         scores = $"seat {seat}, points [{string.Join(", ", points.ToArray())}]";
-        var mine = points[(int)seat];
+        var mine = points[seat];
         var place = 1;
         for (var i = 0; i < points.Length && i < 4; i++)
         {

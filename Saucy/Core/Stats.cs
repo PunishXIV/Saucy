@@ -16,7 +16,6 @@ public class Stats
     public int ChocoboRaceWins = 0;
     public int MahjongMatches = 0;
     public int MahjongWins = 0;
-    public int MahjongMGP = 0;
     public int CardsDroppedWithSaucy = 0;
 
     public Dictionary<uint, int> CardsWon = [];

@@ -219,4 +219,7 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
     <value>[Saucy] Doman Mahjong finished {0} matches. Turning it off.</value>
   </data>
+  <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
+    <value>[Saucy] Doman Mahjong hit an error and is turned off. If a match is running, finish it yourself.</value>
+  </data>
 </root>

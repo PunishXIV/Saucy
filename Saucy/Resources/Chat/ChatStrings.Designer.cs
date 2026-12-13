@@ -51,6 +51,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string MahjongHitAnErrorAndIsTurnedOff {
+            get {
+                return ResourceManager.GetString("MahjongHitAnErrorAndIsTurnedOff", resourceCulture);
+            }
+        }
+
         internal static string ArrivedAtXStartingTripleTriad {
             get {
                 return ResourceManager.GetString("ArrivedAtXStartingTripleTriad", resourceCulture);

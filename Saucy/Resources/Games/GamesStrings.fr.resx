@@ -243,7 +243,7 @@
     <value>Plugin facultatif pour rejoindre automatiquement la zone sûre. Les superpositions fonctionnent aussi sans lui.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo" xml:space="preserve">
-    <value>Plugins facultatifs pour rejoindre le vendeur du Méga Cactpot, aussi utilisés par /saucy jumbo go.</value>
+    <value>Facultatifs, nécessaires uniquement pour les déplacements. Avec eux, /saucy jumbo go vous conduit à l’hôtesse du Méga Cactpot où que vous soyez, puis Saucy peut vous mener au vendeur du Méga Cactpot.</value>
   </data>
   <data name="OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo" xml:space="preserve">
     <value>Plugins facultatifs pour rejoindre le PNJ d'inscription, aussi utilisés par /saucy brawler go.</value>
@@ -444,7 +444,7 @@
     <value>Approchez-vous de la machine Oh, la hache !, choisissez le nombre de parties, puis Saucy les enchaîne.</value>
   </data>
   <data name="WalksYouToTheJumboCactpotBroker" xml:space="preserve">
-    <value>Vous conduit au vendeur du Méga Cactpot.</value>
+    <value>Vous conduit à l’hôtesse du Méga Cactpot où que vous soyez, puis au vendeur du Méga Cactpot.</value>
   </data>
   <data name="WalksYouToTheKeyboundBrawlerEntryNPC" xml:space="preserve">
     <value>Vous conduit au PNJ d'inscription de Frappe Fatale.</value>

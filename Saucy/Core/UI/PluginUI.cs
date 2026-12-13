@@ -218,13 +218,16 @@ public unsafe partial class PluginUI : Window
         DrawTitleBarVersion(TitleBarButtons.Count, AllowPinning || AllowClickthrough);
     }
 
+    private static bool IsVisible(Page page) =>
+        C.ShowDebugUi || page.Item is not (NavItem.Debug or NavItem.Mahjong);
+
     private void DrawMenu(bool iconsOnly, bool narrow)
     {
         using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(4f, 2f) * ImGuiHelpers.GlobalScale);
         var group = "";
         foreach (var page in Pages)
         {
-            if (page.Item is NavItem.Debug or NavItem.Mahjong && !C.ShowDebugUi)
+            if (!IsVisible(page))
             {
                 continue;
             }

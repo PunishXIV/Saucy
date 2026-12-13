@@ -219,4 +219,7 @@
   <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
     <value>[Saucy] ドマ式麻雀を{0}回終えました。オフにします。</value>
   </data>
+  <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
+    <value>[Saucy] ドマ式麻雀でエラーが発生したため、オフにしました。対局中の場合は、自分で最後まで打ってください。</value>
+  </data>
 </root>

@@ -89,7 +89,7 @@ internal static unsafe class MahjongGame
         agent->AgentInterface.ReceiveEvent(&result, atkValues, (uint)values.Length, 0);
     }
 
-    private static bool EnsureFunctions()
+    public static bool EnsureFunctions()
     {
         if (!scanned)
         {

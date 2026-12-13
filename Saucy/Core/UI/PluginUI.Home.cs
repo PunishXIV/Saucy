@@ -38,7 +38,7 @@ public unsafe partial class PluginUI
             return;
         }
 
-        foreach (var page in Pages.Where(static page => page.Switch != null))
+        foreach (var page in Pages.Where(static page => page.Switch != null && IsVisible(page)))
         {
             ImGui.TableNextColumn();
             var on = page.Switch!.IsOn();

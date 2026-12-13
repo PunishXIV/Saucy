@@ -116,4 +116,7 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
     <value>[Saucy] Domanisches Mahjong hat {0} Partien beendet und wird ausgeschaltet.</value>
   </data>
+  <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
+    <value>[Saucy] Domanisches Mahjong wurde wegen eines Fehlers ausgeschaltet. Läuft gerade eine Partie, spiel sie selbst zu Ende.</value>
+  </data>
 </root>

@@ -45,10 +45,11 @@ internal static class MahjongBrain
         return total;
     }
 
-    public readonly record struct Choice(int Tile, int Shanten, int Ukeire, int Danger, bool BreaksValuedPair, bool Furiten);
+    public readonly record struct Choice(int Tile, int Shanten, int Ukeire, int Danger, bool BreaksValuedPair, bool Furiten, bool NoYaku);
 
     public static Choice ChooseDiscard(int[] hand, int melds, int[] unseen, Func<int, int> danger, bool fold,
-        IReadOnlyCollection<int>? valued = null, IReadOnlyCollection<int>? ownPond = null, int[]? dora = null)
+        IReadOnlyCollection<int>? valued = null, IReadOnlyCollection<int>? ownPond = null, int[]? dora = null,
+        IReadOnlyList<MeldInfo>? openMelds = null, bool late = false)
     {
         var choices = new List<Choice>();
         for (var tile = 0; tile < Kinds; tile++)
@@ -62,13 +63,14 @@ internal static class MahjongBrain
             hand[tile]--;
             var shanten = Shanten(hand, melds);
             var furiten = shanten == 0 && ownPond != null && Waits(hand, melds).Any(ownPond.Contains);
-            choices.Add(new Choice(tile, shanten, Ukeire(hand, melds, unseen), danger(tile), breaksPair, furiten));
+            var noYaku = shanten == 0 && openMelds is { Count: > 0 } && !WinsWithYaku(hand, openMelds, valued ?? []);
+            choices.Add(new Choice(tile, shanten, Ukeire(hand, melds, unseen), danger(tile), breaksPair, furiten, noYaku));
             hand[tile]++;
         }
 
         var ordered = fold
             ? choices.OrderBy(c => c.Danger).ThenBy(c => c.Shanten).ThenByDescending(c => c.Ukeire)
-            : choices.OrderBy(c => c.Shanten).ThenBy(c => c.Furiten).ThenBy(c => c.BreaksValuedPair).ThenByDescending(c => c.Ukeire)
+            : choices.OrderBy(c => c.NoYaku && !late ? 1 : c.Shanten).ThenBy(c => c.NoYaku).ThenBy(c => c.Furiten).ThenBy(c => c.BreaksValuedPair).ThenByDescending(c => c.Ukeire)
                 .ThenBy(c => c.Danger).ThenBy(c => dora?[c.Tile] ?? 0).ThenBy(c => KeepValue(c.Tile));
         return ordered.First();
     }
@@ -129,11 +131,55 @@ internal static class MahjongBrain
     }
 
     public static bool Toitoi(int[] hand, IReadOnlyList<MeldInfo> melds) =>
-        melds.All(m => !m.Sequence) && melds.Count + hand.Count(c => c >= 2) >= 4;
+        melds.All(m => !m.Sequence) && melds.Count + hand.Count(c => c >= 2) >= 5;
 
     public static bool OpenYakuRoute(int[] hand, IReadOnlyList<MeldInfo> melds, IReadOnlyCollection<int> valued) =>
         valued.Any(v => hand[v] >= 2 || melds.Any(m => !m.Sequence && m.Tile == v))
         || Tanyao(hand, melds, 3) || Honitsu(hand, melds, 2) || Toitoi(hand, melds);
+
+    public static bool WinsWithYaku(int[] hand, IReadOnlyList<MeldInfo> melds, IReadOnlyCollection<int> valued)
+    {
+        foreach (var wait in Waits(hand, melds.Count))
+        {
+            hand[wait]++;
+            var yaku = valued.Any(v => hand[v] >= 3 || melds.Any(m => !m.Sequence && m.Tile == v))
+                || Tanyao(hand, melds, 0) || Honitsu(hand, melds, 0)
+                || (melds.All(m => !m.Sequence) && hand.All(c => c is 0 or 2 or 3) && hand.Count(c => c == 2) == 1);
+            hand[wait]--;
+            if (yaku)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static bool CallKeepsYaku(int[] hand, IReadOnlyList<MeldInfo> melds, IReadOnlyCollection<int> valued)
+    {
+        if (BestShantenAfterDiscard(hand, melds.Count) > 0)
+        {
+            return OpenYakuRoute(hand, melds, valued);
+        }
+
+        for (var tile = 0; tile < Kinds; tile++)
+        {
+            if (hand[tile] == 0)
+            {
+                continue;
+            }
+
+            hand[tile]--;
+            var wins = WinsWithYaku(hand, melds, valued);
+            hand[tile]++;
+            if (wins)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public static bool ClosedYakuBesidesRiichi(int[] hand, IReadOnlyCollection<int> valued) =>
         valued.Any(v => hand[v] >= 3) || Tanyao(hand, [], 0) || Honitsu(hand, [], 0) || SevenPairsShanten(hand) == 0;
@@ -444,6 +490,31 @@ internal static class MahjongBrain
         if (!OpenYakuRoute(Counts([1, 2, 3, 12, 13, 14, 21, 22]), [new MeldInfo(4, false)], []))
         {
             failures.Add("calls: an all-simples hand should have an open yaku route");
+        }
+
+        MeldInfo[] ponOfFour = [new(12, false)];
+        var deadHand = Counts([11, 11, 13, 14, 15, 18, 19, 22, 24, 25, 26]);
+        if (CallKeepsYaku(deadHand, ponOfFour, []) || ChooseDiscard(deadHand, 1, unseen, _ => 0, false, openMelds: ponOfFour).NoYaku)
+        {
+            failures.Add("calls: must not call into, or settle for, a ready hand that has no yaku");
+        }
+
+        if (CallKeepsYaku(Counts([3, 4, 17, 17, 19, 20, 21, 21, 23, 23, 25]), [new MeldInfo(9, false)], []))
+        {
+            failures.Add("calls: a hand built on runs is not on its way to all triplets");
+        }
+
+        var lateHand = Counts([11, 11, 13, 14, 15, 18, 19, 19, 23, 24, 25]);
+        if (ChooseDiscard(lateHand, 1, unseen, _ => 0, false, openMelds: ponOfFour, late: true).Tile != 18)
+        {
+            failures.Add("discard: a late ready hand with a yaku should beat one without");
+        }
+
+        if (!CallKeepsYaku(Counts([7, 7, 11, 12, 13, 14, 15, 16, 20, 21, 30]), [new MeldInfo(3, true)], [])
+            || !CallKeepsYaku(Counts([0, 1, 2, 9, 10, 11, 22, 22, 24, 25, 30]), [new MeldInfo(31, false)], [31])
+            || !CallKeepsYaku(Counts([0, 0, 0, 9, 9, 18, 18, 30]), [new MeldInfo(8, false), new MeldInfo(26, false)], []))
+        {
+            failures.Add("calls: an all-simples, valued or all-triplets ready hand should be worth calling");
         }
 
         if (FoldReason(1, true, false, 5, 1000, 50, default).Length == 0 || FoldReason(0, true, true, 5, 1000, 50, default).Length != 0)

@@ -219,4 +219,7 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="MahjongFinishedXMatchesTurningItOff" xml:space="preserve">
     <value>[Saucy] 多玛方城战已完成{0}局，正在关闭。</value>
   </data>
+  <data name="MahjongHitAnErrorAndIsTurnedOff" xml:space="preserve">
+    <value>[Saucy] 多玛方城战发生错误，已关闭。如果对局正在进行，请自行打完。</value>
+  </data>
 </root>
