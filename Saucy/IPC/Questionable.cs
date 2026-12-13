@@ -27,6 +27,9 @@ internal static class Questionable
     [EzIPC]
     public static Func<bool> IsRunning = null!;
 
+    [EzIPC]
+    public static Func<string, bool> Stop = null!;
+
     public static bool IsInstalled => SubscriptionManager.IsInitialized(IPCNames.Questionable);
 
     public static bool IsQuestingNow()

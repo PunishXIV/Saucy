@@ -234,4 +234,16 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="ChocoboRetireYourTurn" xml:space="preserve">
     <value>[Saucy] 轮到你了：请自己回答训练师。退役后无法撤销。</value>
   </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] 自动繁殖已完成：你的血统等级 9 陆行鸟已达到等级 50。</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] 自动繁殖已停止。</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] 自动繁殖在此步骤停止：{0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] 自动繁殖已停止：背包中没有退役或雏鸟陆行鸟的登记证。Saucy 不会自行重新开始。</value>
+  </data>
 </root>

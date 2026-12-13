@@ -234,4 +234,16 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="ChocoboRetireYourTurn" xml:space="preserve">
     <value>[Saucy] Your turn: answer the trainer yourself. Retiring cannot be undone.</value>
   </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] Automatic breeding is done: your pedigree level 9 chocobo has reached rank 50.</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] Automatic breeding stopped.</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] Automatic breeding stopped at this step: {0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] Automatic breeding stopped: there is no retired or fledgling chocobo form in your bags. Saucy does not start over by itself.</value>
+  </data>
 </root>

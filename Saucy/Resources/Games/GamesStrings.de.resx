@@ -611,18 +611,6 @@
   <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
     <value>Bei der Trainerin</value>
   </data>
-  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
-    <value>Saucy gibt dafür höchstens {0} MGP aus.</value>
-  </data>
-  <data name="ThisCannotBeUndone" xml:space="preserve">
-    <value>Das kann nicht rückgängig gemacht werden.</value>
-  </data>
-  <data name="Confirm" xml:space="preserve">
-    <value>Bestätigen</value>
-  </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Abbrechen</value>
-  </data>
   <data name="TakeMeToTheTrainer" xml:space="preserve">
     <value>Zur Trainerin bringen</value>
   </data>
@@ -635,22 +623,67 @@
   <data name="DoThisForMeXGil" xml:space="preserve">
     <value>Für mich erledigen ({0} Gil)</value>
   </data>
-  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
-    <value>Saucy gibt dafür höchstens {0} Gil aus.</value>
-  </data>
   <data name="TravellingToKatering" xml:space="preserve">
     <value>Unterwegs zu Kätering</value>
   </data>
   <data name="TalkingToKatering" xml:space="preserve">
     <value>Im Gespräch mit Kätering</value>
   </data>
-  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
-    <value>Der Name wird zufällig gewählt. Du kannst ihn später bei der Trainerin ändern.</value>
-  </data>
   <data name="TravellingToTheFeathertrader" xml:space="preserve">
     <value>Unterwegs zur Chocobo-Pflegerin</value>
   </data>
   <data name="BuyingAtTheFeathertrader" xml:space="preserve">
     <value>Einkauf bei der Chocobo-Pflegerin</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>Die Fragen zum Ruhestand für mich beantworten</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>Auf Rang 40 versetzt die Schaltfläche deinen Chocobo auch in den Ruhestand und lobt „Schneller Lerner“, falls er es gelernt hat. Das kann nicht rückgängig gemacht werden. Wenn aus, öffnet Saucy die Fragen und du beantwortest sie selbst.</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>Automatisch bis Zuchtqualität 9 züchten</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>Saucy erledigt jeden Schritt selbst: kaufen, registrieren, beibringen, Rennen laufen, in den Ruhestand versetzen und züchten, bis du einen Chocobo mit Zuchtqualität 9 auf Rang 50 hast. Der Ruhestand kann nicht rückgängig gemacht werden. Solange ein Jung-Chocobo noch nicht bereit ist, spielt Saucy GATEs. In Inhalten pausiert es, und nach einem erneuten Einloggen bleibt es aus. Mit Futter trainiert es nur, wenn du unter Optionen Werte ankreuzt.</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>Erwartete Kosten: {0} MGP und {1} Gil, dazu Teleports und bis zu {2} MGP für Handbücher zu „Schneller Lerner III“.</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>Pausiert, solange du in einem Inhalt bist</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>Mit Spezial-Futter III bei Zuchtqualität 9 trainieren:</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>Saucy nutzt die Trainingseinheiten deines Chocobos mit Zuchtqualität 9 für die angekreuzten Werte, immer zuerst für den niedrigsten, bis sie voll sind. Jede Einheit verbraucht ein Spezial-Futter III. Die Einheiten reichen nur für etwa drei volle Werte. Ohne Auswahl wird nicht trainiert.</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>Training mit Futter: bis zu {0} MGP.</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>Empfohlen (alle Werte gleichmäßig)</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
+    <value>Chocobo-Rennen zwischen GATEs</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>Nutzt die Strecke von der Seite „Chocobo-Rennen“. Meldet nur an, wenn das nächste GATE mindestens 5 Minuten entfernt ist, damit du rechtzeitig zurück bist. Ohne Renn-Chocobo wartet Saucy.</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
+    <value>Domanisches Mahjong zwischen GATEs</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>Nutzt die Partie von der Mahjong-Seite. Startet nur, wenn das nächste GATE mindestens 10 Minuten entfernt ist, und verlässt eine Partie nie vorzeitig. Durch eine lange Partie oder Warteschlange kannst du daher ein GATE verpassen.</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>Für die Zucht brauchst du den Auftrag „{0}“ von der Chocobo-Pflegerin am Chocobo-Platz. Du bekommst ihn, sobald einer deiner Renn-Chocobos Rang 40 erreicht hat.</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Auftrag von Questionable erledigen lassen</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionable erledigt den Auftrag für die Zucht</value>
   </data>
 </root>

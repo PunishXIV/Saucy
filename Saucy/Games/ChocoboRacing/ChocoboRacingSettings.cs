@@ -22,6 +22,11 @@ public class ChocoboRacingSettings
     public int RaceCount { get; set; } = 1;
     public bool WinsOnly { get; set; }
     public int RankGoal { get; set; }
+    public bool RetireAutomatically { get; set; }
+    public bool TrainRecommendedStats { get; set; }
+    public List<int> TrainedStats { get; set; } = [];
+    public bool StartedByBreedingRun { get; set; }
+    public bool StartedByGateRunner { get; set; }
     public int PingCorrection { get; set; }
     public int CooldownSeconds { get; set; } = 1;
     public bool FreeLane { get; set; }

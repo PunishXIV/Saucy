@@ -611,18 +611,6 @@
   <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
     <value>正在與競賽陸行鳥訓練師交談</value>
   </data>
-  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
-    <value>最多花費 {0} MGP。</value>
-  </data>
-  <data name="ThisCannotBeUndone" xml:space="preserve">
-    <value>此操作無法復原。</value>
-  </data>
-  <data name="Confirm" xml:space="preserve">
-    <value>確認</value>
-  </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>取消</value>
-  </data>
   <data name="TakeMeToTheTrainer" xml:space="preserve">
     <value>帶我去找訓練師</value>
   </data>
@@ -635,22 +623,67 @@
   <data name="DoThisForMeXGil" xml:space="preserve">
     <value>替我完成（{0} 金幣）</value>
   </data>
-  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
-    <value>最多花費 {0} 金幣。</value>
-  </data>
   <data name="TravellingToKatering" xml:space="preserve">
     <value>正在前往 Katering 處</value>
   </data>
   <data name="TalkingToKatering" xml:space="preserve">
     <value>正在與 Katering 交談</value>
   </data>
-  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
-    <value>名字會隨機選擇，之後可以在訓練師處更改。</value>
-  </data>
   <data name="TravellingToTheFeathertrader" xml:space="preserve">
     <value>正在前往陸行鳥商人處</value>
   </data>
   <data name="BuyingAtTheFeathertrader" xml:space="preserve">
     <value>正在陸行鳥商人處購買</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>替我回答退役時的問題</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>達到等級 40 時，該按鈕還會讓陸行鳥退役，並在牠學會經驗值提升技能時稱讚該技能。此操作無法復原。關閉時，Saucy 只會打開問題，由你自己回答。</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>自動繁殖到血統等級 9</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>Saucy 會自動完成每一步：購買、登記、學習技能、比賽、退役和繁殖，直到你擁有一隻等級 50 的血統等級 9 陸行鳥。退役無法復原。等待雛鳥期間會參加 GATE。在任務中會暫停，重新登入後保持關閉。只有在選項中勾選屬性時才會進行飼料訓練。</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>預計費用：{0} MGP 和 {1} 金幣，另加傳送費用，以及最多 {2} MGP 的技能教本費用。</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>你在任務中，已暫停</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>血統等級 9 時用 3 級飼料訓練：</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>Saucy 會把血統等級 9 陸行鳥的訓練次數用在勾選的屬性上，總是先訓練最低的，直到練滿。每次訓練消耗一份 3 級飼料。次數大約只夠練滿三項屬性。不勾選則不訓練。</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>飼料訓練：最多 {0} MGP。</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>推薦（平均訓練所有屬性）</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
+    <value>GATE 之間參加陸行鳥競賽</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>使用陸行鳥競賽頁面中選擇的賽道。僅在下一場 GATE 至少還有 5 分鐘時排隊，以便及時返回。沒有競賽陸行鳥時會原地等待。</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
+    <value>GATE 之間玩多瑪方城戰</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>使用多瑪方城戰頁面中選擇的對局。僅在下一場 GATE 至少還有 10 分鐘時開始，且絕不會中途離開對局，因此對局或排隊時間過長時可能會錯過 GATE。</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>繁殖需要完成陸行鳥廣場的陸行鳥管理人的任務「{0}」。任意一隻競賽陸行鳥達到等級 40 後即可接取。</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>讓 Questionable 完成任務</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionable 正在完成繁殖所需的任務</value>
   </data>
 </root>

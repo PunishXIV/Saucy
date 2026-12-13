@@ -611,18 +611,6 @@
   <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
     <value>레이스 초코보 조련사와 대화 중</value>
   </data>
-  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
-    <value>최대 {0} MGP를 사용합니다.</value>
-  </data>
-  <data name="ThisCannotBeUndone" xml:space="preserve">
-    <value>이 작업은 되돌릴 수 없습니다.</value>
-  </data>
-  <data name="Confirm" xml:space="preserve">
-    <value>확인</value>
-  </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>취소</value>
-  </data>
   <data name="TakeMeToTheTrainer" xml:space="preserve">
     <value>조련사에게 이동</value>
   </data>
@@ -635,22 +623,67 @@
   <data name="DoThisForMeXGil" xml:space="preserve">
     <value>대신 해 주기 ({0}길)</value>
   </data>
-  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
-    <value>최대 {0}길을 사용합니다.</value>
-  </data>
   <data name="TravellingToKatering" xml:space="preserve">
     <value>Katering에게 이동 중</value>
   </data>
   <data name="TalkingToKatering" xml:space="preserve">
     <value>Katering과 대화 중</value>
   </data>
-  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
-    <value>이름은 무작위로 정해집니다. 나중에 조련사에게서 바꿀 수 있습니다.</value>
-  </data>
   <data name="TravellingToTheFeathertrader" xml:space="preserve">
     <value>초코보 상인에게 이동 중</value>
   </data>
   <data name="BuyingAtTheFeathertrader" xml:space="preserve">
     <value>초코보 상인에게서 구입 중</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>은퇴 질문에 대신 대답하기</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>랭크 40이 되면 버튼이 초코보 은퇴까지 진행하고, 경험치 증가 능력을 배웠다면 칭찬합니다. 되돌릴 수 없습니다. 끄면 Saucy가 질문까지만 열고 직접 대답합니다.</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>혈통 레벨 9까지 자동 육성</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>구입, 등록, 능력 습득, 레이스, 은퇴, 교배까지 혈통 레벨 9 초코보가 랭크 50이 될 때까지 모두 자동으로 진행합니다. 은퇴는 되돌릴 수 없습니다. 새끼 초코보를 기다리는 동안 GATE에 참가합니다. 임무 중에는 일시 중지되고, 다시 로그인하면 꺼진 상태로 있습니다. 사료 훈련은 옵션에서 능력치를 선택한 경우에만 합니다.</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>예상 비용: {0} MGP와 {1}길, 그리고 텔레포 비용과 능력 교본에 최대 {2} MGP.</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>임무 중이라 일시 중지됨</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>혈통 레벨 9에서 3등급 사료로 훈련할 능력치:</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>혈통 레벨 9 초코보의 훈련 횟수를 선택한 능력치 중 가장 낮은 것부터 가득 찰 때까지 사용합니다. 훈련 1회마다 3등급 사료 1개를 씁니다. 횟수는 약 세 가지 능력치를 채울 만큼만 있습니다. 선택하지 않으면 훈련하지 않습니다.</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>사료 훈련: 최대 {0} MGP.</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>추천 (모든 능력치를 고르게)</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
+    <value>GATE 사이에 초코보 레이스</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>초코보 레이스 페이지에서 고른 코스를 사용합니다. 다음 GATE까지 5분 이상 남았을 때만 신청하므로 제때 돌아옵니다. 레이스 초코보가 없으면 대기합니다.</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
+    <value>GATE 사이에 도마 마작</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>마작 페이지에서 고른 대국을 사용합니다. 다음 GATE까지 10분 이상 남았을 때만 시작하며 대국을 중간에 나가지 않습니다. 따라서 대국이나 대기 시간이 길면 GATE를 놓칠 수 있습니다.</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>교배하려면 초코보 광장의 초코보지기가 주는 퀘스트 "{0}"이(가) 필요합니다. 레이스 초코보가 랭크 40에 도달하면 받을 수 있습니다.</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Questionable에 퀘스트 맡기기</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionable이 교배 퀘스트를 진행 중</value>
   </data>
 </root>

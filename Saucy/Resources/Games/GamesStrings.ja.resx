@@ -611,18 +611,6 @@
   <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
     <value>チョコボ調教師と会話中</value>
   </data>
-  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
-    <value>使用するのは最大{0} MGPです。</value>
-  </data>
-  <data name="ThisCannotBeUndone" xml:space="preserve">
-    <value>この操作は取り消せません。</value>
-  </data>
-  <data name="Confirm" xml:space="preserve">
-    <value>確認</value>
-  </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>キャンセル</value>
-  </data>
   <data name="TakeMeToTheTrainer" xml:space="preserve">
     <value>調教師のところへ移動</value>
   </data>
@@ -635,22 +623,67 @@
   <data name="DoThisForMeXGil" xml:space="preserve">
     <value>代わりに実行（{0}ギル）</value>
   </data>
-  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
-    <value>使用するのは最大{0}ギルです。</value>
-  </data>
   <data name="TravellingToKatering" xml:space="preserve">
     <value>ケイトリングのところへ移動中</value>
   </data>
   <data name="TalkingToKatering" xml:space="preserve">
     <value>ケイトリングと会話中</value>
   </data>
-  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
-    <value>名前はランダムに決まります。後で調教師のところで変更できます。</value>
-  </data>
   <data name="TravellingToTheFeathertrader" xml:space="preserve">
     <value>チョコボ博労のところへ移動中</value>
   </data>
   <data name="BuyingAtTheFeathertrader" xml:space="preserve">
     <value>チョコボ博労で購入中</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>引退時の質問に代わりに答える</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>ランク40になると、ボタンでチョコボの引退まで行い、「経験値アップ」を覚えていれば褒めます。この操作は取り消せません。オフの場合は質問を開くところまで行い、答えるのは自分です。</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>血統レベル9まで自動で育成</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>購入、登録、アビリティの習得、レース、引退、交配まで、血統レベル9のチョコボがランク50になるまで全て自動で行います。引退は取り消せません。新羽チョコボを待つ間はG.A.T.E.に参加します。コンテンツ中は一時停止し、再ログイン後はオフのままです。フォダーでの調教は、オプションで能力を選んだ場合のみ行います。</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>予想費用：{0} MGPと{1}ギル。別途テレポ代と、「経験値アップIII」の教本に最大{2} MGP。</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>コンテンツ中のため一時停止中</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>血統レベル9でG3フォダーを使って調教する能力：</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>血統レベル9のチョコボの調教回数を、選んだ能力のうち最も低いものから順に、最大になるまで使います。1回につきG3フォダーを1個使います。回数は約3つの能力を最大にできる分しかありません。何も選ばなければ調教しません。</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>フォダーでの調教：最大{0} MGP。</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>おすすめ（全能力を均等に）</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間にチョコボレース</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>チョコボレースのページで選んだコースを使います。次のG.A.T.E.まで5分以上ある場合のみ申請するため、開始に間に合います。競走羽がいない場合は待機します。</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間にドマ式麻雀</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>麻雀のページで選んだ対局を使います。次のG.A.T.E.まで10分以上ある場合のみ開始し、対局を途中で抜けることはありません。そのため、対局や待ち時間が長いとG.A.T.E.を逃すことがあります。</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>交配にはチョコボスクウェアのチョコボ厩務員のクエスト「{0}」が必要です。競走羽がランク40に達すると受注できます。</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Questionableにクエストを任せる</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionableが交配のクエストを進行中</value>
   </data>
 </root>

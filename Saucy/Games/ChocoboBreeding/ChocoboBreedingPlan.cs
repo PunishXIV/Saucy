@@ -18,6 +18,7 @@ internal enum BreedingStepKind
     Register,
     Wait,
     Collect,
+    UnlockCovering,
     BuyPermission,
     Cover,
     UnlearnAbility,
@@ -42,6 +43,10 @@ internal enum StableAction
     Collect,
     BuyForm,
     Register,
+    Retire,
+    GoToTrainer,
+    BuyFeed,
+    Train,
 }
 
 internal sealed record BreedingForm(
@@ -70,11 +75,40 @@ internal static class ChocoboBreedingPlan
     public const int MaxPedigree = 9;
     public const int MaxRank = 50;
     public const int RetireRank = 40;
+    private const int FullStat = 100;
+    private const int PointsPerSession = 3;
 
     public static int TargetRank(int pedigree) => pedigree >= MaxPedigree ? MaxRank : RetireRank;
 
-    public static List<BreedingStep> GetSteps(OwnChocobo? own, IReadOnlyCollection<BreedingForm> forms, DateTime now) =>
-        own != null ? OwnSteps(own) : [FormStep(forms, now)];
+    public static List<BreedingStep> GetSteps(OwnChocobo? own, IReadOnlyCollection<BreedingForm> forms, DateTime now, bool canCover = true)
+    {
+        if (own != null)
+        {
+            return OwnSteps(own);
+        }
+
+        var step = FormStep(forms, now);
+        return [!canCover && step.Kind is (BreedingStepKind.BuyPermission or BreedingStepKind.Cover) ? new(BreedingStepKind.UnlockCovering) : step];
+    }
+
+    public static BreedingStep? RunStep(IEnumerable<BreedingStep> steps, bool train = false) =>
+        steps.FirstOrDefault(step => step.Kind is not (BreedingStepKind.PraiseDressage or BreedingStepKind.Done) && (train || step.Kind != BreedingStepKind.Train));
+
+    public static int NextTrainedStat(IReadOnlyList<int> percents, IEnumerable<int> stats) =>
+        stats.Where(stat => percents[stat] < FullStat).OrderBy(stat => percents[stat]).ThenBy(stat => stat).FirstOrDefault(-1);
+
+    public static int[] PlanTraining(IReadOnlyList<int> percents, IReadOnlyCollection<int> stats, int sessions)
+    {
+        var trained = percents.ToArray();
+        var counts = new int[trained.Length];
+        for (; sessions > 0 && NextTrainedStat(trained, stats) is >= 0 and var stat; sessions--)
+        {
+            counts[stat]++;
+            trained[stat] += PointsPerSession;
+        }
+
+        return counts;
+    }
 
     public static StableAction NextStableAction(bool slotTaken, bool hasDressage, bool hasLethe, bool hasManual) =>
         hasDressage ? StableAction.Done
@@ -202,6 +236,20 @@ internal static class ChocoboBreedingPlan
                Bags(Retired(1, false), Retired(5, true)) == "BuyPermission5" &&
                Bags(Retired(2, false, 0)) == "BuyFirstForm0" &&
                Bags(Permission(5, true)) == "BuyFirstForm0" &&
+               GetSteps(null, [Retired(1, false), Permission(1, true)], now, canCover: false)[0].Kind == BreedingStepKind.UnlockCovering &&
+               GetSteps(null, [Retired(1, false), Permission(1, true)], now)[0].Kind == BreedingStepKind.Cover &&
+               GetSteps(null, [Retired(1, false)], now, canCover: false)[0].Kind == BreedingStepKind.UnlockCovering &&
+               GetSteps(null, [Fledgling(1)], now, canCover: false)[0].Kind == BreedingStepKind.Register &&
+               RunStep(GetSteps(new(40, 9, 2, false, false), [], now)) is { Kind: BreedingStepKind.Race, Number: 50 } &&
+               RunStep(GetSteps(new(50, 9, 2, false, false), [], now)) == null &&
+               RunStep(GetSteps(new(50, 9, 0, false, false), [], now)) == null &&
+               RunStep(GetSteps(new(45, 1, 0, false, true), [], now)) is { Kind: BreedingStepKind.Retire } &&
+               RunStep(GetSteps(new(50, 9, 2, false, false), [], now), train: true) is { Kind: BreedingStepKind.Train, Number: 2 } &&
+               PlanTraining([60, 60, 60, 60, 60], [2, 3], 50).SequenceEqual([0, 0, 14, 14, 0]) &&
+               PlanTraining([60, 60, 60, 60, 60], [0, 1, 2, 3, 4], 7).SequenceEqual([2, 2, 1, 1, 1]) &&
+               PlanTraining([60, 60, 99, 60, 60], [2], 5).SequenceEqual([0, 0, 1, 0, 0]) &&
+               PlanTraining([60, 60, 60, 60, 60], [], 50).Sum() == 0 &&
+               NextTrainedStat([70, 60, 60, 100, 60], [0, 3]) == 0 &&
                NextStableAction(true, false, false, false) == StableAction.BuyLethe &&
                NextStableAction(true, false, true, false) == StableAction.BuyManual &&
                NextStableAction(true, false, true, true) == StableAction.Unlearn &&

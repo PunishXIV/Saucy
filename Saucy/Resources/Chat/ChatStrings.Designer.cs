@@ -428,5 +428,29 @@ namespace Saucy.Resources.Chat {
                 return ResourceManager.GetString("ChocoboRetireYourTurn", resourceCulture);
             }
         }
+
+        internal static string AutomaticBreedingDone {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingDone", resourceCulture);
+            }
+        }
+
+        internal static string AutomaticBreedingStopped {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingStopped", resourceCulture);
+            }
+        }
+
+        internal static string AutomaticBreedingStoppedAtX {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingStoppedAtX", resourceCulture);
+            }
+        }
+
+        internal static string AutomaticBreedingStoppedFormMissing {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingStoppedFormMissing", resourceCulture);
+            }
+        }
     }
 }

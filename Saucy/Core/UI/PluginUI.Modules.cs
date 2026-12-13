@@ -114,6 +114,20 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
+        if (ImGui.RadioButton($"{GamesStrings.ChocoboRacingBetweenGATEs}###SaucyGateRunnerRacing", activity == BetweenGatesActivity.ChocoboRacing))
+        {
+            C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.ChocoboRacing;
+            C.Save();
+        }
+
+        ImGuiComponents.HelpMarker(GamesStrings.ChocoboRacingBetweenGATEsHelp);
+        if (ImGui.RadioButton($"{GamesStrings.DomanMahjongBetweenGATEs}###SaucyGateRunnerMahjong", activity == BetweenGatesActivity.Mahjong))
+        {
+            C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.Mahjong;
+            C.Save();
+        }
+
+        ImGuiComponents.HelpMarker(GamesStrings.DomanMahjongBetweenGATEsHelp);
         if (ImGui.RadioButton($"{GamesStrings.WaitBetweenGATEs}###SaucyGateRunnerIdle", activity == BetweenGatesActivity.Idle))
         {
             C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.Idle;

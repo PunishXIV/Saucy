@@ -233,4 +233,16 @@
   <data name="ChocoboRetireYourTurn" xml:space="preserve">
     <value>[Saucy] 輪到你了：請自己回答訓練師。退役後無法復原。</value>
   </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] 自動繁殖已完成：你的血統等級 9 陸行鳥已達到等級 50。</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] 自動繁殖已停止。</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] 自動繁殖在此步驟停止：{0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] 自動繁殖已停止：背包中沒有退役或雛鳥陸行鳥的登記證。Saucy 不會自行重新開始。</value>
+  </data>
 </root>

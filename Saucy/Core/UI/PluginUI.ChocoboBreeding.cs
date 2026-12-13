@@ -1,11 +1,11 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using Saucy.ChocoboBreeding;
 using Saucy.ChocoboRacing;
+using Saucy.IPC;
 using Saucy.Resources.Games;
 using System;
 using System.Linq;
@@ -24,15 +24,21 @@ public unsafe partial class PluginUI
     {
         RaceChocobo.RequestOnce();
         SaucyTheme.DrawCard(GamesStrings.NextStep, null, DrawBreedingSteps);
+        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawBreedingOptions);
         SaucyTheme.DrawCard(GamesStrings.YourChocobo, null, DrawRaceChocobo);
         SaucyTheme.DrawCard(GamesStrings.FormsInYourBags, null, DrawBreedingForms);
     }
 
     private static void DrawBreedingSteps()
     {
-        if (!RaceChocobo.IsLoaded)
+        if (BreedingRun.IsRunning)
         {
-            ImGui.TextDisabled(ChocoboDataMissingText);
+            ImGui.TextWrapped(BreedingRun.Status);
+            if (ImGui.Button($"{GamesStrings.Stop}###SaucyBreedingRunStop"))
+            {
+                BreedingRun.Stop();
+            }
+
             return;
         }
 
@@ -47,9 +53,32 @@ public unsafe partial class PluginUI
             return;
         }
 
+        if (!RaceChocobo.IsLoaded)
+        {
+            ImGui.TextDisabled(ChocoboDataMissingText);
+            return;
+        }
+
+        DrawBreedingRunStart();
+        if (!RaceChocobo.CanCover)
+        {
+            ImGui.TextWrapped(RaceChocobo.UnlockCoveringText);
+        }
+
         var offered = false;
         foreach (var step in RaceChocobo.GetSteps())
         {
+            if (step.Kind == BreedingStepKind.UnlockCovering)
+            {
+                using var disabled = ImRaii.Disabled(!Questionable.IsInstalled || Questionable.IsQuestingNow());
+                if (ImGui.Button($"{GamesStrings.LetQuestionableDoTheQuest}###SaucyCoveringQuest"))
+                {
+                    RaceChocobo.TryStartCoveringQuest();
+                }
+
+                continue;
+            }
+
             if (step.Kind != BreedingStepKind.Race)
             {
                 ImGui.TextWrapped(RaceChocobo.Describe(step));
@@ -72,71 +101,67 @@ public unsafe partial class PluginUI
         }
     }
 
+    private static void DrawBreedingRunStart()
+    {
+        using (ImRaii.Disabled(!BreedingRun.CanStart))
+        {
+            if (ImGui.Button($"{GamesStrings.BreedToPedigree9Automatically}###SaucyBreedingRun"))
+            {
+                BreedingRun.Start();
+            }
+        }
+
+        var (mgp, gil, manuals, feed) = BreedingRun.EstimateCosts();
+        ImGuiComponents.HelpMarker(
+            $"{GamesStrings.BreedToPedigree9AutomaticallyHelp}\n\n{Loc.Format(GamesStrings.BreedingRunCostsXMGPYGilZForManuals, mgp.ToString("N0"), gil.ToString("N0"), manuals.ToString("N0"))}" +
+            (feed > 0 ? $"\n{Loc.Format(GamesStrings.FeedTrainingUpToXMGP, feed.ToString("N0"))}" : string.Empty));
+    }
+
     private static void DrawStableErrand(BreedingStep step, int cost)
     {
-        if (step.Kind is BreedingStepKind.Retire or BreedingStepKind.Collect)
-        {
-            using var disabled = ImRaii.Disabled(!StableErrand.CanStart);
-            if (ImGui.Button($"{(step.Kind == BreedingStepKind.Retire ? GamesStrings.TakeMeToTheTrainer : GamesStrings.DoThisForMe)}###SaucyStableDirect"))
-            {
-                StableErrand.Start(step);
-            }
-
-            return;
-        }
-
-        const string popupId = "###SaucyStableConfirm";
-        var inGil = StableErrand.IsPaidInGil(step);
-        var label = cost == 0
-            ? GamesStrings.DoThisForMe
-            : Loc.Format(inGil ? GamesStrings.DoThisForMeXGil : GamesStrings.DoThisForMeXMGP, cost.ToString("N0"));
-        using (ImRaii.Disabled(!StableErrand.CanStart || !StableErrand.CanAfford(step, cost)))
-        {
-            if (ImGui.Button($"{label}###SaucyStableErrand"))
-            {
-                ImGui.OpenPopup(popupId);
-            }
-        }
-
-        using var popup = ImRaii.Popup(popupId);
-        if (!popup)
-        {
-            return;
-        }
-
-        ImGui.PushTextWrapPos(ImGui.GetFontSize() * 28);
-        ImGui.TextUnformatted(RaceChocobo.Describe(step));
-        if (step.Kind == BreedingStepKind.UnlearnAbility)
-        {
-            ImGui.TextUnformatted(RaceChocobo.Describe(step with { Kind = BreedingStepKind.TeachDressage }));
-        }
-
-        if (step.Kind == BreedingStepKind.Register)
-        {
-            ImGui.TextUnformatted(GamesStrings.TheNameIsPickedAtRandom);
-        }
-
-        if (cost > 0)
-        {
-            ImGui.TextUnformatted(Loc.Format(inGil ? GamesStrings.SaucySpendsAtMostXGil : GamesStrings.SaucySpendsAtMostXMGP, cost.ToString("N0")));
-        }
-
-        if (step.Kind is not (BreedingStepKind.BuyPermission or BreedingStepKind.BuyFirstForm))
-        {
-            ImGui.TextColored(ImGuiColors.DalamudOrange, GamesStrings.ThisCannotBeUndone);
-        }
-
-        ImGui.PopTextWrapPos();
-        if (ImGui.Button($"{GamesStrings.Confirm}###SaucyStableYes"))
+        var label = step.Kind == BreedingStepKind.Retire && !RaceCfg.RetireAutomatically ? GamesStrings.TakeMeToTheTrainer
+            : cost == 0 ? GamesStrings.DoThisForMe
+            : Loc.Format(StableErrand.IsPaidInGil(step) ? GamesStrings.DoThisForMeXGil : GamesStrings.DoThisForMeXMGP, cost.ToString("N0"));
+        using var disabled = ImRaii.Disabled(!StableErrand.CanStart || !StableErrand.CanAfford(step, cost));
+        if (ImGui.Button($"{label}###SaucyStableErrand"))
         {
             StableErrand.Start(step);
-            ImGui.CloseCurrentPopup();
+        }
+    }
+
+    private static void DrawBreedingOptions()
+    {
+        var retire = RaceCfg.RetireAutomatically;
+        if (ImGui.Checkbox($"{GamesStrings.AnswerTheRetiringQuestionsForMe}###SaucyRetireAutomatically", ref retire))
+        {
+            RaceCfg.RetireAutomatically = retire;
+            C.Save();
         }
 
-        ImGui.SameLine();
-        if (ImGui.Button($"{GamesStrings.Cancel}###SaucyStableNo"))
+        ImGuiComponents.HelpMarker(GamesStrings.AnswerTheRetiringQuestionsForMeHelp);
+        ImGui.TextUnformatted(GamesStrings.FeedTrainingAtPedigree9);
+        ImGuiComponents.HelpMarker(GamesStrings.FeedTrainingAtPedigree9Help);
+        var recommended = RaceCfg.TrainRecommendedStats;
+        if (ImGui.Checkbox($"{GamesStrings.RecommendedAllStatsEvenly}###SaucyTrainRecommended", ref recommended))
         {
-            ImGui.CloseCurrentPopup();
+            RaceCfg.TrainRecommendedStats = recommended;
+            C.Save();
+        }
+
+        using var disabled = ImRaii.Disabled(recommended);
+        for (var stat = 0; stat < 5; stat++)
+        {
+            var train = RaceChocobo.TrainedStats.Contains(stat);
+            if (ImGui.Checkbox($"{StatName(stat)}###SaucyTrainStat{stat}", ref train))
+            {
+                RaceCfg.TrainedStats.Remove(stat);
+                if (train)
+                {
+                    RaceCfg.TrainedStats.Add(stat);
+                }
+
+                C.Save();
+            }
         }
     }
 

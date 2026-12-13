@@ -2,6 +2,7 @@ using Dalamud.Game.ClientState.Conditions;
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
+using Saucy.IPC;
 using Saucy.Resources.Games;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,9 @@ internal static unsafe class RaceChocobo
     private const uint DressageType = 14;
     public const uint DressageManual = 9897; // Dressage III
     public const uint LetheWater = 9899;
+    private const uint CoveringQuest = 66112;
+    private const byte FeedCategory = 5;
+    private const byte BestFeedGrade = 3;
     public const uint FirstForm = 9561; // Fledgling Chocobo Registration G1-M
 
     private static readonly InventoryType[] Bags =
@@ -87,8 +91,34 @@ internal static unsafe class RaceChocobo
 
     public static bool IsFemaleForm(uint form) => FormRows.TryGetValue(form, out var row) && IsFemale(row);
 
-    public static int CoveringFee(uint form, uint mate) =>
-        Svc.Data.GetExcelSheet<RacingChocoboGrade>().GetRow((uint)Math.Max(Pedigree(FormRows[form]), Pedigree(FormRows[mate]))).Unknown0;
+    public static int CoveringFee(uint form, uint mate) => FeeAt(Math.Max(Pedigree(FormRows[form]), Pedigree(FormRows[mate])));
+
+    public static int FeeAt(int pedigree) => Svc.Data.GetExcelSheet<RacingChocoboGrade>().GetRow((uint)pedigree).Unknown0;
+
+    public static uint FeedId(int stat) => FeedIds[stat];
+
+    private static uint[] FeedIds =>
+        field ??= [.. Enumerable.Range(0, 5).Select(stat => Svc.Data.GetExcelSheet<RacingChocoboItem>()
+            .First(row => row.Category == FeedCategory && row.Unknown0 == stat && row.Unknown1 == BestFeedGrade).Item.RowId)];
+
+    private static int[] StatPercents =>
+        IsLoaded ? [Manager->MaximumSpeed, Manager->Acceleration, Manager->Endurance, Manager->Stamina, Manager->Cunning] : [100, 100, 100, 100, 100];
+
+    private static readonly int[] RecommendedStats = [0, 1, 2, 3, 4];
+
+    public static IReadOnlyCollection<int> TrainedStats => C.ChocoboRacing.TrainRecommendedStats ? RecommendedStats : C.ChocoboRacing.TrainedStats;
+
+    public static int[] TrainingPlan =>
+        ChocoboBreedingPlan.PlanTraining(StatPercents, TrainedStats, IsLoaded ? Manager->SessionsAvailable : 0);
+
+    public static int NextTrainedStat =>
+        TrainingPlan.Sum() > 0 ? ChocoboBreedingPlan.NextTrainedStat(StatPercents, TrainedStats) : -1;
+
+    public static bool AreBagsLoaded =>
+        Bags.All(bag => InventoryManager.Instance()->GetInventoryContainer(bag) is var container && container != null && container->IsLoaded);
+
+    public static int BestPedigree =>
+        GetOwn()?.Pedigree ?? GetForms().Where(form => form.Kind is FormKind.Retired or FormKind.Fledgling).Select(form => form.Pedigree).DefaultIfEmpty().Max();
 
     public static void RequestOnce()
     {
@@ -107,7 +137,11 @@ internal static unsafe class RaceChocobo
         }
     }
 
-    public static List<BreedingStep> GetSteps() => ChocoboBreedingPlan.GetSteps(GetOwn(), GetForms(), DateTime.Now);
+    public static List<BreedingStep> GetSteps() => ChocoboBreedingPlan.GetSteps(GetOwn(), GetForms(), DateTime.Now, CanCover);
+
+    public static bool CanCover => QuestManager.IsQuestComplete(CoveringQuest);
+
+    public static bool TryStartCoveringQuest() => QuestionableTriad.TryStartSingleQuest(CoveringQuest);
 
     public static string Describe(BreedingStep step) => step.Kind switch
     {
@@ -115,6 +149,7 @@ internal static unsafe class RaceChocobo
         BreedingStepKind.Register => Loc.Format(GamesStrings.RegisterXWithTheRaceChocoboTrainer, ItemName(step.FormId)),
         BreedingStepKind.Wait => Loc.Format(GamesStrings.YourFledglingIsReadyOnX, FormatDate(step.At)),
         BreedingStepKind.Collect => GamesStrings.CollectYourFledglingFromKatering,
+        BreedingStepKind.UnlockCovering => UnlockCoveringText,
         BreedingStepKind.BuyPermission => Loc.Format(GamesStrings.BuyXFromTheTackAndFeedTraderToBreedWithY,
             ItemName(PermissionId(step.Number, step.Female)), ItemName(step.FormId)),
         BreedingStepKind.Cover => Loc.Format(GamesStrings.TakeXAndYToKateringForAPedigreeZChocobo,
@@ -140,6 +175,9 @@ internal static unsafe class RaceChocobo
     }
 
     public static void RefreshForms() => forms = ReadForms();
+
+    public static string UnlockCoveringText =>
+        Loc.Format(GamesStrings.CompleteTheQuestXToUnlockCovering, Svc.Data.GetExcelSheet<Quest>().GetRow(CoveringQuest).Name.ToString());
 
     public static string ItemName(uint itemId) => Svc.Data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.Name.ToString() ?? itemId.ToString();
 

@@ -34,19 +34,10 @@ public partial class PluginUI
 
     private static ChocoboRacingSettings RaceCfg => C.ChocoboRacing;
 
-    private static void DrawChocoboPanel()
-    {
-        if (C.ShowDebugUi)
-        {
-            ImGuiEx.EzTabBar("###Chocobo",
-                ($"{GamesStrings.Racing}###SaucyChocoboRacing", DrawChocoboRacingPanel, null, false),
-                ($"{GamesStrings.Breeding}###SaucyChocoboBreeding", DrawChocoboBreedingPanel, null, false));
-        }
-        else
-        {
-            DrawChocoboRacingPanel();
-        }
-    }
+    private static void DrawChocoboPanel() =>
+        ImGuiEx.EzTabBar("###Chocobo",
+            ($"{GamesStrings.Racing}###SaucyChocoboRacing", DrawChocoboRacingPanel, null, false),
+            ($"{GamesStrings.Breeding}###SaucyChocoboBreeding", DrawChocoboBreedingPanel, null, false));
 
     private static void DrawChocoboRacingPanel()
     {

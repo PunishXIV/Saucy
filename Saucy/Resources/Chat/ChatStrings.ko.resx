@@ -234,4 +234,16 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="ChocoboRetireYourTurn" xml:space="preserve">
     <value>[Saucy] 조련사의 질문에 직접 대답하세요. 은퇴는 되돌릴 수 없습니다.</value>
   </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] 자동 육성이 끝났습니다. 혈통 레벨 9 초코보가 랭크 50이 되었습니다.</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] 자동 육성을 중지했습니다.</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] 자동 육성이 이 단계에서 중지되었습니다: {0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] 자동 육성을 중지했습니다. 소지품에 은퇴했거나 새끼인 초코보의 등록증이 없습니다. 스스로 처음부터 다시 시작하지 않습니다.</value>
+  </data>
 </root>

@@ -611,18 +611,6 @@
   <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
     <value>Auprès de la dresseuse</value>
   </data>
-  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
-    <value>Saucy dépensera au plus {0} MGP.</value>
-  </data>
-  <data name="ThisCannotBeUndone" xml:space="preserve">
-    <value>Cette action est irréversible.</value>
-  </data>
-  <data name="Confirm" xml:space="preserve">
-    <value>Confirmer</value>
-  </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Annuler</value>
-  </data>
   <data name="TakeMeToTheTrainer" xml:space="preserve">
     <value>M’emmener à la dresseuse</value>
   </data>
@@ -635,22 +623,67 @@
   <data name="DoThisForMeXGil" xml:space="preserve">
     <value>Le faire pour moi ({0} gils)</value>
   </data>
-  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
-    <value>Saucy dépensera au plus {0} gils.</value>
-  </data>
   <data name="TravellingToKatering" xml:space="preserve">
     <value>En route vers Katering</value>
   </data>
   <data name="TalkingToKatering" xml:space="preserve">
     <value>En conversation avec Katering</value>
   </data>
-  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
-    <value>Le nom est choisi au hasard. Vous pourrez le changer plus tard auprès de la dresseuse.</value>
-  </data>
   <data name="TravellingToTheFeathertrader" xml:space="preserve">
     <value>En route vers la maquignonne</value>
   </data>
   <data name="BuyingAtTheFeathertrader" xml:space="preserve">
     <value>Achat auprès de la maquignonne</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>Répondre à ma place aux questions de mise à la retraite</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>Au rang 40, le bouton met aussi votre chocobo à la retraite et félicite son « Gain d’expérience accru » s’il l’a appris. Cette action est irréversible. Si l’option est désactivée, Saucy ouvre les questions et vous y répondez vous-même.</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>Élever automatiquement jusqu’au pedigree 9</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>Saucy effectue chaque étape : achat, enregistrement, apprentissage, courses, mise à la retraite et saillies, jusqu’à obtenir un chocobo de pedigree 9 au rang 50. La mise à la retraite est irréversible. Tant qu’un jeune chocobo n’est pas prêt, Saucy participe aux GATE. Il se met en pause pendant les missions et reste arrêté après une reconnexion. L’entraînement au fourrage n’a lieu que si vous cochez des attributs dans les options.</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>Coûts prévus : {0} MGP et {1} gils, plus les téléportations et jusqu’à {2} MGP de manuels « Gain d’expérience accru III ».</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>En pause pendant votre mission</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>Entraîner avec du fourrage EX-III au pedigree 9 :</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>Saucy utilise les sessions d’entraînement de votre chocobo de pedigree 9 pour les attributs cochés, toujours le plus bas en premier, jusqu’à leur maximum. Chaque session consomme un fourrage EX-III. Les sessions ne suffisent que pour environ trois attributs. Sans sélection, aucun entraînement n’a lieu.</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>Entraînement au fourrage : jusqu’à {0} MGP.</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>Recommandé (tous les attributs à parts égales)</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
+    <value>Courses de chocobos entre les JACTA</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>Utilise la piste de la page des courses de chocobos. Ne s’inscrit que si la prochaine JACTA est dans au moins 5 minutes, pour revenir à temps. Sans chocobo de course, Saucy attend.</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
+    <value>Mahjong domien entre les JACTA</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>Utilise la partie choisie sur la page du mahjong. Ne commence que si la prochaine JACTA est dans au moins 10 minutes et ne quitte jamais une partie en cours : une longue partie ou file d’attente peut donc vous faire manquer une JACTA.</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>L’élevage nécessite la quête « {0} », donnée par l’écuyère du Square des chocobos. Elle est disponible dès que l’un de vos chocobos de course a atteint le rang 40.</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Laisser Questionable faire la quête</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionable fait la quête pour l’élevage</value>
   </data>
 </root>

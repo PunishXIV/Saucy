@@ -234,4 +234,16 @@
   <data name="ChocoboRetireYourTurn" xml:space="preserve">
     <value>[Saucy] 調教師の質問には自分で答えてください。引退は取り消せません。</value>
   </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] 自動育成が完了しました。血統レベル9のチョコボがランク50になりました。</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] 自動育成を停止しました。</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] 自動育成は次の手順で停止しました：{0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] 自動育成を停止しました。所持品に引退チョコボや新羽チョコボの登録証がありません。自動で最初からやり直すことはありません。</value>
+  </data>
 </root>

@@ -226,7 +226,9 @@ public enum BetweenGatesActivity
 {
     Idle,
     CuffACur,
-    OutOnALimb
+    OutOnALimb,
+    ChocoboRacing,
+    Mahjong
 }
 
 [Serializable]

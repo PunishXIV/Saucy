@@ -611,18 +611,6 @@
   <data name="AtTheRaceChocoboTrainer" xml:space="preserve">
     <value>At the race chocobo trainer</value>
   </data>
-  <data name="SaucySpendsAtMostXMGP" xml:space="preserve">
-    <value>Saucy spends at most {0} MGP on this.</value>
-  </data>
-  <data name="ThisCannotBeUndone" xml:space="preserve">
-    <value>This cannot be undone.</value>
-  </data>
-  <data name="Confirm" xml:space="preserve">
-    <value>Confirm</value>
-  </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
   <data name="TakeMeToTheTrainer" xml:space="preserve">
     <value>Take me to the trainer</value>
   </data>
@@ -635,22 +623,67 @@
   <data name="DoThisForMeXGil" xml:space="preserve">
     <value>Do this for me ({0} gil)</value>
   </data>
-  <data name="SaucySpendsAtMostXGil" xml:space="preserve">
-    <value>Saucy spends at most {0} gil on this.</value>
-  </data>
   <data name="TravellingToKatering" xml:space="preserve">
     <value>Travelling to Katering</value>
   </data>
   <data name="TalkingToKatering" xml:space="preserve">
     <value>Talking to Katering</value>
   </data>
-  <data name="TheNameIsPickedAtRandom" xml:space="preserve">
-    <value>The name is picked at random. You can change it at the trainer later.</value>
-  </data>
   <data name="TravellingToTheFeathertrader" xml:space="preserve">
     <value>Travelling to the feathertrader</value>
   </data>
   <data name="BuyingAtTheFeathertrader" xml:space="preserve">
     <value>Buying at the feathertrader</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMe" xml:space="preserve">
+    <value>Answer the retiring questions for me</value>
+  </data>
+  <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
+    <value>At rank 40, the button also retires your chocobo and praises Dressage if it learned it. This cannot be undone. When off, Saucy opens the questions and you answer them yourself.</value>
+  </data>
+  <data name="BreedToPedigree9Automatically" xml:space="preserve">
+    <value>Breed to pedigree 9 automatically</value>
+  </data>
+  <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
+    <value>Saucy does every step by itself: it buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. Retiring cannot be undone. While a fledgling is not ready yet, it runs GATEs. It pauses during duties and stays off after you log back in. It only trains with feed if you tick stats under Options.</value>
+  </data>
+  <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
+    <value>Expected costs: {0} MGP and {1} gil, plus teleports and up to {2} MGP for Dressage III manuals.</value>
+  </data>
+  <data name="PausedWhileYouAreInADuty" xml:space="preserve">
+    <value>Paused while you are in a duty</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9" xml:space="preserve">
+    <value>Train with Grade 3 feed at pedigree 9:</value>
+  </data>
+  <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
+    <value>Saucy uses the training sessions of your pedigree 9 chocobo on the ticked stats, always the lowest one first, until they are full. Each session uses one Grade 3 feed. There are only enough sessions to fill about three stats. Nothing ticked means no training.</value>
+  </data>
+  <data name="FeedTrainingUpToXMGP" xml:space="preserve">
+    <value>Feed training: up to {0} MGP.</value>
+  </data>
+  <data name="RecommendedAllStatsEvenly" xml:space="preserve">
+    <value>Recommended (all stats evenly)</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
+    <value>Chocobo Racing between GATEs</value>
+  </data>
+  <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
+    <value>Uses the track from the Chocobo Racing page. Queues only if the next GATE is at least 5 minutes away, so you are back in time. Without a race chocobo, Saucy waits.</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
+    <value>Doman Mahjong between GATEs</value>
+  </data>
+  <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
+    <value>Uses the match from the Doman Mahjong page. Starts only if the next GATE is at least 10 minutes away and never leaves a match early, so a long match or queue can make you miss a GATE.</value>
+  </data>
+  <data name="CompleteTheQuestXToUnlockCovering" xml:space="preserve">
+    <value>Breeding needs the quest "{0}" from the chocobokeep in Chocobo Square. You can get it once one of your race chocobos has reached rank 40.</value>
+  </data>
+  <data name="LetQuestionableDoTheQuest" xml:space="preserve">
+    <value>Let Questionable do the quest</value>
+  </data>
+  <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
+    <value>Questionable is doing the quest for covering</value>
   </data>
 </root>

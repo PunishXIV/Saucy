@@ -74,9 +74,11 @@ internal static unsafe class ChocoboRacingSession
 
     public static void SetEnabled(bool on) => SetEnabled(on, 0);
 
-    public static void SetEnabled(bool on, int rankGoal)
+    public static void SetEnabled(bool on, int rankGoal, bool startedByBreedingRun = false)
     {
         Cfg.RankGoal = on ? rankGoal : 0;
+        Cfg.StartedByBreedingRun = on && startedByBreedingRun;
+        Cfg.StartedByGateRunner = false;
         rankCheckPending = true;
         rankCheckUntil = 0;
         if (on)
@@ -88,6 +90,15 @@ internal static unsafe class ChocoboRacingSession
         }
 
         C.SetModuleEnabled(ModuleNames.ChocoboRacing, on);
+        C.Save();
+    }
+
+    public static void ContinueForBreedingRun(int rankGoal)
+    {
+        Cfg.RankGoal = rankGoal;
+        Cfg.StartedByBreedingRun = true;
+        rankCheckPending = true;
+        rankCheckUntil = 0;
         C.Save();
     }
 
@@ -216,7 +227,7 @@ internal static unsafe class ChocoboRacingSession
         addon->LeaveButton->ClickAddonButton(&addon->AtkUnitBase);
         cooldownArmed = true;
         rankCheckPending = true;
-        if (Cfg.RankGoal == 0 && RemainingRaces == 0)
+        if (Cfg.RankGoal == 0 && RemainingRaces == 0 && !GoldSaucerGateRunner.Owns(ModuleNames.ChocoboRacing))
         {
             Svc.Chat.Print(Loc.Format(ChatStrings.ChocoboRacingFinishedXRacesTurningItOff, racesDone));
             SetEnabled(false);
@@ -284,7 +295,8 @@ internal static unsafe class ChocoboRacingSession
             Svc.Condition[ConditionFlag.BetweenAreas] ||
             Svc.Condition[ConditionFlag.BetweenAreas51] ||
             Svc.Condition[ConditionFlag.WaitingForDuty] ||
-            Environment.TickCount64 < nextQueueAt)
+            Environment.TickCount64 < nextQueueAt ||
+            !GoldSaucerGateRunner.MayQueue(ModuleNames.ChocoboRacing))
         {
             Status = "Waiting";
             return;

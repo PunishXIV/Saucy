@@ -143,6 +143,14 @@ internal static unsafe class MahjongSession
             return;
         }
 
+        if (!DutyConfirmHelper.IsVisible() && !Svc.Condition[ConditionFlag.InDutyQueue] && !Svc.Condition[ConditionFlag.WaitingForDutyFinder] &&
+            !GoldSaucerGateRunner.MayQueue(ModuleNames.Mahjong))
+        {
+            TableFlowActive = false;
+            Status = "Waiting";
+            return;
+        }
+
         if (MahjongSources.IsTable(Cfg.Source))
         {
             TickTable();
@@ -171,7 +179,7 @@ internal static unsafe class MahjongSession
         }
 
         C.Save();
-        finishWhenOut = RemainingMatches == 0;
+        finishWhenOut = RemainingMatches == 0 && !GoldSaucerGateRunner.Owns(ModuleNames.Mahjong);
     }
 
     private static void TickTable()

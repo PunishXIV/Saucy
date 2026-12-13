@@ -234,4 +234,16 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="ChocoboRetireYourTurn" xml:space="preserve">
     <value>[Saucy] À vous de jouer : répondez vous-même à la dresseuse. La mise à la retraite est irréversible.</value>
   </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique est terminé : votre chocobo de pedigree 9 a atteint le rang 50.</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique est arrêté.</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique s’est arrêté à cette étape : {0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] L’élevage automatique est arrêté : aucun certificat de chocobo retraité ou de jeune chocobo dans votre inventaire. Saucy ne recommence pas de lui-même.</value>
+  </data>
 </root>

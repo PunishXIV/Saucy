@@ -131,4 +131,16 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="ChocoboRetireYourTurn" xml:space="preserve">
     <value>[Saucy] Du bist dran: Antworte der Trainerin selbst. Der Ruhestand kann nicht rückgängig gemacht werden.</value>
   </data>
+  <data name="AutomaticBreedingDone" xml:space="preserve">
+    <value>[Saucy] Die automatische Zucht ist fertig: Dein Chocobo mit Zuchtqualität 9 hat Rang 50 erreicht.</value>
+  </data>
+  <data name="AutomaticBreedingStopped" xml:space="preserve">
+    <value>[Saucy] Die automatische Zucht wurde angehalten.</value>
+  </data>
+  <data name="AutomaticBreedingStoppedAtX" xml:space="preserve">
+    <value>[Saucy] Die automatische Zucht wurde bei diesem Schritt angehalten: {0}</value>
+  </data>
+  <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
+    <value>[Saucy] Die automatische Zucht wurde angehalten: In deinem Inventar sind keine Papiere eines Chocobos im Ruhestand oder eines Jung-Chocobos. Saucy fängt nicht von selbst neu an.</value>
+  </data>
 </root>

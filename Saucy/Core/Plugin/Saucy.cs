@@ -94,6 +94,14 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         C.MigrateToBellTrips();
         var movedToRaceRewards = C.MigrateToRaceRewards();
         C.SetModuleEnabled(ModuleNames.Mahjong, false);
+        if (C.ChocoboRacing.StartedByBreedingRun || C.ChocoboRacing.StartedByGateRunner)
+        {
+            C.ChocoboRacing.StartedByBreedingRun = false;
+            C.ChocoboRacing.StartedByGateRunner = false;
+            C.ChocoboRacing.RankGoal = 0;
+            C.SetModuleEnabled(ModuleNames.ChocoboRacing, false);
+        }
+
         Resources.Localization.Init();
         if (movedToRaceRewards)
         {
@@ -196,6 +204,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             Resources.Localization.Dispose();
             Svc.ClientState.Login -= AnnounceRaceRewards;
             Svc.Framework.Update -= RunBot;
+            ChocoboBreeding.BreedingRun.Stop();
             GoldSaucerGateRunner.Stop();
             ChocoboBreeding.StableErrand.Stop();
             PrepareTriadSessionForPluginUnload();
@@ -245,6 +254,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
     internal static void StopEverything()
     {
+        ChocoboBreeding.BreedingRun.Stop();
         GoldSaucerGateRunner.Stop();
         ChocoboBreeding.StableErrand.Stop();
         RetainerBellTrip.Stop();

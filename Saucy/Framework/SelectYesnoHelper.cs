@@ -122,6 +122,12 @@ public static unsafe class SelectYesnoHelper
                (PromptContainsAny(prompt, BlockedSystemPromptMarkers) || MatchesBlockedGamePrompt(prompt));
     }
 
+    public static bool MatchesText(string prompt, ReadOnlySeString text)
+    {
+        var fragments = GetLiteralFragments(text);
+        return fragments.Length > 0 && ContainsAllFragments(RemoveWhitespace(prompt), fragments);
+    }
+
     private static bool MatchesBlockedGamePrompt(string prompt)
     {
         blockedPromptFragments ??= LoadBlockedPromptFragments();
