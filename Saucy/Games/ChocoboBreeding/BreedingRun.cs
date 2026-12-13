@@ -1,0 +1,372 @@
+using Dalamud.Game.ClientState.Conditions;
+using ECommons.EzIpcManager;
+using ECommons.GameHelpers;
+using ECommons.Throttlers;
+using Saucy.ChocoboRacing;
+using Saucy.IPC;
+using Saucy.Resources.Chat;
+using Saucy.Resources.Games;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Saucy.ChocoboBreeding;
+
+internal static class BreedingRun
+{
+    private const int MaxTries = 2;
+    private const long RetryAfterMs = 5000;
+    private const long StepDelayMs = 500;
+    private const long QuestIdleMs = 10000;
+    private const int SessionsPerTrip = 10;
+    private const int MaxSessionsPerStat = 14;
+
+    private static readonly HashSet<BreedingStepKind> paid = [];
+    private static BreedingStep? errand;
+    private static int tries;
+    private static int raceGoal;
+    private static long waitUntil;
+    private static bool mayBuyFirstForm;
+    private static bool triedGates;
+    private static long questActiveAt;
+
+    public static bool IsRunning { get; private set; }
+
+    public static string Status { get; private set; } = string.Empty;
+
+    public static bool CanStart =>
+        !IsRunning && MappingTheRealm.IsInstalled && RaceChocobo.IsLoaded && RaceChocobo.AreBagsLoaded &&
+        ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps(), ShouldTrain()) is { } step &&
+        (StableErrand.CanStart || (ChocoboRacingSession.IsActive && step.Kind == BreedingStepKind.Race));
+
+    public static (int Mgp, int Gil, int Manuals, int Feed) EstimateCosts()
+    {
+        var first = RaceChocobo.BestPedigree;
+        var mgp = 0;
+        var gil = first == 0 ? StableErrand.PriceOf(RaceChocobo.FirstForm) : 0;
+        var chocobos = 1;
+        for (var pedigree = Math.Max(1, first); pedigree < ChocoboBreedingPlan.MaxPedigree; pedigree++)
+        {
+            mgp += StableErrand.PriceOf(RaceChocobo.PermissionId(pedigree, false));
+            gil += RaceChocobo.FeeAt(pedigree);
+            chocobos++;
+        }
+
+        return (mgp, gil, chocobos * StableErrand.PriceOf(RaceChocobo.DressageManual),
+            Math.Min(ChocoboBreedingPlan.MaxRank, RaceChocobo.TrainedStats.Count * MaxSessionsPerStat) * StableErrand.PriceOf(RaceChocobo.FeedId(0)));
+    }
+
+    public static void Start()
+    {
+        if (!CanStart)
+        {
+            return;
+        }
+
+        raceGoal = 0;
+        if (ChocoboRacingSession.IsActive && ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps()) is { Kind: BreedingStepKind.Race } race)
+        {
+            raceGoal = race.Number;
+            ChocoboRacingSession.ContinueForBreedingRun(raceGoal);
+        }
+        else if (ChocoboRacingSession.IsEnabled)
+        {
+            ChocoboRacingSession.SetEnabled(false);
+        }
+
+        ChocoboRacingSession.DisableConflictingModules("Breeding");
+        paid.Clear();
+        errand = null;
+        tries = 0;
+        waitUntil = 0;
+        mayBuyFirstForm = true;
+        triedGates = false;
+        questActiveAt = 0;
+        Status = string.Empty;
+        IsRunning = true;
+        Svc.Log.Information("[ChocoboBreeding] Automatic run started");
+    }
+
+    public static void Stop()
+    {
+        if (!IsRunning)
+        {
+            return;
+        }
+
+        IsRunning = false;
+        errand = null;
+        raceGoal = 0;
+        StableErrand.Stop();
+        if (triedGates)
+        {
+            GoldSaucerGateRunner.Stop();
+        }
+
+        if (C.ChocoboRacing.StartedByBreedingRun)
+        {
+            ChocoboRacingSession.SetEnabled(false);
+        }
+
+        if (questActiveAt != 0 && Questionable.IsQuestingNow())
+        {
+            Questionable.Stop.TryInvoke("Saucy", out _);
+        }
+
+        questActiveAt = 0;
+        Svc.Log.Information("[ChocoboBreeding] Automatic run stopped");
+    }
+
+    public static void Tick()
+    {
+        if (!IsRunning)
+        {
+            return;
+        }
+
+        if (!Svc.ClientState.IsLoggedIn)
+        {
+            Stop();
+            return;
+        }
+
+        if (Svc.Condition[ConditionFlag.BoundByDuty56] && !ChocoboRacingSession.IsInRace && !GoldSaucerGateRunner.IsRunning)
+        {
+            errand = null;
+            StableErrand.Stop();
+            Status = GamesStrings.PausedWhileYouAreInADuty;
+            return;
+        }
+
+        if (TriadRunSession.ModuleEnabled || (Mahjong.MahjongSession.IsEnabled && !GoldSaucerGateRunner.Owns(ModuleNames.Mahjong)) || C.IsModuleEnabled(ModuleNames.FinerMiner))
+        {
+            StopWith(ChatStrings.AutomaticBreedingStopped);
+            return;
+        }
+
+        if (questActiveAt != 0 && !FinishQuest())
+        {
+            return;
+        }
+
+        if (StableErrand.IsRunning)
+        {
+            Status = Loc.T(StableErrand.Status);
+            return;
+        }
+
+        if (errand != null)
+        {
+            FinishErrand(errand);
+            return;
+        }
+
+        if ((raceGoal > 0 && !FinishRacing()) || Environment.TickCount64 < waitUntil || !Player.Interactable || AutoRetainerPause.IsBlocking)
+        {
+            return;
+        }
+
+        waitUntil = Environment.TickCount64 + StepDelayMs;
+        NextStep();
+    }
+
+    private static void FinishErrand(BreedingStep step)
+    {
+        errand = null;
+        if (StableErrand.Spent > 0)
+        {
+            paid.Add(PaymentFor(step));
+        }
+
+        switch (StableErrand.Result)
+        {
+            case ErrandResult.Done:
+                tries = 0;
+                if (step.Kind == BreedingStepKind.Register)
+                {
+                    paid.Clear();
+                }
+
+                break;
+            case ErrandResult.Failed when ++tries < MaxTries:
+                waitUntil = Environment.TickCount64 + RetryAfterMs;
+                break;
+            case ErrandResult.Failed:
+                StopAt(step);
+                break;
+            default:
+                StopWith(ChatStrings.AutomaticBreedingStopped);
+                break;
+        }
+    }
+
+    private static bool FinishQuest()
+    {
+        if (Questionable.IsQuestingNow())
+        {
+            questActiveAt = Environment.TickCount64;
+        }
+
+        if (Questionable.IsQuestingNow() || (!RaceChocobo.CanCover && Environment.TickCount64 - questActiveAt < QuestIdleMs))
+        {
+            Status = GamesStrings.QuestionableIsDoingTheQuest;
+            return false;
+        }
+
+        questActiveAt = 0;
+        if (!RaceChocobo.CanCover)
+        {
+            StopWith($"{ChatStrings.AutomaticBreedingStopped} {RaceChocobo.UnlockCoveringText}");
+            return false;
+        }
+
+        return true;
+    }
+
+    private static bool FinishRacing()
+    {
+        if (ChocoboRacingSession.IsEnabled && C.ChocoboRacing.StartedByBreedingRun)
+        {
+            Status = $"{Loc.Format(GamesStrings.RaceUntilRankX, raceGoal)}: {Loc.T(ChocoboRacingSession.Status)}";
+            return false;
+        }
+
+        if (!RaceChocobo.IsLoaded)
+        {
+            return false;
+        }
+
+        var reached = RaceChocobo.Progress.Rank >= raceGoal;
+        raceGoal = 0;
+        if (!reached)
+        {
+            StopWith(ChatStrings.AutomaticBreedingStopped);
+        }
+
+        return reached;
+    }
+
+    private static void NextStep()
+    {
+        if (!RaceChocobo.IsLoaded || !RaceChocobo.AreBagsLoaded)
+        {
+            if (EzThrottler.Throttle("Saucy.BreedingRun.Request", 5000))
+            {
+                RaceChocobo.Request();
+            }
+
+            return;
+        }
+
+        var step = ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps(), ShouldTrain());
+        if (step == null)
+        {
+            StopWith(ChatStrings.AutomaticBreedingDone, isError: false);
+            return;
+        }
+
+        mayBuyFirstForm &= step.Kind == BreedingStepKind.BuyFirstForm;
+        Status = RaceChocobo.Describe(step);
+        if (step.Kind == BreedingStepKind.Wait)
+        {
+            Wait(step);
+            return;
+        }
+
+        if (GoldSaucerGateRunner.IsRunning)
+        {
+            if (!GoldSaucerGateRunner.IsAtGate && !GoldSaucerGateRunner.IsInDutyActivity)
+            {
+                GoldSaucerGateRunner.Stop();
+            }
+
+            return;
+        }
+
+        if (GoldSaucerGameActivity.IsAnyGamePlaying())
+        {
+            return;
+        }
+
+        triedGates = false;
+        if (step.Kind == BreedingStepKind.Race)
+        {
+            raceGoal = step.Number;
+            ChocoboRacingSession.SetEnabled(true, raceGoal, startedByBreedingRun: true);
+            return;
+        }
+
+        if (step.Kind == BreedingStepKind.UnlockCovering && RaceChocobo.TryStartCoveringQuest())
+        {
+            questActiveAt = Environment.TickCount64;
+            return;
+        }
+
+        if (step.Kind == BreedingStepKind.BuyFirstForm && !mayBuyFirstForm)
+        {
+            StopWith(ChatStrings.AutomaticBreedingStoppedFormMissing);
+            return;
+        }
+
+        if (!StableErrand.TryGetCost(step, out var cost) || (step.Kind != BreedingStepKind.Train && cost > 0 && paid.Contains(PaymentFor(step))) || !StableErrand.CanAfford(step, cost))
+        {
+            StopAt(step);
+            return;
+        }
+
+        if (StableErrand.CanStart)
+        {
+            errand = step;
+            StableErrand.Start(step, retire: true);
+        }
+    }
+
+    private static bool ShouldTrain()
+    {
+        var sessions = RaceChocobo.TrainingPlan.Sum();
+        return sessions >= SessionsPerTrip || (sessions > 0 && RaceChocobo.Progress.Rank >= ChocoboBreedingPlan.MaxRank);
+    }
+
+    private static void Wait(BreedingStep step)
+    {
+        if (triedGates || GoldSaucerGameActivity.IsAnyGamePlaying() || !StableErrand.CanStart)
+        {
+            return;
+        }
+
+        if (!StableErrand.IsAtTrainer)
+        {
+            errand = step;
+            StableErrand.GoToTrainer(step);
+            return;
+        }
+
+        triedGates = true;
+        GoldSaucerGateRunner.Start();
+    }
+
+    // Both buy the same manual, so together they may pay once per chocobo.
+    private static BreedingStepKind PaymentFor(BreedingStep step) =>
+        step.Kind == BreedingStepKind.UnlearnAbility ? BreedingStepKind.TeachDressage : step.Kind;
+
+    private static void StopAt(BreedingStep step) =>
+        StopWith(Loc.Format(ChatStrings.AutomaticBreedingStoppedAtX, RaceChocobo.Describe(step)));
+
+    private static void StopWith(string message, bool isError = true)
+    {
+        Stop();
+        if (isError)
+        {
+            Svc.Chat.PrintError(message);
+        }
+        else
+        {
+            Svc.Chat.Print(message);
+        }
+
+        if (C.PlaySound)
+        {
+            P.PlaySound();
+        }
+    }
+}
