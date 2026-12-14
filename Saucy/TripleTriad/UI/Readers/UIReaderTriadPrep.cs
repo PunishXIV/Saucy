@@ -31,11 +31,6 @@ public class UIReaderTriadPrep
     public void OnDeckSelectLost()
     {
         SetIsDeckSelect(false);
-
-        foreach (var deckOb in cachedState.decks)
-        {
-            deckOb.rootNodeAddr = 0;
-        }
     }
 
     public unsafe void OnAddonUpdateMatchRequest(nint addonPtr)
@@ -96,9 +91,6 @@ public class UIReaderTriadPrep
         {
             OnUIStateChanged?.Invoke(cachedState);
         }
-
-        (cachedState.screenPos, cachedState.screenSize) =
-            GUINodeUtils.GetNodePosAndSize(addon->AtkUnitBase.RootNode);
     }
 
     public unsafe void SyncDeckSelectFromLiveAddon()
@@ -145,15 +137,6 @@ public class UIReaderTriadPrep
             if (wasFirstShow || cachedState.decks.Count != previousDeckCount)
             {
                 OnUIStateChanged?.Invoke(cachedState);
-            }
-
-            foreach (var deckOb in cachedState.decks)
-            {
-                var updateNode = (AtkResNode*)deckOb.rootNodeAddr;
-                if (updateNode != null)
-                {
-                    (deckOb.screenPos, deckOb.screenSize) = GUINodeUtils.GetNodePosAndSize(updateNode);
-                }
             }
         }
         else if (wasFirstShow)
@@ -217,11 +200,6 @@ public class UIStateTriadPrepDeck
     public int[] cardIds = new int[5];
     public int id;
     public string name = string.Empty;
-
-    public ulong rootNodeAddr;
-
-    public Vector2 screenPos;
-    public Vector2 screenSize;
 }
 
 public class UIStateTriadPrep
@@ -230,9 +208,6 @@ public class UIStateTriadPrep
     public string npc = string.Empty;
     public bool isTournament;
     public string[] rules = new string[4];
-
-    public Vector2 screenPos;
-    public Vector2 screenSize;
 
     public TriadNpc? ToTriadNpc(GameUIParser ctx) =>
         string.IsNullOrWhiteSpace(npc) ? null :

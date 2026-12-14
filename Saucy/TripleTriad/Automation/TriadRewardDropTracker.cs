@@ -98,19 +98,7 @@ internal static class TriadRewardDropTracker
             NotifyPlayUntilAnyCardDropped();
         }
 
-        C.UpdateStats(stats =>
-        {
-            stats.CardsDroppedWithSaucy++;
-
-            if (stats.CardsWon.ContainsKey((uint)droppedCard.CardId))
-            {
-                stats.CardsWon[(uint)droppedCard.CardId] += 1;
-            }
-            else
-            {
-                stats.CardsWon[(uint)droppedCard.CardId] = 1;
-            }
-        });
+        C.UpdateStats(stats => stats.AddCardDrop((uint)droppedCard.CardId));
         C.Save();
     }
 

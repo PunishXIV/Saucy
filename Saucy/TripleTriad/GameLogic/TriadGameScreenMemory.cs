@@ -5,12 +5,6 @@ namespace Saucy.TripleTriad.GameLogic;
 
 public class TriadBoardScanner
 {
-    public enum ETurnState
-    {
-        Waiting,
-        Active
-    }
-
     public class GameState
     {
         public TriadCard[] blueDeck = new TriadCard[5];
@@ -19,7 +13,6 @@ public class TriadBoardScanner
         public TriadCard? forcedBlueCard = null;
         public List<TriadGameModifier> mods = [];
         public TriadCard[] redDeck = new TriadCard[5];
-        public ETurnState turnState = ETurnState.Waiting;
     }
 }
 
@@ -49,7 +42,6 @@ public partial class TriadGameScreenMemory
     public TriadGameSimulationState gameState;
     private TriadNpc? lastScanNpc;
     private TriadCard[]? playerDeckPattern;
-    public int swappedBlueCardIdx;
 
     public TriadGameScreenMemory()
     {
@@ -59,17 +51,14 @@ public partial class TriadGameScreenMemory
         deckRed = new();
         blueDeckHistory = [];
         bHasSwapRule = false;
-        swappedBlueCardIdx = -1;
         lastScanNpc = null;
     }
     public void ResetSolver()
     {
         var mods = gameSolver.simulation.modifiers.ToList();
-        var specialRules = gameSolver.simulation.specialRules;
         var modFeatures = gameSolver.simulation.modFeatures;
         gameSolver = TriadGameSolver.CreateLive();
         gameSolver.simulation.modifiers.AddRange(mods);
-        gameSolver.simulation.specialRules = specialRules;
         gameSolver.simulation.modFeatures = modFeatures;
     }
 
@@ -104,7 +93,6 @@ public partial class TriadGameScreenMemory
             bHasOpenRule = false;
             gameSolver.simulation.modifiers.Clear();
             gameSolver.simulation.modifiers.AddRange(screenGame.mods);
-            gameSolver.simulation.specialRules = ETriadGameSpecialMod.None;
             gameSolver.simulation.modFeatures = TriadGameModifier.EFeature.None;
             foreach (var mod in gameSolver.simulation.modifiers)
             {

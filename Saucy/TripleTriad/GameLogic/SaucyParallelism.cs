@@ -6,8 +6,7 @@ namespace Saucy.TripleTriad.GameLogic;
 
 internal static class SaucyParallelism
 {
-    private const int LiveRolloutWorkers = 2000;
-    private const int BackgroundRolloutWorkers = 2000;
+    public const int RolloutWorkerCount = 2000;
 
     private static readonly object EvalSync = new();
     private static readonly Lazy<bool> isWineHost = new(Util.IsWine);
@@ -17,9 +16,6 @@ internal static class SaucyParallelism
     public static bool IsWineHost => isWineHost.Value;
 
     public static int LogicalProcessorCount => Environment.ProcessorCount;
-
-    public static int RolloutWorkerCount =>
-        TriadUiState.IsBoardVisible() ? LiveRolloutWorkers : BackgroundRolloutWorkers;
 
     public static ParallelOptions RolloutParallelOptions => new()
     {

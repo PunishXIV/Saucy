@@ -28,6 +28,7 @@ internal static class JumboCactpotErrand
     public static void Tick()
     {
         sawBroker |= ObjectHelper.HasInitiatedDialogue(CactpotNpcs.JumboBrokerScope);
+        CactpotDialogueHelper.LeaveJumboBrokerWithoutPurchase();
         if (IsBusy || JumboCactpotBrokerPath.IsActive || JumboCactpotBrokerPath.IsGoingToCashier)
         {
             lastActiveUtc = DateTime.UtcNow;

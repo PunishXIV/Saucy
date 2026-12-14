@@ -74,53 +74,6 @@ public class GameCardDB
         return null;
     }
 
-    public GameCardInfo? FindByGridLocation(int pageIdx, int cellIdx, int filterMode)
-    {
-        if (pageIdx < 0 || cellIdx < 0 || filterMode < 0 || filterMode > (int)GameCardCollectionFilter.DeckEditDefault)
-        {
-            return null;
-        }
-
-        foreach (var kvp in mapCards)
-        {
-            if (kvp.Value != null)
-            {
-                var pos = kvp.Value.Collection[filterMode];
-                if (pos.PageIndex == pageIdx && pos.CellIndex == cellIdx)
-                {
-                    return kvp.Value;
-                }
-            }
-        }
-
-        return null;
-    }
-
-    public GameCardInfo? FindByGridLocationAnyFilter(int pageIdx, int cellIdx, int preferredFilter = 0)
-    {
-        var match = FindByGridLocation(pageIdx, cellIdx, preferredFilter);
-        if (match != null)
-        {
-            return match;
-        }
-
-        for (var filterIdx = 0; filterIdx <= (int)GameCardCollectionFilter.DeckEditDefault; filterIdx++)
-        {
-            if (filterIdx == preferredFilter)
-            {
-                continue;
-            }
-
-            match = FindByGridLocation(pageIdx, cellIdx, filterIdx);
-            if (match != null)
-            {
-                return match;
-            }
-        }
-
-        return null;
-    }
-
     public List<DeckEditCardEntry> GetDeckEditCardEntries()
     {
         var result = new List<DeckEditCardEntry>();
@@ -136,20 +89,7 @@ public class GameCardDB
             }
         }
 
-        sorted.Sort((a, b) =>
-        {
-            if (a.Item1.Rarity != b.Item1.Rarity)
-            {
-                return a.Item1.Rarity.CompareTo(b.Item1.Rarity);
-            }
-
-            if (a.Item2.SortKey != b.Item2.SortKey)
-            {
-                return a.Item2.SortKey.CompareTo(b.Item2.SortKey);
-            }
-
-            return a.Item1.SortOrder.CompareTo(b.Item1.SortOrder);
-        });
+        sorted.Sort(CompareDeckEditOrder);
 
         var displayNo = 1;
         foreach (var entry in sorted)
@@ -211,6 +151,21 @@ public class GameCardDB
 
         RebuildCollectionPages();
         RebuildDeckEditPages();
+    }
+
+    private static int CompareDeckEditOrder(Tuple<TriadCard, GameCardInfo> a, Tuple<TriadCard, GameCardInfo> b)
+    {
+        if (a.Item1.Rarity != b.Item1.Rarity)
+        {
+            return a.Item1.Rarity.CompareTo(b.Item1.Rarity);
+        }
+
+        if (a.Item2.SortKey != b.Item2.SortKey)
+        {
+            return a.Item2.SortKey.CompareTo(b.Item2.SortKey);
+        }
+
+        return a.Item1.SortOrder.CompareTo(b.Item1.SortOrder);
     }
 
     private void RebuildCollectionPages()
@@ -303,20 +258,7 @@ public class GameCardDB
             }
         }
 
-        sortedDeckEditCards.Sort((a, b) =>
-        {
-            if (a.Item1.Rarity != b.Item1.Rarity)
-            {
-                return a.Item1.Rarity.CompareTo(b.Item1.Rarity);
-            }
-
-            if (a.Item2.SortKey != b.Item2.SortKey)
-            {
-                return a.Item2.SortKey.CompareTo(b.Item2.SortKey);
-            }
-
-            return a.Item1.SortOrder.CompareTo(b.Item1.SortOrder);
-        });
+        sortedDeckEditCards.Sort(CompareDeckEditOrder);
 
         var filterIdx = (int)GameCardCollectionFilter.DeckEditDefault;
         var pageIdx = 0;

@@ -138,13 +138,13 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         P = this;
         ArcadeMachineSession.WireCompleteShutdown(
             GoldSaucerArcadeMachine.Cuff,
-            static isFinished => P.DisableArcadeModule(ModuleNames.CuffACur, isFinished));
+            static isFinished => P.DisableArcadeModule(GoldSaucerArcadeMachine.Cuff, isFinished));
         ArcadeMachineSession.WireCompleteShutdown(
             GoldSaucerArcadeMachine.Limb,
-            static isFinished => P.DisableArcadeModule(ModuleNames.OutOnALimb, isFinished));
+            static isFinished => P.DisableArcadeModule(GoldSaucerArcadeMachine.Limb, isFinished));
         ArcadeMachineSession.WireCompleteShutdown(
             GoldSaucerArcadeMachine.Miner,
-            static isFinished => P.DisableArcadeModule(ModuleNames.FinerMiner, isFinished));
+            static isFinished => P.DisableArcadeModule(GoldSaucerArcadeMachine.Miner, isFinished));
 
         EzConfigGui.Init(_pluginUi);
         Svc.PluginInterface.UiBuilder.OpenMainUi += EzConfigGui.Open;

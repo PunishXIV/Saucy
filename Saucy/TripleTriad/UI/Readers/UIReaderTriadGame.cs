@@ -13,24 +13,18 @@ public class UIReaderTriadGame : IUIReader
     public enum Status
     {
         NoErrors,
-        AddonNotFound,
-        AddonNotVisible,
-        FailedToReadMove,
-        FailedToReadRules,
-        FailedToReadRedPlayer,
-        FailedToReadCards
+        AddonNotFound
     }
 
     public UIStateTriadGame? currentState;
     public Status status = Status.AddonNotFound;
-    public bool HasErrors => status >= Status.FailedToReadMove;
-    public bool IsVisible => status is not Status.AddonNotFound and not Status.AddonNotVisible;
+    public bool IsVisible => status is not Status.AddonNotFound;
 
     public string GetAddonName() => "TripleTriad";
 
     public void OnAddonLost()
     {
-        SetStatus(Status.AddonNotFound);
+        status = Status.AddonNotFound;
         SetCurrentState(null);
     }
 
@@ -213,18 +207,6 @@ public class UIReaderTriadGame : IUIReader
     }
 
     public event Action<UIStateTriadGame?>? OnUIStateChanged;
-
-    private void SetStatus(Status newStatus)
-    {
-        if (status != newStatus)
-        {
-            status = newStatus;
-            if (HasErrors)
-            {
-                Svc.Log.Error("ui reader error: " + newStatus);
-            }
-        }
-    }
 
     private void SetCurrentState(UIStateTriadGame? newState)
     {

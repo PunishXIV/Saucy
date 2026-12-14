@@ -2,19 +2,6 @@ using System;
 using System.Collections.Generic;
 namespace Saucy.TripleTriad.GameLogic;
 
-[Flags]
-public enum ETriadGameSpecialMod
-{
-    None = 0,
-    SelectVisible3 = 0x1,
-    SelectVisible5 = 0x2,
-    RandomizeRule = 0x4,
-    RandomizeBlueDeck = 0x8,
-    SwapCards = 0x10,
-    BlueCardSelection = 0x20,
-    IgnoreOwnedCheck = 0x40
-}
-
 public class TriadGameModifier : IComparable
 {
     [Flags]
@@ -31,13 +18,11 @@ public class TriadGameModifier : IComparable
     }
 
     protected bool bAllowCombo;
-    protected bool bHasLastRedReminder;
     protected bool bIsDeckOrderImportant;
     public string DisplayName = string.Empty;
     protected EFeature Features = EFeature.None;
     protected int RuleIndex;
     protected string RuleName = null!;
-    protected ETriadGameSpecialMod SpecialMod = ETriadGameSpecialMod.None;
 
     public int CompareTo(object? obj) => CompareTo((TriadGameModifier)obj!);
 
@@ -46,9 +31,7 @@ public class TriadGameModifier : IComparable
     public int GetLocalizationId() => RuleIndex;
     public virtual bool AllowsCombo() => bAllowCombo;
     public virtual bool IsDeckOrderImportant() => bIsDeckOrderImportant;
-    public virtual ETriadGameSpecialMod GetSpecialRules() => SpecialMod;
     public virtual EFeature GetFeatures() => Features;
-    public virtual bool HasLastRedReminder() => bHasLastRedReminder;
     public override string ToString() => GetCodeName();
 
     public virtual void OnCardPlaced(TriadGameSimulationState gameData, int boardPos) { }

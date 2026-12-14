@@ -25,7 +25,6 @@ internal static unsafe class TriadBoardAutomation
         {
             boardActiveForSnapshot = true;
             TriadRun.ResetForNewMatch();
-            TriadCardFarmSession.ResetDropVerification();
             TriadRewardDropTracker.SnapshotAtMatchStart();
         }
 

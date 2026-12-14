@@ -79,11 +79,6 @@ internal static unsafe class TriadRematchAutomation
             resultAddonPtr = (nint)liveResult;
         }
 
-        if (TriadCardFarmSession.IsModeActive() && TriadCardFarmSession.IsDropVerificationPending())
-        {
-            return;
-        }
-
         if (resultAddonPtr == lastRecordedResultAddonPtr)
         {
             return;
@@ -195,11 +190,6 @@ internal static unsafe class TriadRematchAutomation
 
         if (TriadCardFarmSession.IsModeActive() && TriadRunSession.ShouldContinue())
         {
-            if (TriadCardFarmSession.IsDropVerificationPending())
-            {
-                return true;
-            }
-
             sessionEndDismissRequested = false;
             if (!RematchPending && IsResultMatchRecorded((nint)addon))
             {
@@ -219,11 +209,6 @@ internal static unsafe class TriadRematchAutomation
         {
             if (TriadCardFarmSession.IsModeActive() && TriadRunSession.ShouldContinue())
             {
-                if (TriadCardFarmSession.IsDropVerificationPending())
-                {
-                    return true;
-                }
-
                 sessionEndDismissRequested = false;
                 if (!RematchPending)
                 {
@@ -251,11 +236,6 @@ internal static unsafe class TriadRematchAutomation
         if (!TriadRunSession.ModuleEnabled || !RematchPending)
         {
             return false;
-        }
-
-        if (TriadCardFarmSession.IsDropVerificationPending())
-        {
-            return true;
         }
 
         if (framesSinceRematchAttempt > 0)

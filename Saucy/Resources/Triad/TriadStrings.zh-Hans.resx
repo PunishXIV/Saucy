@@ -308,9 +308,6 @@
   <data name="NPCX2" xml:space="preserve">
     <value>NPC：{0}</value>
   </data>
-  <data name="OpeningWinChanceCalculating" xml:space="preserve">
-    <value>起手胜率：计算中…</value>
-  </data>
   <data name="OpeningWinChanceX" xml:space="preserve">
     <value>起手胜率：{0}</value>
   </data>
@@ -476,9 +473,6 @@ Saucy 无法寻路前往。</value>
   </data>
   <data name="UnownedRewardsX" xml:space="preserve">
     <value>未拥有的奖励：{0}</value>
-  </data>
-  <data name="Updating" xml:space="preserve">
-    <value>（更新中…）</value>
   </data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve">
     <value>优先使用缓存卡组</value>

@@ -20,10 +20,7 @@ internal static class TriadSettingsUi
     {
         if (enabled && !TriadUiState.IsAutomationFlowActive() && !TriadNpcProximity.IsRelevantTriadNpcNearby())
         {
-            var npcName = TriadNpcProximity.ResolveTriadNpcForProximityCheck()?.Name;
-            DuoLog.Warning(string.IsNullOrEmpty(npcName)
-                ? TriadStrings.NoTripleTriadNPCNearbyMoveCloserToTheNPCYouWantToPlay
-                : Loc.Format(TriadStrings.NoTripleTriadNPCNearbyXMoveCloserToTheNPCYouWantToPlay, npcName));
+            DuoLog.Warning(TriadNpcProximity.DescribeNoNpcNearby());
             return;
         }
 
@@ -602,21 +599,9 @@ internal static class TriadSettingsUi
         SaucyTheme.TextWarning(Loc.Format(TriadStrings.BuildingDeckForX, job.NpcName));
 
         var openingLabel = job.FormatBestWinChance();
-        // The pending sentinel is not a win chance.
-        var hasOpeningLabel = !string.IsNullOrEmpty(openingLabel) &&
-                              openingLabel != TriadDeckOptimizerJobSnapshot.PendingWinChance;
-        if (hasOpeningLabel)
+        if (!string.IsNullOrEmpty(openingLabel))
         {
             ImGui.Text(Loc.Format(TriadStrings.OpeningWinChanceX, openingLabel));
-            if (job.OpeningEvalInFlight)
-            {
-                ImGui.SameLine();
-                ImGui.TextDisabled(TriadStrings.Updating);
-            }
-        }
-        else if (job.OpeningEvalInFlight)
-        {
-            ImGui.TextDisabled(TriadStrings.OpeningWinChanceCalculating);
         }
 
         var progress = Math.Clamp(job.ProgressPercent, 0, 100) / 100f;

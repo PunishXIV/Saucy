@@ -308,9 +308,6 @@
   <data name="NPCX2" xml:space="preserve">
     <value>NPC：{0}</value>
   </data>
-  <data name="OpeningWinChanceCalculating" xml:space="preserve">
-    <value>開局勝率：計算中…</value>
-  </data>
   <data name="OpeningWinChanceX" xml:space="preserve">
     <value>開局勝率：{0}</value>
   </data>
@@ -475,9 +472,6 @@
   </data>
   <data name="UnownedRewardsX" xml:space="preserve">
     <value>未持有的獎勵：{0}</value>
-  </data>
-  <data name="Updating" xml:space="preserve">
-    <value>（更新中…）</value>
   </data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve">
     <value>若有快取牌組則使用</value>

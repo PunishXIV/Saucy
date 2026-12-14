@@ -308,9 +308,6 @@
   <data name="NPCX2" xml:space="preserve">
     <value>PNJ : {0}</value>
   </data>
-  <data name="OpeningWinChanceCalculating" xml:space="preserve">
-    <value>Taux de victoire à l'ouverture : calcul…</value>
-  </data>
   <data name="OpeningWinChanceX" xml:space="preserve">
     <value>Taux de victoire à l'ouverture : {0}</value>
   </data>
@@ -476,9 +473,6 @@ Saucy ne peut pas s'y déplacer.</value>
   </data>
   <data name="UnownedRewardsX" xml:space="preserve">
     <value>Récompenses non possédées : {0}</value>
-  </data>
-  <data name="Updating" xml:space="preserve">
-    <value>(mise à jour…)</value>
   </data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve">
     <value>Utiliser le cache si disponible</value>

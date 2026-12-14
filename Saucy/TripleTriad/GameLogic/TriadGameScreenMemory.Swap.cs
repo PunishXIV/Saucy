@@ -238,12 +238,10 @@ public partial class TriadGameScreenMemory
         if (bHasSwappedCard)
         {
             deckRed.SetSwappedCard(blueSwappedCard, redSwappedCardIdx);
-            swappedBlueCardIdx = blueSwappedCardIdx;
             updateFlags |= EUpdateFlags.SwapHints;
         }
         else
         {
-            swappedBlueCardIdx = -1;
             updateFlags |= EUpdateFlags.SwapWarning;
         }
 

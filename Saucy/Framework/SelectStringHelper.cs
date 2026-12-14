@@ -39,22 +39,16 @@ public static unsafe class SelectStringHelper
         TryGetAgentMenu(out menu, SelectYesnoHelper.IsTriadAddon);
 
     public static bool IsArcadeYesnoMenu(AddonSelectString* menu) =>
-        IsAgentArcadeStartMenu(menu, SelectYesnoHelper.IsArcadeAddon);
+        IsAgentMenu(menu, SelectYesnoHelper.IsArcadeAddon, ArcadeStartMenuMaxEntryCount);
 
     public static bool IsTriadYesnoMenu(AddonSelectString* menu) =>
-        IsAgentYesnoMenu(menu, SelectYesnoHelper.IsTriadAddon);
+        IsAgentMenu(menu, SelectYesnoHelper.IsTriadAddon, YesnoMenuEntryCount);
 
     public static bool TryGetLotteryDailyMenu(out AddonSelectString* menu) =>
         TryGetAgentMenu(out menu, SelectYesnoHelper.IsLotteryDailyAddon);
 
     public static bool TryGetLotteryWeeklyMenu(out AddonSelectString* menu) =>
         TryGetAgentMenu(out menu, SelectYesnoHelper.IsLotteryWeeklyAddon);
-
-    public static bool IsLotteryDailyYesnoMenu(AddonSelectString* menu) =>
-        IsAgentYesnoMenu(menu, SelectYesnoHelper.IsLotteryDailyAddon);
-
-    public static bool IsLotteryWeeklyYesnoMenu(AddonSelectString* menu) =>
-        IsAgentYesnoMenu(menu, SelectYesnoHelper.IsLotteryWeeklyAddon);
 
     public static bool TrySelectYesEntry(AddonSelectString* menu) => TrySelectEntry(menu, YesEntryIndex);
 
@@ -175,7 +169,7 @@ public static unsafe class SelectStringHelper
         return false;
     }
 
-    private static bool IsAgentYesnoMenu(AddonSelectString* menu, AgentAddonPredicate isAgentAddon)
+    private static bool IsAgentMenu(AddonSelectString* menu, AgentAddonPredicate isAgentAddon, int maxEntryCount)
     {
         if (menu == null || !isAgentAddon(&menu->AtkUnitBase))
         {
@@ -188,28 +182,8 @@ public static unsafe class SelectStringHelper
             return false;
         }
 
-        return TryGetEntryCount(menu, out var entryCount) && entryCount == YesnoMenuEntryCount;
-    }
-
-    private static bool IsAgentArcadeStartMenu(AddonSelectString* menu, AgentAddonPredicate isAgentAddon)
-    {
-        if (menu == null || !isAgentAddon(&menu->AtkUnitBase))
-        {
-            return false;
-        }
-
-        var listNode = menu->AtkUnitBase.GetNodeById(ListNodeId);
-        if (listNode == null || !listNode->IsVisible())
-        {
-            return false;
-        }
-
-        if (!TryGetEntryCount(menu, out var entryCount))
-        {
-            return false;
-        }
-
-        return entryCount is >= YesnoMenuEntryCount and <= ArcadeStartMenuMaxEntryCount;
+        return TryGetEntryCount(menu, out var entryCount) &&
+               entryCount >= YesnoMenuEntryCount && entryCount <= maxEntryCount;
     }
 
     public static bool TryGetArcadeMenuEntryCount(AddonSelectString* menu, out int entryCount) =>

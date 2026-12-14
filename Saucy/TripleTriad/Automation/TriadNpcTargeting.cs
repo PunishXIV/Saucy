@@ -3,6 +3,7 @@ using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.GameHelpers;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using Saucy.Framework;
+using Saucy.Resources.Triad;
 using System;
 using System.Linq;
 using System.Numerics;
@@ -177,6 +178,14 @@ internal static class TriadNpcProximity
         }
 
         return closest;
+    }
+
+    public static string DescribeNoNpcNearby()
+    {
+        var npcName = ResolveTriadNpcForProximityCheck()?.Name;
+        return string.IsNullOrEmpty(npcName)
+            ? TriadStrings.NoTripleTriadNPCNearbyMoveCloserToTheNPCYouWantToPlay
+            : Loc.Format(TriadStrings.NoTripleTriadNPCNearbyXMoveCloserToTheNPCYouWantToPlay, npcName);
     }
 
     public static TriadNpc? ResolveTriadNpcForProximityCheck()

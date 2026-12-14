@@ -120,7 +120,7 @@ public unsafe class SliceIsRight : Module
         return false;
     }
 
-    private static void RenderObject(ImDrawListPtr drawList, IGameObject gameObject, uint helperType, float? radius = null)
+    private static void RenderObject(ImDrawListPtr drawList, IGameObject gameObject, uint helperType)
     {
         if (ObjectsAndSpawnTime.TryGetValue(gameObject.GameObjectId, out var firstSeen))
         {
@@ -129,23 +129,19 @@ public unsafe class SliceIsRight : Module
                 return;
             }
 
-            float length;
             switch (helperType)
             {
                 case GimmickSingleRect:
-                    length = (float)((double?)radius ?? 25.0);
-                    DrawRectWorld(drawList, gameObject, gameObject.Rotation + HalfPi, length, 5f, colourBlue);
+                    DrawRectWorld(drawList, gameObject, gameObject.Rotation + HalfPi, 25f, 5f, colourBlue);
                     break;
                 case GimmickDoubleRect:
-                    length = (float)((double?)radius ?? 25.0);
                     var rotation1 = gameObject.Rotation + HalfPi;
                     var rotation2 = gameObject.Rotation - HalfPi;
-                    DrawRectWorld(drawList, gameObject, rotation1, length, 5f, colourGreen);
-                    DrawRectWorld(drawList, gameObject, rotation2, length, 5f, colourGreen);
+                    DrawRectWorld(drawList, gameObject, rotation1, 25f, 5f, colourGreen);
+                    DrawRectWorld(drawList, gameObject, rotation2, 25f, 5f, colourGreen);
                     break;
                 case GimmickCircle:
-                    length = (float)((double?)radius ?? 11.0);
-                    DrawFilledCircleWorld(drawList, gameObject, length, colourRed);
+                    DrawFilledCircleWorld(drawList, gameObject, 11f, colourRed);
                     break;
             }
         }

@@ -308,9 +308,6 @@
   <data name="NPCX2" xml:space="preserve">
     <value>NPC: {0}</value>
   </data>
-  <data name="OpeningWinChanceCalculating" xml:space="preserve">
-    <value>Siegchance beim Start: wird berechnet…</value>
-  </data>
   <data name="OpeningWinChanceX" xml:space="preserve">
     <value>Siegchance beim Start: {0}</value>
   </data>
@@ -476,9 +473,6 @@ Saucy kann dort keinen Weg berechnen.</value>
   </data>
   <data name="UnownedRewardsX" xml:space="preserve">
     <value>Nicht besessene Belohnungen: {0}</value>
-  </data>
-  <data name="Updating" xml:space="preserve">
-    <value>(wird aktualisiert…)</value>
   </data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve">
     <value>Gespeichertes Deck verwenden, falls vorhanden</value>

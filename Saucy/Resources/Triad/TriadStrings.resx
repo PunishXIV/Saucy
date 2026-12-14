@@ -308,9 +308,6 @@
   <data name="NPCX2" xml:space="preserve">
     <value>NPC: {0}</value>
   </data>
-  <data name="OpeningWinChanceCalculating" xml:space="preserve">
-    <value>Opening win chance: calculating…</value>
-  </data>
   <data name="OpeningWinChanceX" xml:space="preserve">
     <value>Opening win chance: {0}</value>
   </data>
@@ -476,9 +473,6 @@ Saucy cannot path there.</value>
   </data>
   <data name="UnownedRewardsX" xml:space="preserve">
     <value>Unowned rewards: {0}</value>
-  </data>
-  <data name="Updating" xml:space="preserve">
-    <value>(updating…)</value>
   </data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve">
     <value>Use cached deck if available</value>

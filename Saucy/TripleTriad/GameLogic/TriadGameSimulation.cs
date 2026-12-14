@@ -22,7 +22,6 @@ public class TriadGameSimulationState
     public int forcedCardIdx;
     public int numCardsPlaced;
     public int numRestarts;
-    public ETriadGameSpecialMod resolvedSpecial;
     public ETriadGameState state;
     public int[] typeMods;
 
@@ -31,7 +30,6 @@ public class TriadGameSimulationState
         board = new TriadCardInstance[boardSizeSq];
         typeMods = new int[Enum.GetNames(typeof(ETriadCardType)).Length];
         state = ETriadGameState.InProgressBlue;
-        resolvedSpecial = ETriadGameSpecialMod.None;
         numCardsPlaced = 0;
         numRestarts = 0;
         forcedCardIdx = -1;
@@ -65,7 +63,6 @@ public class TriadGameSimulationState
         state = copyFrom.state;
         numCardsPlaced = copyFrom.numCardsPlaced;
         numRestarts = copyFrom.numRestarts;
-        resolvedSpecial = copyFrom.resolvedSpecial;
         forcedCardIdx = copyFrom.forcedCardIdx;
         bDebugRules = copyFrom.bDebugRules;
     }
@@ -76,7 +73,6 @@ public class TriadGameSimulation
     public static int[][] cachedNeis = new int[9][];
     public TriadGameModifier.EFeature modFeatures = TriadGameModifier.EFeature.None;
     public List<TriadGameModifier> modifiers = [];
-    public ETriadGameSpecialMod specialRules;
 
     public TriadGameSimulationState StartGame(TriadDeck deckBlue, TriadDeck deckRed, ETriadGameState state)
     {
@@ -141,16 +137,12 @@ public class TriadGameSimulation
 
     public void UpdateSpecialRules()
     {
-        specialRules = ETriadGameSpecialMod.None;
         modFeatures = TriadGameModifier.EFeature.None;
         foreach (var mod in modifiers)
         {
-            specialRules |= mod.GetSpecialRules();
             modFeatures |= mod.GetFeatures();
         }
     }
-
-    public bool HasSpecialRule(ETriadGameSpecialMod specialRule) => (specialRules & specialRule) != ETriadGameSpecialMod.None;
 
     public bool PlaceCard(TriadGameSimulationState gameState, int cardIdx, TriadDeckInstance cardDeck, ETriadCardOwner owner, int boardPos)
     {
@@ -223,14 +215,6 @@ public class TriadGameSimulation
         }
 
         return bResult;
-    }
-
-    public bool PlaceCard(TriadGameSimulationState gameState, TriadCard card, ETriadCardOwner owner, int boardPos)
-    {
-        var useDeck = (owner == ETriadCardOwner.Blue) ? gameState.deckBlue : gameState.deckRed;
-        var cardIdx = useDeck.GetCardIndex(card);
-
-        return PlaceCard(gameState, cardIdx, useDeck, owner, boardPos);
     }
 
     public static int GetBoardPos(int x, int y) => x + (y * TriadGameSimulationState.boardSize);

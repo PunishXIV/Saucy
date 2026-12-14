@@ -8,7 +8,6 @@ public class TriadCardDB
 
     public List<TriadCard?> cards = [];
     public TriadCard hiddenCard;
-    public Dictionary<int, List<TriadCard>> sameNumberMap = [];
 
     public TriadCardDB() =>
         hiddenCard = new(0, ETriadCardRarity.Common, ETriadCardType.None, 0, 0, 0, 0, 0, 0)
@@ -17,8 +16,6 @@ public class TriadCardDB
         };
 
     public static TriadCardDB Get() => instance;
-
-    public TriadCard? Find(string Name) => cards.Find(x => (x != null) && x.Name.Equals(Name, StringComparison.OrdinalIgnoreCase));
 
     public TriadCard? Find(int numUp, int numLeft, int numDown, int numRight) =>
         cards.Find(x =>
@@ -123,7 +120,6 @@ public class TriadCardDB
 
     public void ProcessSameSideLists()
     {
-        sameNumberMap.Clear();
         var sameNumberId = 0;
         for (var Idx1 = 0; Idx1 < cards.Count; Idx1++)
         {
@@ -145,14 +141,7 @@ public class TriadCardDB
                         bHasSameNumberCards = bHasSameNumberCards || bHasSameNumbers;
                         if (bHasSameNumbers)
                         {
-                            if (!sameNumberMap.ContainsKey(sameNumberId))
-                            {
-                                sameNumberMap.Add(sameNumberId, []);
-                                sameNumberMap[sameNumberId].Add(card1);
-                                card1.SameNumberId = sameNumberId;
-                            }
-
-                            sameNumberMap[sameNumberId].Add(card2);
+                            card1.SameNumberId = sameNumberId;
                             card2.SameNumberId = sameNumberId;
                         }
                     }

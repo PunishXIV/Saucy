@@ -82,13 +82,7 @@ public partial class TriadSession
         if (OptimizerInProgress && IsPremadeOptimizerForNpc(npc) &&
             TriadDeckOptimizerJobs.TryGetActive(out var job))
         {
-            var best = job.FormatBestWinChance();
-            if (string.IsNullOrEmpty(best) || best == TriadDeckOptimizerJobSnapshot.PendingWinChance)
-            {
-                return Loc.Format(OptimizerStrings.BuildingDeckX, job.ProgressPercent);
-            }
-
-            return Loc.Format(OptimizerStrings.BuildingDeckXX, job.ProgressPercent, best);
+            return job.FormatBuildProgress();
         }
 
         if (HasPremadeDeckReadyForNpc(npc))

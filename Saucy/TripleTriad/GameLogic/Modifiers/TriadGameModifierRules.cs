@@ -18,16 +18,13 @@ public class TriadGameModifierRoulette : TriadGameModifier
     {
         RuleName = "Roulette";
         RuleIndex = 1;
-        SpecialMod = ETriadGameSpecialMod.RandomizeRule;
     }
 
     public override string GetCodeName() => base.GetCodeName() + (RuleInst != null ? (" (" + RuleInst.GetCodeName() + ")") : "");
     public override string GetLocalizedName() => base.GetLocalizedName() + (RuleInst != null ? (" (" + RuleInst.GetLocalizedName() + ")") : "");
     public override bool AllowsCombo() => (RuleInst != null) ? RuleInst.AllowsCombo() : base.AllowsCombo();
     public override bool IsDeckOrderImportant() => (RuleInst != null) ? RuleInst.IsDeckOrderImportant() : base.IsDeckOrderImportant();
-    public override ETriadGameSpecialMod GetSpecialRules() => base.GetSpecialRules() | ((RuleInst != null) ? RuleInst.GetSpecialRules() : ETriadGameSpecialMod.None);
     public override EFeature GetFeatures() => (RuleInst != null) ? RuleInst.GetFeatures() : EFeature.None;
-    public override bool HasLastRedReminder() => (RuleInst != null) ? RuleInst.HasLastRedReminder() : base.HasLastRedReminder();
 
     public override void OnCardPlaced(TriadGameSimulationState gameData, int boardPos) => RuleInst?.OnCardPlaced(gameData, boardPos);
 
@@ -56,7 +53,6 @@ public class TriadGameModifierAllOpen : TriadGameModifier
     {
         RuleName = "All Open";
         RuleIndex = 2;
-        SpecialMod = ETriadGameSpecialMod.SelectVisible5;
     }
 }
 
@@ -66,7 +62,6 @@ public class TriadGameModifierThreeOpen : TriadGameModifier
     {
         RuleName = "Three Open";
         RuleIndex = 3;
-        SpecialMod = ETriadGameSpecialMod.SelectVisible3;
     }
 }
 
@@ -78,7 +73,6 @@ public class TriadGameModifierSuddenDeath : TriadGameModifier
     {
         RuleName = "Sudden Death";
         RuleIndex = 4;
-        bHasLastRedReminder = true;
         Features = EFeature.AllPlaced;
     }
 
@@ -179,7 +173,6 @@ public class TriadGameModifierRandom : TriadGameModifier
     {
         RuleName = "Random";
         RuleIndex = 14;
-        SpecialMod = ETriadGameSpecialMod.RandomizeBlueDeck;
     }
 }
 
@@ -215,7 +208,6 @@ public class TriadGameModifierChaos : TriadGameModifier
     {
         RuleName = "Chaos";
         RuleIndex = 12;
-        SpecialMod = ETriadGameSpecialMod.BlueCardSelection;
     }
 }
 
@@ -520,7 +512,6 @@ public class TriadGameModifierSwap : TriadGameModifier
     {
         RuleName = "Swap";
         RuleIndex = 13;
-        SpecialMod = ETriadGameSpecialMod.SwapCards;
     }
 }
 
@@ -530,6 +521,5 @@ public class TriadGameModifierDraft : TriadGameModifier
     {
         RuleName = "Draft";
         RuleIndex = 15;
-        SpecialMod = ETriadGameSpecialMod.IgnoreOwnedCheck;
     }
 }

@@ -130,7 +130,6 @@
   <data name="NPCStats2" xml:space="preserve"><value>NPC 統計、</value></data>
   <data name="NPCX" xml:space="preserve"><value>NPC {0}</value></data>
   <data name="NPCX2" xml:space="preserve"><value>NPC：{0}</value></data>
-  <data name="OpeningWinChanceCalculating" xml:space="preserve"><value>初手の勝率：計算中…</value></data>
   <data name="OpeningWinChanceX" xml:space="preserve"><value>初手の勝率：{0}</value></data>
   <data name="OpenSoundFolderDropMP3sHereToAddYourOwn" xml:space="preserve"><value>サウンドフォルダーを開く — MP3 をここに入れて追加できます。</value></data>
   <data name="OpenWindowWhenChallengingAnNPC" xml:space="preserve"><value>NPC に挑戦するときウィンドウを開く</value></data>
@@ -187,7 +186,6 @@ Saucy は移動できません。</value></data>
   <data name="UnknownTime" xml:space="preserve"><value>時間不明</value></data>
   <data name="UnownedOnly" xml:space="preserve"><value>未所持のみ</value></data>
   <data name="UnownedRewardsX" xml:space="preserve"><value>未所持の報酬：{0}</value></data>
-  <data name="Updating" xml:space="preserve"><value>（更新中…）</value></data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve"><value>利用可能ならキャッシュ済みデッキを使用</value></data>
   <data name="UsesXOfXLogicalCoresForParallelDeckTests" xml:space="preserve"><value>デッキの並列テストに論理コア {1} 個中 {0} 個を使用します。</value></data>
   <data name="WaitingForOptimizedDeck" xml:space="preserve"><value>最適化デッキを待機中…</value></data>

@@ -208,7 +208,7 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
     {
         var screenOb = new TriadBoardScanner.GameState
         {
-            mods = ToTriadModifier(ctx, markFailed), turnState = ResolveTurnState()
+            mods = ToTriadModifier(ctx, markFailed)
         };
 
         for (var idx = 0; idx < board.Length; idx++)
@@ -242,20 +242,5 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
         }
 
         return screenOb;
-    }
-
-    private TriadBoardScanner.ETurnState ResolveTurnState()
-    {
-        if (!TriadTurnState.CanBlueAct(move, isPlayerTurn))
-        {
-            return TriadBoardScanner.ETurnState.Waiting;
-        }
-
-        if (TriadTurnState.IsBoardPickPhase(move) && animationPending)
-        {
-            return TriadBoardScanner.ETurnState.Waiting;
-        }
-
-        return TriadBoardScanner.ETurnState.Active;
     }
 }

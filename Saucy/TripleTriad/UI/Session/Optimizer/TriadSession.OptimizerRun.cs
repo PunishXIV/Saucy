@@ -371,7 +371,7 @@ public partial class TriadSession
         preGameNpc = npc;
         lastGameNpc = npc;
 
-        var deckName = $"{npc.Name} (Saucy)";
+        var deckName = GetSaucyDeckName(npc);
         preGameDecks[targetDeckId] = new()
         {
             id = targetDeckId, name = deckName, solverDeck = solverDeck
@@ -479,13 +479,7 @@ public partial class TriadSession
             return false;
         }
 
-        var profileDecks = profileGS.GetPlayerDecks();
-        if (profileDecks == null || deckIdx < 0 || deckIdx >= profileDecks.Length)
-        {
-            return false;
-        }
-
-        var profileDeck = profileDecks[deckIdx];
+        var profileDeck = GetProfileDeck(deckIdx);
         if (profileDeck == null)
         {
             return false;
@@ -523,7 +517,7 @@ public partial class TriadSession
     {
         deckIdx = -1;
 
-        var expectedName = $"{npc.Name} (Saucy)";
+        var expectedName = GetSaucyDeckName(npc);
         var profileDecks = profileGS?.GetPlayerDecks();
         if (profileDecks == null)
         {
@@ -597,7 +591,7 @@ public partial class TriadSession
         _navigationOptimizerRetrySessionKey = string.Empty;
         RecordOptimizedDeckBuiltUtc(npc);
 
-        var deckName = $"{npc.Name} (Saucy)";
+        var deckName = GetSaucyDeckName(npc);
         var deckData = new DeckData
         {
             id = targetDeckId, name = deckName, solverDeck = appliedDeck
@@ -696,7 +690,7 @@ public partial class TriadSession
             return false;
         }
 
-        var deckName = $"{npc.Name} (Saucy)";
+        var deckName = GetSaucyDeckName(npc);
         if (profileGS == null || profileGS.HasErrors)
         {
             Svc.Log.Warning("[Saucy] Profile reader unavailable; using optimized deck in memory only.");
@@ -812,7 +806,7 @@ public partial class TriadSession
             {
                 deckData = new()
                 {
-                    id = deckId, name = $"{npc.Name} (Saucy)", solverDeck = deck
+                    id = deckId, name = GetSaucyDeckName(npc), solverDeck = deck
                 };
                 preGameDecks[deckId] = deckData;
             }

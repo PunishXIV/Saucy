@@ -96,7 +96,7 @@ internal static unsafe class TriadPrepDeckSelectReader
 
             var deckOb = new UIStateTriadPrepDeck
             {
-                id = state.decks.Count, rootNodeAddr = (ulong)rowNode, name = ReadDeckRowName(rowNode)
+                id = state.decks.Count, name = ReadDeckRowName(rowNode)
             };
 
             if (scanCardTextures)
@@ -144,7 +144,7 @@ internal static unsafe class TriadPrepDeckSelectReader
 
                 var deckOb = new UIStateTriadPrepDeck
                 {
-                    id = parsedRows.Count, rootNodeAddr = (ulong)rowNode, name = deckName ?? string.Empty
+                    id = parsedRows.Count, name = deckName ?? string.Empty
                 };
 
                 if (scanCardTextures)

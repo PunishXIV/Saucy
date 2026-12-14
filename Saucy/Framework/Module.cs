@@ -137,6 +137,4 @@ public class ModuleManager : IDisposable
         _modules.ForEach(m => m.DisableInternal());
         _modules.Clear();
     }
-
-    public T? GetModule<T>() where T : class, IModule => _modules.OfType<T>().FirstOrDefault();
 }

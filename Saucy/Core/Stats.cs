@@ -48,6 +48,12 @@ public class Stats
     public int MinerMGP = 0;
 
     public Dictionary<string, int> NPCsPlayed = [];
+
+    public void AddCardDrop(uint cardId)
+    {
+        CardsDroppedWithSaucy++;
+        CardsWon[cardId] = CardsWon.GetValueOrDefault(cardId) + 1;
+    }
 }
 
 public static class StatsBonusHelper

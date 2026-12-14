@@ -82,10 +82,14 @@ public partial class TriadSession
     public int OptimizedDeckSlotId => HasOptimizedDeckApplied ? _optimizerTargetDeckId : -1;
     public bool HasErrors => status != Status.NoErrors;
 
-    public string GetExpectedSaucyDeckName() =>
-        preGameNpc != null ? $"{preGameNpc.Name} (Saucy)" : string.Empty;
+    private static string GetSaucyDeckName(TriadNpc npc) => $"{npc.Name} (Saucy)";
 
-    public string? GetProfileDeckName(int deckId)
+    public string GetExpectedSaucyDeckName() =>
+        preGameNpc != null ? GetSaucyDeckName(preGameNpc) : string.Empty;
+
+    public string? GetProfileDeckName(int deckId) => GetProfileDeck(deckId)?.name;
+
+    private TriadProfileDeckReader.PlayerDeck? GetProfileDeck(int deckId)
     {
         if (profileGS == null || profileGS.HasErrors)
         {
@@ -98,7 +102,7 @@ public partial class TriadSession
             return null;
         }
 
-        return profileDecks[deckId]?.name;
+        return profileDecks[deckId];
     }
 
     public bool ShouldBuildOptimizedDeck() =>
@@ -277,11 +281,7 @@ public partial class TriadSession
 
         if (OptimizerInProgress && TriadDeckOptimizerJobs.TryGetActive(out var job))
         {
-            var best = job.FormatBestWinChance();
-            var progress = string.IsNullOrEmpty(best) || best == TriadDeckOptimizerJobSnapshot.PendingWinChance
-                ? Loc.Format(OptimizerStrings.BuildingDeckX, job.ProgressPercent)
-                : Loc.Format(OptimizerStrings.BuildingDeckXX, job.ProgressPercent, best);
-
+            var progress = job.FormatBuildProgress();
             if (rebuildingForNewCards)
             {
                 return Loc.Format(TriadStrings.XRebuildingAfterNewCards, progress);

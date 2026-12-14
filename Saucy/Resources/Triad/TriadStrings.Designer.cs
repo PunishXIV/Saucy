@@ -579,12 +579,6 @@ namespace Saucy.Resources.Triad {
             }
         }
 
-        internal static string OpeningWinChanceCalculating {
-            get {
-                return ResourceManager.GetString("OpeningWinChanceCalculating", resourceCulture);
-            }
-        }
-
         internal static string OpeningWinChanceX {
             get {
                 return ResourceManager.GetString("OpeningWinChanceX", resourceCulture);
@@ -912,12 +906,6 @@ namespace Saucy.Resources.Triad {
         internal static string UnownedRewardsX {
             get {
                 return ResourceManager.GetString("UnownedRewardsX", resourceCulture);
-            }
-        }
-
-        internal static string Updating {
-            get {
-                return ResourceManager.GetString("Updating", resourceCulture);
             }
         }
 

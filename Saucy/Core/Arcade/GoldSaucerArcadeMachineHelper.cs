@@ -98,23 +98,15 @@ internal static class GoldSaucerArcadeMachineHelper
             return;
         }
 
-        var enabledLabel = keeping switch
-        {
-            GoldSaucerArcadeMachine.Cuff => ModuleDisplayNames.CuffACur,
-            GoldSaucerArcadeMachine.Limb => ModuleDisplayNames.OutOnALimb,
-            GoldSaucerArcadeMachine.Miner => ModuleDisplayNames.FinerMiner,
-            var _ => ModuleDisplayNames.TripleTriad
-        };
-
         if (disabled.Count == 2)
         {
-            DuoLog.Warning(Loc.Format(ChatStrings.DisabledXAndXToEnableX, Loc.T(disabled[0]), Loc.T(disabled[1]), Loc.T(enabledLabel)));
+            DuoLog.Warning(Loc.Format(ChatStrings.DisabledXAndXToEnableX, Loc.T(disabled[0]), Loc.T(disabled[1]), Loc.T(enabling)));
             return;
         }
 
         foreach (var name in disabled)
         {
-            DuoLog.Warning(Loc.Format(ChatStrings.DisabledXToEnableX, Loc.T(name), Loc.T(enabledLabel)));
+            DuoLog.Warning(Loc.Format(ChatStrings.DisabledXToEnableX, Loc.T(name), Loc.T(enabling)));
         }
     }
 }

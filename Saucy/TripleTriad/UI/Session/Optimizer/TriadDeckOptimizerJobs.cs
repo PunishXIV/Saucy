@@ -1,3 +1,4 @@
+using Saucy.Resources.Optimizer;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -145,7 +146,6 @@ internal static class TriadDeckOptimizerJobs
                 SessionKey = request.SessionKey,
                 Npc = request.Npc,
                 NavigationRequest = request.NavigationRequest,
-                RegionMods = request.RegionMods,
                 LockedCards = request.LockedCards,
                 StartUtc = DateTime.UtcNow,
                 LastStatsPollUtc = DateTime.UtcNow,
@@ -262,7 +262,6 @@ internal static class TriadDeckOptimizerJobs
             job = activeJob;
             job.CompletionSignaled = true;
             activeJob = null;
-            QueueOpeningEvalLocked(job);
             result = BuildResultLocked(job);
         }
 
@@ -329,73 +328,9 @@ internal static class TriadDeckOptimizerJobs
         job.Optimizer.AbortProcess();
     }
 
-    private static void QueueOpeningEvalLocked(TriadDeckOptimizerJob job)
-    {
-        var debounceVersion = ++job.OpeningEvalDebounceVersion;
-        var jobPassId = job.PassId;
-        var npc = job.Npc;
-        var regionMods = job.RegionMods;
-
-        _ = Task.Run(async () =>
-        {
-            await Task.Delay(500).ConfigureAwait(false);
-
-            TriadDeck deckToEval;
-            lock (Sync)
-            {
-                if (activeJob?.PassId != jobPassId ||
-                    job.OpeningEvalDebounceVersion != debounceVersion ||
-                    job.LatestCandidateDeck == null)
-                {
-                    return;
-                }
-
-                deckToEval = job.LatestCandidateDeck;
-                job.OpeningEvalInFlight = true;
-            }
-
-            try
-            {
-                if (TriadUiState.IsBoardVisible())
-                {
-                    return;
-                }
-
-                var chance = TriadDeckEvaluator.EvaluateOpeningMoveThrottled(deckToEval, npc, regionMods);
-                lock (Sync)
-                {
-                    if (activeJob?.PassId != jobPassId || job.OpeningEvalDebounceVersion != debounceVersion)
-                    {
-                        return;
-                    }
-
-                    if (job.BestOpeningChance.numGames <= 0 || chance.IsBetterThan(job.BestOpeningChance))
-                    {
-                        job.BestOpeningChance = chance;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Svc.Log.Error(ex, "[Saucy] Optimizer opening eval failed for {Npc}", npc?.Name ?? "NPC");
-            }
-            finally
-            {
-                lock (Sync)
-                {
-                    if (activeJob?.PassId == passId && job.OpeningEvalDebounceVersion == debounceVersion)
-                    {
-                        job.OpeningEvalInFlight = false;
-                    }
-                }
-            }
-        });
-    }
-
     private sealed class TriadDeckOptimizerJob
     {
         public float? BestEstWinChance;
-        public SolverResult BestOpeningChance;
         public bool CompletionSignaled;
         public CancellationTokenSource Cts = null!;
         public DateTime LastStatsPollUtc;
@@ -403,12 +338,9 @@ internal static class TriadDeckOptimizerJobs
         public List<TriadCard?> LockedCards = null!;
         public bool NavigationRequest;
         public TriadNpc Npc = null!;
-        public int OpeningEvalDebounceVersion;
-        public bool OpeningEvalInFlight;
         public TriadDeckOptimizer Optimizer = null!;
         public int PassId;
         public DateTime? PausedSinceUtc;
-        public TriadGameModifier[] RegionMods = null!;
         public string SessionKey = string.Empty;
         public DateTime StartUtc;
         public bool TimedOut;
@@ -436,8 +368,6 @@ internal static class TriadDeckOptimizerJobs
                 Npc?.Id ?? 0,
                 progress,
                 BestEstWinChance,
-                BestOpeningChance,
-                OpeningEvalInFlight,
                 numOwned,
                 numPossible,
                 numTested,
@@ -474,8 +404,6 @@ internal readonly struct TriadDeckOptimizerJobSnapshot
     int npcId,
     int progressPercent,
     float? bestEstWinChance,
-    SolverResult bestOpeningChance,
-    bool openingEvalInFlight,
     int numOwnedCards,
     string numPossibleDecksDesc,
     string numTestedDecksDesc,
@@ -490,8 +418,6 @@ internal readonly struct TriadDeckOptimizerJobSnapshot
     public int NpcId { get; } = npcId;
     public int ProgressPercent { get; } = progressPercent;
     public float? BestEstWinChance { get; } = bestEstWinChance;
-    public SolverResult BestOpeningChance { get; } = bestOpeningChance;
-    public bool OpeningEvalInFlight { get; } = openingEvalInFlight;
     public int NumOwnedCards { get; } = numOwnedCards;
     public string NumPossibleDecksDesc { get; } = numPossibleDecksDesc;
     public string NumTestedDecksDesc { get; } = numTestedDecksDesc;
@@ -501,23 +427,14 @@ internal readonly struct TriadDeckOptimizerJobSnapshot
     public bool TimedOut { get; } = timedOut;
     public bool UserCancelled { get; } = userCancelled;
 
-    // Not localized: callers compare against it to decide whether to show a win chance.
-    public const string PendingWinChance = "…";
+    public string? FormatBestWinChance() => BestEstWinChance is { } chance ? $"{chance * 100f:F0}%" : null;
 
-    public string? FormatBestWinChance()
+    public string FormatBuildProgress()
     {
-        var opening = TriadDeckEvalDisplay.FormatWinChanceLabel(BestOpeningChance);
-        if (!string.IsNullOrEmpty(opening))
-        {
-            return opening;
-        }
-
-        if (OpeningEvalInFlight)
-        {
-            return PendingWinChance;
-        }
-
-        return BestEstWinChance is { } chance ? $"{chance * 100f:F0}%" : null;
+        var best = FormatBestWinChance();
+        return string.IsNullOrEmpty(best)
+            ? Loc.Format(OptimizerStrings.BuildingDeckX, ProgressPercent)
+            : Loc.Format(OptimizerStrings.BuildingDeckXX, ProgressPercent, best);
     }
 
     public string FormatTimeLeftDesc()

@@ -10,9 +10,6 @@ internal static unsafe class TriadCardFarmSession
     public static Dictionary<uint, int> TempCardsWonList = [];
 
     private static int lastTargetNpcId = -1;
-    private static int pendingCardDropVerifyFrames;
-    private static int pendingCardDropVerifyAttemptsLeft;
-    private static uint pendingCardDropVerifyItemId;
     private static readonly HashSet<int> farmDropsCountedThisMatch = [];
     private static bool anyListedFarmTargetDropped;
     private static DateTime lastDisplaySyncUtc = DateTime.MinValue;
@@ -95,21 +92,6 @@ internal static unsafe class TriadCardFarmSession
         SyncDisplay(TriadRunTarget.Resolve());
     }
 
-    public static void TickVerificationCycle()
-    {
-        var wasPending = IsDropVerificationPending();
-        if (TickDropVerification())
-        {
-            DetectAndProcessDrops(pendingCardDropVerifyItemId);
-        }
-
-        if (wasPending && !IsDropVerificationPending() &&
-            IsModeActive() && TriadUiState.IsResultVisible())
-        {
-            FinalizeResultIfReady();
-        }
-    }
-
     public static void EnsureArmed()
     {
         if (!TriadRunSession.ModuleEnabled || !TriadRunSession.PlayUntilAllCardsDropOnce)
@@ -158,8 +140,6 @@ internal static unsafe class TriadCardFarmSession
 
     public static void ClearMatchDropCounts() => farmDropsCountedThisMatch.Clear();
 
-    public static void ResetDropVerification() => ClearDropVerification();
-
     public static void StartTargets(GameNpcInfo? npcInfo)
     {
         if (npcInfo == null)
@@ -188,18 +168,6 @@ internal static unsafe class TriadCardFarmSession
         }
 
         farmDropsCountedThisMatch.Clear();
-    }
-
-    public static bool IsDropVerificationPending() => pendingCardDropVerifyAttemptsLeft > 0;
-
-    public static bool ShouldScheduleDropVerification(uint resultRewardItemId)
-    {
-        if (resultRewardItemId == 0 || !IsModeActive())
-        {
-            return false;
-        }
-
-        return ResolveFarmCardForRewardItem(resultRewardItemId) != null;
     }
 
     public static bool IsFarmRewardItem(uint resultRewardItemId) =>
@@ -279,52 +247,6 @@ internal static unsafe class TriadCardFarmSession
 
         RecordDrop(cardInfo);
         return true;
-    }
-
-    public static void ScheduleDropVerification(uint resultRewardItemId)
-    {
-        if (!ShouldScheduleDropVerification(resultRewardItemId))
-        {
-            return;
-        }
-
-        var hinted = ResolveFarmCardForRewardItem(resultRewardItemId);
-        if (hinted != null && farmDropsCountedThisMatch.Contains(hinted.CardId))
-        {
-            return;
-        }
-
-        pendingCardDropVerifyFrames = 5;
-        pendingCardDropVerifyAttemptsLeft = 30;
-        pendingCardDropVerifyItemId = resultRewardItemId;
-    }
-
-    public static bool TickDropVerification()
-    {
-        if (pendingCardDropVerifyAttemptsLeft <= 0)
-        {
-            return false;
-        }
-
-        if (--pendingCardDropVerifyFrames > 0)
-        {
-            return false;
-        }
-
-        pendingCardDropVerifyFrames = 5;
-        pendingCardDropVerifyAttemptsLeft--;
-
-        if (pendingCardDropVerifyItemId > 0)
-        {
-            var hinted = ResolveFarmCardForRewardItem(pendingCardDropVerifyItemId);
-            if (hinted != null && farmDropsCountedThisMatch.Contains(hinted.CardId))
-            {
-                pendingCardDropVerifyAttemptsLeft = 0;
-                return false;
-            }
-        }
-
-        return TempCardsWonList.Count > 0;
     }
 
     public static void SyncDisplay(GameNpcInfo? npcInfo)
@@ -455,35 +377,15 @@ internal static unsafe class TriadCardFarmSession
         farmDropsCountedThisMatch.Add(cardInfo.CardId);
         anyListedFarmTargetDropped = true;
         TempCardsWonList[(uint)cardInfo.CardId] = TempCardsWonList[(uint)cardInfo.CardId] + 1;
-        ClearDropVerification();
 
-        C.UpdateStats(stats =>
-        {
-            stats.CardsDroppedWithSaucy++;
-
-            if (stats.CardsWon.ContainsKey((uint)cardInfo.CardId))
-            {
-                stats.CardsWon[(uint)cardInfo.CardId] += 1;
-            }
-            else
-            {
-                stats.CardsWon[(uint)cardInfo.CardId] = 1;
-            }
-        });
+        C.UpdateStats(stats => stats.AddCardDrop((uint)cardInfo.CardId));
         C.Save();
         FinalizeResultIfReady();
     }
 
-    private static void ClearDropVerification()
-    {
-        pendingCardDropVerifyAttemptsLeft = 0;
-        pendingCardDropVerifyFrames = 0;
-        pendingCardDropVerifyItemId = 0;
-    }
-
     private static void FinalizeResultIfReady()
     {
-        if (!TriadRunSession.ModuleEnabled || !IsModeActive() || IsDropVerificationPending())
+        if (!TriadRunSession.ModuleEnabled || !IsModeActive())
         {
             return;
         }

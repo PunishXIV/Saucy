@@ -65,6 +65,20 @@ internal static unsafe class CactpotDialogueHelper
         return TryGetSelectStringEntryCount(menu, out var count) && count == JumboBrokerEntryCount;
     }
 
+    // With all tickets bought the broker's menu has no purchase entry, and left open it keeps the player occupied.
+    public static void LeaveJumboBrokerWithoutPurchase()
+    {
+        if (SelectStringHelper.TryGetVisibleSelectString(out var menu) &&
+            ObjectHelper.IsTargeting(CactpotNpcs.JumboBrokerScope) &&
+            TryGetSelectStringEntryCount(menu, out var count) &&
+            count == JumboBrokerEntryCount - 1 &&
+            EzThrottler.Throttle("Saucy.JumboCactpot.LeaveBroker", 1000))
+        {
+            SelectStringHelper.TrySelectEntry(menu, count - 1);
+            Svc.Log.Info("[JumboCactpot] No ticket left to buy, leaving the broker.");
+        }
+    }
+
     public static bool TryAdvanceTalk(string scope, string throttleKey, AgentId lotteryAgent)
     {
         if (!ObjectHelper.IsTargeting(scope))

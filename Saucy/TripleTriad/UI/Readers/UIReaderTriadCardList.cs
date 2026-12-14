@@ -10,7 +10,6 @@ public unsafe class UIReaderTriadCardList : IUIReader
     {
         NoErrors,
         AddonNotFound,
-        AddonNotVisible,
         NodesNotReady
     }
 
@@ -35,7 +34,7 @@ public unsafe class UIReaderTriadCardList : IUIReader
     private int pendingNavSourceCardId = -1;
 
     public Status status = Status.AddonNotFound;
-    public bool IsVisible => status is not Status.AddonNotFound and not Status.AddonNotVisible;
+    public bool IsVisible => status is not Status.AddonNotFound;
     public bool IsPendingCardNavigation => pendingNavPage >= 0;
 
     public string GetAddonName() => "GSInfoCardList";
