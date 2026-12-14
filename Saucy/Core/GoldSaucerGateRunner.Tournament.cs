@@ -49,6 +49,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         // The pop-up only comes once the tournament fills up, which can take most of the sign-up time.
         if (WaitForPopUp(now, TriadBattleHall.OpenTournamentTerritoryId, TimeSpan.FromMinutes(1)))
         {
+            PersonalSpace.KeepNear(TriadOpenTournament.OfficialPosition);
             return;
         }
 
@@ -96,5 +97,5 @@ internal static unsafe partial class GoldSaucerGateRunner
         (!tournamentsOnly && C.GoldSaucerGates.LastOpenTournamentSlot.GetValueOrDefault(Svc.PlayerState.ContentId) == slot);
 
     private static bool TravelToOfficial() =>
-        TravelTo(SaucerTerritoryId, TriadOpenTournament.OfficialPosition, TriadOpenTournament.OfficialBaseId, 3f);
+        TravelTo(SaucerTerritoryId, TriadOpenTournament.OfficialPosition, TriadOpenTournament.OfficialBaseId, PersonalSpace.WaitRange);
 }

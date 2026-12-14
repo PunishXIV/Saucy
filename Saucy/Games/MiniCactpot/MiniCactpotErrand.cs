@@ -1,4 +1,5 @@
 using Saucy.Cactpot;
+using Saucy.Framework;
 using System;
 using System.Numerics;
 using static ECommons.GenericHelpers;
@@ -21,6 +22,7 @@ internal static class MiniCactpotErrand
     private static bool isBoardOpen;
     private static bool sawBoard;
     private static bool hasAsked;
+    private static bool sawAnswer;
     private static DateTime lastBusyUtc;
 
     public static int TicketsPlayed { get; private set; }
@@ -36,6 +38,7 @@ internal static class MiniCactpotErrand
         isBoardOpen = false;
         sawBoard = false;
         hasAsked = false;
+        sawAnswer = false;
         IsBusy = false;
     }
 
@@ -46,6 +49,7 @@ internal static class MiniCactpotErrand
         var wasBoardOpen = isBoardOpen;
         isBoardOpen = CactpotDialogueHelper.IsMiniBoardVisible();
         sawBoard |= isBoardOpen;
+        sawAnswer |= hasAsked && TalkHelper.IsVisible() && ObjectHelper.IsTargeting(CactpotNpcs.MiniScope);
         if (wasBoardOpen && !isBoardOpen)
         {
             tickets++;
@@ -64,18 +68,19 @@ internal static class MiniCactpotErrand
             return;
         }
 
-        // Lifts and loading screens also count as busy, and two refusals end the errand for hours.
+        // Lifts and loading screens also count as busy, so without an answer from the broker one refusal is not enough.
         if (sawBoard)
         {
             refusals = 0;
         }
         else if (hasAsked)
         {
-            refusals++;
+            refusals += sawAnswer ? MaxRefusals : 1;
         }
 
         sawBoard = false;
         hasAsked = false;
+        sawAnswer = false;
         IsBusy = false;
     }
 }

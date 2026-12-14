@@ -288,6 +288,10 @@ internal static unsafe partial class GoldSaucerGateRunner
                 {
                     TalkTo(eventNpc, "Saucy.GateRunner.Join", now);
                 }
+                else
+                {
+                    PersonalSpace.KeepNear(GetGateNpcPosition(gate));
+                }
 
                 return;
 
@@ -433,12 +437,19 @@ internal static unsafe partial class GoldSaucerGateRunner
         candidate = null;
         if (tournamentsOnly || SecondsToTournament() <= ActivityCutoffSeconds)
         {
-            TravelToOfficial();
+            if (TravelToOfficial())
+            {
+                PersonalSpace.KeepNear(TriadOpenTournament.OfficialPosition);
+            }
         }
         else
         {
             var next = GoldSaucerGateTimeline.Predict(slot + GoldSaucerGateTimeline.SlotSeconds).Type;
-            TravelToGateNpc(IsSupported(next) && SecondsToNextSlot() <= ActivityCutoffSeconds ? next : Module.GateType.SliceIsRight);
+            var meeting = IsSupported(next) && SecondsToNextSlot() <= ActivityCutoffSeconds ? next : Module.GateType.SliceIsRight;
+            if (TravelToGateNpc(meeting))
+            {
+                PersonalSpace.KeepNear(GetGateNpcPosition(meeting));
+            }
         }
     }
 
@@ -597,7 +608,11 @@ internal static unsafe partial class GoldSaucerGateRunner
 
         if (!ObjectHelper.IsInInteractRange(npc))
         {
-            TravelTo(SaucerTerritoryId, npc.Position, npc.BaseId, 3f);
+            if (TravelTo(SaucerTerritoryId, npc.Position, npc.BaseId, PersonalSpace.WaitRange) && !Vnavmesh.IsMoving())
+            {
+                Vnavmesh.TryPathfindAndMoveCloseTo(npc.Position, false, 2f);
+            }
+
             return;
         }
 
@@ -625,11 +640,14 @@ internal static unsafe partial class GoldSaucerGateRunner
 
     private static bool TravelToGateNpc(Module.GateType type) =>
         type == Module.GateType.AirForceOne
-            ? TravelTo(SaucerTerritoryId, AirForceOneNpcPosition, AirForceOneNpcBaseId, 3f)
+            ? TravelTo(SaucerTerritoryId, AirForceOneNpcPosition, AirForceOneNpcBaseId, PersonalSpace.WaitRange)
             : TravelToEventSquare();
 
+    private static Vector3 GetGateNpcPosition(Module.GateType type) =>
+        type == Module.GateType.AirForceOne ? AirForceOneNpcPosition : EventSquareNpcPosition;
+
     private static bool TravelToEventSquare() =>
-        TravelTo(SaucerTerritoryId, EventSquareNpcPosition, EventSquareNpcBaseId, 3f);
+        TravelTo(SaucerTerritoryId, EventSquareNpcPosition, EventSquareNpcBaseId, PersonalSpace.WaitRange);
 
     private static bool TravelTo(uint territoryId, Vector3 position, uint baseId, float range)
     {
