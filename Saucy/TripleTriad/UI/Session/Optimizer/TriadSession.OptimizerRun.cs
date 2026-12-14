@@ -38,13 +38,6 @@ public partial class TriadSession
             return;
         }
 
-        // Random tournament rules only show once the match starts, too late to choose a deck for them.
-        if (TriadGenericOpponent.HasUnknownDeck(npc) &&
-            regionMods.Any(static mod => mod is TriadGameModifierRoulette roulette && roulette.GetResolvedRule() == null))
-        {
-            return;
-        }
-
         if (!premadeRequest && TriadMapNavigation.TryRejectLockedNpcDuringNavigation(npc))
         {
             return;

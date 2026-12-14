@@ -10,6 +10,12 @@ public partial class TriadDeckOptimizer
 {
     private void FindDecksScored(List<TriadCard?> lockedCards)
     {
+        if (hasRandomRules)
+        {
+            optimizedDeck = CreateStrongestDeck(PlayerSettingsDB.Get().ownedCards);
+            return;
+        }
+
         var stopwatch = new Stopwatch();
         stopwatch.Start();
 

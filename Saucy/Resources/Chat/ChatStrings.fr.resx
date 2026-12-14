@@ -300,4 +300,16 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
     <value>[Saucy] Vous avez toutes les cartes que les PNJ peuvent donner.</value>
   </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] Impossible de parler à la personne chargée du tournoi.</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] Votre récompense du tournoi de l’Arène Triple Triade a été récupérée.</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] Aucune récompense du tournoi de l’Arène Triple Triade à récupérer pour l’instant.</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] Le match de tournoi n’a pas attendu la fin du match contre le PNJ. Plus de matchs contre des PNJ pendant cette session.</value>
+  </data>
 </root>

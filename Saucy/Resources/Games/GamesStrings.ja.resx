@@ -785,4 +785,16 @@
   <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
     <value>新カード：{0}、対戦数：{1}、この周回の残りNPC：{2}</value>
   </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>対戦相手を待つ間、NPCと対戦中</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>待っている間、ルーム内のNPCと対戦する</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>実験的な機能です。未所持カードを持つNPCを優先します。対戦相手が見つかるとすぐに参加登録し、NPCとの対戦を終えてから大会の対戦に進みます。大会の対戦が待ってくれない場合は辞退扱いになり、1日に3回辞退するとコンテンツファインダーにペナルティがつきます。</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>賞品を受け取る</value>
+  </data>
 </root>

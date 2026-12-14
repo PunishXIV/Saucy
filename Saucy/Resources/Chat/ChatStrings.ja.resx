@@ -300,4 +300,16 @@
   <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
     <value>[Saucy] NPCから入手できるカードはすべて揃っています。</value>
   </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] 大会の受付と話せませんでした。</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会の賞品を受け取りました。</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] 今受け取れるカードバトルルームの大会の賞品はありません。</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] NPCとの対戦中に大会の対戦が流れました。今回はもうNPCとは対戦しません。</value>
+  </data>
 </root>

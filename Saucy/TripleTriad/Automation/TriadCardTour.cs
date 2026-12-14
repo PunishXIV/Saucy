@@ -1,6 +1,5 @@
 using Dalamud.Game.ClientState.Conditions;
 using ECommons.GameHelpers;
-using ECommons.Throttlers;
 using Saucy.ChocoboBreeding;
 using Saucy.ChocoboRacing;
 using Saucy.Framework;
@@ -19,13 +18,11 @@ internal static class TriadCardTour
     public const int MinMatchLimit = 10;
     public const int MaxMatchLimit = 999;
 
-    private const string ThrottleKey = "Saucy.CardTour";
     private const int StallMinutes = 15;
     private const int ReachMinutes = 5;
     private const int LeaveHallMinutes = 3;
     private const int RegisterSeconds = 30;
     private const int HandSize = 5;
-    private const float HallTalkRange = 5f;
 
     private static TriadCardTourPlan plan = new(BuildRound);
     private static readonly HashSet<int> wonCards = [];
@@ -99,6 +96,7 @@ internal static class TriadCardTour
 
         GoldSaucerGateRunner.Stop();
         TriadBattlehallCup.Stop();
+        TriadCupPrize.Stop();
         if (BreedingRun.IsRunning)
         {
             BreedingRun.Stop();
@@ -175,7 +173,7 @@ internal static class TriadCardTour
             return;
         }
 
-        if (MahjongSession.IsEnabled || ChocoboRacingSession.IsEnabled || GoldSaucerGateRunner.IsRunning || BreedingRun.IsRunning || TriadBattlehallCup.IsRunning)
+        if (MahjongSession.IsEnabled || ChocoboRacingSession.IsEnabled || GoldSaucerGateRunner.IsRunning || BreedingRun.IsRunning || TriadBattlehallCup.IsRunning || TriadCupPrize.IsRunning)
         {
             Stop();
             return;
@@ -260,7 +258,7 @@ internal static class TriadCardTour
             return;
         }
 
-        if (!Player.Interactable || IsOccupied() || MappingTheRealm.IsPathing() || (isHallNpc && !WalkToHallNpc(npcInfo)))
+        if (!Player.Interactable || IsOccupied() || MappingTheRealm.IsPathing() || (isHallNpc && !TriadBattlehallDoor.WalkToNpc(npcInfo)))
         {
             return;
         }
@@ -276,23 +274,6 @@ internal static class TriadCardTour
         isInterrupted = false;
         isDone = false;
         SetDeadline(StallMinutes);
-    }
-
-    private static bool WalkToHallNpc(GameNpcInfo npcInfo)
-    {
-        var position = ObjectHelper.FindNearestByBaseId(npcInfo.ENpcBaseId)?.Position ?? npcInfo.WorldPosition!.Value;
-        if (Vnavmesh.IsWithinHorizontalRange(position, HallTalkRange))
-        {
-            Vnavmesh.StopPath();
-            return true;
-        }
-
-        if (!Vnavmesh.IsMoving() && EzThrottler.Throttle($"{ThrottleKey}.Walk", 1000))
-        {
-            Vnavmesh.TryPathfindAndMoveCloseTo(position, false, HallTalkRange - 1f);
-        }
-
-        return false;
     }
 
     private static void TickVisit()

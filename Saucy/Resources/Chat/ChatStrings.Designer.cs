@@ -153,6 +153,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string CollectedTheBattlehallCupPrize {
+            get {
+                return ResourceManager.GetString("CollectedTheBattlehallCupPrize", resourceCulture);
+            }
+        }
+
         internal static string CouldNotEnterThisGATEWaitingForTheNextOne {
             get {
                 return ResourceManager.GetString("CouldNotEnterThisGATEWaitingForTheNextOne", resourceCulture);
@@ -186,6 +192,12 @@ namespace Saucy.Resources.Chat {
         internal static string CouldNotReachASummoningBellHeadingBack {
             get {
                 return ResourceManager.GetString("CouldNotReachASummoningBellHeadingBack", resourceCulture);
+            }
+        }
+
+        internal static string CouldNotReachTheTournamentRecordkeeper {
+            get {
+                return ResourceManager.GetString("CouldNotReachTheTournamentRecordkeeper", resourceCulture);
             }
         }
 
@@ -318,6 +330,18 @@ namespace Saucy.Resources.Chat {
         internal static string NavigationTimedOut {
             get {
                 return ResourceManager.GetString("NavigationTimedOut", resourceCulture);
+            }
+        }
+
+        internal static string NoBattlehallCupPrizeToCollect {
+            get {
+                return ResourceManager.GetString("NoBattlehallCupPrizeToCollect", resourceCulture);
+            }
+        }
+
+        internal static string NoMoreNPCMatchesWhileWaiting {
+            get {
+                return ResourceManager.GetString("NoMoreNPCMatchesWhileWaiting", resourceCulture);
             }
         }
 

@@ -299,4 +299,16 @@
   <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
     <value>[Saucy] 你已擁有NPC能給的所有卡片。</value>
   </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] 無法與大賽負責人對話。</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] 已領取九宮幻卡對戰室大賽的獎品。</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] 目前沒有可領取的九宮幻卡對戰室大賽獎品。</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] 大賽對局沒有等待與NPC的對局結束。本次執行不再與NPC對局。</value>
+  </data>
 </root>

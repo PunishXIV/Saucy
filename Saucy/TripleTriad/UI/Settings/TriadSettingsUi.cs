@@ -28,6 +28,7 @@ internal static class TriadSettingsUi
         if (!enabled)
         {
             TriadCardTour.Stop();
+            TriadBattlehallCup.Stop();
         }
 
         TriadRunSession.ModuleEnabled = enabled;
@@ -128,18 +129,44 @@ internal static class TriadSettingsUi
             ImGui.TextDisabled(TriadBattlehallCup.Progress);
         }
 
-        if (!ImGui.Button($"{(isRunning ? GamesStrings.Stop : GamesStrings.PlayTheCup)}###BattlehallCup"))
+        var playNpcs = C.TriadCupPlayNpcs;
+        if (ImGui.Checkbox($"{GamesStrings.PlayNPCsWhileWaiting}###CupPlayNpcs", ref playNpcs))
         {
-            return;
+            C.TriadCupPlayNpcs = playNpcs;
+            C.Save();
+        }
+
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(GamesStrings.PlayNPCsWhileWaitingHelp);
+
+        if (ImGui.Button($"{(isRunning ? GamesStrings.Stop : GamesStrings.PlayTheCup)}###BattlehallCup"))
+        {
+            if (isRunning)
+            {
+                TriadBattlehallCup.Stop();
+            }
+            else
+            {
+                TriadBattlehallCup.Start();
+            }
         }
 
         if (isRunning)
         {
-            TriadBattlehallCup.Stop();
+            return;
         }
-        else
+
+        ImGui.SameLine();
+        if (ImGui.Button($"{(TriadCupPrize.IsRunning ? GamesStrings.Stop : GamesStrings.CollectThePrize)}###CupPrize"))
         {
-            TriadBattlehallCup.Start();
+            if (TriadCupPrize.IsRunning)
+            {
+                TriadCupPrize.Stop();
+            }
+            else
+            {
+                TriadCupPrize.Start();
+            }
         }
     }
 

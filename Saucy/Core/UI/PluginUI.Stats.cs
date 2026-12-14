@@ -21,6 +21,9 @@ public partial class PluginUI
         DrawStatsCard(GamesStrings.OpenTournament,
             life.TournamentsPlayed == 0 ? StatsStrings.NoTournamentsPlayed : Loc.Format(StatsStrings.XTournaments, life.TournamentsPlayed.ToString("N0")),
             () => DrawTournamentRows(life, sess));
+        DrawStatsCard(GamesStrings.BattlehallCup,
+            life.CupMatches == 0 ? StatsStrings.NoCupMatchesPlayed : Loc.Format(StatsStrings.XCupMatches, life.CupMatches.ToString("N0")),
+            () => DrawCupRows(life, sess));
         DrawStatsCard(CoreStrings.CuffACur, CuffHeadline(life), () => DrawCuffRows(life, sess));
         DrawStatsCard(CoreStrings.OutOnALimb, LimbHeadline(life), () => DrawLimbRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.FinerMiner), MinerHeadline(life), () => DrawMinerRows(life, sess));
@@ -135,6 +138,19 @@ public partial class PluginUI
         StatsRow(StatsStrings.FirstPlaces, life.TournamentFirstPlaces, sess.TournamentFirstPlaces);
         StatsRow(StatsStrings.TopThreePlaces, life.TournamentTopThrees, sess.TournamentTopThrees);
         StatsRow(StatsStrings.MGPWon, life.TournamentMGP, sess.TournamentMGP, true);
+    }
+
+    private static void DrawCupRows(Stats life, Stats sess)
+    {
+        using var table = ImRaii.Table("##stats_cup", 4, ImGuiTableFlags.NoBordersInBody | ImGuiTableFlags.SizingStretchProp);
+        if (!table)
+        {
+            return;
+        }
+        StatsHeader();
+        StatsRow(StatsStrings.Games, life.CupMatches, sess.CupMatches);
+        StatsRow(StatsStrings.Wins, life.CupWins, sess.CupWins);
+        StatsRow(StatsStrings.CupPoints, life.CupPoints, sess.CupPoints);
     }
 
     private static void DrawCuffRows(Stats life, Stats sess)

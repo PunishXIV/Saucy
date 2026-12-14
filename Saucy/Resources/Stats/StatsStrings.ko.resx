@@ -140,4 +140,13 @@
   <data name="TopThreePlaces" xml:space="preserve">
     <value>3위 이내</value>
   </data>
+  <data name="NoCupMatchesPlayed" xml:space="preserve">
+    <value>치른 대회 경기 없음</value>
+  </data>
+  <data name="XCupMatches" xml:space="preserve">
+    <value>대회 경기 {0}</value>
+  </data>
+  <data name="CupPoints" xml:space="preserve">
+    <value>점수</value>
+  </data>
 </root>

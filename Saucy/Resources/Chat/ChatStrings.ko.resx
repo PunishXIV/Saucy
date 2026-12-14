@@ -300,4 +300,16 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
     <value>[Saucy] NPC에게서 얻을 수 있는 카드를 모두 모았습니다.</value>
   </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] 대회 접수원과 대화할 수 없었습니다.</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] 대전실 대회 상품을 받았습니다.</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] 지금 받을 수 있는 대전실 대회 상품이 없습니다.</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] 대회 경기가 NPC 경기를 기다려 주지 않았습니다. 이번 실행에서는 더 이상 NPC와 대전하지 않습니다.</value>
+  </data>
 </root>

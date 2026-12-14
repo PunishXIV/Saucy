@@ -785,4 +785,16 @@
   <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
     <value>Nouvelles cartes : {0}, matchs : {1}, PNJ restants ce tour-ci : {2}</value>
   </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>Match contre un PNJ en attendant un adversaire</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>Jouer contre les PNJ de l’arène en attendant</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>Expérimental. Joue d’abord contre les PNJ dont il vous manque des cartes. Dès qu’un adversaire est trouvé, Saucy vous inscrit aussitôt et termine d’abord le match contre le PNJ. Si le match de tournoi n’attend pas, cela compte comme un abandon ; trois abandons par jour entraînent une pénalité de l’Outil de mission.</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>Récupérer la récompense</value>
+  </data>
 </root>

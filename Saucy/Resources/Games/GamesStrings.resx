@@ -785,4 +785,16 @@
   <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
     <value>New cards: {0}, matches: {1}, NPCs left this round: {2}</value>
   </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>Playing an NPC while waiting for an opponent</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>Play the hall's NPCs while waiting</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>Experimental. Plays NPCs that still have cards you are missing first. When an opponent is found, Saucy registers at once and finishes the NPC match first. If the cup match does not wait for that, it counts as a withdrawal; three withdrawals a day lead to a Duty Finder penalty.</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>Collect the prize</value>
+  </data>
 </root>

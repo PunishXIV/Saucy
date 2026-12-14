@@ -201,4 +201,16 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
     <value>[Saucy] Du hast alle Karten, die man von NPCs bekommen kann.</value>
   </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] Das Gespräch mit der Turnierleitung hat nicht geklappt.</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] Dein Preis für das Weltensalon-Turnier wurde abgeholt.</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] Zurzeit gibt es keinen Preis vom Weltensalon-Turnier abzuholen.</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] Die Turnierpartie hat nicht auf die NPC-Partie gewartet. In diesem Durchlauf gibt es keine NPC-Partien mehr.</value>
+  </data>
 </root>

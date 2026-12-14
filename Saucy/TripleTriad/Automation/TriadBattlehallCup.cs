@@ -19,7 +19,8 @@ namespace Saucy.TripleTriad;
 
 internal static unsafe partial class TriadBattlehallCup
 {
-    private const uint RecordkeeperBaseId = 1010479;
+    public const uint RecordkeeperBaseId = 1010479;
+    public const uint AcceptPrizeRow = 49; // Accept your prize?
     private static readonly uint[] AssistantBaseIds = [1016301, 1016302, 1016303, 1016304];
 
     private const string CupSheet = "custom/002/CmnGscTripleTriadCup_00247";
@@ -48,7 +49,7 @@ internal static unsafe partial class TriadBattlehallCup
 
     private static Step step;
     private static DateTime deadlineUtc;
-    private static TriadRunMode savedRunMode;
+    private static (TriadRunMode RunMode, bool OnlyUnobtainedCards) savedSettings;
     private static bool isTriadOn;
     private static bool wasInside;
     private static bool isSignedUp;
@@ -72,6 +73,7 @@ internal static unsafe partial class TriadBattlehallCup
             Step.Entering => GamesStrings.GoingToTheBattlehall,
             Step.SigningUp or Step.Joining => GamesStrings.SigningUpForTheCup,
             Step.Leaving => GamesStrings.LeavingTheBattlehall,
+            _ when isNpcVisit => GamesStrings.PlayingAnNPCWhileWaiting,
             _ when IsMatchActive() => GamesStrings.PlayingACupMatch,
             _ => GamesStrings.WaitingForAnOpponent
         };
@@ -97,6 +99,7 @@ internal static unsafe partial class TriadBattlehallCup
 
         GoldSaucerGateRunner.Stop();
         TriadCardTour.Stop();
+        TriadCupPrize.Stop();
         if (BreedingRun.IsRunning)
         {
             BreedingRun.Stop();
@@ -104,10 +107,13 @@ internal static unsafe partial class TriadBattlehallCup
 
         GoldSaucerArcadeMachineHelper.DisableConflictingModules();
         TriadRunSession.StopAllAutomation(announce: false);
-        savedRunMode = C.TriadRunMode;
+        savedSettings = (C.TriadRunMode, C.OnlyUnobtainedCards);
         C.TriadRunMode = TriadRunMode.None;
 
         isTriadOn = false;
+        isNpcVisit = false;
+        failedNpcVisits = 0;
+        awaitsCupMatch = false;
         wasInside = false;
         isSignedUp = false;
         isCupMatch = false;
@@ -137,7 +143,7 @@ internal static unsafe partial class TriadBattlehallCup
         }
 
         TriadRunSession.StopAllAutomation(announce: false);
-        C.TriadRunMode = savedRunMode;
+        (C.TriadRunMode, C.OnlyUnobtainedCards) = savedSettings;
         Svc.Chat.Print(Loc.Format(ChatStrings.BattlehallCupStoppedXPlayedXWonXPoints, played, won, points));
         if (TriadBattlehallDoor.IsInside && IsOnMatchingList)
         {
@@ -153,7 +159,7 @@ internal static unsafe partial class TriadBattlehallCup
         }
 
         if (MahjongSession.IsEnabled || ChocoboRacingSession.IsEnabled || GoldSaucerGateRunner.IsRunning || BreedingRun.IsRunning ||
-            (isTriadOn && !TriadRunSession.ModuleEnabled))
+            TriadCupPrize.IsRunning || (isTriadOn && !isNpcVisit && !TriadRunSession.ModuleEnabled))
         {
             Stop();
             return;
@@ -182,6 +188,7 @@ internal static unsafe partial class TriadBattlehallCup
         {
             wasInside = false;
             isTriadOn = false;
+            isNpcVisit = false;
             TriadRunSession.ModuleEnabled = false;
             if (step == Step.Leaving || matchesLeft == 0 || ++returns > MaxReturns)
             {
@@ -197,6 +204,12 @@ internal static unsafe partial class TriadBattlehallCup
 
     private static void TickInside()
     {
+        if (isNpcVisit)
+        {
+            TickNpcVisit();
+            return;
+        }
+
         // An opponent can be found while the assistant is still talking.
         if (IsOnMatchingList && TalkHelper.IsVisible())
         {
@@ -208,6 +221,7 @@ internal static unsafe partial class TriadBattlehallCup
         {
             SetStep(Step.Waiting);
             TurnTriadOn();
+            KeepDeckReady();
             return;
         }
 
@@ -228,6 +242,13 @@ internal static unsafe partial class TriadBattlehallCup
             SetStep(Step.Waiting);
             joinAttempts = 0;
             TurnTriadOn();
+            StopVisitsAfterMissedMatch();
+            if (TryVisitNpc())
+            {
+                return;
+            }
+
+            KeepDeckReady();
             if (assistant != null)
             {
                 PersonalSpace.KeepNear(assistant.Position);
@@ -257,10 +278,11 @@ internal static unsafe partial class TriadBattlehallCup
         {
             if (SelectYesnoHelper.TryGetVisible(out var yesno))
             {
-                // Besides signing up, the recordkeeper can also ask to hand out the prize of the last cup.
                 if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle(ThrottleKey, ClickMs))
                 {
-                    _ = IsQuestion(yesno, CupSheet, CupEnterQuestionRow) ? SelectYesnoHelper.PressYes(yesno) : SelectYesnoHelper.PressNo(yesno);
+                    _ = IsCupQuestion(yesno, CupEnterQuestionRow) || IsCupQuestion(yesno, AcceptPrizeRow)
+                        ? SelectYesnoHelper.PressYes(yesno)
+                        : SelectYesnoHelper.PressNo(yesno);
                 }
 
                 return;
@@ -352,6 +374,18 @@ internal static unsafe partial class TriadBattlehallCup
         TriadBattlehallDoor.WalkAndTalk(assistant);
     }
 
+    private static void KeepDeckReady()
+    {
+        if (!C.UseSimmedDeck || TriadUiState.IsAutomationFlowActive() || TriadRun.OptimizerInProgress ||
+            (TriadRun.HasOptimizedDeckApplied && TriadRun.preGameNpc?.Id == TriadGenericOpponent.Tournament.Id) ||
+            !EzThrottler.Throttle($"{ThrottleKey}.Deck", 3000))
+        {
+            return;
+        }
+
+        TriadRun.OnNpcSelected(TriadGenericOpponent.Tournament, [new TriadGameModifierRoulette()], startOptimizer: true);
+    }
+
     private static void TurnTriadOn()
     {
         if (isTriadOn)
@@ -376,6 +410,7 @@ internal static unsafe partial class TriadBattlehallCup
             isCupMatch = request->AtkValues[RequestTournamentValueIndex].Byte != 0;
             if (isCupMatch)
             {
+                awaitsCupMatch = false;
                 matchesLeft = ReadMatchesLeft(request, RequestMatchesValueIndex) ?? matchesLeft;
             }
         }
@@ -390,7 +425,16 @@ internal static unsafe partial class TriadBattlehallCup
             matchesLeft = ReadMatchesLeft(result, ResultMatchesValueIndex) ?? matchesLeft;
             played++;
             won += UIReaderTriadResults.IsWin(result) ? 1 : 0;
-            points += result->AtkValues[ResultPointsValueIndex].UInt;
+            var matchPoints = result->AtkValues[ResultPointsValueIndex].UInt;
+            points += matchPoints;
+            var isWin = UIReaderTriadResults.IsWin(result);
+            C.UpdateStats(stats =>
+            {
+                stats.CupMatches++;
+                stats.CupWins += isWin ? 1 : 0;
+                stats.CupPoints += (int)matchPoints;
+            });
+            C.Save();
             Svc.Log.Info($"[BattlehallCup] Match over: {played} played, {won} won, {points} points, {matchesLeft} matches left.");
         }
     }
@@ -403,6 +447,10 @@ internal static unsafe partial class TriadBattlehallCup
 
     private static IGameObject? FindNearestAssistant() =>
         AssistantBaseIds.Select(id => ObjectHelper.FindNearestByBaseId(id)).OfType<IGameObject>().MinBy(assistant => Player.DistanceTo(assistant));
+
+    public static bool IsCupQuestion(AddonSelectYesno* yesno, uint row) => IsQuestion(yesno, CupSheet, row);
+
+    public static Lumina.Text.ReadOnly.ReadOnlySeString GetCupText(uint row) => GetText(CupSheet, row);
 
     private static bool IsQuestion(AddonSelectYesno* yesno, string sheet, uint row) =>
         SelectYesnoHelper.MatchesText(SelectYesnoHelper.GetPromptText(yesno), GetText(sheet, row));

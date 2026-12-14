@@ -285,6 +285,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string CollectThePrize {
+            get {
+                return ResourceManager.GetString("CollectThePrize", resourceCulture);
+            }
+        }
+
         internal static string CollectYourFledglingFromKatering {
             get {
                 return ResourceManager.GetString("CollectYourFledglingFromKatering", resourceCulture);
@@ -903,9 +909,27 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string PlayingAnNPCWhileWaiting {
+            get {
+                return ResourceManager.GetString("PlayingAnNPCWhileWaiting", resourceCulture);
+            }
+        }
+
         internal static string PlayingGATE {
             get {
                 return ResourceManager.GetString("PlayingGATE", resourceCulture);
+            }
+        }
+
+        internal static string PlayNPCsWhileWaiting {
+            get {
+                return ResourceManager.GetString("PlayNPCsWhileWaiting", resourceCulture);
+            }
+        }
+
+        internal static string PlayNPCsWhileWaitingHelp {
+            get {
+                return ResourceManager.GetString("PlayNPCsWhileWaitingHelp", resourceCulture);
             }
         }
 

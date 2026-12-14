@@ -140,4 +140,13 @@
   <data name="TopThreePlaces" xml:space="preserve">
     <value>Top 3 places</value>
   </data>
+  <data name="NoCupMatchesPlayed" xml:space="preserve">
+    <value>No cup matches played</value>
+  </data>
+  <data name="XCupMatches" xml:space="preserve">
+    <value>{0} cup matches</value>
+  </data>
+  <data name="CupPoints" xml:space="preserve">
+    <value>Points</value>
+  </data>
 </root>

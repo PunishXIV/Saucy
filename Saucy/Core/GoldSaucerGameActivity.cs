@@ -24,6 +24,7 @@ internal static class GoldSaucerGameActivity
             GoldSaucerGateRunner.IsAtGate ||
             TriadBattlehallCup.IsTalking ||
             TriadCardTour.IsAtHallDoor ||
+            TriadCupPrize.IsRunning ||
             IsGateAutoMovementActive())
         {
             return true;

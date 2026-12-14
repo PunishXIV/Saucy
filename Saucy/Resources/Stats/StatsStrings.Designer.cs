@@ -69,6 +69,12 @@ namespace Saucy.Resources.Stats {
             }
         }
 
+        internal static string CupPoints {
+            get {
+                return ResourceManager.GetString("CupPoints", resourceCulture);
+            }
+        }
+
         internal static string Draws {
             get {
                 return ResourceManager.GetString("Draws", resourceCulture);
@@ -126,6 +132,12 @@ namespace Saucy.Resources.Stats {
         internal static string MostWonCard {
             get {
                 return ResourceManager.GetString("MostWonCard", resourceCulture);
+            }
+        }
+
+        internal static string NoCupMatchesPlayed {
+            get {
+                return ResourceManager.GetString("NoCupMatchesPlayed", resourceCulture);
             }
         }
 
@@ -204,6 +216,12 @@ namespace Saucy.Resources.Stats {
         internal static string Wins {
             get {
                 return ResourceManager.GetString("Wins", resourceCulture);
+            }
+        }
+
+        internal static string XCupMatches {
+            get {
+                return ResourceManager.GetString("XCupMatches", resourceCulture);
             }
         }
 

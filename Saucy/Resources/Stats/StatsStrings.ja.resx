@@ -140,4 +140,13 @@
   <data name="TopThreePlaces" xml:space="preserve">
     <value>3位以内</value>
   </data>
+  <data name="NoCupMatchesPlayed" xml:space="preserve">
+    <value>大会の対戦なし</value>
+  </data>
+  <data name="XCupMatches" xml:space="preserve">
+    <value>大会の対戦：{0}</value>
+  </data>
+  <data name="CupPoints" xml:space="preserve">
+    <value>ポイント</value>
+  </data>
 </root>

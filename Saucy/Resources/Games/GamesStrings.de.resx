@@ -785,4 +785,16 @@
   <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
     <value>Neue Karten: {0}, Partien: {1}, NPCs übrig in dieser Runde: {2}</value>
   </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>Spiele gegen einen NPC, bis ein Gegner gefunden ist</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>Beim Warten gegen NPCs im Salon spielen</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>Experimentell. Spielt zuerst gegen NPCs, von denen dir noch Karten fehlen. Wird ein Gegner gefunden, meldet Saucy dich sofort an und spielt die NPC-Partie noch zu Ende. Wartet die Turnierpartie nicht so lange, zählt das als Rückzug; drei Rückzüge am Tag führen zu einer Sperre der Inhaltssuche.</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>Preis abholen</value>
+  </data>
 </root>

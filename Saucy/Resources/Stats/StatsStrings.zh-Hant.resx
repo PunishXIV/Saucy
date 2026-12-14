@@ -90,4 +90,13 @@
   <data name="TopThreePlaces" xml:space="preserve">
     <value>前 3 名</value>
   </data>
+  <data name="NoCupMatchesPlayed" xml:space="preserve">
+    <value>尚無大賽對局</value>
+  </data>
+  <data name="XCupMatches" xml:space="preserve">
+    <value>{0} 場大賽對局</value>
+  </data>
+  <data name="CupPoints" xml:space="preserve">
+    <value>分數</value>
+  </data>
 </root>

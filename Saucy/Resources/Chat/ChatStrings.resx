@@ -300,4 +300,16 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
     <value>[Saucy] You have every card that NPCs can give you.</value>
   </data>
+  <data name="CouldNotReachTheTournamentRecordkeeper" xml:space="preserve">
+    <value>[Saucy] Could not talk to the tournament recordkeeper.</value>
+  </data>
+  <data name="CollectedTheBattlehallCupPrize" xml:space="preserve">
+    <value>[Saucy] Collected your Battlehall cup prize.</value>
+  </data>
+  <data name="NoBattlehallCupPrizeToCollect" xml:space="preserve">
+    <value>[Saucy] There is no Battlehall cup prize to collect right now.</value>
+  </data>
+  <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
+    <value>[Saucy] The cup match did not wait for the NPC match. No more NPC matches during this run.</value>
+  </data>
 </root>

@@ -40,6 +40,7 @@ public sealed partial class Saucy
             GoldSaucerGateRunner.Tick();
             TriadBattlehallCup.Tick();
             TriadCardTour.Tick();
+            TriadCupPrize.Tick();
             ChocoboBreeding.BreedingRun.Tick();
             ChocoboBreeding.StableErrand.Tick();
             GoldSaucerGateTimeline.Tick();
@@ -100,7 +101,7 @@ public sealed partial class Saucy
                         }
                         else
                         {
-                            var isFinished = !GoldSaucerGateRunner.IsRunning && !TriadCardTour.IsRunning && TriadRunSession.IsFinishedRun;
+                            var isFinished = !GoldSaucerGateRunner.IsRunning && !TriadCardTour.IsRunning && !TriadBattlehallCup.IsRunning && TriadRunSession.IsFinishedRun;
                             if (C.PlaySound && isFinished)
                             {
                                 PlaySound();

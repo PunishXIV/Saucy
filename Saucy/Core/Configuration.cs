@@ -46,6 +46,7 @@ public class Configuration : IPluginConfiguration
     public int TriadMatchCount { get; set; } = 1;
     public bool TriadWinsOnly { get; set; }
     public int TriadCardTourMatchLimit { get; set; } = 50;
+    public bool TriadCupPlayNpcs { get; set; }
 
     public MgpStopSettings TriadMgpStop { get; set; } = new();
 

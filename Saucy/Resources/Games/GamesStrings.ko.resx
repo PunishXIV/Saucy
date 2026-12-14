@@ -785,4 +785,16 @@
   <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
     <value>새 카드: {0}, 경기: {1}, 이번 바퀴 남은 NPC: {2}</value>
   </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>상대를 기다리며 NPC와 대전 중</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>기다리는 동안 대전실 NPC와 대전</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>실험적인 기능입니다. 없는 카드를 가진 NPC를 먼저 상대합니다. 상대를 찾으면 바로 참가 등록을 하고 NPC 경기를 먼저 끝냅니다. 대회 경기가 기다려 주지 않으면 기권으로 처리되며, 하루에 세 번 기권하면 임무 찾기에 벌칙이 적용됩니다.</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>상품 받기</value>
+  </data>
 </root>

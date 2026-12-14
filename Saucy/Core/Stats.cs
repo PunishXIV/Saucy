@@ -20,6 +20,10 @@ public class Stats
 
     public Dictionary<uint, int> CardsWon = [];
 
+    public int CupMatches = 0;
+    public int CupWins = 0;
+    public int CupPoints = 0;
+
     public int CuffBruisings = 0;
 
     public int CuffBrutals = 0;

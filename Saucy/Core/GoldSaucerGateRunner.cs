@@ -106,7 +106,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         MahjongSession.StopForConflict(ModuleDisplayNames.GateRunner);
         var entries = C.GoldSaucerGates.BetweenGatesGames;
         var running = onlyTournaments ? null : entries.Find(static entry => BetweenGatesList.GetMachine(entry.Game) is { } machine && GoldSaucerArcadeMachineHelper.IsEnabled(machine));
-        if (TriadRunSession.ModuleEnabled || TriadBattlehallCup.IsRunning || TriadCardTour.IsRunning || (running == null && GoldSaucerArcadeMachineHelper.AnyEnabled()))
+        if (TriadRunSession.ModuleEnabled || TriadBattlehallCup.IsRunning || TriadCardTour.IsRunning || TriadCupPrize.IsRunning || (running == null && GoldSaucerArcadeMachineHelper.AnyEnabled()))
         {
             Svc.Chat.Print(ChatStrings.StopTheOtherGameAutomationBeforeStartingTheGATERunner);
             return false;
@@ -132,7 +132,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         skipNoticeSlot = -1;
         BetweenGatesList.Reset();
         characterId = Svc.PlayerState.ContentId;
-        awaySinceUtc = default;
+        awaySinceUtc = DateTime.UtcNow - AwayDelay;
         candidate = null;
         current = null;
         if (running != null)
@@ -365,7 +365,6 @@ internal static unsafe partial class GoldSaucerGateRunner
             isTournamentNext = true;
             phase = Phase.Preparing;
             deadlineUtc = now.AddSeconds(TriadOpenTournament.SecondsToSignUpEnd(seconds));
-            StopRoute();
             Svc.Chat.Print(ChatStrings.OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound);
             return;
         }
@@ -382,7 +381,6 @@ internal static unsafe partial class GoldSaucerGateRunner
             isTournamentNext = false;
             phase = Phase.Preparing;
             deadlineUtc = now.AddSeconds(slot + open.EntrySeconds - EntryCloseMarginSeconds - seconds);
-            StopRoute();
             Svc.Chat.Print(Loc.Format(ChatStrings.XGATEIsStartingTravellingThereAfterTheCurrentRound, open.Name.Localized));
             return;
         }
@@ -526,7 +524,16 @@ internal static unsafe partial class GoldSaucerGateRunner
             return;
         }
 
-        if (now - awaySinceUtc > AwayDelay)
+        if (now - awaySinceUtc <= AwayDelay)
+        {
+            return;
+        }
+
+        if (tournamentsOnly || SecondsToTournament() == 0)
+        {
+            TravelToOfficial();
+        }
+        else
         {
             TravelToEventSquare();
         }
@@ -666,7 +673,8 @@ internal static unsafe partial class GoldSaucerGateRunner
         }
 
         StopRoute();
-        if (routeKey != key)
+        var isNewTarget = routeKey != key;
+        if (isNewTarget)
         {
             failedRoutes = 0;
         }
@@ -676,7 +684,7 @@ internal static unsafe partial class GoldSaucerGateRunner
             return true;
         }
 
-        if (MappingTheRealm.IsPathing() || DateTime.UtcNow - lastRouteEndUtc < RouteRetryDelay)
+        if (MappingTheRealm.IsPathing() || (!isNewTarget && DateTime.UtcNow - lastRouteEndUtc < RouteRetryDelay))
         {
             return false;
         }

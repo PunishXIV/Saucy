@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 namespace Saucy.TripleTriad.GameLogic;
@@ -29,6 +30,7 @@ public partial class TriadDeckOptimizer
     private CardPool currentPool;
     private TriadGameSolver currentSolver = null!;
     private bool isOrderImportant;
+    private bool hasRandomRules;
 
     public volatile bool IsPaused;
 
@@ -79,6 +81,8 @@ public partial class TriadDeckOptimizer
         currentSolver = new(new TriadGameAgentRandom(null, 0));
         TriadNpcSimulationRules.InitializeSimulation(currentSolver, npc, regionMods);
 
+        hasRandomRules = opponentDecks is { Length: > 0 } &&
+                         currentSolver.simulation.modifiers.Exists(static mod => mod is TriadGameModifierRoulette roulette && roulette.GetResolvedRule() == null);
         isOrderImportant = false;
         foreach (var mod in currentSolver.simulation.modifiers)
         {
@@ -118,6 +122,27 @@ public partial class TriadDeckOptimizer
         bAbort = false;
 
         return Task.Run(() => { FindDecksScored(lockedCards); });
+    }
+
+    private static TriadDeck CreateStrongestDeck(IEnumerable<TriadCard> ownedCards)
+    {
+        var hand = new List<TriadCard>();
+        foreach (var card in ownedCards.Where(static card => card != null && card.IsValid()).OrderByDescending(GetCardScore))
+        {
+            if ((card.Rarity == ETriadCardRarity.Legendary && hand.Exists(static other => other.Rarity == ETriadCardRarity.Legendary)) ||
+                (card.Rarity >= ETriadCardRarity.Epic && hand.Count(static other => other.Rarity >= ETriadCardRarity.Epic) >= 2))
+            {
+                continue;
+            }
+
+            hand.Add(card);
+            if (hand.Count == SlotIterator.numSlots)
+            {
+                return new(hand);
+            }
+        }
+
+        return new(PlayerSettingsDB.Get().starterCards);
     }
 
     public void AbortProcess()

@@ -785,4 +785,16 @@
   <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
     <value>新卡：{0}，對局：{1}，本輪剩餘NPC：{2}</value>
   </data>
+  <data name="PlayingAnNPCWhileWaiting" xml:space="preserve">
+    <value>等待對手期間與NPC對局</value>
+  </data>
+  <data name="PlayNPCsWhileWaiting" xml:space="preserve">
+    <value>等待時與對戰室的NPC對局</value>
+  </data>
+  <data name="PlayNPCsWhileWaitingHelp" xml:space="preserve">
+    <value>實驗性功能。優先與仍有你缺少卡片的NPC對局。找到對手後，Saucy會立即確認參加，並先打完與NPC的對局。如果大賽對局不等待，則會算作棄權；一天棄權三次會受到任務搜索器懲罰。</value>
+  </data>
+  <data name="CollectThePrize" xml:space="preserve">
+    <value>領取獎品</value>
+  </data>
 </root>
