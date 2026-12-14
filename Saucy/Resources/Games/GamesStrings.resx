@@ -731,4 +731,7 @@
   <data name="StartTheGATERunner" xml:space="preserve">
     <value>Start the GATE runner</value>
   </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Once a week, after the drawing: collects your prizes at the cashier, then buys your weekly tickets at the broker with your own MGP. Uses the numbers from the Jumbo Cactpot page.</value>
+  </data>
 </root>

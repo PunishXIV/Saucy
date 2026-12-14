@@ -731,4 +731,7 @@
   <data name="StartTheGATERunner" xml:space="preserve">
     <value>G.A.T.E.の自動巡回を開始</value>
   </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>週に1回、抽選後に立ち寄ります。換金窓口で賞金を受け取り、所持しているMGPで1週間分のくじを購入します。番号はジャンボくじテンダーのページの設定を使います。</value>
+  </data>
 </root>

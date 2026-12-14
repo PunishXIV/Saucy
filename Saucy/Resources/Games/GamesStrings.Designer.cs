@@ -507,6 +507,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string JumboCactpotBetweenGATEsHelp {
+            get {
+                return ResourceManager.GetString("JumboCactpotBetweenGATEsHelp", resourceCulture);
+            }
+        }
+
         internal static string LatencyCompensation {
             get {
                 return ResourceManager.GetString("LatencyCompensation", resourceCulture);

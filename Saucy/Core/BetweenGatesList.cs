@@ -12,10 +12,11 @@ internal static class BetweenGatesList
     private const int RaceSeconds = 300;
     private const int MahjongSeconds = 600;
     private const int TriadStartSeconds = 300;
+    private const int JumboSeconds = 240;
     private const int TriadRematchSeconds = 120;
     private const int MaxFailures = 2;
     private const int RestMinutes = 15;
-    private const int CactpotRestHours = 6;
+    private const int JapanUtcOffset = 9;
 
     private static readonly uint[] GoldSaucerTerritoryIds = [144, 388];
     private static readonly Dictionary<BetweenGatesEntry, State> States = [];
@@ -32,6 +33,7 @@ internal static class BetweenGatesList
         BetweenGatesActivity.ChocoboRacing => ModuleDisplayNames.ChocoboRacing,
         BetweenGatesActivity.Mahjong => ModuleDisplayNames.Mahjong,
         BetweenGatesActivity.MiniCactpot => ModuleDisplayNames.MiniCactpot,
+        BetweenGatesActivity.JumboCactpot => ModuleDisplayNames.JumboCactpot,
         BetweenGatesActivity.TripleTriad => ModuleDisplayNames.TripleTriad,
         _ => ModuleDisplayNames.Idle
     });
@@ -44,9 +46,12 @@ internal static class BetweenGatesList
         BetweenGatesActivity.ChocoboRacing => ModuleNames.ChocoboRacing,
         BetweenGatesActivity.Mahjong => ModuleNames.Mahjong,
         BetweenGatesActivity.MiniCactpot => ModuleNames.MiniCactpot,
+        BetweenGatesActivity.JumboCactpot => ModuleNames.JumboCactpot,
         BetweenGatesActivity.TripleTriad => ModuleNames.TripleTriad,
         _ => string.Empty
     };
+
+    public static bool IsCactpot(BetweenGatesEntry entry) => entry.Game is BetweenGatesActivity.MiniCactpot or BetweenGatesActivity.JumboCactpot;
 
     public static GoldSaucerArcadeMachine? GetMachine(BetweenGatesActivity game) => game switch
     {
@@ -74,6 +79,7 @@ internal static class BetweenGatesList
         BetweenGatesActivity.ChocoboRacing => RaceSeconds,
         BetweenGatesActivity.Mahjong => MahjongSeconds,
         BetweenGatesActivity.TripleTriad => isCurrent ? TriadRematchSeconds : TriadStartSeconds,
+        BetweenGatesActivity.JumboCactpot => isCurrent ? ArcadeSeconds : JumboSeconds,
         _ => ArcadeSeconds
     };
 
@@ -99,7 +105,7 @@ internal static class BetweenGatesList
         };
     }
 
-    public static bool IsResting(BetweenGatesEntry entry) => DateTime.UtcNow < GetState(entry).RestUntilUtc;
+    public static bool IsResting(BetweenGatesEntry entry) => DateTime.UtcNow < GetState(entry).RestUntilUtc || IsCactpotDone(entry);
 
     // Automatic breeding stops itself when it sees one of these two games switched on.
     private static bool IsBlockedByBreeding(BetweenGatesEntry entry)
@@ -153,7 +159,33 @@ internal static class BetweenGatesList
 
     public static void Finish(BetweenGatesEntry entry) => GetState(entry).Finished = true;
 
-    public static void FinishCactpot(BetweenGatesEntry entry) => GetState(entry).RestUntilUtc = DateTime.UtcNow.AddHours(CactpotRestHours);
+    public static void FinishCactpot(BetweenGatesEntry entry)
+    {
+        CactpotDoneUntilUtc(entry)[Svc.PlayerState.ContentId] = entry.Game == BetweenGatesActivity.JumboCactpot ? GetNextJumboDrawingUtc() : GetNextDayUtc();
+        C.Save();
+    }
+
+    private static bool IsCactpotDone(BetweenGatesEntry entry) =>
+        IsCactpot(entry) && CactpotDoneUntilUtc(entry).TryGetValue(Svc.PlayerState.ContentId, out var until) && DateTime.UtcNow < until;
+
+    private static Dictionary<ulong, DateTime> CactpotDoneUntilUtc(BetweenGatesEntry entry) =>
+        entry.Game == BetweenGatesActivity.JumboCactpot ? C.GoldSaucerGates.JumboCactpotDoneUntilUtc : C.GoldSaucerGates.MiniCactpotDoneUntilUtc;
+
+    private static DateTime GetNextDayUtc() => DateTime.UtcNow.AddHours(JapanUtcOffset).Date.AddDays(1).AddHours(-JapanUtcOffset);
+
+    private static DateTime GetNextJumboDrawingUtc()
+    {
+        var (day, hour) = Svc.PlayerState.HomeWorld.Value.DataCenter.Value.Region.RowId switch
+        {
+            2 or 7 => (DayOfWeek.Sunday, 11), // North America
+            3 => (DayOfWeek.Sunday, 4), // Europe
+            4 => (DayOfWeek.Saturday, 18), // Oceania
+            _ => (DayOfWeek.Saturday, 21) // Japan
+        };
+        var now = DateTime.UtcNow.AddHours(JapanUtcOffset);
+        var drawing = now.Date.AddDays((day - now.DayOfWeek + 7) % 7).AddHours(hour);
+        return (drawing > now ? drawing : drawing.AddDays(7)).AddHours(-JapanUtcOffset);
+    }
 
     public static void Fail(BetweenGatesEntry entry, bool restNow = false)
     {
@@ -176,8 +208,13 @@ internal static class BetweenGatesList
     public static string Describe(BetweenGatesEntry entry)
     {
         var played = GetState(entry).Played;
+        if (IsCactpot(entry))
+        {
+            return IsCactpotDone(entry) ? GamesStrings.Done : IsResting(entry) ? GamesStrings.TryingAgainLater : string.Empty;
+        }
+
         var progress = entry.Goal > 0 ? $"{played}/{entry.Goal}" : $"{played}";
-        return IsDone(entry) || (entry.Game == BetweenGatesActivity.MiniCactpot && IsResting(entry)) ? $"{progress} {GamesStrings.Done}"
+        return IsDone(entry) ? $"{progress} {GamesStrings.Done}"
             : IsResting(entry) ? $"{progress} {GamesStrings.TryingAgainLater}"
             : progress;
     }

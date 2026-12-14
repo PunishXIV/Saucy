@@ -144,6 +144,19 @@ internal static class JumboCactpotBrokerPath
         cashierTalkDeadlineUtc = null;
     }
 
+    internal static bool IsGoingToCashier => cashierRoute != null;
+
+    internal static void Abort()
+    {
+        if (cashierRoute is { IsCompleted: false })
+        {
+            MappingTheRealm.Stop();
+        }
+
+        CancelCashierTalk();
+        Reset();
+    }
+
     internal static bool TryStartCashierTalk()
     {
         if (cashierRoute is not { IsCompleted: true } || MappingTheRealm.IsPathing())

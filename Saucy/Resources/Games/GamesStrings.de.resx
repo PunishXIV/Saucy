@@ -731,4 +731,7 @@
   <data name="StartTheGATERunner" xml:space="preserve">
     <value>GATE-Automatik starten</value>
   </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Einmal pro Woche, nach der Ziehung: holt an der Kasse deine Gewinne ab und kauft dann beim Händler mit deinen MGP die Lose der Woche. Nutzt die Zahlen von der Seite „Jumbo-Glückskaktor“.</value>
+  </data>
 </root>

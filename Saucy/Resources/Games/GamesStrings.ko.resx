@@ -731,4 +731,7 @@
   <data name="StartTheGATERunner" xml:space="preserve">
     <value>GATE 자동 순회 시작</value>
   </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>일주일에 한 번, 추첨 후에 들릅니다. 교환소에서 당첨금을 받은 뒤 보유한 MGP로 이번 주 복권을 삽니다. 번호는 점보 카택팟 페이지의 설정을 사용합니다.</value>
+  </data>
 </root>

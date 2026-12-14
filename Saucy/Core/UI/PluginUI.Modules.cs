@@ -204,6 +204,7 @@ public unsafe partial class PluginUI
             BetweenGatesActivity.ChocoboRacing => GamesStrings.ChocoboRacingBetweenGATEsHelp,
             BetweenGatesActivity.Mahjong => GamesStrings.DomanMahjongBetweenGATEsHelp,
             BetweenGatesActivity.MiniCactpot => GamesStrings.MiniCactpotBetweenGATEsHelp,
+            BetweenGatesActivity.JumboCactpot => GamesStrings.JumboCactpotBetweenGATEsHelp,
             _ => null
         };
         if (help != null)
@@ -218,7 +219,7 @@ public unsafe partial class PluginUI
             ImGui.TextDisabled(BetweenGatesList.Describe(entry));
         }
 
-        if (entry.Game == BetweenGatesActivity.MiniCactpot)
+        if (BetweenGatesList.IsCactpot(entry))
         {
             return false;
         }

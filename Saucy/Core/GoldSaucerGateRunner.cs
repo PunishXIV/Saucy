@@ -25,6 +25,7 @@ internal static unsafe class GoldSaucerGateRunner
     private const int StartMinutes = 4;
     private const int StallMinutes = 8;
     private const int EndMinutes = 3;
+    private const int MaxFailedRoutes = 4;
     private const int DutyStallMinutes = 15;
     private const int TournamentJoinMinutes = 5;
     private const int TournamentPlayMinutes = 20;
@@ -66,6 +67,7 @@ internal static unsafe class GoldSaucerGateRunner
     private static Task? route;
     private static string routeKey = string.Empty;
     private static DateTime lastRouteEndUtc;
+    private static int failedRoutes;
     private static DateTime enteredGateUtc;
     private static DateTime lastConfirmUtc;
     private static DateTime lastDutyActivityUtc;
@@ -80,6 +82,7 @@ internal static unsafe class GoldSaucerGateRunner
         BetweenGatesActivity.ChocoboRacing => ChocoboRacingSession.IsActive,
         BetweenGatesActivity.Mahjong => MahjongSession.IsActive,
         BetweenGatesActivity.MiniCactpot => MiniCactpot.MiniCactpotErrand.IsBusy,
+        BetweenGatesActivity.JumboCactpot => JumboCactpot.JumboCactpotErrand.IsBusy,
         _ => false
     };
 
@@ -494,6 +497,15 @@ internal static unsafe class GoldSaucerGateRunner
             return;
         }
 
+        if (failedRoutes >= MaxFailedRoutes && (current ?? candidate) is { } unreachable)
+        {
+            failedRoutes = 0;
+            candidate = null;
+            BetweenGatesList.Fail(unreachable, restNow: true);
+            StopActivity();
+            return;
+        }
+
         var chosen = BetweenGatesList.Choose(SecondsToNextEvent(), current);
         if (current != null)
         {
@@ -517,6 +529,10 @@ internal static unsafe class GoldSaucerGateRunner
             else if (current.Game == BetweenGatesActivity.MiniCactpot)
             {
                 TickCactpot(current);
+            }
+            else if (current.Game == BetweenGatesActivity.JumboCactpot)
+            {
+                TickJumbo(current);
             }
 
             return;
@@ -727,6 +743,15 @@ internal static unsafe class GoldSaucerGateRunner
                 EnableActivity(entry);
                 return;
 
+            case BetweenGatesActivity.JumboCactpot when !MappingTheRealm.IsPathing():
+                switchedOnCactpot = !C.IsModuleEnabled(ModuleNames.JumboCactpot);
+                EnableActivity(entry);
+                JumboCactpot.JumboCactpotErrand.Begin();
+                return;
+
+            case BetweenGatesActivity.JumboCactpot:
+                return;
+
             case BetweenGatesActivity.TripleTriad:
                 StartTriad(entry);
                 return;
@@ -793,8 +818,28 @@ internal static unsafe class GoldSaucerGateRunner
         }
         else
         {
-            TravelTo(SaucerTerritoryId, MiniCactpot.MiniCactpotErrand.BrokerPosition, CactpotNpcs.MiniBrokerBaseId, 3f);
+            TravelTo(SaucerTerritoryId, MiniCactpot.MiniCactpotErrand.BrokerPosition, CactpotNpcs.MiniBrokerBaseId,
+                MiniCactpot.MiniCactpotErrand.BrokerRange);
         }
+    }
+
+    private static void TickJumbo(BetweenGatesEntry entry)
+    {
+        if (!JumboCactpot.JumboCactpotErrand.IsOver)
+        {
+            return;
+        }
+
+        if (JumboCactpot.JumboCactpotErrand.IsFinished)
+        {
+            BetweenGatesList.FinishCactpot(entry);
+        }
+        else
+        {
+            BetweenGatesList.Fail(entry);
+        }
+
+        StopActivity();
     }
 
     private static void TrackActivity()
@@ -807,6 +852,10 @@ internal static unsafe class GoldSaucerGateRunner
         if (current.Game == BetweenGatesActivity.MiniCactpot)
         {
             MiniCactpot.MiniCactpotErrand.Tick();
+        }
+        else if (current.Game == BetweenGatesActivity.JumboCactpot)
+        {
+            JumboCactpot.JumboCactpotErrand.Tick();
         }
 
         if (BetweenGatesList.CountRounds(current))
@@ -873,7 +922,13 @@ internal static unsafe class GoldSaucerGateRunner
             return false;
         }
 
-        if (current.Game == BetweenGatesActivity.MiniCactpot ? MiniCactpot.MiniCactpotErrand.IsBusy : IsRoundRunning())
+        var isBusy = current.Game switch
+        {
+            BetweenGatesActivity.MiniCactpot => MiniCactpot.MiniCactpotErrand.IsBusy,
+            BetweenGatesActivity.JumboCactpot => JumboCactpot.JumboCactpotErrand.IsBusy,
+            _ => IsRoundRunning()
+        };
+        if (isBusy)
         {
             return false;
         }
@@ -923,12 +978,17 @@ internal static unsafe class GoldSaucerGateRunner
 
         current = null;
         StopRoute();
+        if (entry.Game == BetweenGatesActivity.JumboCactpot)
+        {
+            JumboCactpot.JumboCactpotBrokerPath.Abort();
+        }
+
         if (entry.Game == BetweenGatesActivity.TripleTriad)
         {
             TriadRunSession.StopAllAutomation(announce: false);
             (C.TriadRunMode, C.OnlyUnobtainedCards) = savedTriad;
         }
-        else if (entry.Game != BetweenGatesActivity.MiniCactpot || switchedOnCactpot)
+        else if (!BetweenGatesList.IsCactpot(entry) || switchedOnCactpot)
         {
             C.SetModuleEnabled(BetweenGatesList.GetModuleName(entry.Game), false);
         }
@@ -997,12 +1057,18 @@ internal static unsafe class GoldSaucerGateRunner
             }
 
             var arrived = route.IsCompletedSuccessfully;
+            failedRoutes = arrived ? 0 : failedRoutes + 1;
             route = null;
             lastRouteEndUtc = DateTime.UtcNow;
             return arrived;
         }
 
         StopRoute();
+        if (routeKey != key)
+        {
+            failedRoutes = 0;
+        }
+
         if (Svc.ClientState.TerritoryType == territoryId && Vnavmesh.IsWithinHorizontalRange(position, range))
         {
             return true;

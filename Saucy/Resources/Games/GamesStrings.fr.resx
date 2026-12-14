@@ -731,4 +731,7 @@
   <data name="StartTheGATERunner" xml:space="preserve">
     <value>Démarrer l’automatisation des JACTA</value>
   </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Une fois par semaine, après le tirage : récupère vos gains à la caisse, puis achète vos tickets de la semaine avec vos PGS. Utilise les numéros choisis sur la page du Méga Cactpot.</value>
+  </data>
 </root>

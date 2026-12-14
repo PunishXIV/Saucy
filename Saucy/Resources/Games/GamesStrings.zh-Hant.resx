@@ -731,4 +731,7 @@
   <data name="StartTheGATERunner" xml:space="preserve">
     <value>啟動 GATE 自動巡迴</value>
   </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>每週一次，在開獎後：先在兌獎處領取獎金，再用你的 MGP 購買本週的彩券。號碼使用仙人仙彩頁面中的設定。</value>
+  </data>
 </root>

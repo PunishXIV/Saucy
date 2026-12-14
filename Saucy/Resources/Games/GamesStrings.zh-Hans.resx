@@ -713,4 +713,7 @@
   <data name="StartTheGATERunner" xml:space="preserve">
     <value>启动机遇任务自动巡回</value>
   </data>
+  <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>每周一次，在开奖后：先在兑奖处领取奖金，再用你的金碟币购买本周的彩票。号码使用仙人彩页面中的设置。</value>
+  </data>
 </root>

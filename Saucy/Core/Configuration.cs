@@ -248,7 +248,8 @@ public enum BetweenGatesActivity
     Mahjong,
     FinerMiner,
     MiniCactpot,
-    TripleTriad
+    TripleTriad,
+    JumboCactpot
 }
 
 [Serializable]
@@ -272,6 +273,10 @@ public class GoldSaucerGateSettings
     public BetweenGatesActivity BetweenGates { get; set; } = BetweenGatesActivity.CuffACur;
 
     public List<BetweenGatesEntry> BetweenGatesGames { get; set; } = [];
+
+    public Dictionary<ulong, DateTime> MiniCactpotDoneUntilUtc { get; set; } = [];
+
+    public Dictionary<ulong, DateTime> JumboCactpotDoneUntilUtc { get; set; } = [];
 
     public bool SliceIsRightAutoMovement { get; set; }
 
