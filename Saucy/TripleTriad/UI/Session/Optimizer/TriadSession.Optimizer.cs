@@ -284,7 +284,7 @@ public partial class TriadSession
 
     private void UpdateDeckOptimizerPause() =>
         TriadDeckOptimizerJobs.UpdatePause(
-            _pauseOptimizerForSolver ||
+            moveCalc is { IsCompleted: false } ||
             _pauseOptimizerForActiveTriad ||
             _pauseOptimizerForNavmesh ||
             _pauseOptimizerForQuestionable);

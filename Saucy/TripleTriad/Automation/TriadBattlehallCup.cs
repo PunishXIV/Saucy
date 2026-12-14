@@ -28,10 +28,12 @@ internal static unsafe partial class TriadBattlehallCup
     private const uint CupEnterRow = 4; // Enter the current tournament.
     private const uint CupRankingsRow = 6; // Ask about tournament rankings.
     private const uint CupNothingRow = 9; // Nothing.
+    private const uint CupEnterQuestionRow = 11; // Enter <tournament>?
     private const uint CupUpcomingRow = 60; // Ask about the upcoming tournament.
     private const uint CupUpcomingNothingRow = 62; // Nothing.
     private const string MatchingSheet = "custom/003/CmnGscTripleTriadMatching_00370";
     private const uint MatchingTournamentRow = 3; // Sign up for tournament matching.
+    private const uint MatchingQuestionRow = 10; // Sign up for tournament matching?
 
     private const int RequestTournamentValueIndex = 2;
     private const int RequestMatchesValueIndex = 110;
@@ -51,7 +53,6 @@ internal static unsafe partial class TriadBattlehallCup
     private static TriadRunMode savedRunMode;
     private static bool isTriadOn;
     private static bool wasInside;
-    private static bool isEntering;
     private static bool isSignedUp;
     private static bool isCupMatch;
     private static bool isResultRead;
@@ -63,6 +64,8 @@ internal static unsafe partial class TriadBattlehallCup
     private static uint points;
 
     public static bool IsRunning { get; private set; }
+
+    public static bool IsTalking => IsRunning && step != Step.Waiting;
 
     public static string Status => !IsRunning
         ? GamesStrings.Stopped
@@ -109,7 +112,6 @@ internal static unsafe partial class TriadBattlehallCup
 
         isTriadOn = false;
         wasInside = false;
-        isEntering = false;
         isSignedUp = false;
         isCupMatch = false;
         isResultRead = false;
@@ -153,7 +155,7 @@ internal static unsafe partial class TriadBattlehallCup
             return;
         }
 
-        if (MahjongSession.IsEnabled || ChocoboRacingSession.IsEnabled || GoldSaucerGateRunner.IsRunning ||
+        if (MahjongSession.IsEnabled || ChocoboRacingSession.IsEnabled || GoldSaucerGateRunner.IsRunning || BreedingRun.IsRunning ||
             (isTriadOn && !TriadRunSession.ModuleEnabled))
         {
             Stop();
@@ -272,9 +274,9 @@ internal static unsafe partial class TriadBattlehallCup
             if (SelectYesnoHelper.TryGetVisible(out var yesno))
             {
                 // Besides signing up, the recordkeeper can also ask to hand out the prize of the last cup.
-                if (EzThrottler.Throttle(ThrottleKey, ClickMs))
+                if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle(ThrottleKey, ClickMs))
                 {
-                    _ = isEntering ? SelectYesnoHelper.PressYes(yesno) : SelectYesnoHelper.PressNo(yesno);
+                    _ = IsQuestion(yesno, CupSheet, CupEnterQuestionRow) ? SelectYesnoHelper.PressYes(yesno) : SelectYesnoHelper.PressNo(yesno);
                 }
 
                 return;
@@ -309,9 +311,10 @@ internal static unsafe partial class TriadBattlehallCup
     {
         if (SelectStringHelper.TrySelectEntryByText(menu, GetText(CupSheet, CupEnterRow)))
         {
-            isEntering = true;
+            return;
         }
-        else if (SelectStringHelper.HasEntry(menu, GetText(CupSheet, CupRankingsRow)))
+
+        if (SelectStringHelper.HasEntry(menu, GetText(CupSheet, CupRankingsRow)))
         {
             isSignedUp = true;
             SelectStringHelper.TrySelectEntryByText(menu, GetText(CupSheet, CupNothingRow));
@@ -330,7 +333,7 @@ internal static unsafe partial class TriadBattlehallCup
         {
             if (SelectYesnoHelper.TryGetVisible(out var yesno))
             {
-                if (EzThrottler.Throttle(ThrottleKey, ClickMs))
+                if (IsQuestion(yesno, MatchingSheet, MatchingQuestionRow) && EzThrottler.Throttle(ThrottleKey, ClickMs))
                 {
                     SelectYesnoHelper.PressYes(yesno);
                 }
@@ -369,7 +372,7 @@ internal static unsafe partial class TriadBattlehallCup
     {
         if (Svc.Targets.Target?.BaseId == ExitBaseId && SelectYesnoHelper.TryGetVisible(out var yesno))
         {
-            if (EzThrottler.Throttle(ThrottleKey, ClickMs))
+            if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle(ThrottleKey, ClickMs))
             {
                 SelectYesnoHelper.PressYes(yesno);
             }
@@ -452,6 +455,9 @@ internal static unsafe partial class TriadBattlehallCup
 
     private static IGameObject? FindNearestAssistant() =>
         AssistantBaseIds.Select(id => ObjectHelper.FindNearestByBaseId(id)).OfType<IGameObject>().MinBy(assistant => Player.DistanceTo(assistant));
+
+    private static bool IsQuestion(AddonSelectYesno* yesno, string sheet, uint row) =>
+        SelectYesnoHelper.MatchesText(SelectYesnoHelper.GetPromptText(yesno), GetText(sheet, row));
 
     private static Lumina.Text.ReadOnly.ReadOnlySeString GetText(string sheet, uint row) =>
         Svc.Data.GetExcelSheet<RawRow>(name: sheet).GetRow(row).ReadStringColumn(1);

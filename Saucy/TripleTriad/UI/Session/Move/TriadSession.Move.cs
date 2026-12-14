@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 namespace Saucy.TripleTriad.UI;
 
 public partial class TriadSession
@@ -15,6 +16,7 @@ public partial class TriadSession
 
     private TriadNpc? genericOpponent;
     private int genericLastPlaced;
+    private Task<(int CardIdx, int BoardPos)>? moveCalc;
 
     private TriadNpc? ResolveSolverOpponent(UIStateTriadGame? stateOb)
     {
@@ -119,13 +121,15 @@ public partial class TriadSession
                     DebugScreenMemory.gameState != null &&
                     DebugScreenMemory.gameSolver != null)
                 {
-                    RunSolverAndCommit(stateOb);
+                    StartMoveCalc(stateOb);
                 }
                 else
                 {
                     ClearMove();
                 }
             }
+
+            CommitFinishedMove();
         }
         else if (hasMove && (stateOb == null || !TriadTurnState.CanBlueAct(stateOb.move, stateOb.isPlayerTurn)))
         {
@@ -135,62 +139,70 @@ public partial class TriadSession
 
     public void ResetForNewMatch() => ClearMove();
 
-    private void RunSolverAndCommit(UIStateTriadGame stateOb)
+    private void StartMoveCalc(UIStateTriadGame stateOb)
     {
-        _pauseOptimizerForSolver = true;
-        UpdateDeckOptimizerPause();
+        hasMove = false;
 
-        try
+        // The board scan keeps changing the shared solver and state while the search runs.
+        var state = new TriadGameSimulationState(DebugScreenMemory.gameState);
+        var solver = TriadGameSolver.CreateLive();
+        solver.simulation.DeepCopyModifiersFrom(DebugScreenMemory.gameSolver.simulation);
+        ((TriadGameAgentDerpyCarlo)solver.agent).RolloutOptions = SaucyParallelism.RolloutParallelOptions;
+
+        if (genericOpponent == null)
         {
-            int bestCardIdx;
-            int bestBoardPos;
-            var state = DebugScreenMemory.gameState;
-            if (genericOpponent != null)
+            moveCalc = Task.Run(() =>
             {
-                var parseCtx = new GameUIParser();
-                var redRevealed = stateOb.redDeck
-                    .Where(card => card.isPresent && !card.IsHidden)
-                    .Select(card => card.ToTriadCard(parseCtx))
-                    .OfType<TriadCard>()
-                    .ToList();
-                var blueHand = LastMatchBlueDeck?.knownCards ?? [.. DebugScreenMemory.deckBlue.cards.Where(card => card != null)];
-                TriadGenericOpponent.FindMove(DebugScreenMemory.gameSolver, state, blueHand, redRevealed, stateOb.redDeck.Count(card => !card.isPresent),
-                    Random.Shared, out bestCardIdx, out bestBoardPos,
-                    stateOb.IsDraft ? [.. TriadDraft.SlotRarities.Where((_, slot) => stateOb.redDeck[slot].IsHidden)] : null);
-            }
-            else
-            {
-                DebugScreenMemory.gameSolver.FindNextMove(state, out bestCardIdx, out bestBoardPos, out _);
-            }
-
-            var hadMove = hasMove;
-            var newCardIdx = bestCardIdx;
-            var newBoardIdx = newCardIdx < 0 ? -1 : bestBoardPos;
-
-            var forcedCardIdx = DebugScreenMemory.gameState.forcedCardIdx;
-            if (forcedCardIdx >= 0 && newCardIdx != forcedCardIdx)
-            {
-                newCardIdx = forcedCardIdx;
-            }
-
-            moveCardIdx = newCardIdx;
-            moveBoardIdx = newBoardIdx;
-            hasMove = moveCardIdx >= 0 && moveBoardIdx >= 0;
-            if (hasMove && !hadMove)
-            {
-                _moveReadyUtc = DateTime.UtcNow;
-                _thinkingPause = TimeSpan.FromMilliseconds(Random.Shared.Next(MinThinkingMs, MaxThinkingMs));
-            }
+                solver.FindNextMove(state, out var cardIdx, out var boardPos, out _);
+                return ApplyForcedCard(state, cardIdx, boardPos);
+            });
+            return;
         }
-        catch (Exception ex)
+
+        var parseCtx = new GameUIParser();
+        var redRevealed = stateOb.redDeck
+            .Where(card => card.isPresent && !card.IsHidden)
+            .Select(card => card.ToTriadCard(parseCtx))
+            .OfType<TriadCard>()
+            .ToList();
+        var redPlaced = stateOb.redDeck.Count(card => !card.isPresent);
+        var blueHand = LastMatchBlueDeck?.knownCards ?? [.. DebugScreenMemory.deckBlue.cards.Where(card => card != null)];
+        ETriadCardRarity[]? hiddenRarities = stateOb.IsDraft ? [.. TriadDraft.SlotRarities.Where((_, slot) => stateOb.redDeck[slot].IsHidden)] : null;
+        moveCalc = Task.Run(() =>
         {
-            Svc.Log.Error(ex, "[Saucy] Live move solver failed");
+            TriadGenericOpponent.FindMove(solver, state, blueHand, redRevealed, redPlaced, Random.Shared, out var cardIdx, out var boardPos, hiddenRarities);
+            return ApplyForcedCard(state, cardIdx, boardPos);
+        });
+    }
+
+    private static (int CardIdx, int BoardPos) ApplyForcedCard(TriadGameSimulationState state, int cardIdx, int boardPos) =>
+        (state.forcedCardIdx >= 0 ? state.forcedCardIdx : cardIdx, cardIdx < 0 ? -1 : boardPos);
+
+    private void CommitFinishedMove()
+    {
+        if (moveCalc is not { IsCompleted: true } finished)
+        {
+            return;
+        }
+
+        moveCalc = null;
+        if (!finished.IsCompletedSuccessfully)
+        {
+            Svc.Log.Error(finished.Exception, "[Saucy] Live move solver failed");
             ClearMove();
+            return;
         }
-        finally
+
+        (moveCardIdx, moveBoardIdx) = finished.Result;
+        hasMove = moveCardIdx >= 0 && moveBoardIdx >= 0;
+        if (!hasMove)
         {
-            _pauseOptimizerForSolver = false;
-            UpdateDeckOptimizerPause();
+            _moveReadyUtc = null;
+        }
+        else if (_moveReadyUtc == null)
+        {
+            _moveReadyUtc = DateTime.UtcNow;
+            _thinkingPause = TimeSpan.FromMilliseconds(Random.Shared.Next(MinThinkingMs, MaxThinkingMs));
         }
     }
 
@@ -201,6 +213,7 @@ public partial class TriadSession
 
     private void ClearMove()
     {
+        moveCalc = null;
         hasMove = false;
         moveCardIdx = -1;
         moveBoardIdx = -1;

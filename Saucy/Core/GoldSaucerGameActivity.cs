@@ -22,7 +22,7 @@ internal static class GoldSaucerGameActivity
             ChocoboBreeding.StableErrand.IsRunning ||
             Mahjong.MahjongSession.IsActive ||
             GoldSaucerGateRunner.IsAtGate ||
-            TriadBattlehallCup.IsRunning ||
+            TriadBattlehallCup.IsTalking ||
             IsGateAutoMovementActive())
         {
             return true;

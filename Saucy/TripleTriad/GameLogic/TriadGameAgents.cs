@@ -97,6 +97,8 @@ public class TriadGameAgentDerpyCarlo : TriadGameAgentGraphExplorer
 
     private bool isInitialized;
 
+    public ParallelOptions? RolloutOptions;
+
     public override void Initialize(TriadGameSolver? solver, int seed)
     {
         base.Initialize(solver, seed);
@@ -128,7 +130,7 @@ public class TriadGameAgentDerpyCarlo : TriadGameAgentGraphExplorer
         var numWinningWorkers = 0;
         var numDrawingWorkers = 0;
         var completedWorkers = 0;
-        var parallelOptions = SaucyParallelism.RolloutParallelOptions;
+        var parallelOptions = RolloutOptions ?? SaucyParallelism.RolloutParallelOptions;
         using var threadSolvers = new ThreadLocal<TriadGameSolver>(solver.CreateWorkerCopy);
         using var threadAgents = new ThreadLocal<TriadGameAgentRandom>(() =>
             new(null, sessionSeed + Environment.CurrentManagedThreadId));

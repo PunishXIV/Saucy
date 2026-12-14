@@ -60,7 +60,6 @@ public partial class TriadSession
     private bool _pauseOptimizerForActiveTriad;
     private bool _pauseOptimizerForNavmesh;
     private bool _pauseOptimizerForQuestionable;
-    private bool _pauseOptimizerForSolver;
 
     public int preGameBestId = -1;
     public Dictionary<int, DeckData> preGameDecks = [];
