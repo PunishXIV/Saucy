@@ -75,4 +75,19 @@
     <value>{0} 場比賽</value>
   </data>
   <data name="XWonX" xml:space="preserve"><value>{0} 獲得 {1} 次</value></data>
+  <data name="Tournaments" xml:space="preserve">
+    <value>比賽</value>
+  </data>
+  <data name="XTournaments" xml:space="preserve">
+    <value>{0} 場比賽</value>
+  </data>
+  <data name="NoTournamentsPlayed" xml:space="preserve">
+    <value>尚未參加比賽</value>
+  </data>
+  <data name="FirstPlaces" xml:space="preserve">
+    <value>第 1 名</value>
+  </data>
+  <data name="TopThreePlaces" xml:space="preserve">
+    <value>前 3 名</value>
+  </data>
 </root>

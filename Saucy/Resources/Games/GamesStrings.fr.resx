@@ -726,7 +726,7 @@
     <value>Une fois par semaine, après le tirage : récupère vos gains à la caisse, puis achète vos tickets de la semaine avec vos PGS. Utilise les numéros choisis sur la page du Méga Cactpot.</value>
   </data>
   <data name="TournamentsNonstopHelp" xml:space="preserve">
-    <value>Enchaîne les tournois officiels tant que les inscriptions sont ouvertes (les 30 premières minutes, toutes les deux heures), puis attend les suivants. Saucy se déplace, choisit les cartes et joue tout seul. Pour jouer aux JACTA et à d’autres jeux entre-temps, utilisez l’automatisation des JACTA : elle joue un tournoi par période d’inscription.</value>
+    <value>Se rend au tournoi officiel, choisit les cartes et joue pour vous, encore et encore tant que les inscriptions sont ouvertes. Elles ouvrent toutes les deux heures, pendant 30 minutes. Pour jouer aussi aux JACTA et à d’autres jeux entre-temps, utilisez l’automatisation des JACTA : elle joue un tournoi par période d’inscription.</value>
   </data>
   <data name="PlayTournaments" xml:space="preserve">
     <value>Jouer aux tournois</value>

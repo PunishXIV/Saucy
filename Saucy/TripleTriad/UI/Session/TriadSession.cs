@@ -46,6 +46,7 @@ public partial class TriadSession
     public int moveBoardIdx;
     public int moveCardIdx;
     private DateTime? _moveReadyUtc;
+    private TimeSpan _thinkingPause;
     private int _navigationOptimizerRetryCount;
     private string _navigationOptimizerRetrySessionKey = string.Empty;
 
@@ -336,11 +337,18 @@ public partial class TriadSession
         return null;
     }
 
-    public bool IsMoveReadyForPlacement() =>
-        !hasMove ||
-        (TriadRunSession.ModuleEnabled && !IsTriadBuddyLoaded()) ||
-        TriadCardFarmSession.IsModeActive() ||
-        (_moveReadyUtc.HasValue && DateTime.UtcNow - _moveReadyUtc.Value >= MoveHighlightGracePeriod);
+    public bool IsMoveReadyForPlacement(bool isAgainstPlayer)
+    {
+        if (isAgainstPlayer && DateTime.UtcNow - _moveReadyUtc < _thinkingPause)
+        {
+            return false;
+        }
+
+        return !hasMove ||
+               (TriadRunSession.ModuleEnabled && !IsTriadBuddyLoaded()) ||
+               TriadCardFarmSession.IsModeActive() ||
+               (_moveReadyUtc.HasValue && DateTime.UtcNow - _moveReadyUtc.Value >= MoveHighlightGracePeriod);
+    }
 
     private static bool IsTriadBuddyLoaded() =>
         Svc.PluginInterface.InstalledPlugins.Any(p => p.InternalName == "TriadBuddy" && p.IsLoaded);

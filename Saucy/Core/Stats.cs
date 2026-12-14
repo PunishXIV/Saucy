@@ -49,6 +49,14 @@ public class Stats
 
     public Dictionary<string, int> NPCsPlayed = [];
 
+    public int TournamentFirstPlaces = 0;
+
+    public int TournamentMGP = 0;
+
+    public int TournamentsPlayed = 0;
+
+    public int TournamentTopThrees = 0;
+
     public void AddCardDrop(uint cardId)
     {
         CardsDroppedWithSaucy++;

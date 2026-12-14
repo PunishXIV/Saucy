@@ -726,7 +726,7 @@
     <value>Einmal pro Woche, nach der Ziehung: holt an der Kasse deine Gewinne ab und kauft dann beim Händler mit deinen MGP die Lose der Woche. Nutzt die Zahlen von der Seite „Jumbo-Glückskaktor“.</value>
   </data>
   <data name="TournamentsNonstopHelp" xml:space="preserve">
-    <value>Spielt ein Manderville-Turnier nach dem anderen, solange die Anmeldung offen ist (die ersten 30 Minuten alle zwei Stunden), und wartet dann auf das nächste. Saucy reist hin, wählt die Karten und spielt von selbst. Für GATEs und andere Spiele dazwischen nutze die GATE-Automatik: Sie spielt ein Turnier pro Anmeldung.</value>
+    <value>Geht zum Manderville-Turnier, wählt die Karten und spielt für dich, immer wieder, solange die Anmeldung offen ist. Sie öffnet alle zwei Stunden für 30 Minuten. Wenn du dazwischen auch GATEs und andere Spiele willst, nutze die GATE-Automatik: Sie spielt ein Turnier pro Anmeldung.</value>
   </data>
   <data name="PlayTournaments" xml:space="preserve">
     <value>Turniere spielen</value>

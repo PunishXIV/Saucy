@@ -1,9 +1,13 @@
 using ECommons.Automation;
+using FFXIVClientStructs.FFXIV.Component.GUI;
 using System;
 namespace Saucy.TripleTriad;
 
 internal static unsafe class TriadBoardAutomation
 {
+    private const int RedStyleValueIndex = 3;
+    private const int PlayerStyle = 3;
+
     private static bool boardActiveForSnapshot;
     private static bool placingCard;
 
@@ -40,7 +44,7 @@ internal static unsafe class TriadBoardAutomation
 
         if (canPlace &&
             TriadRun.hasMove &&
-            TriadRun.IsMoveReadyForPlacement() &&
+            TriadRun.IsMoveReadyForPlacement(IsAgainstPlayer(&triadAddon->AtkUnitBase)) &&
             TriadRun.moveCardIdx >= 0 &&
             TriadRun.moveBoardIdx >= 0)
         {
@@ -50,6 +54,9 @@ internal static unsafe class TriadBoardAutomation
 
         return false;
     }
+
+    private static bool IsAgainstPlayer(AtkUnitBase* board) =>
+        board->AtkValuesCount > RedStyleValueIndex && board->AtkValues[RedStyleValueIndex].Int == PlayerStyle;
 
     private static void PlaceCard(int which, int slot)
     {

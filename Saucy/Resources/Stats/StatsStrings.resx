@@ -125,4 +125,19 @@
   <data name="XWonX" xml:space="preserve">
     <value>{0} won {1}×</value>
   </data>
+  <data name="Tournaments" xml:space="preserve">
+    <value>Tournaments</value>
+  </data>
+  <data name="XTournaments" xml:space="preserve">
+    <value>{0} tournaments</value>
+  </data>
+  <data name="NoTournamentsPlayed" xml:space="preserve">
+    <value>no tournaments played</value>
+  </data>
+  <data name="FirstPlaces" xml:space="preserve">
+    <value>1st places</value>
+  </data>
+  <data name="TopThreePlaces" xml:space="preserve">
+    <value>Top 3 places</value>
+  </data>
 </root>

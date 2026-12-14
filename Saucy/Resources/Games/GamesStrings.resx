@@ -726,7 +726,7 @@
     <value>Once a week, after the drawing: collects your prizes at the cashier, then buys your weekly tickets at the broker with your own MGP. Uses the numbers from the Jumbo Cactpot page.</value>
   </data>
   <data name="TournamentsNonstopHelp" xml:space="preserve">
-    <value>Plays one Open Tournament after another while sign-up is open, the first 30 minutes of every two hours, and then waits for the next one. Saucy travels, picks the cards and plays by itself. To play GATEs and other games in between, use the GATE runner instead: it plays one tournament per sign-up.</value>
+    <value>Goes to the Open Tournament, picks the cards and plays for you, over and over while sign-up is open. Sign-up opens every two hours, for 30 minutes. If you also want GATEs and other games in between, use the GATE runner: it plays one tournament per sign-up.</value>
   </data>
   <data name="PlayTournaments" xml:space="preserve">
     <value>Play tournaments</value>

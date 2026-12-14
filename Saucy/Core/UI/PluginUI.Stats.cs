@@ -1,6 +1,7 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Saucy.Resources.Core;
+using Saucy.Resources.Games;
 using Saucy.Resources.Stats;
 using Saucy.Resources.Triad;
 using System;
@@ -17,6 +18,9 @@ public partial class PluginUI
         (var life, var sess) = (C.Stats, C.SessionStats);
 
         DrawStatsCard(CoreStrings.TripleTriad, TriadHeadline(life), () => DrawTriadRows(life, sess));
+        DrawStatsCard(GamesStrings.OpenTournament,
+            life.TournamentsPlayed == 0 ? StatsStrings.NoTournamentsPlayed : Loc.Format(StatsStrings.XTournaments, life.TournamentsPlayed.ToString("N0")),
+            () => DrawTournamentRows(life, sess));
         DrawStatsCard(CoreStrings.CuffACur, CuffHeadline(life), () => DrawCuffRows(life, sess));
         DrawStatsCard(CoreStrings.OutOnALimb, LimbHeadline(life), () => DrawLimbRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.FinerMiner), MinerHeadline(life), () => DrawMinerRows(life, sess));
@@ -117,6 +121,20 @@ public partial class PluginUI
         (var lifeCard, var lifeCardTip) = TopCardCell(life);
         (var sessCard, var sessCardTip) = TopCardCell(sess);
         StatsRow(StatsStrings.MostWonCard, lifeCard, sessCard, tooltipLife: lifeCardTip, tooltipSess: sessCardTip);
+    }
+
+    private static void DrawTournamentRows(Stats life, Stats sess)
+    {
+        using var table = ImRaii.Table("##stats_tournament", 4, ImGuiTableFlags.NoBordersInBody | ImGuiTableFlags.SizingStretchProp);
+        if (!table)
+        {
+            return;
+        }
+        StatsHeader();
+        StatsRow(StatsStrings.Tournaments, life.TournamentsPlayed, sess.TournamentsPlayed);
+        StatsRow(StatsStrings.FirstPlaces, life.TournamentFirstPlaces, sess.TournamentFirstPlaces);
+        StatsRow(StatsStrings.TopThreePlaces, life.TournamentTopThrees, sess.TournamentTopThrees);
+        StatsRow(StatsStrings.MGPWon, life.TournamentMGP, sess.TournamentMGP, true);
     }
 
     private static void DrawCuffRows(Stats life, Stats sess)

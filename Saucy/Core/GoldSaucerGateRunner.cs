@@ -17,7 +17,6 @@ namespace Saucy;
 
 internal static unsafe partial class GoldSaucerGateRunner
 {
-    private const int ActivityCutoffSeconds = 120;
     private const int EntryCloseMarginSeconds = 30;
     private const int BellTripMinSeconds = 600;
     private const int MaxFailedRoutes = 4;
@@ -402,7 +401,7 @@ internal static unsafe partial class GoldSaucerGateRunner
             }
 
             StopRoute();
-            RetainerBellTrip.Start((SaucerTerritoryId, EventSquareNpcPosition, EventSquareNpcBaseId), IsRoundRunning);
+            RetainerBellTrip.Start(null, IsRoundRunning);
             if (RetainerBellTrip.IsActive)
             {
                 phase = Phase.Bell;
@@ -435,7 +434,8 @@ internal static unsafe partial class GoldSaucerGateRunner
         }
 
         candidate = null;
-        if (tournamentsOnly || SecondsToTournament() <= ActivityCutoffSeconds)
+        var (nextGate, secondsToGate) = FindNextGate();
+        if (tournamentsOnly || (C.GoldSaucerGates.JoinOpenTournaments && SecondsToTournament() <= secondsToGate))
         {
             if (TravelToOfficial())
             {
@@ -444,11 +444,9 @@ internal static unsafe partial class GoldSaucerGateRunner
         }
         else
         {
-            var next = GoldSaucerGateTimeline.Predict(slot + GoldSaucerGateTimeline.SlotSeconds).Type;
-            var meeting = IsSupported(next) && SecondsToNextSlot() <= ActivityCutoffSeconds ? next : Module.GateType.SliceIsRight;
-            if (TravelToGateNpc(meeting))
+            if (TravelToGateNpc(nextGate))
             {
-                PersonalSpace.KeepNear(GetGateNpcPosition(meeting));
+                PersonalSpace.KeepNear(GetGateNpcPosition(nextGate));
             }
         }
     }
@@ -475,28 +473,29 @@ internal static unsafe partial class GoldSaucerGateRunner
     private static long SecondsToNextSlot() =>
         GoldSaucerGateTimeline.SlotSeconds - (GoldSaucerGateTimeline.Now % GoldSaucerGateTimeline.SlotSeconds);
 
-    private static long SecondsToNextEvent() => Math.Min(SecondsToNextSupportedGate(), SecondsToTournament());
+    private static long SecondsToNextEvent() => Math.Min(FindNextGate().Seconds, SecondsToTournament());
 
-    private static long SecondsToNextSupportedGate()
+    private static (Module.GateType Type, long Seconds) FindNextGate()
     {
         var seconds = GoldSaucerGateTimeline.Now;
         var slot = seconds / GoldSaucerGateTimeline.SlotSeconds * GoldSaucerGateTimeline.SlotSeconds;
         var open = GoldSaucerGateTimeline.Predict(slot);
         if (slot != handledSlot && IsSupported(open.Type) && seconds - slot < open.EntrySeconds - EntryCloseMarginSeconds)
         {
-            return 0;
+            return (open.Type, 0);
         }
 
         for (var i = 1; i <= SlotsAhead; i++)
         {
             var next = slot + (i * GoldSaucerGateTimeline.SlotSeconds);
-            if (IsSupported(GoldSaucerGateTimeline.Predict(next).Type))
+            var type = GoldSaucerGateTimeline.Predict(next).Type;
+            if (IsSupported(type))
             {
-                return next - seconds;
+                return (type, next - seconds);
             }
         }
 
-        return long.MaxValue;
+        return (Module.GateType.None, long.MaxValue);
     }
 
     private static void TickAway(DateTime now)

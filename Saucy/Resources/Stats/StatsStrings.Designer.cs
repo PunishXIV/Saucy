@@ -75,6 +75,12 @@ namespace Saucy.Resources.Stats {
             }
         }
 
+        internal static string FirstPlaces {
+            get {
+                return ResourceManager.GetString("FirstPlaces", resourceCulture);
+            }
+        }
+
         internal static string Games {
             get {
                 return ResourceManager.GetString("Games", resourceCulture);
@@ -135,6 +141,12 @@ namespace Saucy.Resources.Stats {
             }
         }
 
+        internal static string NoTournamentsPlayed {
+            get {
+                return ResourceManager.GetString("NoTournamentsPlayed", resourceCulture);
+            }
+        }
+
         internal static string PerHour {
             get {
                 return ResourceManager.GetString("PerHour", resourceCulture);
@@ -177,6 +189,18 @@ namespace Saucy.Resources.Stats {
             }
         }
 
+        internal static string TopThreePlaces {
+            get {
+                return ResourceManager.GetString("TopThreePlaces", resourceCulture);
+            }
+        }
+
+        internal static string Tournaments {
+            get {
+                return ResourceManager.GetString("Tournaments", resourceCulture);
+            }
+        }
+
         internal static string Wins {
             get {
                 return ResourceManager.GetString("Wins", resourceCulture);
@@ -204,6 +228,12 @@ namespace Saucy.Resources.Stats {
         internal static string XRaces {
             get {
                 return ResourceManager.GetString("XRaces", resourceCulture);
+            }
+        }
+
+        internal static string XTournaments {
+            get {
+                return ResourceManager.GetString("XTournaments", resourceCulture);
             }
         }
 

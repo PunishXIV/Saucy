@@ -1,3 +1,4 @@
+using Dalamud.Game.DutyState;
 using ECommons;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Emj;
@@ -33,6 +34,7 @@ internal static unsafe class MahjongAutoPlay
     private const uint RonOption = 2;
     private const long ThinkMs = 700;
     private const long EndMatchRetryMs = 3000;
+    private const long LeaveDelayMs = 3000;
     private const ushort FullMatchWithoutKuitan = 650;
     private const ushort QuickMatchWithoutKuitan = 769;
     private const long ResultPageTimeoutMs = 15000;
@@ -41,6 +43,8 @@ internal static unsafe class MahjongAutoPlay
     private static uint lastState;
     private static long actAt;
     private static long resultPageLateAt;
+    private static long leaveAllowedAt;
+    private static bool saidWaiting;
     private static int riichiSlot = NoRiichi;
     private static int chiChoice;
 
@@ -66,10 +70,15 @@ internal static unsafe class MahjongAutoPlay
                 chiChoice = 0;
                 matchReported = false;
                 Array.Clear(riichiMarks);
+                ForgetDuty(0);
+                Svc.DutyState.DutyCompleted += OnDutyCompleted;
+                Svc.ClientState.TerritoryChanged += ForgetDuty;
                 Svc.Framework.Update += OnUpdate;
             }
             else
             {
+                Svc.DutyState.DutyCompleted -= OnDutyCompleted;
+                Svc.ClientState.TerritoryChanged -= ForgetDuty;
                 Svc.Framework.Update -= OnUpdate;
             }
         }
@@ -79,10 +88,42 @@ internal static unsafe class MahjongAutoPlay
 
     private static bool matchReported;
 
+    private static void OnDutyCompleted(IDutyStateEventArgs _)
+    {
+        leaveAllowedAt = Environment.TickCount64 + LeaveDelayMs;
+        if (Svc.ClientState.TerritoryType == MahjongSources.DutyTerritory)
+        {
+            Svc.Log.Information("[Mahjong] The game marked the duty as complete");
+        }
+    }
+
+    private static void ForgetDuty(uint _)
+    {
+        leaveAllowedAt = long.MaxValue;
+        saidWaiting = false;
+    }
+
+    // Closing the result windows leaves the duty, and before the game marks it complete that is a 30 minute penalty.
+    private static bool CanCloseResults()
+    {
+        if (Svc.ClientState.TerritoryType != MahjongSources.DutyTerritory || Environment.TickCount64 >= leaveAllowedAt)
+        {
+            return true;
+        }
+
+        if (!saidWaiting)
+        {
+            saidWaiting = true;
+            Decide("match result: waiting until the game marks the duty as complete");
+        }
+
+        return false;
+    }
+
     private static void OnUpdate(IFramework _)
     {
         if (GenericHelpers.TryGetAddonByName<AtkUnitBase>("EmjRankResult", out var rank) && GenericHelpers.IsAddonReady(rank) &&
-            ECommons.Throttlers.EzThrottler.Throttle("Saucy.Mahjong.RankResult", 1500))
+            CanCloseResults() && ECommons.Throttlers.EzThrottler.Throttle("Saucy.Mahjong.RankResult", 1500))
         {
             Decide("ranked result: close");
             rank->FireCallbackInt(-1);
@@ -155,7 +196,7 @@ internal static unsafe class MahjongAutoPlay
                     MatchFinished?.Invoke(place);
                 }
 
-                if (GenericHelpers.TryGetAddonByName<AtkUnitBase>("EmjTotalResult", out var results) && GenericHelpers.IsAddonReady(results))
+                if (GenericHelpers.TryGetAddonByName<AtkUnitBase>("EmjTotalResult", out var results) && GenericHelpers.IsAddonReady(results) && CanCloseResults())
                 {
                     Decide("match result: end match");
                     results->FireCallbackInt(-1);

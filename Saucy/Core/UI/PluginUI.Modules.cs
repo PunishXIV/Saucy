@@ -383,7 +383,7 @@ public unsafe partial class PluginUI
         }
 
         var sessionDelta = C.SessionStats.MGPWon + C.SessionStats.CuffMGP + C.SessionStats.LimbMGP + C.SessionStats.MinerMGP +
-                           C.SessionStats.AirForceMGP + C.SessionStats.BrawlerMGP;
+                           C.SessionStats.AirForceMGP + C.SessionStats.BrawlerMGP + C.SessionStats.TournamentMGP;
 
         return new()
         {

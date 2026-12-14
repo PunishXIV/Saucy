@@ -708,7 +708,7 @@
     <value>每周一次，在开奖后：先在兑奖处领取奖金，再用你的金碟币购买本周的彩票。号码使用仙人彩页面中的设置。</value>
   </data>
   <data name="TournamentsNonstopHelp" xml:space="preserve">
-    <value>报名开放期间（每两小时的前 30 分钟）会连续参加公开赛，之后等待下一次报名。移动、选卡和对局全部自动进行。如果想在此期间进行机遇任务和其他游戏，请使用机遇任务自动巡回：每次报名只参加一场。</value>
+    <value>自动前往公开赛、选卡并对局，报名开放期间会反复参加。报名每两小时开放一次，每次 30 分钟。如果还想在此期间进行机遇任务和其他游戏，请使用机遇任务自动巡回：每次报名只参加一场。</value>
   </data>
   <data name="PlayTournaments" xml:space="preserve">
     <value>参加公开赛</value>

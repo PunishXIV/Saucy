@@ -726,7 +726,7 @@
     <value>每週一次，在開獎後：先在兌獎處領取獎金，再用你的 MGP 購買本週的彩券。號碼使用仙人仙彩頁面中的設定。</value>
   </data>
   <data name="TournamentsNonstopHelp" xml:space="preserve">
-    <value>報名開放期間（每兩小時的前 30 分鐘）會連續參加公開賽，之後等待下一次報名。移動、選卡和對局全部自動進行。如果想在此期間進行 GATE 和其他遊戲，請使用 GATE 自動巡迴：每次報名只參加一場。</value>
+    <value>自動前往公開賽、選卡並對局，報名開放期間會反覆參加。報名每兩小時開放一次，每次 30 分鐘。如果還想在此期間進行 GATE 和其他遊戲，請使用 GATE 自動巡迴：每次報名只參加一場。</value>
   </data>
   <data name="PlayTournaments" xml:space="preserve">
     <value>參加公開賽</value>

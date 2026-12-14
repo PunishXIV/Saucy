@@ -27,9 +27,12 @@ internal static unsafe class TriadOpenTournament
     private const int PlayerCount = 8;
     private const int FirstPlaceValueIndex = 2;
     private const int ValuesPerPlayer = 11;
+    private const int RewardMgpValueIndex = 5;
 
     private static TriadRunMode? savedRunMode;
     private static string? result;
+    private static uint place;
+    private static uint mgp;
 
     public static bool IsInside => TriadBattleHall.IsOpenTournamentTerritory(Svc.ClientState.TerritoryType);
 
@@ -56,6 +59,8 @@ internal static unsafe class TriadOpenTournament
     {
         savedRunMode = C.TriadRunMode;
         result = null;
+        place = 0;
+        mgp = 0;
         C.TriadRunMode = TriadRunMode.None;
         TriadRunSession.ClearDutyFinderDefer();
         TriadRunSession.ModuleEnabled = true;
@@ -71,10 +76,20 @@ internal static unsafe class TriadOpenTournament
         TriadRunSession.StopAllAutomation(announce: false);
         C.TriadRunMode = runMode;
         savedRunMode = null;
-        if (result != null)
+        if (result == null)
         {
-            Svc.Chat.Print(result);
+            return;
         }
+
+        Svc.Chat.Print(result);
+        C.UpdateStats(static stats =>
+        {
+            stats.TournamentsPlayed++;
+            stats.TournamentFirstPlaces += place == 1 ? 1 : 0;
+            stats.TournamentTopThrees += place <= 3 ? 1 : 0;
+            stats.TournamentMGP += (int)mgp;
+        });
+        C.Save();
     }
 
     public static void TickInside()
@@ -91,6 +106,11 @@ internal static unsafe class TriadOpenTournament
 
         if (TryGetReadyWindow("TripleTriadTournamentReward", out var window))
         {
+            if (window->AtkValuesCount > RewardMgpValueIndex)
+            {
+                mgp = window->AtkValues[RewardMgpValueIndex].UInt;
+            }
+
             Click(window, LeaveButtonId);
         }
         else if (TryGetReadyWindow("TripleTriadTournamentResult", out window))
@@ -107,7 +127,8 @@ internal static unsafe class TriadOpenTournament
             var idx = FirstPlaceValueIndex + (player * ValuesPerPlayer);
             if (idx + 2 < window->AtkValuesCount && window->AtkValues[idx + 1].GetValueAsString() == Player.Name)
             {
-                result = Loc.Format(ChatStrings.OpenTournamentFinishedInPlaceXWithXPoints, window->AtkValues[idx].UInt, window->AtkValues[idx + 2].UInt);
+                place = window->AtkValues[idx].UInt;
+                result = Loc.Format(ChatStrings.OpenTournamentFinishedInPlaceXWithXPoints, place, window->AtkValues[idx + 2].UInt);
                 return;
             }
         }

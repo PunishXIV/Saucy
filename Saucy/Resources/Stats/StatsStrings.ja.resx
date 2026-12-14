@@ -125,4 +125,19 @@
   <data name="XWonX" xml:space="preserve">
     <value>{0} を {1} 回獲得</value>
   </data>
+  <data name="Tournaments" xml:space="preserve">
+    <value>トーナメント</value>
+  </data>
+  <data name="XTournaments" xml:space="preserve">
+    <value>{0}回参加</value>
+  </data>
+  <data name="NoTournamentsPlayed" xml:space="preserve">
+    <value>まだ参加していません</value>
+  </data>
+  <data name="FirstPlaces" xml:space="preserve">
+    <value>1位</value>
+  </data>
+  <data name="TopThreePlaces" xml:space="preserve">
+    <value>3位以内</value>
+  </data>
 </root>

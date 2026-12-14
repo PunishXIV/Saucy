@@ -4,6 +4,9 @@ namespace Saucy.TripleTriad.UI;
 
 public partial class TriadSession
 {
+    private const int MinThinkingMs = 1500;
+    private const int MaxThinkingMs = 4500;
+
     public static bool ForceGenericOpponent;
 
     public bool LastOpponentWasUnknown { get; private set; }
@@ -176,6 +179,7 @@ public partial class TriadSession
             if (hasMove && !hadMove)
             {
                 _moveReadyUtc = DateTime.UtcNow;
+                _thinkingPause = TimeSpan.FromMilliseconds(Random.Shared.Next(MinThinkingMs, MaxThinkingMs));
             }
         }
         catch (Exception ex)
