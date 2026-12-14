@@ -734,4 +734,31 @@
   <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
     <value>購入、登録、アビリティの習得、レース、引退、交配を、血統レベル9のチョコボがランク50になるまで行います。MGPとギルを使い、引退は取り消せません。新羽チョコボを待つ間は次のゲームに移ります。次のG.A.T.E.まで5分以上ある場合のみ開始します。</value>
   </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>カードバトルルームの大会</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>カードバトルルームに入り、開催中の大会に登録して、残り試合がなくなるまで対戦してから退出します。ホームワールドにいる必要があります。他のプレイヤーが必要なため、対戦相手が見つかるまで時間がかかることがあります。</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>大会に参加</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>カードバトルルームへ移動中</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>登録中</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>対戦相手を待っています</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>対戦中</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>カードバトルルームから退出中</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0}戦{1}勝、今回{2}ポイント、残り{3}試合</value>
+  </data>
 </root>

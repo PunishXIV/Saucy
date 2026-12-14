@@ -371,7 +371,7 @@ internal static class TriadRunSession
 
     public static bool ShouldContinue()
     {
-        if (stopAfterCurrentMatch || (C.TriadMgpStop.IsReached() && !TriadOpenTournament.IsInside))
+        if (stopAfterCurrentMatch || (C.TriadMgpStop.IsReached() && !TriadOpenTournament.IsInside && !TriadBattlehallCup.IsRunning))
         {
             return false;
         }

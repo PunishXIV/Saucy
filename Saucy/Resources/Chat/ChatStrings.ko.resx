@@ -261,4 +261,22 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
     <value>[Saucy] 오픈 토너먼트 참가를 중지했습니다.</value>
   </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] 남은 경기를 모두 치를 때까지 대전실 대회에 참가합니다.</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] 대전실 대회 종료: {0}경기 {1}승, 이번에 {2}점.</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] 아직 매칭 목록에 등록되어 있습니다. 다음 경기는 직접 수락하거나 대전실에서 나가세요.</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] 대전실 대회는 홈 서버에서만 참가할 수 있습니다.</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] 지금은 진행 중인 대전실 대회가 없습니다.</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] 대전실 대회를 더 진행할 수 없어 중지합니다.</value>
+  </data>
 </root>

@@ -38,6 +38,7 @@ public sealed partial class Saucy
             RetainerBellTrip.Tick();
             TryStartArcadeBellTrip();
             GoldSaucerGateRunner.Tick();
+            TriadBattlehallCup.Tick();
             ChocoboBreeding.BreedingRun.Tick();
             ChocoboBreeding.StableErrand.Tick();
             GoldSaucerGateTimeline.Tick();

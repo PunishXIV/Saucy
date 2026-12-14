@@ -4,6 +4,7 @@ using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
+using Lumina.Text.ReadOnly;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -53,6 +54,14 @@ public static unsafe class SelectStringHelper
     public static bool TrySelectYesEntry(AddonSelectString* menu) => TrySelectEntry(menu, YesEntryIndex);
 
     public static bool TrySelectNoEntry(AddonSelectString* menu) => TrySelectEntry(menu, NoEntryIndex);
+
+    public static bool HasEntry(AddonSelectString* menu, ReadOnlySeString text) => FindEntry(menu, text) >= 0;
+
+    public static bool TrySelectEntryByText(AddonSelectString* menu, ReadOnlySeString text) =>
+        FindEntry(menu, text) is >= 0 and var index && TrySelectEntry(menu, index);
+
+    private static int FindEntry(AddonSelectString* menu, ReadOnlySeString text) =>
+        Array.FindIndex(new AddonMaster.SelectString(menu).Entries, entry => SelectYesnoHelper.MatchesText(entry.Text, text));
 
     public static bool TrySelectEntry(AddonSelectString* menu, int index)
     {

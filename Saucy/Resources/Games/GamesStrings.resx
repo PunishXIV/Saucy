@@ -734,4 +734,31 @@
   <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
     <value>Buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. This costs MGP and gil, and retiring cannot be undone. While a fledgling is not ready yet, Saucy plays the next game. It only starts if the next GATE is at least 5 minutes away.</value>
   </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>Battlehall cup</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>Goes to the Battlehall, signs up for the current cup and plays until your matches are used up, then leaves. You need to be on your home world. Other players are needed for this, so finding an opponent can take a while.</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>Play the cup</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>Going to the Battlehall</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>Signing up</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>Waiting for an opponent</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>Playing a match</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>Leaving the Battlehall</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0} played, {1} won, {2} points this time, {3} matches left</value>
+  </data>
 </root>

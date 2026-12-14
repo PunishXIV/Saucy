@@ -162,4 +162,22 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
     <value>[Saucy] Keine weiteren Manderville-Turniere.</value>
   </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] Spiele das Weltensalon-Turnier, bis deine Partien aufgebraucht sind.</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] Weltensalon-Turnier beendet: {0} gespielt, {1} gewonnen, {2} Punkte diesmal.</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] Du stehst noch auf der Liste für die Gegnersuche. Nimm die nächste Partie selbst an oder verlasse den Weltensalon.</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] Das Weltensalon-Turnier geht nur auf deiner Stammwelt.</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] Zurzeit läuft kein Weltensalon-Turnier.</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] Beim Weltensalon-Turnier ging es nicht weiter, wird beendet.</value>
+  </data>
 </root>

@@ -261,4 +261,22 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
     <value>[Saucy] Participation aux tournois officiels arrêtée.</value>
   </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] Tournoi de l’Arène Triple Triade : je joue jusqu’à épuisement de vos matchs.</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] Tournoi de l’Arène Triple Triade arrêté : {0} joués, {1} gagnés, {2} points cette fois.</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] Vous êtes toujours sur la liste d’attente. Acceptez vous-même le prochain match ou quittez l’Arène Triple Triade.</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] Le tournoi de l’Arène Triple Triade n’est possible que sur votre Monde d’origine.</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] Aucun tournoi n’est en cours à l’Arène Triple Triade.</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] Impossible de continuer le tournoi de l’Arène Triple Triade, arrêt.</value>
+  </data>
 </root>

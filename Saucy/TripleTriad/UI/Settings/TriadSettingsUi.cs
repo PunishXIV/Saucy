@@ -45,6 +45,7 @@ internal static class TriadSettingsUi
 
         SaucyTheme.DrawCard(TriadStrings.RunMode, null, DrawRunModeBody);
         SaucyTheme.DrawCard(GamesStrings.OpenTournament, null, DrawTournamentBody);
+        SaucyTheme.DrawCard(GamesStrings.BattlehallCup, null, DrawBattlehallCupBody);
         SaucyTheme.DrawCard(GamesStrings.Options, null, DrawOptionsBody);
         SaucyTheme.DrawCard(TriadStrings.Notifications, null, DrawNotificationsBody);
         SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawDependencies);
@@ -73,6 +74,31 @@ internal static class TriadSettingsUi
         else
         {
             GoldSaucerGateRunner.Start(onlyTournaments: true);
+        }
+    }
+
+    private static void DrawBattlehallCupBody()
+    {
+        ImGui.TextWrapped(GamesStrings.BattlehallCupHelp);
+        var isRunning = TriadBattlehallCup.IsRunning;
+        if (isRunning)
+        {
+            ImGui.TextDisabled(TriadBattlehallCup.Status);
+            ImGui.TextDisabled(TriadBattlehallCup.Progress);
+        }
+
+        if (!ImGui.Button($"{(isRunning ? GamesStrings.Stop : GamesStrings.PlayTheCup)}###BattlehallCup"))
+        {
+            return;
+        }
+
+        if (isRunning)
+        {
+            TriadBattlehallCup.Stop();
+        }
+        else
+        {
+            TriadBattlehallCup.Start();
         }
     }
 

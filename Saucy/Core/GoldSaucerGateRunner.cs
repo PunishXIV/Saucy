@@ -106,7 +106,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         MahjongSession.StopForConflict(ModuleDisplayNames.GateRunner);
         var entries = C.GoldSaucerGates.BetweenGatesGames;
         var running = onlyTournaments ? null : entries.Find(static entry => BetweenGatesList.GetMachine(entry.Game) is { } machine && GoldSaucerArcadeMachineHelper.IsEnabled(machine));
-        if (TriadRunSession.ModuleEnabled || (running == null && GoldSaucerArcadeMachineHelper.AnyEnabled()))
+        if (TriadRunSession.ModuleEnabled || TriadBattlehallCup.IsRunning || (running == null && GoldSaucerArcadeMachineHelper.AnyEnabled()))
         {
             Svc.Chat.Print(ChatStrings.StopTheOtherGameAutomationBeforeStartingTheGATERunner);
             return false;

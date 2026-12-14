@@ -261,4 +261,22 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
     <value>[Saucy] Stopped playing Open Tournaments.</value>
   </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] Playing the Battlehall cup until your matches are used up.</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] Battlehall cup stopped: {0} played, {1} won, {2} points this time.</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] You are still on the matching list. Register for the next match yourself, or leave the Battlehall.</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] The Battlehall cup only works on your home world.</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] There is no Battlehall cup right now.</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] Could not get any further with the Battlehall cup, stopping.</value>
+  </data>
 </root>

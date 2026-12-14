@@ -716,4 +716,31 @@
   <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
     <value>购买、登记、学习技能、比赛、退役和繁殖，直到你拥有一只等级 50 的血统等级 9 陆行鸟。这会花费 MGP 和金币，且退役无法撤销。等待雏鸟期间会进行下一个游戏。仅在下一场机遇任务至少还有 5 分钟时开始。</value>
   </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>幻卡对战室大赛</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>前往幻卡对战室，报名当前大赛，打完剩余场次后离开。需要在原始服务器。因为需要其他玩家，寻找对手可能要花一些时间。</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>参加大赛</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>正在前往幻卡对战室</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>正在报名</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>正在等待对手</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>正在对局</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>正在离开幻卡对战室</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>已打 {0} 场，胜 {1} 场，本次 {2} 分，剩余 {3} 场</value>
+  </data>
 </root>

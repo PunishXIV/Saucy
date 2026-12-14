@@ -734,4 +734,31 @@
   <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
     <value>Achète, enregistre, enseigne, court, met à la retraite et fait saillir jusqu’à obtenir un chocobo de pedigree 9 au rang 50. Cela coûte des MGP et des gils, et la mise à la retraite est irréversible. Tant qu’un jeune chocobo n’est pas prêt, Saucy passe au jeu suivant. Ne commence que si la prochaine JACTA est dans au moins 5 minutes.</value>
   </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>Tournoi de l’Arène Triple Triade</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>Va à l’Arène Triple Triade, vous inscrit au tournoi en cours, joue jusqu’à épuisement de vos matchs, puis repart. Vous devez être sur votre Monde d’origine. D’autres joueurs sont nécessaires, trouver un adversaire peut donc prendre du temps.</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>Jouer le tournoi</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>En route vers l’Arène Triple Triade</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>Inscription en cours</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>En attente d’un adversaire</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>Match en cours</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>Sortie de l’Arène Triple Triade</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0} joués, {1} gagnés, {2} points cette fois, {3} matchs restants</value>
+  </data>
 </root>

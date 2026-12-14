@@ -261,4 +261,22 @@
   <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
     <value>[Saucy] オフィシャルトーナメントへの参加を停止しました。</value>
   </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] 残り試合がなくなるまでカードバトルルームの大会に参加します。</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会を終了しました：{0}戦{1}勝、今回{2}ポイント。</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] まだ対戦相手の募集に登録されています。次の対戦は自分で参加するか、カードバトルルームから退出してください。</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会はホームワールドでのみ参加できます。</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] 現在、カードバトルルームの大会は開催されていません。</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] カードバトルルームの大会を続行できないため、終了します。</value>
+  </data>
 </root>

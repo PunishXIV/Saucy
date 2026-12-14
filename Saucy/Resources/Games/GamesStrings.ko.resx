@@ -734,4 +734,31 @@
   <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
     <value>구입, 등록, 능력 습득, 레이스, 은퇴, 교배를 혈통 레벨 9 초코보가 랭크 50이 될 때까지 진행합니다. MGP와 길이 들며, 은퇴는 되돌릴 수 없습니다. 새끼 초코보를 기다리는 동안 다음 게임을 합니다. 다음 GATE까지 5분 이상 남았을 때만 시작합니다.</value>
   </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>대전실 대회</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>대전실로 가서 진행 중인 대회에 등록하고, 남은 경기를 모두 치른 뒤 나옵니다. 홈 서버에 있어야 합니다. 다른 플레이어가 필요하므로 상대를 찾는 데 시간이 걸릴 수 있습니다.</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>대회 참가</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>대전실로 이동 중</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>등록 중</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>상대를 기다리는 중</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>대전 중</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>대전실에서 나가는 중</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0}경기 {1}승, 이번에 {2}점, 남은 경기 {3}</value>
+  </data>
 </root>

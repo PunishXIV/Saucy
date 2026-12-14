@@ -117,6 +117,18 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string BattlehallCup {
+            get {
+                return ResourceManager.GetString("BattlehallCup", resourceCulture);
+            }
+        }
+
+        internal static string BattlehallCupHelp {
+            get {
+                return ResourceManager.GetString("BattlehallCupHelp", resourceCulture);
+            }
+        }
+
         internal static string BellTripHelp {
             get {
                 return ResourceManager.GetString("BellTripHelp", resourceCulture);
@@ -276,6 +288,12 @@ namespace Saucy.Resources.Games {
         internal static string CountWinsOnly {
             get {
                 return ResourceManager.GetString("CountWinsOnly", resourceCulture);
+            }
+        }
+
+        internal static string CupProgressXPlayedXWonXPointsXLeft {
+            get {
+                return ResourceManager.GetString("CupProgressXPlayedXWonXPointsXLeft", resourceCulture);
             }
         }
 
@@ -459,6 +477,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string GoingToTheBattlehall {
+            get {
+                return ResourceManager.GetString("GoingToTheBattlehall", resourceCulture);
+            }
+        }
+
         internal static string GoToTheGoldSaucer {
             get {
                 return ResourceManager.GetString("GoToTheGoldSaucer", resourceCulture);
@@ -540,6 +564,12 @@ namespace Saucy.Resources.Games {
         internal static string LeaveATicketBlankToRandomizeThatPurchase {
             get {
                 return ResourceManager.GetString("LeaveATicketBlankToRandomizeThatPurchase", resourceCulture);
+            }
+        }
+
+        internal static string LeavingTheBattlehall {
+            get {
+                return ResourceManager.GetString("LeavingTheBattlehall", resourceCulture);
             }
         }
 
@@ -825,6 +855,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string PlayingACupMatch {
+            get {
+                return ResourceManager.GetString("PlayingACupMatch", resourceCulture);
+            }
+        }
+
         internal static string PlayingGATE {
             get {
                 return ResourceManager.GetString("PlayingGATE", resourceCulture);
@@ -834,6 +870,12 @@ namespace Saucy.Resources.Games {
         internal static string PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT {
             get {
                 return ResourceManager.GetString("PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT", resourceCulture);
+            }
+        }
+
+        internal static string PlayTheCup {
+            get {
+                return ResourceManager.GetString("PlayTheCup", resourceCulture);
             }
         }
 
@@ -1074,6 +1116,12 @@ namespace Saucy.Resources.Games {
         internal static string ShowXMore {
             get {
                 return ResourceManager.GetString("ShowXMore", resourceCulture);
+            }
+        }
+
+        internal static string SigningUpForTheCup {
+            get {
+                return ResourceManager.GetString("SigningUpForTheCup", resourceCulture);
             }
         }
 
@@ -1344,6 +1392,12 @@ namespace Saucy.Resources.Games {
         internal static string VisitingASummoningBell {
             get {
                 return ResourceManager.GetString("VisitingASummoningBell", resourceCulture);
+            }
+        }
+
+        internal static string WaitingForAnOpponent {
+            get {
+                return ResourceManager.GetString("WaitingForAnOpponent", resourceCulture);
             }
         }
 

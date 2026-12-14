@@ -87,6 +87,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string BattlehallCupStoppedXPlayedXWonXPoints {
+            get {
+                return ResourceManager.GetString("BattlehallCupStoppedXPlayedXWonXPoints", resourceCulture);
+            }
+        }
+
         internal static string ChocoboErrandStopped {
             get {
                 return ResourceManager.GetString("ChocoboErrandStopped", resourceCulture);
@@ -120,6 +126,12 @@ namespace Saucy.Resources.Chat {
         internal static string CouldNotFindDeckXInTheSelectionList {
             get {
                 return ResourceManager.GetString("CouldNotFindDeckXInTheSelectionList", resourceCulture);
+            }
+        }
+
+        internal static string CouldNotGetAnyFurtherInTheBattlehall {
+            get {
+                return ResourceManager.GetString("CouldNotGetAnyFurtherInTheBattlehall", resourceCulture);
             }
         }
 
@@ -291,6 +303,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string PlayingTheBattlehallCup {
+            get {
+                return ResourceManager.GetString("PlayingTheBattlehallCup", resourceCulture);
+            }
+        }
+
         internal static string QuestX {
             get {
                 return ResourceManager.GetString("QuestX", resourceCulture);
@@ -351,6 +369,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string TheBattlehallCupOnlyWorksOnYourHomeWorld {
+            get {
+                return ResourceManager.GetString("TheBattlehallCupOnlyWorksOnYourHomeWorld", resourceCulture);
+            }
+        }
+
         internal static string TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV {
             get {
                 return ResourceManager.GetString("TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV", resourceCulture);
@@ -360,6 +384,12 @@ namespace Saucy.Resources.Chat {
         internal static string TheGATERunnerNeedsMappingTheRealm {
             get {
                 return ResourceManager.GetString("TheGATERunnerNeedsMappingTheRealm", resourceCulture);
+            }
+        }
+
+        internal static string ThereIsNoBattlehallCupRightNow {
+            get {
+                return ResourceManager.GetString("ThereIsNoBattlehallCupRightNow", resourceCulture);
             }
         }
 
@@ -474,6 +504,12 @@ namespace Saucy.Resources.Chat {
         internal static string YouAlreadyHaveEveryCardFromXFarmingMGPInstead {
             get {
                 return ResourceManager.GetString("YouAlreadyHaveEveryCardFromXFarmingMGPInstead", resourceCulture);
+            }
+        }
+
+        internal static string YouAreStillOnTheMatchingList {
+            get {
+                return ResourceManager.GetString("YouAreStillOnTheMatchingList", resourceCulture);
             }
         }
 

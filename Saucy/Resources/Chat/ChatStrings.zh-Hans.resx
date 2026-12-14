@@ -261,4 +261,22 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
     <value>[Saucy] 已停止参加公开赛。</value>
   </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] 开始参加幻卡对战室大赛，直到场次用完。</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] 幻卡对战室大赛已停止：共 {0} 场，胜 {1} 场，本次 {2} 分。</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] 你仍在匹配名单中。请自行接受下一场对局，或离开幻卡对战室。</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] 幻卡对战室大赛只能在原始服务器参加。</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] 目前没有进行中的幻卡对战室大赛。</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] 幻卡对战室大赛无法继续，正在停止。</value>
+  </data>
 </root>

@@ -734,4 +734,31 @@
   <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
     <value>購買、登記、學習技能、比賽、退役和繁殖，直到你擁有一隻等級 50 的血統等級 9 陸行鳥。這會花費 MGP 和金幣，且退役無法復原。等待雛鳥期間會進行下一個遊戲。僅在下一場 GATE 至少還有 5 分鐘時開始。</value>
   </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>九宮幻卡對戰室大賽</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>前往九宮幻卡對戰室，報名目前的大賽，打完剩餘場次後離開。需要在原始伺服器。因為需要其他玩家，尋找對手可能要花一些時間。</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>參加大賽</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>正在前往九宮幻卡對戰室</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>正在報名</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>正在等待對手</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>正在對局</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>正在離開九宮幻卡對戰室</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>已打 {0} 場，勝 {1} 場，本次 {2} 分，剩餘 {3} 場</value>
+  </data>
 </root>

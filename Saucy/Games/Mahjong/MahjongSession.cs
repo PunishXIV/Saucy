@@ -1,6 +1,4 @@
 using Dalamud.Game.ClientState.Conditions;
-using ECommons.Automation;
-using ECommons.Automation.UIInput;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
@@ -43,7 +41,6 @@ public sealed class MahjongModule : Module
 
 internal static unsafe class MahjongSession
 {
-    private const uint JoinButtonNodeId = 74;
     private const float TableRange = 3f;
     private const long CooldownMs = 3000;
 
@@ -321,59 +318,12 @@ internal static unsafe class MahjongSession
         }
 
         Status = "Queuing";
-        var agent = AgentContentsFinder.Instance();
-        if (!TryGetAddonByName<AtkUnitBase>("ContentsFinder", out var finder) || !finder->IsReady() || !IsConfiguredMatch(agent->SelectedDuty))
-        {
-            if (EzThrottler.Throttle("Saucy.Mahjong.OpenFinder", 2500))
-            {
-                agent->OpenRegularDuty(Cfg.Source);
-            }
-
-            return;
-        }
-
-        if (agent->SelectedContent.Count != 1 || !IsConfiguredMatch(agent->SelectedContent[0]))
-        {
-            if (EzThrottler.Throttle("Saucy.Mahjong.TickMatch", 1000))
-            {
-                TickMatchCheckbox(agent, finder);
-            }
-
-            return;
-        }
-
-        var join = finder->GetComponentButtonById(JoinButtonNodeId);
-        if (join != null && join->IsEnabled && join->AtkResNode->IsVisible() && EzThrottler.Throttle("Saucy.Mahjong.Join", 5000))
-        {
-            join->ClickAddonButton(finder);
-        }
+        DutyFinderJoin.Tick(Cfg.Source);
     }
-
-    private static bool IsConfiguredMatch(ContentsId duty) =>
-        duty.ContentType == ContentsType.Regular && duty.Id == Cfg.Source;
 
     private static bool IsMahjongDuty(ContentsId duty) =>
         duty.ContentType == ContentsType.Regular &&
         Svc.Data.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(duty.Id)?.TerritoryType.RowId == MahjongSources.DutyTerritory;
-
-    private static void TickMatchCheckbox(AgentContentsFinder* agent, AtkUnitBase* finder)
-    {
-        if (agent->SelectedContent.Count > 0)
-        {
-            Callback.Fire(finder, true, 13);
-            return;
-        }
-
-        for (var i = 0; i < agent->ContentList.Count; i++)
-        {
-            var entry = agent->ContentList[i].Value;
-            if (entry != null && IsConfiguredMatch(entry->Id))
-            {
-                Callback.Fire(finder, true, 3, (uint)(i + 1));
-                return;
-            }
-        }
-    }
 
     private static void StopTablePath()
     {

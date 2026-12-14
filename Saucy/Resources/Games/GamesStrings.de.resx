@@ -734,4 +734,31 @@
   <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
     <value>Kauft, registriert, bringt bei, läuft Rennen, versetzt in den Ruhestand und züchtet, bis du einen Chocobo mit Zuchtqualität 9 auf Rang 50 hast. Das kostet MGP und Gil, und der Ruhestand kann nicht rückgängig gemacht werden. Solange ein Jung-Chocobo noch nicht bereit ist, spielt Saucy das nächste Spiel. Beginnt nur, wenn das nächste GATE mindestens 5 Minuten entfernt ist.</value>
   </data>
+  <data name="BattlehallCup" xml:space="preserve">
+    <value>Weltensalon-Turnier</value>
+  </data>
+  <data name="BattlehallCupHelp" xml:space="preserve">
+    <value>Geht in den Weltensalon, meldet dich zum laufenden Turnier an, spielt, bis deine Partien aufgebraucht sind, und geht dann wieder. Du musst auf deiner Stammwelt sein. Dafür braucht es andere Spieler, daher kann die Gegnersuche dauern.</value>
+  </data>
+  <data name="PlayTheCup" xml:space="preserve">
+    <value>Turnier spielen</value>
+  </data>
+  <data name="GoingToTheBattlehall" xml:space="preserve">
+    <value>Auf dem Weg in den Weltensalon</value>
+  </data>
+  <data name="SigningUpForTheCup" xml:space="preserve">
+    <value>Anmeldung läuft</value>
+  </data>
+  <data name="WaitingForAnOpponent" xml:space="preserve">
+    <value>Warten auf einen Gegner</value>
+  </data>
+  <data name="PlayingACupMatch" xml:space="preserve">
+    <value>Partie läuft</value>
+  </data>
+  <data name="LeavingTheBattlehall" xml:space="preserve">
+    <value>Verlassen des Weltensalons</value>
+  </data>
+  <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
+    <value>{0} gespielt, {1} gewonnen, {2} Punkte diesmal, {3} Partien übrig</value>
+  </data>
 </root>

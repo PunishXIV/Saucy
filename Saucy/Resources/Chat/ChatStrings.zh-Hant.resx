@@ -260,4 +260,22 @@
   <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
     <value>[Saucy] 已停止參加公開賽。</value>
   </data>
+  <data name="PlayingTheBattlehallCup" xml:space="preserve">
+    <value>[Saucy] 開始參加九宮幻卡對戰室大賽，直到場次用完。</value>
+  </data>
+  <data name="BattlehallCupStoppedXPlayedXWonXPoints" xml:space="preserve">
+    <value>[Saucy] 九宮幻卡對戰室大賽已停止：共 {0} 場，勝 {1} 場，本次 {2} 分。</value>
+  </data>
+  <data name="YouAreStillOnTheMatchingList" xml:space="preserve">
+    <value>[Saucy] 你仍在配對名單中。請自行接受下一場對局，或離開九宮幻卡對戰室。</value>
+  </data>
+  <data name="TheBattlehallCupOnlyWorksOnYourHomeWorld" xml:space="preserve">
+    <value>[Saucy] 九宮幻卡對戰室大賽只能在原始伺服器參加。</value>
+  </data>
+  <data name="ThereIsNoBattlehallCupRightNow" xml:space="preserve">
+    <value>[Saucy] 目前沒有進行中的九宮幻卡對戰室大賽。</value>
+  </data>
+  <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
+    <value>[Saucy] 九宮幻卡對戰室大賽無法繼續，正在停止。</value>
+  </data>
 </root>

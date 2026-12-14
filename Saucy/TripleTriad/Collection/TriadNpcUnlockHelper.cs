@@ -22,7 +22,7 @@ internal static class TriadNpcUnlockHelper
     public static bool IsUnlocked(TriadNpc? npc, out string reason)
     {
         reason = string.Empty;
-        if (npc == null)
+        if (npc == null || TriadGenericOpponent.HasUnknownDeck(npc))
         {
             return true;
         }
