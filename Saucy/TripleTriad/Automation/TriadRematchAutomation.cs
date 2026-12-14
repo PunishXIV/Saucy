@@ -1,4 +1,5 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Excel.Sheets;
 using System;
 namespace Saucy.TripleTriad;
 
@@ -6,6 +7,8 @@ internal static unsafe class TriadRematchAutomation
 {
     private const int ResultOutcomeFallbackFrames = 120;
     private const int RematchRetryCooldownFrames = 15;
+    private const int RematchMessageAtkValueIndex = 3;
+    private const uint RematchDeclinedAddonRow = 9196; // Your opponent does not seek a rematch.
 
     private static int framesSinceRematchAttempt;
     private static bool sessionEndDismissRequested;
@@ -273,6 +276,20 @@ internal static unsafe class TriadRematchAutomation
                 return true;
             }
 
+            if (IsRematchDeclined(addon))
+            {
+                if (TryDismissTriadResult(addon))
+                {
+                    ClearRematchPending();
+                }
+                else
+                {
+                    framesSinceRematchAttempt = RematchRetryCooldownFrames;
+                }
+
+                return true;
+            }
+
             TryFireResultRematch(addon);
 
             if (DidEnterRematchFlow())
@@ -335,6 +352,11 @@ internal static unsafe class TriadRematchAutomation
             Svc.Log.Verbose(ex, "[TriadRematchAutomation] Result FireCallbackInt(0) failed");
         }
     }
+
+    private static bool IsRematchDeclined(AtkUnitBase* addon) =>
+        addon->AtkValuesCount > RematchMessageAtkValueIndex &&
+        addon->AtkValues[RematchMessageAtkValueIndex].GetValueAsString() ==
+        Svc.Data.GetExcelSheet<Addon>().GetRow(RematchDeclinedAddonRow).Text.ToString();
 
     private static bool DidEnterRematchFlow() =>
         TriadUiState.IsPrepDeckSelectVisible() || TriadUiState.IsMatchRegistrationVisible();

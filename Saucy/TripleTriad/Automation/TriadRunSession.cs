@@ -5,6 +5,7 @@ using Saucy.IPC;
 using Saucy.OtherGames;
 using Saucy.Resources.Chat;
 using System;
+using static ECommons.GenericHelpers;
 namespace Saucy.TripleTriad;
 
 internal static class TriadRunSession
@@ -337,6 +338,27 @@ internal static class TriadRunSession
         {
             TriadRematchAutomation.RequestSessionEndDismiss();
         }
+    }
+
+    public static void StopAfterCurrentMatch()
+    {
+        if (TriadMapNavigation.IsNavigationActive)
+        {
+            TriadMapNavigation.CancelActiveNavigation();
+        }
+
+        var isMatchOpen = TriadUiState.IsBoardVisible() || TriadUiState.IsResultVisible() || TriadUiState.IsMatchRegistrationVisible();
+        // Between two windows of a starting match the run would end here and leave the board unplayed.
+        if (!ModuleEnabled || stopAfterCurrentForDutyFinder || (!isMatchOpen && (TriadUiState.IsPrepDeckSelectVisible() || IsOccupied())))
+        {
+            return;
+        }
+
+        stopAfterCurrentForDutyFinder = true;
+        NavigationInfiniteRematch = false;
+        C.TriadRunMode = TriadRunMode.None;
+        TriadCardFarmSession.DeactivateSession();
+        TriadRematchAutomation.RequestSessionEndDismiss();
     }
 
     public static void ClearDutyFinderDefer() => stopAfterCurrentForDutyFinder = false;

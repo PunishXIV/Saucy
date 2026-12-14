@@ -6,6 +6,8 @@ public partial class TriadSession
 {
     public static bool ForceGenericOpponent;
 
+    public bool LastOpponentWasUnknown { get; private set; }
+
     public TriadDeck? LastMatchBlueDeck;
 
     private TriadNpc? genericOpponent;
@@ -63,6 +65,12 @@ public partial class TriadSession
         if (currentNpc != null)
         {
             lastGameNpc = currentNpc;
+            LastOpponentWasUnknown = false;
+        }
+        else if (stateOb != null && status is Status.NoErrors or Status.FailedToParseNpc)
+        {
+            lastGameNpc = null;
+            LastOpponentWasUnknown = true;
         }
 
         _pauseOptimizerForActiveTriad = stateOb != null && TriadUiState.IsBoardVisible();
@@ -144,7 +152,8 @@ public partial class TriadSession
                     .ToList();
                 var blueHand = LastMatchBlueDeck?.knownCards ?? [.. DebugScreenMemory.deckBlue.cards.Where(card => card != null)];
                 TriadGenericOpponent.FindMove(DebugScreenMemory.gameSolver, state, blueHand, redRevealed, stateOb.redDeck.Count(card => !card.isPresent),
-                    TriadGenericOpponent.Solver, Random.Shared, out bestCardIdx, out bestBoardPos);
+                    Random.Shared, out bestCardIdx, out bestBoardPos,
+                    stateOb.IsDraft ? [.. TriadDraft.SlotRarities.Where((_, slot) => stateOb.redDeck[slot].IsHidden)] : null);
             }
             else
             {

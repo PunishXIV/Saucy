@@ -92,9 +92,6 @@
   <data name="CountWinsOnly" xml:space="preserve">
     <value>Compter seulement les victoires</value>
   </data>
-  <data name="CuffACurBetweenGATEs" xml:space="preserve">
-    <value>Gilg-a-Moche entre les JACTA</value>
-  </data>
   <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
     <value>Parcourt les JACTA activées : As de l’air, La coupe est pleine et Un sacré courant d’air. Nécessite MappingTheRealm. La coupe est pleine requiert aussi Boss Mod et le déplacement automatique. Un sacré courant d’air requiert le déplacement automatique.</value>
   </data>
@@ -250,9 +247,6 @@
   </data>
   <data name="Options" xml:space="preserve">
     <value>Options</value>
-  </data>
-  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
-    <value>Oh, la hache ! entre les JACTA</value>
   </data>
   <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
     <value>Vous guide jusqu’à la zone sûre si vous vous trouvez en dehors.</value>
@@ -433,9 +427,6 @@
   </data>
   <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
     <value>Utilisez « nombre fixe de matchs » ci-dessous pour arrêter après un nombre défini de parties.</value>
-  </data>
-  <data name="WaitBetweenGATEs" xml:space="preserve">
-    <value>Attendre entre les JACTA</value>
   </data>
   <data name="WaitingForTheRaceToStart" xml:space="preserve">
     <value>En attente du départ</value>
@@ -665,14 +656,8 @@
   <data name="RecommendedAllStatsEvenly" xml:space="preserve">
     <value>Recommandé (tous les attributs à parts égales)</value>
   </data>
-  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
-    <value>Courses de chocobos entre les JACTA</value>
-  </data>
   <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
-    <value>Utilise la piste de la page des courses de chocobos. Ne s’inscrit que si la prochaine JACTA est dans au moins 5 minutes, pour revenir à temps. Sans chocobo de course, Saucy attend.</value>
-  </data>
-  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
-    <value>Mahjong domien entre les JACTA</value>
+    <value>Utilise la piste de la page des courses de chocobos. Ne s’inscrit que si la prochaine JACTA est dans au moins 5 minutes, pour revenir à temps. Sans chocobo de course, Saucy passe au jeu suivant.</value>
   </data>
   <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
     <value>Utilise la partie choisie sur la page du mahjong. Ne commence que si la prochaine JACTA est dans au moins 10 minutes et ne quitte jamais une partie en cours : une longue partie ou file d’attente peut donc vous faire manquer une JACTA.</value>
@@ -685,5 +670,65 @@
   </data>
   <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
     <value>Questionable fait la quête pour l’élevage</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>Participer aux tournois officiels de Triple Triade</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>Toutes les deux heures, dès l’ouverture des inscriptions : termine la partie en cours, vous inscrit, choisit les cartes, joue les trois manches puis revient. Les tournois passent avant les JACTA. L’inscription est impossible en équipe.</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>Au tournoi officiel</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>Jeux entre les JACTA</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>Saucy joue au premier jeu de la liste qui n’a pas atteint son objectif et qui tient avant la prochaine JACTA ou le prochain tournoi. Il ne change de jeu qu’entre deux parties. Les compteurs repartent de zéro à chaque démarrage de l’automatisation.</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>Aucun jeu : Saucy attend entre les JACTA.</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>Ajouter un jeu</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>Objectif (0 = sans limite)</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>Arrêt au rang (0 = désactivé)</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>Jusqu’à posséder toutes ses cartes</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>Choisir un adversaire</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Va voir le vendeur, achète vos tickets du jour avec vos PGS et les joue.</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>terminé</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>nouvel essai plus tard</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>Retour au Gold Saucer</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>Tournoi officiel</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>Prochaines inscriptions : {0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>Les inscriptions sont ouvertes</value>
+  </data>
+  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
+    <value>L’automatisation des JACTA vous y emmène, elle doit donc être active. Entre les tournois, elle joue vos JACTA et votre liste de jeux.</value>
+  </data>
+  <data name="StartTheGATERunner" xml:space="preserve">
+    <value>Démarrer l’automatisation des JACTA</value>
   </data>
 </root>

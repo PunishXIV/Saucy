@@ -207,4 +207,7 @@
   <data name="DomanMahjong" xml:space="preserve">
     <value>도마 마작</value>
   </data>
+  <data name="CACTPOT" xml:space="preserve">
+    <value>카택팟</value>
+  </data>
 </root>

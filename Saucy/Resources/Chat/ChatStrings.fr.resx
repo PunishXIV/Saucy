@@ -104,9 +104,6 @@
   <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
     <value>[Saucy] JACTA arrêtés. Fin du tour en cours d’abord.</value>
   </data>
-  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve">
-    <value>[Saucy] Délai dépassé en jeu. Arrêt des JACTA.</value>
-  </data>
   <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
     <value>[Saucy] Installez ou mettez à jour MappingTheRealm pour rejoindre les PNJ depuis Saucy.</value>
   </data>
@@ -130,9 +127,6 @@
   </data>
   <data name="SelectingFirstDeck" xml:space="preserve">
     <value>[Saucy] Sélection du premier deck…</value>
-  </data>
-  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve">
-    <value>[Saucy] Lancez les JACTA dans le Gold Saucer avec MappingTheRealm installé.</value>
   </data>
   <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
     <value>[Saucy] Navigation et automatisation arrêtées.</value>
@@ -245,5 +239,23 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   </data>
   <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
     <value>[Saucy] L’élevage automatique est arrêté : aucun certificat de chocobo retraité ou de jeune chocobo dans votre inventaire. Saucy ne recommence pas de lui-même.</value>
+  </data>
+  <data name="OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] Les inscriptions au tournoi officiel sont ouvertes. Départ après la partie en cours.</value>
+  </data>
+  <data name="CouldNotPlayTheOpenTournamentTryingTheNextOne" xml:space="preserve">
+    <value>[Saucy] Impossible de jouer ce tournoi officiel. Nouvel essai au prochain.</value>
+  </data>
+  <data name="OpenTournamentFinishedInPlaceXWithXPoints" xml:space="preserve">
+    <value>[Saucy] Tournoi officiel terminé : place {0} avec {1} points.</value>
+  </data>
+  <data name="TheGATERunnerNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] L’automatisation des JACTA nécessite MappingTheRealm.</value>
+  </data>
+  <data name="XDoesNotWorkRightNowTryingItAgainInYMinutes" xml:space="preserve">
+    <value>[Saucy] {0} ne fonctionne pas pour le moment. Passage à autre chose, nouvel essai dans {1} minutes.</value>
+  </data>
+  <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
+    <value>[Saucy] {0} est ignoré tant que l’élevage automatique est actif.</value>
   </data>
 </root>

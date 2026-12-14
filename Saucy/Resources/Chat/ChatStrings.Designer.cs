@@ -45,21 +45,33 @@ namespace Saucy.Resources.Chat {
             }
         }
 
-        internal static string MahjongFinishedXMatchesTurningItOff {
-            get {
-                return ResourceManager.GetString("MahjongFinishedXMatchesTurningItOff", resourceCulture);
-            }
-        }
-
-        internal static string MahjongHitAnErrorAndIsTurnedOff {
-            get {
-                return ResourceManager.GetString("MahjongHitAnErrorAndIsTurnedOff", resourceCulture);
-            }
-        }
-
         internal static string ArrivedAtXStartingTripleTriad {
             get {
                 return ResourceManager.GetString("ArrivedAtXStartingTripleTriad", resourceCulture);
+            }
+        }
+
+        internal static string AutomaticBreedingDone {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingDone", resourceCulture);
+            }
+        }
+
+        internal static string AutomaticBreedingStopped {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingStopped", resourceCulture);
+            }
+        }
+
+        internal static string AutomaticBreedingStoppedAtX {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingStoppedAtX", resourceCulture);
+            }
+        }
+
+        internal static string AutomaticBreedingStoppedFormMissing {
+            get {
+                return ResourceManager.GetString("AutomaticBreedingStoppedFormMissing", resourceCulture);
             }
         }
 
@@ -72,6 +84,12 @@ namespace Saucy.Resources.Chat {
         internal static string AutoRetainerPauseTimedOutResumingAutomation {
             get {
                 return ResourceManager.GetString("AutoRetainerPauseTimedOutResumingAutomation", resourceCulture);
+            }
+        }
+
+        internal static string ChocoboErrandStopped {
+            get {
+                return ResourceManager.GetString("ChocoboErrandStopped", resourceCulture);
             }
         }
 
@@ -93,6 +111,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string ChocoboRetireYourTurn {
+            get {
+                return ResourceManager.GetString("ChocoboRetireYourTurn", resourceCulture);
+            }
+        }
+
         internal static string CouldNotEnterThisGATEWaitingForTheNextOne {
             get {
                 return ResourceManager.GetString("CouldNotEnterThisGATEWaitingForTheNextOne", resourceCulture);
@@ -108,6 +132,12 @@ namespace Saucy.Resources.Chat {
         internal static string CouldNotOpenTripleTriadWithThisNPC {
             get {
                 return ResourceManager.GetString("CouldNotOpenTripleTriadWithThisNPC", resourceCulture);
+            }
+        }
+
+        internal static string CouldNotPlayTheOpenTournamentTryingTheNextOne {
+            get {
+                return ResourceManager.GetString("CouldNotPlayTheOpenTournamentTryingTheNextOne", resourceCulture);
             }
         }
 
@@ -189,12 +219,6 @@ namespace Saucy.Resources.Chat {
             }
         }
 
-        internal static string GATERunnerTimedOutDuringAGameStopping {
-            get {
-                return ResourceManager.GetString("GATERunnerTimedOutDuringAGameStopping", resourceCulture);
-            }
-        }
-
         internal static string GateSkipAutoMovementOff {
             get {
                 return ResourceManager.GetString("GateSkipAutoMovementOff", resourceCulture);
@@ -216,6 +240,18 @@ namespace Saucy.Resources.Chat {
         internal static string KeyboundBrawlerPlayedXMatchesAutoQueueDisabled {
             get {
                 return ResourceManager.GetString("KeyboundBrawlerPlayedXMatchesAutoQueueDisabled", resourceCulture);
+            }
+        }
+
+        internal static string MahjongFinishedXMatchesTurningItOff {
+            get {
+                return ResourceManager.GetString("MahjongFinishedXMatchesTurningItOff", resourceCulture);
+            }
+        }
+
+        internal static string MahjongHitAnErrorAndIsTurnedOff {
+            get {
+                return ResourceManager.GetString("MahjongHitAnErrorAndIsTurnedOff", resourceCulture);
             }
         }
 
@@ -243,6 +279,18 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string OpenTournamentFinishedInPlaceXWithXPoints {
+            get {
+                return ResourceManager.GetString("OpenTournamentFinishedInPlaceXWithXPoints", resourceCulture);
+            }
+        }
+
+        internal static string OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound {
+            get {
+                return ResourceManager.GetString("OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound", resourceCulture);
+            }
+        }
+
         internal static string QuestX {
             get {
                 return ResourceManager.GetString("QuestX", resourceCulture);
@@ -264,12 +312,6 @@ namespace Saucy.Resources.Chat {
         internal static string SkippingTheXGATEX {
             get {
                 return ResourceManager.GetString("SkippingTheXGATEX", resourceCulture);
-            }
-        }
-
-        internal static string StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle {
-            get {
-                return ResourceManager.GetString("StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle", resourceCulture);
             }
         }
 
@@ -306,6 +348,12 @@ namespace Saucy.Resources.Chat {
         internal static string TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV {
             get {
                 return ResourceManager.GetString("TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV", resourceCulture);
+            }
+        }
+
+        internal static string TheGATERunnerNeedsMappingTheRealm {
+            get {
+                return ResourceManager.GetString("TheGATERunnerNeedsMappingTheRealm", resourceCulture);
             }
         }
 
@@ -375,6 +423,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string XDoesNotWorkRightNowTryingItAgainInYMinutes {
+            get {
+                return ResourceManager.GetString("XDoesNotWorkRightNowTryingItAgainInYMinutes", resourceCulture);
+            }
+        }
+
         internal static string XEntryIsOpenForXMinutesX {
             get {
                 return ResourceManager.GetString("XEntryIsOpenForXMinutesX", resourceCulture);
@@ -384,6 +438,12 @@ namespace Saucy.Resources.Chat {
         internal static string XGATEIsStartingTravellingThereAfterTheCurrentRound {
             get {
                 return ResourceManager.GetString("XGATEIsStartingTravellingThereAfterTheCurrentRound", resourceCulture);
+            }
+        }
+
+        internal static string XIsSkippedWhileAutomaticBreedingRuns {
+            get {
+                return ResourceManager.GetString("XIsSkippedWhileAutomaticBreedingRuns", resourceCulture);
             }
         }
 
@@ -414,42 +474,6 @@ namespace Saucy.Resources.Chat {
         internal static string YourChocoboReachedRankXChocoboRacingIsOffNextY {
             get {
                 return ResourceManager.GetString("YourChocoboReachedRankXChocoboRacingIsOffNextY", resourceCulture);
-            }
-        }
-
-        internal static string ChocoboErrandStopped {
-            get {
-                return ResourceManager.GetString("ChocoboErrandStopped", resourceCulture);
-            }
-        }
-
-        internal static string ChocoboRetireYourTurn {
-            get {
-                return ResourceManager.GetString("ChocoboRetireYourTurn", resourceCulture);
-            }
-        }
-
-        internal static string AutomaticBreedingDone {
-            get {
-                return ResourceManager.GetString("AutomaticBreedingDone", resourceCulture);
-            }
-        }
-
-        internal static string AutomaticBreedingStopped {
-            get {
-                return ResourceManager.GetString("AutomaticBreedingStopped", resourceCulture);
-            }
-        }
-
-        internal static string AutomaticBreedingStoppedAtX {
-            get {
-                return ResourceManager.GetString("AutomaticBreedingStoppedAtX", resourceCulture);
-            }
-        }
-
-        internal static string AutomaticBreedingStoppedFormMissing {
-            get {
-                return ResourceManager.GetString("AutomaticBreedingStoppedFormMissing", resourceCulture);
             }
         }
     }

@@ -92,9 +92,6 @@
   <data name="CountWinsOnly" xml:space="preserve">
     <value>勝利のみ数える</value>
   </data>
-  <data name="CuffACurBetweenGATEs" xml:space="preserve">
-    <value>G.A.T.E.の合間にカフ ア カー</value>
-  </data>
   <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
     <value>有効にしたG.A.T.E.を順番にプレイします：出撃！ エアフォースパイロット、一閃！ 斬魔・デ・三昧、暴風！ はないきフンガー。MappingTheRealmが必要です。一閃！ 斬魔・デ・三昧にはBoss Modと自動移動も必要です。はないきフンガーには自動移動が必要です。</value>
   </data>
@@ -250,9 +247,6 @@
   </data>
   <data name="Options" xml:space="preserve">
     <value>オプション</value>
-  </data>
-  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
-    <value>G.A.T.E.の合間にアウト・オン・ア・リム</value>
   </data>
   <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
     <value>安全地帯にいないとき、そこまで経路探索して移動します。</value>
@@ -433,9 +427,6 @@
   </data>
   <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
     <value>指定した試合数で停止するには、下の「固定試合数」を使用してください。</value>
-  </data>
-  <data name="WaitBetweenGATEs" xml:space="preserve">
-    <value>G.A.T.E.の合間に待機</value>
   </data>
   <data name="WaitingForTheRaceToStart" xml:space="preserve">
     <value>レース開始待ち</value>
@@ -665,14 +656,8 @@
   <data name="RecommendedAllStatsEvenly" xml:space="preserve">
     <value>おすすめ（全能力を均等に）</value>
   </data>
-  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
-    <value>G.A.T.E.の合間にチョコボレース</value>
-  </data>
   <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
-    <value>チョコボレースのページで選んだコースを使います。次のG.A.T.E.まで5分以上ある場合のみ申請するため、開始に間に合います。競走羽がいない場合は待機します。</value>
-  </data>
-  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
-    <value>G.A.T.E.の合間にドマ式麻雀</value>
+    <value>チョコボレースのページで選んだコースを使います。次のG.A.T.E.まで5分以上ある場合のみ申請するため、開始に間に合います。競走羽がいない場合は次のゲームに移ります。</value>
   </data>
   <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
     <value>麻雀のページで選んだ対局を使います。次のG.A.T.E.まで10分以上ある場合のみ開始し、対局を途中で抜けることはありません。そのため、対局や待ち時間が長いとG.A.T.E.を逃すことがあります。</value>
@@ -685,5 +670,65 @@
   </data>
   <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
     <value>Questionableが交配のクエストを進行中</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>トリプルトライアドのオフィシャルトーナメントに参加する</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。G.A.T.E.よりもトーナメントを優先します。パーティを組んでいる間は参加登録できません。</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>オフィシャルトーナメントに参加中</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>G.A.T.E.の合間に遊ぶゲーム</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>リストの上から順に、目標に達しておらず、次のG.A.T.E.や大会までに終えられるゲームを遊びます。切り替えはゲームの合間にだけ行います。回数は自動巡回を開始するたびにリセットされます。</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>ゲームなし：G.A.T.E.の合間は待機します。</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>ゲームを追加</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>目標（0＝無制限）</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>終了ランク（0＝オフ）</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>相手のカードをすべて入手するまで</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>対戦相手を選択</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>受付まで移動し、所持しているMGPで1日分のくじを購入して遊びます。</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>後で再試行</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>ゴールドソーサーへ戻り中</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>オフィシャルトーナメント</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>次回の受付開始：{0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>現在受付中</value>
+  </data>
+  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
+    <value>移動はG.A.T.E.の自動巡回が行うため、有効にしておく必要があります。大会の合間はG.A.T.E.とゲームリストをプレイします。</value>
+  </data>
+  <data name="StartTheGATERunner" xml:space="preserve">
+    <value>G.A.T.E.の自動巡回を開始</value>
   </data>
 </root>

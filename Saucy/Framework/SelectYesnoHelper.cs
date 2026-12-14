@@ -269,7 +269,7 @@ public static unsafe class SelectYesnoHelper
         return TryGetVisible(out resolved);
     }
 
-    private static string GetPromptText(AddonSelectYesno* yesno)
+    public static string GetPromptText(AddonSelectYesno* yesno)
     {
         if (yesno->PromptText != null)
         {

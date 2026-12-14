@@ -68,7 +68,6 @@
   <data name="GATERunnerStarted" xml:space="preserve"><value>[Saucy] GATE-Automatik gestartet.</value></data>
   <data name="GATERunnerStopped" xml:space="preserve"><value>[Saucy] GATE-Automatik gestoppt.</value></data>
   <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve"><value>[Saucy] GATE-Automatik gestoppt. Beende zuerst die aktuelle Runde.</value></data>
-  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve"><value>[Saucy] Zeitüberschreitung während eines Spiels. GATE-Automatik wird gestoppt.</value></data>
   <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve"><value>[Saucy] Installiere oder aktualisiere MappingTheRealm, um NPCs von Saucy aus zu erreichen.</value></data>
   <data name="KeyboundBrawlerPlayedXMatchesAutoQueueDisabled" xml:space="preserve"><value>[Saucy] Tastenschläger: {0} Spiele absolviert. Automatische Anmeldung deaktiviert.</value></data>
   <data name="MappingTheRealmIsBusyTryAgainInAMoment" xml:space="preserve"><value>[Saucy] MappingTheRealm ist beschäftigt. Versuche es gleich erneut.</value></data>
@@ -77,7 +76,6 @@
   <data name="NavigationTimedOut" xml:space="preserve"><value>[Saucy] Zeitüberschreitung bei der Navigation.</value></data>
   <data name="QuestX" xml:space="preserve"><value>Auftrag Nr. {0}</value></data>
   <data name="SelectingFirstDeck" xml:space="preserve"><value>[Saucy] Erstes Deck wird gewählt...</value></data>
-  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve"><value>[Saucy] Starte die GATE-Automatik im Gold Saucer mit installiertem MappingTheRealm.</value></data>
   <data name="StoppedAllNavigationAndAutomation" xml:space="preserve"><value>[Saucy] Navigation und Automatisierung vollständig gestoppt.</value></data>
   <data name="StoppedNavigationTravelAndTriadAutomation" xml:space="preserve"><value>[Saucy] Navigation, Reisen und Triple-Triad-Automatik gestoppt.</value></data>
   <data name="StoppingAfterTheFirstCardDrop" xml:space="preserve"><value>[Saucy] Stoppt nach dem ersten Kartenfund.</value></data>
@@ -142,5 +140,23 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   </data>
   <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
     <value>[Saucy] Die automatische Zucht wurde angehalten: In deinem Inventar sind keine Papiere eines Chocobos im Ruhestand oder eines Jung-Chocobos. Saucy fängt nicht von selbst neu an.</value>
+  </data>
+  <data name="OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] Die Anmeldung zum Manderville-Turnier ist offen. Es geht nach der aktuellen Runde dorthin.</value>
+  </data>
+  <data name="CouldNotPlayTheOpenTournamentTryingTheNextOne" xml:space="preserve">
+    <value>[Saucy] Dieses Manderville-Turnier konnte nicht gespielt werden. Das nächste wird versucht.</value>
+  </data>
+  <data name="OpenTournamentFinishedInPlaceXWithXPoints" xml:space="preserve">
+    <value>[Saucy] Manderville-Turnier beendet: Platz {0} mit {1} Punkten.</value>
+  </data>
+  <data name="TheGATERunnerNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] Die GATE-Automatik benötigt MappingTheRealm.</value>
+  </data>
+  <data name="XDoesNotWorkRightNowTryingItAgainInYMinutes" xml:space="preserve">
+    <value>[Saucy] {0} klappt gerade nicht. Spiele etwas anderes und versuche es in {1} Minuten erneut.</value>
+  </data>
+  <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
+    <value>[Saucy] {0} wird übersprungen, solange die automatische Zucht läuft.</value>
   </data>
 </root>

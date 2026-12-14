@@ -45,57 +45,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string MahjongTableOrMatch {
+        internal static string Abilities {
             get {
-                return ResourceManager.GetString("MahjongTableOrMatch", resourceCulture);
-            }
-        }
-
-        internal static string MatchesToPlay {
-            get {
-                return ResourceManager.GetString("MatchesToPlay", resourceCulture);
-            }
-        }
-
-        internal static string OnlyFirstPlaceCountsTowardTheNumberOfMatches {
-            get {
-                return ResourceManager.GetString("OnlyFirstPlaceCountsTowardTheNumberOfMatches", resourceCulture);
-            }
-        }
-
-        internal static string MatchesLeftThisSessionX {
-            get {
-                return ResourceManager.GetString("MatchesLeftThisSessionX", resourceCulture);
-            }
-        }
-
-        internal static string Playing {
-            get {
-                return ResourceManager.GetString("Playing", resourceCulture);
-            }
-        }
-
-        internal static string GoToTheGoldSaucer {
-            get {
-                return ResourceManager.GetString("GoToTheGoldSaucer", resourceCulture);
-            }
-        }
-
-        internal static string GoToTheMahjongTables {
-            get {
-                return ResourceManager.GetString("GoToTheMahjongTables", resourceCulture);
-            }
-        }
-
-        internal static string MovingToTheTable {
-            get {
-                return ResourceManager.GetString("MovingToTheTable", resourceCulture);
-            }
-        }
-
-        internal static string SittingDown {
-            get {
-                return ResourceManager.GetString("SittingDown", resourceCulture);
+                return ResourceManager.GetString("Abilities", resourceCulture);
             }
         }
 
@@ -105,45 +57,15 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string Pacing {
-            get {
-                return ResourceManager.GetString("Pacing", resourceCulture);
-            }
-        }
-
-        internal static string FinalSprintFrom {
-            get {
-                return ResourceManager.GetString("FinalSprintFrom", resourceCulture);
-            }
-        }
-
-        internal static string FinalSprintFromHelp {
-            get {
-                return ResourceManager.GetString("FinalSprintFromHelp", resourceCulture);
-            }
-        }
-
-        internal static string Abilities {
-            get {
-                return ResourceManager.GetString("Abilities", resourceCulture);
-            }
-        }
-
-        internal static string UseAbilities {
-            get {
-                return ResourceManager.GetString("UseAbilities", resourceCulture);
-            }
-        }
-
-        internal static string SaucyUsesTheEnabledAbilitiesWhenTheyHelp {
-            get {
-                return ResourceManager.GetString("SaucyUsesTheEnabledAbilitiesWhenTheyHelp", resourceCulture);
-            }
-        }
-
         internal static string ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo {
             get {
                 return ResourceManager.GetString("ActivatesTheVBMAIPresetSoBossModSSliceIsRightModuleCanPathYo", resourceCulture);
+            }
+        }
+
+        internal static string AddAGame {
+            get {
+                return ResourceManager.GetString("AddAGame", resourceCulture);
             }
         }
 
@@ -156,6 +78,30 @@ namespace Saucy.Resources.Games {
         internal static string AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT {
             get {
                 return ResourceManager.GetString("AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT", resourceCulture);
+            }
+        }
+
+        internal static string AnswerTheRetiringQuestionsForMe {
+            get {
+                return ResourceManager.GetString("AnswerTheRetiringQuestionsForMe", resourceCulture);
+            }
+        }
+
+        internal static string AnswerTheRetiringQuestionsForMeHelp {
+            get {
+                return ResourceManager.GetString("AnswerTheRetiringQuestionsForMeHelp", resourceCulture);
+            }
+        }
+
+        internal static string AtTheOpenTournament {
+            get {
+                return ResourceManager.GetString("AtTheOpenTournament", resourceCulture);
+            }
+        }
+
+        internal static string AtTheRaceChocoboTrainer {
+            get {
+                return ResourceManager.GetString("AtTheRaceChocoboTrainer", resourceCulture);
             }
         }
 
@@ -183,6 +129,60 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string Breeding {
+            get {
+                return ResourceManager.GetString("Breeding", resourceCulture);
+            }
+        }
+
+        internal static string BreedingCapacityX {
+            get {
+                return ResourceManager.GetString("BreedingCapacityX", resourceCulture);
+            }
+        }
+
+        internal static string BreedingRunCostsXMGPYGilZForManuals {
+            get {
+                return ResourceManager.GetString("BreedingRunCostsXMGPYGilZForManuals", resourceCulture);
+            }
+        }
+
+        internal static string BreedToPedigree9Automatically {
+            get {
+                return ResourceManager.GetString("BreedToPedigree9Automatically", resourceCulture);
+            }
+        }
+
+        internal static string BreedToPedigree9AutomaticallyHelp {
+            get {
+                return ResourceManager.GetString("BreedToPedigree9AutomaticallyHelp", resourceCulture);
+            }
+        }
+
+        internal static string BuyingAtTheFeathertrader {
+            get {
+                return ResourceManager.GetString("BuyingAtTheFeathertrader", resourceCulture);
+            }
+        }
+
+        internal static string BuyingAtTheTackAndFeedTrader {
+            get {
+                return ResourceManager.GetString("BuyingAtTheTackAndFeedTrader", resourceCulture);
+            }
+        }
+
+        internal static string BuyXFromTheFeathertrader {
+            get {
+                return ResourceManager.GetString("BuyXFromTheFeathertrader", resourceCulture);
+            }
+        }
+
+        internal static string BuyXFromTheTackAndFeedTraderToBreedWithY {
+            get {
+                return ResourceManager.GetString("BuyXFromTheTackAndFeedTraderToBreedWithY", resourceCulture);
+            }
+        }
+
         internal static string Cactuar {
             get {
                 return ResourceManager.GetString("Cactuar", resourceCulture);
@@ -198,6 +198,24 @@ namespace Saucy.Resources.Games {
         internal static string CashOutAfterRounds {
             get {
                 return ResourceManager.GetString("CashOutAfterRounds", resourceCulture);
+            }
+        }
+
+        internal static string CheckingYourChocobosRank {
+            get {
+                return ResourceManager.GetString("CheckingYourChocobosRank", resourceCulture);
+            }
+        }
+
+        internal static string ChocoboRacingBetweenGATEsHelp {
+            get {
+                return ResourceManager.GetString("ChocoboRacingBetweenGATEsHelp", resourceCulture);
+            }
+        }
+
+        internal static string ChooseAnOpponent {
+            get {
+                return ResourceManager.GetString("ChooseAnOpponent", resourceCulture);
             }
         }
 
@@ -225,15 +243,21 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string UseSaucyJumboGoOrTalkToTheCactpotCashierYourself {
+        internal static string CollectYourFledglingFromKatering {
             get {
-                return ResourceManager.GetString("UseSaucyJumboGoOrTalkToTheCactpotCashierYourself", resourceCulture);
+                return ResourceManager.GetString("CollectYourFledglingFromKatering", resourceCulture);
             }
         }
 
         internal static string ComingUp {
             get {
                 return ResourceManager.GetString("ComingUp", resourceCulture);
+            }
+        }
+
+        internal static string CompleteTheQuestXToUnlockCovering {
+            get {
+                return ResourceManager.GetString("CompleteTheQuestXToUnlockCovering", resourceCulture);
             }
         }
 
@@ -246,12 +270,6 @@ namespace Saucy.Resources.Games {
         internal static string CountWinsOnly {
             get {
                 return ResourceManager.GetString("CountWinsOnly", resourceCulture);
-            }
-        }
-
-        internal static string CuffACurBetweenGATEs {
-            get {
-                return ResourceManager.GetString("CuffACurBetweenGATEs", resourceCulture);
             }
         }
 
@@ -288,6 +306,36 @@ namespace Saucy.Resources.Games {
         internal static string DodgeTheFallingSlices {
             get {
                 return ResourceManager.GetString("DodgeTheFallingSlices", resourceCulture);
+            }
+        }
+
+        internal static string DomanMahjongBetweenGATEsHelp {
+            get {
+                return ResourceManager.GetString("DomanMahjongBetweenGATEsHelp", resourceCulture);
+            }
+        }
+
+        internal static string Done {
+            get {
+                return ResourceManager.GetString("Done", resourceCulture);
+            }
+        }
+
+        internal static string DoThisForMe {
+            get {
+                return ResourceManager.GetString("DoThisForMe", resourceCulture);
+            }
+        }
+
+        internal static string DoThisForMeXGil {
+            get {
+                return ResourceManager.GetString("DoThisForMeXGil", resourceCulture);
+            }
+        }
+
+        internal static string DoThisForMeXMGP {
+            get {
+                return ResourceManager.GetString("DoThisForMeXMGP", resourceCulture);
             }
         }
 
@@ -339,9 +387,87 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string FeedTrainingAtPedigree9 {
+            get {
+                return ResourceManager.GetString("FeedTrainingAtPedigree9", resourceCulture);
+            }
+        }
+
+        internal static string FeedTrainingAtPedigree9Help {
+            get {
+                return ResourceManager.GetString("FeedTrainingAtPedigree9Help", resourceCulture);
+            }
+        }
+
+        internal static string FeedTrainingUpToXMGP {
+            get {
+                return ResourceManager.GetString("FeedTrainingUpToXMGP", resourceCulture);
+            }
+        }
+
+        internal static string FinalSprintFrom {
+            get {
+                return ResourceManager.GetString("FinalSprintFrom", resourceCulture);
+            }
+        }
+
+        internal static string FinalSprintFromHelp {
+            get {
+                return ResourceManager.GetString("FinalSprintFromHelp", resourceCulture);
+            }
+        }
+
         internal static string FinishingTheCurrentRound {
             get {
                 return ResourceManager.GetString("FinishingTheCurrentRound", resourceCulture);
+            }
+        }
+
+        internal static string FormsInYourBags {
+            get {
+                return ResourceManager.GetString("FormsInYourBags", resourceCulture);
+            }
+        }
+
+        internal static string GamesBetweenGATEs {
+            get {
+                return ResourceManager.GetString("GamesBetweenGATEs", resourceCulture);
+            }
+        }
+
+        internal static string GamesBetweenGATEsHelp {
+            get {
+                return ResourceManager.GetString("GamesBetweenGATEsHelp", resourceCulture);
+            }
+        }
+
+        internal static string GoalZeroMeansNoLimit {
+            get {
+                return ResourceManager.GetString("GoalZeroMeansNoLimit", resourceCulture);
+            }
+        }
+
+        internal static string GoingBackToTheGoldSaucer {
+            get {
+                return ResourceManager.GetString("GoingBackToTheGoldSaucer", resourceCulture);
+            }
+        }
+
+        internal static string GoToTheGoldSaucer {
+            get {
+                return ResourceManager.GetString("GoToTheGoldSaucer", resourceCulture);
+            }
+        }
+
+        internal static string GoToTheMahjongTables {
+            get {
+                return ResourceManager.GetString("GoToTheMahjongTables", resourceCulture);
+            }
+        }
+
+        internal static string HaveTheRaceChocoboTrainerRemoveXWithY {
+            get {
+                return ResourceManager.GetString("HaveTheRaceChocoboTrainerRemoveXWithY", resourceCulture);
             }
         }
 
@@ -369,6 +495,18 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string JoinOpenTournaments {
+            get {
+                return ResourceManager.GetString("JoinOpenTournaments", resourceCulture);
+            }
+        }
+
+        internal static string JoinOpenTournamentsHelp {
+            get {
+                return ResourceManager.GetString("JoinOpenTournamentsHelp", resourceCulture);
+            }
+        }
+
         internal static string LatencyCompensation {
             get {
                 return ResourceManager.GetString("LatencyCompensation", resourceCulture);
@@ -393,9 +531,21 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string LetQuestionableDoTheQuest {
+            get {
+                return ResourceManager.GetString("LetQuestionableDoTheQuest", resourceCulture);
+            }
+        }
+
         internal static string Low {
             get {
                 return ResourceManager.GetString("Low", resourceCulture);
+            }
+        }
+
+        internal static string MahjongTableOrMatch {
+            get {
+                return ResourceManager.GetString("MahjongTableOrMatch", resourceCulture);
             }
         }
 
@@ -411,6 +561,18 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string MatchesLeftThisSessionX {
+            get {
+                return ResourceManager.GetString("MatchesLeftThisSessionX", resourceCulture);
+            }
+        }
+
+        internal static string MatchesToPlay {
+            get {
+                return ResourceManager.GetString("MatchesToPlay", resourceCulture);
+            }
+        }
+
         internal static string MaximumTypingTimePerCharacterMs {
             get {
                 return ResourceManager.GetString("MaximumTypingTimePerCharacterMs", resourceCulture);
@@ -420,6 +582,12 @@ namespace Saucy.Resources.Games {
         internal static string Medium {
             get {
                 return ResourceManager.GetString("Medium", resourceCulture);
+            }
+        }
+
+        internal static string MiniCactpotBetweenGATEsHelp {
+            get {
+                return ResourceManager.GetString("MiniCactpotBetweenGATEsHelp", resourceCulture);
             }
         }
 
@@ -465,6 +633,24 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string MovingToTheTable {
+            get {
+                return ResourceManager.GetString("MovingToTheTable", resourceCulture);
+            }
+        }
+
+        internal static string NextSignUpAtX {
+            get {
+                return ResourceManager.GetString("NextSignUpAtX", resourceCulture);
+            }
+        }
+
+        internal static string NextStep {
+            get {
+                return ResourceManager.GetString("NextStep", resourceCulture);
+            }
+        }
+
         internal static string NoCuffACurMachineNearbyMoveCloserToAPunchingMachine {
             get {
                 return ResourceManager.GetString("NoCuffACurMachineNearbyMoveCloserToAPunchingMachine", resourceCulture);
@@ -483,6 +669,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string NoGamesSaucyWaitsBetweenGATEs {
+            get {
+                return ResourceManager.GetString("NoGamesSaucyWaitsBetweenGATEs", resourceCulture);
+            }
+        }
+
         internal static string NoOutOnALimbMachineNearbyMoveCloserToTheMachine {
             get {
                 return ResourceManager.GetString("NoOutOnALimbMachineNearbyMoveCloserToTheMachine", resourceCulture);
@@ -492,6 +684,12 @@ namespace Saucy.Resources.Games {
         internal static string NoPreferredLane {
             get {
                 return ResourceManager.GetString("NoPreferredLane", resourceCulture);
+            }
+        }
+
+        internal static string NoRegistrationFormsInYourBags {
+            get {
+                return ResourceManager.GetString("NoRegistrationFormsInYourBags", resourceCulture);
             }
         }
 
@@ -519,9 +717,21 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string OnlyFirstPlaceCountsTowardTheNumberOfMatches {
+            get {
+                return ResourceManager.GetString("OnlyFirstPlaceCountsTowardTheNumberOfMatches", resourceCulture);
+            }
+        }
+
         internal static string OnlyWinsCountTowardTheNumberOfRaces {
             get {
                 return ResourceManager.GetString("OnlyWinsCountTowardTheNumberOfRaces", resourceCulture);
+            }
+        }
+
+        internal static string OpenTournament {
+            get {
+                return ResourceManager.GetString("OpenTournament", resourceCulture);
             }
         }
 
@@ -567,9 +777,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string OutOnALimbBetweenGATEs {
+        internal static string Pacing {
             get {
-                return ResourceManager.GetString("OutOnALimbBetweenGATEs", resourceCulture);
+                return ResourceManager.GetString("Pacing", resourceCulture);
             }
         }
 
@@ -585,6 +795,24 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string PausedWhileYouAreInADuty {
+            get {
+                return ResourceManager.GetString("PausedWhileYouAreInADuty", resourceCulture);
+            }
+        }
+
+        internal static string PedigreeXRatingYClassZ {
+            get {
+                return ResourceManager.GetString("PedigreeXRatingYClassZ", resourceCulture);
+            }
+        }
+
+        internal static string Playing {
+            get {
+                return ResourceManager.GetString("Playing", resourceCulture);
+            }
+        }
+
         internal static string PlayingGATE {
             get {
                 return ResourceManager.GetString("PlayingGATE", resourceCulture);
@@ -594,6 +822,12 @@ namespace Saucy.Resources.Games {
         internal static string PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT {
             get {
                 return ResourceManager.GetString("PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT", resourceCulture);
+            }
+        }
+
+        internal static string PraiseDressageWhenYouRetireIt {
+            get {
+                return ResourceManager.GetString("PraiseDressageWhenYouRetireIt", resourceCulture);
             }
         }
 
@@ -618,6 +852,12 @@ namespace Saucy.Resources.Games {
         internal static string PunchTheCactuar {
             get {
                 return ResourceManager.GetString("PunchTheCactuar", resourceCulture);
+            }
+        }
+
+        internal static string QuestionableIsDoingTheQuest {
+            get {
+                return ResourceManager.GetString("QuestionableIsDoingTheQuest", resourceCulture);
             }
         }
 
@@ -651,6 +891,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string RaceUntilRankX {
+            get {
+                return ResourceManager.GetString("RaceUntilRankX", resourceCulture);
+            }
+        }
+
         internal static string Racing {
             get {
                 return ResourceManager.GetString("Racing", resourceCulture);
@@ -663,9 +909,33 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string RankXExpYOfZ {
+            get {
+                return ResourceManager.GetString("RankXExpYOfZ", resourceCulture);
+            }
+        }
+
         internal static string RareItems {
             get {
                 return ResourceManager.GetString("RareItems", resourceCulture);
+            }
+        }
+
+        internal static string ReadingYourChocobo {
+            get {
+                return ResourceManager.GetString("ReadingYourChocobo", resourceCulture);
+            }
+        }
+
+        internal static string RecommendedAllStatsEvenly {
+            get {
+                return ResourceManager.GetString("RecommendedAllStatsEvenly", resourceCulture);
+            }
+        }
+
+        internal static string RegisterXWithTheRaceChocoboTrainer {
+            get {
+                return ResourceManager.GetString("RegisterXWithTheRaceChocoboTrainer", resourceCulture);
             }
         }
 
@@ -678,6 +948,12 @@ namespace Saucy.Resources.Games {
         internal static string RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin {
             get {
                 return ResourceManager.GetString("RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin", resourceCulture);
+            }
+        }
+
+        internal static string RetireYourChocoboAtTheRaceChocoboTrainer {
+            get {
+                return ResourceManager.GetString("RetireYourChocoboAtTheRaceChocoboTrainer", resourceCulture);
             }
         }
 
@@ -741,6 +1017,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string SaucyUsesTheEnabledAbilitiesWhenTheyHelp {
+            get {
+                return ResourceManager.GetString("SaucyUsesTheEnabledAbilitiesWhenTheyHelp", resourceCulture);
+            }
+        }
+
         internal static string SaucyUsesTheEnabledItemsWhenTheyHelp {
             get {
                 return ResourceManager.GetString("SaucyUsesTheEnabledItemsWhenTheyHelp", resourceCulture);
@@ -783,6 +1065,18 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string SignUpIsOpenNow {
+            get {
+                return ResourceManager.GetString("SignUpIsOpenNow", resourceCulture);
+            }
+        }
+
+        internal static string SittingDown {
+            get {
+                return ResourceManager.GetString("SittingDown", resourceCulture);
+            }
+        }
+
         internal static string SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo {
             get {
                 return ResourceManager.GetString("SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo", resourceCulture);
@@ -801,6 +1095,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string StartTheGATERunner {
+            get {
+                return ResourceManager.GetString("StartTheGATERunner", resourceCulture);
+            }
+        }
+
         internal static string StatisticalSafeSpot {
             get {
                 return ResourceManager.GetString("StatisticalSafeSpot", resourceCulture);
@@ -813,9 +1113,21 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string Stop {
+            get {
+                return ResourceManager.GetString("Stop", resourceCulture);
+            }
+        }
+
         internal static string StopAtNextDoubleDown {
             get {
                 return ResourceManager.GetString("StopAtNextDoubleDown", resourceCulture);
+            }
+        }
+
+        internal static string StopAtRankZeroMeansOff {
+            get {
+                return ResourceManager.GetString("StopAtRankZeroMeansOff", resourceCulture);
             }
         }
 
@@ -840,6 +1152,30 @@ namespace Saucy.Resources.Games {
         internal static string Sylphstep {
             get {
                 return ResourceManager.GetString("Sylphstep", resourceCulture);
+            }
+        }
+
+        internal static string TakeMeToTheTrainer {
+            get {
+                return ResourceManager.GetString("TakeMeToTheTrainer", resourceCulture);
+            }
+        }
+
+        internal static string TakeXAndYToKateringForAPedigreeZChocobo {
+            get {
+                return ResourceManager.GetString("TakeXAndYToKateringForAPedigreeZChocobo", resourceCulture);
+            }
+        }
+
+        internal static string TalkingToKatering {
+            get {
+                return ResourceManager.GetString("TalkingToKatering", resourceCulture);
+            }
+        }
+
+        internal static string TeachXForMoreRaceEXP {
+            get {
+                return ResourceManager.GetString("TeachXForMoreRaceEXP", resourceCulture);
             }
         }
 
@@ -891,9 +1227,27 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string TournamentsNeedTheGATERunner {
+            get {
+                return ResourceManager.GetString("TournamentsNeedTheGATERunner", resourceCulture);
+            }
+        }
+
         internal static string Track {
             get {
                 return ResourceManager.GetString("Track", resourceCulture);
+            }
+        }
+
+        internal static string TrainingSessionsLeftX {
+            get {
+                return ResourceManager.GetString("TrainingSessionsLeftX", resourceCulture);
+            }
+        }
+
+        internal static string TravellingToChocoboSquare {
+            get {
+                return ResourceManager.GetString("TravellingToChocoboSquare", resourceCulture);
             }
         }
 
@@ -903,9 +1257,27 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string TravellingToKatering {
+            get {
+                return ResourceManager.GetString("TravellingToKatering", resourceCulture);
+            }
+        }
+
+        internal static string TravellingToTheFeathertrader {
+            get {
+                return ResourceManager.GetString("TravellingToTheFeathertrader", resourceCulture);
+            }
+        }
+
         internal static string TravelToAndPlaySupportedGATEs {
             get {
                 return ResourceManager.GetString("TravelToAndPlaySupportedGATEs", resourceCulture);
+            }
+        }
+
+        internal static string TryingAgainLater {
+            get {
+                return ResourceManager.GetString("TryingAgainLater", resourceCulture);
             }
         }
 
@@ -921,15 +1293,39 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string UntilIOwnAllOfTheirCards {
+            get {
+                return ResourceManager.GetString("UntilIOwnAllOfTheirCards", resourceCulture);
+            }
+        }
+
         internal static string Upcoming {
             get {
                 return ResourceManager.GetString("Upcoming", resourceCulture);
             }
         }
 
+        internal static string UseAbilities {
+            get {
+                return ResourceManager.GetString("UseAbilities", resourceCulture);
+            }
+        }
+
         internal static string UseFixedMatchCountBelowToStopAfterASetNumberOfGames {
             get {
                 return ResourceManager.GetString("UseFixedMatchCountBelowToStopAfterASetNumberOfGames", resourceCulture);
+            }
+        }
+
+        internal static string UseSaucyJumboGoOrTalkToTheCactpotCashierYourself {
+            get {
+                return ResourceManager.GetString("UseSaucyJumboGoOrTalkToTheCactpotCashierYourself", resourceCulture);
+            }
+        }
+
+        internal static string UseYourXTrainingSessionsWithGrade3Feed {
+            get {
+                return ResourceManager.GetString("UseYourXTrainingSessionsWithGrade3Feed", resourceCulture);
             }
         }
 
@@ -942,12 +1338,6 @@ namespace Saucy.Resources.Games {
         internal static string VisitingASummoningBell {
             get {
                 return ResourceManager.GetString("VisitingASummoningBell", resourceCulture);
-            }
-        }
-
-        internal static string WaitBetweenGATEs {
-            get {
-                return ResourceManager.GetString("WaitBetweenGATEs", resourceCulture);
             }
         }
 
@@ -1005,39 +1395,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string Breeding {
-            get {
-                return ResourceManager.GetString("Breeding", resourceCulture);
-            }
-        }
-
-        internal static string NextStep {
-            get {
-                return ResourceManager.GetString("NextStep", resourceCulture);
-            }
-        }
-
         internal static string YourChocobo {
             get {
                 return ResourceManager.GetString("YourChocobo", resourceCulture);
-            }
-        }
-
-        internal static string FormsInYourBags {
-            get {
-                return ResourceManager.GetString("FormsInYourBags", resourceCulture);
-            }
-        }
-
-        internal static string NoRegistrationFormsInYourBags {
-            get {
-                return ResourceManager.GetString("NoRegistrationFormsInYourBags", resourceCulture);
-            }
-        }
-
-        internal static string ReadingYourChocobo {
-            get {
-                return ResourceManager.GetString("ReadingYourChocobo", resourceCulture);
             }
         }
 
@@ -1047,93 +1407,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string RankXExpYOfZ {
-            get {
-                return ResourceManager.GetString("RankXExpYOfZ", resourceCulture);
-            }
-        }
-
-        internal static string PedigreeXRatingYClassZ {
-            get {
-                return ResourceManager.GetString("PedigreeXRatingYClassZ", resourceCulture);
-            }
-        }
-
-        internal static string TrainingSessionsLeftX {
-            get {
-                return ResourceManager.GetString("TrainingSessionsLeftX", resourceCulture);
-            }
-        }
-
-        internal static string BreedingCapacityX {
-            get {
-                return ResourceManager.GetString("BreedingCapacityX", resourceCulture);
-            }
-        }
-
-        internal static string BuyXFromTheFeathertrader {
-            get {
-                return ResourceManager.GetString("BuyXFromTheFeathertrader", resourceCulture);
-            }
-        }
-
-        internal static string RegisterXWithTheRaceChocoboTrainer {
-            get {
-                return ResourceManager.GetString("RegisterXWithTheRaceChocoboTrainer", resourceCulture);
-            }
-        }
-
         internal static string YourFledglingIsReadyOnX {
             get {
                 return ResourceManager.GetString("YourFledglingIsReadyOnX", resourceCulture);
-            }
-        }
-
-        internal static string CollectYourFledglingFromKatering {
-            get {
-                return ResourceManager.GetString("CollectYourFledglingFromKatering", resourceCulture);
-            }
-        }
-
-        internal static string BuyXFromTheTackAndFeedTraderToBreedWithY {
-            get {
-                return ResourceManager.GetString("BuyXFromTheTackAndFeedTraderToBreedWithY", resourceCulture);
-            }
-        }
-
-        internal static string TakeXAndYToKateringForAPedigreeZChocobo {
-            get {
-                return ResourceManager.GetString("TakeXAndYToKateringForAPedigreeZChocobo", resourceCulture);
-            }
-        }
-
-        internal static string TeachXForMoreRaceEXP {
-            get {
-                return ResourceManager.GetString("TeachXForMoreRaceEXP", resourceCulture);
-            }
-        }
-
-        internal static string RaceUntilRankX {
-            get {
-                return ResourceManager.GetString("RaceUntilRankX", resourceCulture);
-            }
-        }
-
-        internal static string UseYourXTrainingSessionsWithGrade3Feed {
-            get {
-                return ResourceManager.GetString("UseYourXTrainingSessionsWithGrade3Feed", resourceCulture);
-            }
-        }
-
-        internal static string RetireYourChocoboAtTheRaceChocoboTrainer {
-            get {
-                return ResourceManager.GetString("RetireYourChocoboAtTheRaceChocoboTrainer", resourceCulture);
-            }
-        }
-
-        internal static string PraiseDressageWhenYouRetireIt {
-            get {
-                return ResourceManager.GetString("PraiseDressageWhenYouRetireIt", resourceCulture);
             }
         }
 
@@ -1143,195 +1419,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string CheckingYourChocobosRank {
-            get {
-                return ResourceManager.GetString("CheckingYourChocobosRank", resourceCulture);
-            }
-        }
-
-        internal static string HaveTheRaceChocoboTrainerRemoveXWithY {
-            get {
-                return ResourceManager.GetString("HaveTheRaceChocoboTrainerRemoveXWithY", resourceCulture);
-            }
-        }
-
-        internal static string DoThisForMeXMGP {
-            get {
-                return ResourceManager.GetString("DoThisForMeXMGP", resourceCulture);
-            }
-        }
-
-        internal static string Stop {
-            get {
-                return ResourceManager.GetString("Stop", resourceCulture);
-            }
-        }
-
-        internal static string TravellingToChocoboSquare {
-            get {
-                return ResourceManager.GetString("TravellingToChocoboSquare", resourceCulture);
-            }
-        }
-
-        internal static string BuyingAtTheTackAndFeedTrader {
-            get {
-                return ResourceManager.GetString("BuyingAtTheTackAndFeedTrader", resourceCulture);
-            }
-        }
-
-        internal static string AtTheRaceChocoboTrainer {
-            get {
-                return ResourceManager.GetString("AtTheRaceChocoboTrainer", resourceCulture);
-            }
-        }
-
-        internal static string TakeMeToTheTrainer {
-            get {
-                return ResourceManager.GetString("TakeMeToTheTrainer", resourceCulture);
-            }
-        }
-
         internal static string YourTurnAnswerTheTrainer {
             get {
                 return ResourceManager.GetString("YourTurnAnswerTheTrainer", resourceCulture);
-            }
-        }
-
-        internal static string DoThisForMe {
-            get {
-                return ResourceManager.GetString("DoThisForMe", resourceCulture);
-            }
-        }
-
-        internal static string DoThisForMeXGil {
-            get {
-                return ResourceManager.GetString("DoThisForMeXGil", resourceCulture);
-            }
-        }
-
-        internal static string TravellingToKatering {
-            get {
-                return ResourceManager.GetString("TravellingToKatering", resourceCulture);
-            }
-        }
-
-        internal static string TalkingToKatering {
-            get {
-                return ResourceManager.GetString("TalkingToKatering", resourceCulture);
-            }
-        }
-
-        internal static string TravellingToTheFeathertrader {
-            get {
-                return ResourceManager.GetString("TravellingToTheFeathertrader", resourceCulture);
-            }
-        }
-
-        internal static string BuyingAtTheFeathertrader {
-            get {
-                return ResourceManager.GetString("BuyingAtTheFeathertrader", resourceCulture);
-            }
-        }
-
-        internal static string AnswerTheRetiringQuestionsForMe {
-            get {
-                return ResourceManager.GetString("AnswerTheRetiringQuestionsForMe", resourceCulture);
-            }
-        }
-
-        internal static string AnswerTheRetiringQuestionsForMeHelp {
-            get {
-                return ResourceManager.GetString("AnswerTheRetiringQuestionsForMeHelp", resourceCulture);
-            }
-        }
-
-        internal static string BreedToPedigree9Automatically {
-            get {
-                return ResourceManager.GetString("BreedToPedigree9Automatically", resourceCulture);
-            }
-        }
-
-        internal static string BreedToPedigree9AutomaticallyHelp {
-            get {
-                return ResourceManager.GetString("BreedToPedigree9AutomaticallyHelp", resourceCulture);
-            }
-        }
-
-        internal static string BreedingRunCostsXMGPYGilZForManuals {
-            get {
-                return ResourceManager.GetString("BreedingRunCostsXMGPYGilZForManuals", resourceCulture);
-            }
-        }
-
-        internal static string PausedWhileYouAreInADuty {
-            get {
-                return ResourceManager.GetString("PausedWhileYouAreInADuty", resourceCulture);
-            }
-        }
-
-        internal static string FeedTrainingAtPedigree9 {
-            get {
-                return ResourceManager.GetString("FeedTrainingAtPedigree9", resourceCulture);
-            }
-        }
-
-        internal static string FeedTrainingAtPedigree9Help {
-            get {
-                return ResourceManager.GetString("FeedTrainingAtPedigree9Help", resourceCulture);
-            }
-        }
-
-        internal static string FeedTrainingUpToXMGP {
-            get {
-                return ResourceManager.GetString("FeedTrainingUpToXMGP", resourceCulture);
-            }
-        }
-
-        internal static string RecommendedAllStatsEvenly {
-            get {
-                return ResourceManager.GetString("RecommendedAllStatsEvenly", resourceCulture);
-            }
-        }
-
-        internal static string ChocoboRacingBetweenGATEs {
-            get {
-                return ResourceManager.GetString("ChocoboRacingBetweenGATEs", resourceCulture);
-            }
-        }
-
-        internal static string ChocoboRacingBetweenGATEsHelp {
-            get {
-                return ResourceManager.GetString("ChocoboRacingBetweenGATEsHelp", resourceCulture);
-            }
-        }
-
-        internal static string DomanMahjongBetweenGATEs {
-            get {
-                return ResourceManager.GetString("DomanMahjongBetweenGATEs", resourceCulture);
-            }
-        }
-
-        internal static string DomanMahjongBetweenGATEsHelp {
-            get {
-                return ResourceManager.GetString("DomanMahjongBetweenGATEsHelp", resourceCulture);
-            }
-        }
-
-        internal static string CompleteTheQuestXToUnlockCovering {
-            get {
-                return ResourceManager.GetString("CompleteTheQuestXToUnlockCovering", resourceCulture);
-            }
-        }
-
-        internal static string LetQuestionableDoTheQuest {
-            get {
-                return ResourceManager.GetString("LetQuestionableDoTheQuest", resourceCulture);
-            }
-        }
-
-        internal static string QuestionableIsDoingTheQuest {
-            get {
-                return ResourceManager.GetString("QuestionableIsDoingTheQuest", resourceCulture);
             }
         }
     }

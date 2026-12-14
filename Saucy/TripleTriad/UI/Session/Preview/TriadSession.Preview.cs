@@ -84,8 +84,7 @@ public partial class TriadSession
         }
 
         var parseCtx = new GameUIParser();
-        var cachedNpc = parseCtx.ParseNpc(uiReaderPrep.cachedState.npc, false) ??
-                        parseCtx.ParseNpcNameStart(uiReaderPrep.cachedState.npc, false);
+        var cachedNpc = uiReaderPrep.cachedState.ToTriadNpc(parseCtx);
         if (cachedNpc == null || cachedNpc.Id != npc.Id)
         {
             return;
@@ -121,7 +120,7 @@ public partial class TriadSession
 
     public void TickWorldTargetDeckOptimizer()
     {
-        if (!ShouldBuildOptimizedDeck() ||
+        if (!ShouldBuildOptimizedNpcDeck ||
             TriadMapNavigation.IsNavigationActive)
         {
             lastWorldTargetOptimizerNpcId = -1;

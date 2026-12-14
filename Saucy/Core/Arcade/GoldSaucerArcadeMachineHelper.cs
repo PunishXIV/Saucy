@@ -10,12 +10,15 @@ internal static class GoldSaucerArcadeMachineHelper
         [GoldSaucerArcadeMachine.Cuff, GoldSaucerArcadeMachine.Limb, GoldSaucerArcadeMachine.Miner];
 
     public static bool IsEnabled(GoldSaucerArcadeMachine machine) =>
+        C.IsModuleEnabled(GetModuleName(machine));
+
+    public static string GetModuleName(GoldSaucerArcadeMachine machine) =>
         machine switch
         {
-            GoldSaucerArcadeMachine.Cuff => C.IsModuleEnabled(ModuleNames.CuffACur),
-            GoldSaucerArcadeMachine.Limb => C.IsModuleEnabled(ModuleNames.OutOnALimb),
-            GoldSaucerArcadeMachine.Miner => C.IsModuleEnabled(ModuleNames.FinerMiner),
-            var _ => false
+            GoldSaucerArcadeMachine.Cuff => ModuleNames.CuffACur,
+            GoldSaucerArcadeMachine.Limb => ModuleNames.OutOnALimb,
+            GoldSaucerArcadeMachine.Miner => ModuleNames.FinerMiner,
+            var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
     public static bool AnyEnabled()

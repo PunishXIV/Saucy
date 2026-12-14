@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 namespace Saucy.TripleTriad.UI;
 
 public class UIStateTriadCard : IEquatable<UIStateTriadCard>
@@ -79,6 +80,20 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
     public bool animationPending;
     public int forcedSlot = -1;
 
+    public void SwapSides()
+    {
+        (blueDeck, redDeck) = (redDeck, blueDeck);
+        foreach (var card in blueDeck.Concat(redDeck).Concat(board))
+        {
+            card.owner = card.owner switch
+            {
+                1 => 2,
+                2 => 1,
+                _ => card.owner
+            };
+        }
+    }
+
     public bool Equals(UIStateTriadGame? other)
     {
         if (other == null)
@@ -130,7 +145,10 @@ public class UIStateTriadGame : IEquatable<UIStateTriadGame>
         return true;
     }
 
-    public TriadNpc? ToTriadNpc(GameUIParser ctx) => TriadTargetNpc.FromActiveMatch() ?? ToTriadNpcByName(ctx);
+    public bool IsDraft => rules.Contains("Draft");
+
+    // NPCs draft new cards too, so their usual deck says nothing in a Draft match.
+    public TriadNpc? ToTriadNpc(GameUIParser ctx) => IsDraft ? null : TriadTargetNpc.FromActiveMatch() ?? ToTriadNpcByName(ctx);
 
     private TriadNpc? ToTriadNpcByName(GameUIParser ctx)
     {

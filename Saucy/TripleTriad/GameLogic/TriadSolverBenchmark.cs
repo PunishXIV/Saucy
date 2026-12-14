@@ -17,8 +17,7 @@ internal static class TriadSolverBenchmark
     private enum Contender
     {
         NpcDeck,
-        Guessing,
-        LookAhead
+        Guessing
     }
 
     private static readonly Type[] DeckReshapingRules =
@@ -173,7 +172,6 @@ internal static class TriadSolverBenchmark
                     else
                     {
                         TriadGenericOpponent.FindMove(blueSolver, state, blueHand, redRevealed, state.deckRed.numPlaced,
-                            contender == Contender.LookAhead ? TriadUnknownOpponentSolver.LookAhead : TriadUnknownOpponentSolver.Guessing,
                             random, out cardIdx, out boardPos);
                     }
 

@@ -104,9 +104,6 @@
   <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
     <value>[Saucy] GATE 자동 진행을 중지했습니다. 현재 라운드가 끝난 후 종료합니다.</value>
   </data>
-  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve">
-    <value>[Saucy] 게임 중 GATE 자동 진행 시간이 초과되어 중지합니다.</value>
-  </data>
   <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
     <value>[Saucy] Saucy에서 NPC에게 이동하려면 MappingTheRealm을 설치하거나 업데이트하세요.</value>
   </data>
@@ -130,9 +127,6 @@
   </data>
   <data name="SelectingFirstDeck" xml:space="preserve">
     <value>[Saucy] 첫 번째 덱을 선택하는 중...</value>
-  </data>
-  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve">
-    <value>[Saucy] MappingTheRealm을 설치한 뒤 골드 소서에서 GATE 자동 진행을 시작하세요.</value>
   </data>
   <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
     <value>[Saucy] 모든 경로 탐색과 자동화를 중지했습니다.</value>
@@ -245,5 +239,23 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   </data>
   <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
     <value>[Saucy] 자동 육성을 중지했습니다. 소지품에 은퇴했거나 새끼인 초코보의 등록증이 없습니다. 스스로 처음부터 다시 시작하지 않습니다.</value>
+  </data>
+  <data name="OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] 오픈 토너먼트 접수가 시작되었습니다. 현재 라운드를 마치고 이동합니다.</value>
+  </data>
+  <data name="CouldNotPlayTheOpenTournamentTryingTheNextOne" xml:space="preserve">
+    <value>[Saucy] 이번 오픈 토너먼트에 참가하지 못했습니다. 다음 토너먼트에 다시 시도합니다.</value>
+  </data>
+  <data name="OpenTournamentFinishedInPlaceXWithXPoints" xml:space="preserve">
+    <value>[Saucy] 오픈 토너먼트 종료: {0}위, {1}점.</value>
+  </data>
+  <data name="TheGATERunnerNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] GATE 자동 순회에는 MappingTheRealm이 필요합니다.</value>
+  </data>
+  <data name="XDoesNotWorkRightNowTryingItAgainInYMinutes" xml:space="preserve">
+    <value>[Saucy] 지금은 {0}을(를) 할 수 없습니다. 다른 게임을 하고 {1}분 뒤에 다시 시도합니다.</value>
+  </data>
+  <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
+    <value>[Saucy] 자동 번식 중에는 {0}을(를) 건너뜁니다.</value>
   </data>
 </root>

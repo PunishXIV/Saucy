@@ -12,6 +12,7 @@ using Saucy.IPC;
 using Saucy.KeyboundBrawler;
 using Saucy.Resources.Chat;
 using System;
+using System.Numerics;
 using System.Threading.Tasks;
 using static ECommons.GenericHelpers;
 
@@ -50,6 +51,7 @@ internal static unsafe class MahjongSession
     private static long nextStartAt;
     private static long tableMoveAt;
     private static Task? tablePath;
+    private static bool tripPending;
 
     public static string Status { get; private set; } = "Waiting";
 
@@ -79,6 +81,9 @@ internal static unsafe class MahjongSession
             DisableConflictingModules();
             matchesDone = 0;
             nextStartAt = 0;
+            StopTablePath();
+            tableMoveAt = 0;
+            tripPending = true;
         }
 
         C.SetModuleEnabled(ModuleNames.Mahjong, on);
@@ -107,6 +112,7 @@ internal static unsafe class MahjongSession
         StopTablePath();
         TableFlowActive = false;
         finishWhenOut = false;
+        tripPending = false;
         Status = "Waiting";
     }
 
@@ -187,10 +193,11 @@ internal static unsafe class MahjongSession
         TableFlowActive = false;
         if (Svc.ClientState.TerritoryType != MahjongSources.GoldSaucerTerritory)
         {
-            Status = "Go to the Gold Saucer";
+            TickTrip();
             return;
         }
 
+        tripPending = false;
         if (SelectYesnoHelper.TryGetVisible(out var yesno) &&
             Svc.Targets.Target?.BaseId == Cfg.Source &&
             !SelectYesnoHelper.IsBlockedSystemPrompt(yesno) &&
@@ -208,7 +215,7 @@ internal static unsafe class MahjongSession
         var table = ObjectHelper.FindNearestByBaseId(Cfg.Source);
         if (table == null)
         {
-            Status = "Go to the Mahjong tables";
+            WalkToTable(MahjongSources.TablePositions[Cfg.Source]);
             return;
         }
 
@@ -227,20 +234,58 @@ internal static unsafe class MahjongSession
 
         if (ObjectHelper.GetHorizontalEdgeDistance(table) > TableRange)
         {
-            Status = "Moving to the table";
-            if (!MappingTheRealm.IsInstalled || tablePath is { IsCompleted: false } || Environment.TickCount64 < tableMoveAt)
-            {
-                return;
-            }
-
-            tableMoveAt = Environment.TickCount64 + 4000;
-            tablePath = MappingTheRealm.PathToInteractable(Svc.ClientState.TerritoryType, table.Position, table.BaseId, TableRange);
+            WalkToTable(table.Position);
             return;
         }
 
         StopTablePath();
         Status = "Sitting down";
         ObjectHelper.TryInteractWithObject(table, "Saucy.Mahjong.Table");
+    }
+
+    private static void TickTrip()
+    {
+        if (Svc.Condition[ConditionFlag.BoundByDuty56])
+        {
+            StopTablePath();
+            Status = "Waiting";
+            return;
+        }
+
+        if (!tripPending || tablePath is { IsCompleted: true })
+        {
+            StopTablePath();
+            tripPending = false;
+            Status = "Go to the Gold Saucer";
+            return;
+        }
+
+        if (tablePath == null && Svc.Condition[ConditionFlag.InCombat])
+        {
+            Status = "Waiting";
+            return;
+        }
+
+        WalkToTable(MahjongSources.TablePositions[Cfg.Source]);
+    }
+
+    private static void WalkToTable(Vector3 position)
+    {
+        if (!MappingTheRealm.IsInstalled)
+        {
+            Status = "Go to the Mahjong tables";
+            return;
+        }
+
+        TableFlowActive = true;
+        Status = "Moving to the table";
+        if (tablePath is { IsCompleted: false } || Environment.TickCount64 < tableMoveAt)
+        {
+            return;
+        }
+
+        tableMoveAt = Environment.TickCount64 + 4000;
+        tablePath = MappingTheRealm.PathToInteractable(MahjongSources.GoldSaucerTerritory, position, Cfg.Source, TableRange);
     }
 
     private static void TickDutyFinder()

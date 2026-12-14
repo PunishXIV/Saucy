@@ -138,7 +138,7 @@ internal static class BreedingRun
             return;
         }
 
-        if (TriadRunSession.ModuleEnabled || (Mahjong.MahjongSession.IsEnabled && !GoldSaucerGateRunner.Owns(ModuleNames.Mahjong)) || C.IsModuleEnabled(ModuleNames.FinerMiner))
+        if ((TriadRunSession.ModuleEnabled && !GoldSaucerGateRunner.IsInTournament) || (Mahjong.MahjongSession.IsEnabled && !GoldSaucerGateRunner.Owns(ModuleNames.Mahjong)) || C.IsModuleEnabled(ModuleNames.FinerMiner))
         {
             StopWith(ChatStrings.AutomaticBreedingStopped);
             return;

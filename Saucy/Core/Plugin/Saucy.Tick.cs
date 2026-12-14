@@ -104,7 +104,7 @@ public sealed partial class Saucy
                         }
                         else
                         {
-                            if (C.PlaySound && TriadRunSession.ShouldPlayRunCompleteSound())
+                            if (C.PlaySound && !GoldSaucerGateRunner.IsRunning && TriadRunSession.ShouldPlayRunCompleteSound())
                             {
                                 PlaySound();
                             }
@@ -116,7 +116,7 @@ public sealed partial class Saucy
                             TriadRunSession.NumberOfTimes = TriadRunSession.SessionInitialPlayCount;
                             TriadRematchAutomation.ClearRematchPending();
 
-                            if (C.LogOutAfterTriadRun)
+                            if (C.LogOutAfterTriadRun && !GoldSaucerGateRunner.IsRunning)
                             {
                                 ScheduleLogout();
                             }

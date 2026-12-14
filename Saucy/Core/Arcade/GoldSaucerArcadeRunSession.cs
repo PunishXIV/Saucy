@@ -107,7 +107,8 @@ internal static class GoldSaucerArcadeRunSession
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
-    public static bool PlayXTimes(GoldSaucerArcadeMachine machine) => GetSettings(machine).PlayXTimes;
+    public static bool PlayXTimes(GoldSaucerArcadeMachine machine) =>
+        GetSettings(machine).PlayXTimes && !GoldSaucerGateRunner.Owns(GoldSaucerArcadeMachineHelper.GetModuleName(machine));
 
     public static bool HasStopCondition(GoldSaucerArcadeMachine machine) =>
         PlayXTimes(machine) || GetSettings(machine).MgpStop.Enabled;

@@ -92,9 +92,6 @@
   <data name="CountWinsOnly" xml:space="preserve">
     <value>Nur Siege zählen</value>
   </data>
-  <data name="CuffACurBetweenGATEs" xml:space="preserve">
-    <value>Hau den Gilli zwischen GATEs</value>
-  </data>
   <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
     <value>Spielt aktivierte GATEs der Reihe nach: Luftwaffe, Feuer frei!, Der große Yojinbo und Hungaaa, Hungaaa!. Benötigt MappingTheRealm. Für Der große Yojinbo sind außerdem Boss Mod und automatische Bewegung nötig. Hungaaa, Hungaaa! benötigt automatische Bewegung.</value>
   </data>
@@ -250,9 +247,6 @@
   </data>
   <data name="Options" xml:space="preserve">
     <value>Optionen</value>
-  </data>
-  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
-    <value>Axt-im-Wald zwischen GATEs</value>
   </data>
   <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
     <value>Findet automatisch den Weg zum sicheren Punkt, wenn du nicht dort stehst.</value>
@@ -433,9 +427,6 @@
   </data>
   <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
     <value>Nutze unten „Feste Spielanzahl“, um nach einer festgelegten Anzahl Spiele zu stoppen.</value>
-  </data>
-  <data name="WaitBetweenGATEs" xml:space="preserve">
-    <value>Zwischen GATEs warten</value>
   </data>
   <data name="WaitingForTheRaceToStart" xml:space="preserve">
     <value>Warte auf den Rennstart</value>
@@ -665,14 +656,8 @@
   <data name="RecommendedAllStatsEvenly" xml:space="preserve">
     <value>Empfohlen (alle Werte gleichmäßig)</value>
   </data>
-  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
-    <value>Chocobo-Rennen zwischen GATEs</value>
-  </data>
   <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
-    <value>Nutzt die Strecke von der Seite „Chocobo-Rennen“. Meldet nur an, wenn das nächste GATE mindestens 5 Minuten entfernt ist, damit du rechtzeitig zurück bist. Ohne Renn-Chocobo wartet Saucy.</value>
-  </data>
-  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
-    <value>Domanisches Mahjong zwischen GATEs</value>
+    <value>Nutzt die Strecke von der Seite „Chocobo-Rennen“. Meldet nur an, wenn das nächste GATE mindestens 5 Minuten entfernt ist, damit du rechtzeitig zurück bist. Ohne Renn-Chocobo spielt Saucy das nächste Spiel.</value>
   </data>
   <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
     <value>Nutzt die Partie von der Mahjong-Seite. Startet nur, wenn das nächste GATE mindestens 10 Minuten entfernt ist, und verlässt eine Partie nie vorzeitig. Durch eine lange Partie oder Warteschlange kannst du daher ein GATE verpassen.</value>
@@ -685,5 +670,65 @@
   </data>
   <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
     <value>Questionable erledigt den Auftrag für die Zucht</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>An Manderville-Turnieren (Triple Triad) teilnehmen</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>Alle zwei Stunden, sobald die Anmeldung öffnet: beendet die aktuelle Runde, meldet dich an, wählt die Karten aus, spielt alle drei Runden und kehrt zurück. Turniere gehen vor GATEs. In einer Gruppe ist keine Anmeldung möglich.</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>Beim Manderville-Turnier</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>Spiele zwischen den GATEs</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>Saucy spielt das erste Spiel der Liste, das sein Ziel noch nicht erreicht hat und vor dem nächsten GATE oder Turnier noch passt. Gewechselt wird nur zwischen zwei Runden. Die Zähler beginnen bei jedem Start der GATE-Automatik von vorn.</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>Keine Spiele: Saucy wartet zwischen den GATEs.</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>Spiel hinzufügen</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>Ziel (0 = kein Limit)</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>Stopp bei Rang (0 = aus)</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>Bis ich alle ihre Karten besitze</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>Gegner wählen</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>Geht zum Händler, kauft die täglichen Lose mit deinen MGP und spielt sie.</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>fertig</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>später erneut</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>Auf dem Weg zurück zum Gold Saucer</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>Manderville-Turnier</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>Nächste Anmeldung: {0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>Die Anmeldung ist jetzt offen</value>
+  </data>
+  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
+    <value>Die GATE-Automatik bringt dich hin und muss daher laufen. Zwischen den Turnieren spielt sie deine GATEs und die Spieleliste.</value>
+  </data>
+  <data name="StartTheGATERunner" xml:space="preserve">
+    <value>GATE-Automatik starten</value>
   </data>
 </root>

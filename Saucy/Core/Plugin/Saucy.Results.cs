@@ -100,6 +100,12 @@ public sealed partial class Saucy
 
         C.Save();
 
+        // A finished list entry would log the player out in the middle of the runner.
+        if (GoldSaucerGateRunner.IsRunning)
+        {
+            return;
+        }
+
         if (C.PlaySound)
         {
             PlaySound();

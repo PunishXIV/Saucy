@@ -5,10 +5,16 @@ namespace Saucy.TripleTriad;
 internal static class TriadBattleHall
 {
     public const uint TerritoryId = 579;
+    private const uint OpenTournamentTerritoryId = 940;
+    private const uint InvitationalParlorTerritoryId = 941;
 
     public static string NavigationBlockedMessage => ChatStrings.TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV;
 
     public static bool IsBattleHallTerritory(uint territoryId) => territoryId == TerritoryId;
+
+    public static bool IsOpenTournamentTerritory(uint territoryId) => territoryId == OpenTournamentTerritoryId;
+
+    public static bool IsDraftTournamentTerritory(uint territoryId) => territoryId is OpenTournamentTerritoryId or InvitationalParlorTerritoryId;
 
     public static bool IsBattleHallLocation(MapLinkPayload location) =>
         IsBattleHallTerritory(location.TerritoryType.RowId);

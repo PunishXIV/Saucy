@@ -9,6 +9,7 @@ internal static unsafe class TriadPrepRequestReader
     private const int RulesGroupAIndex = 6;
     private const int RulesGroupBIndex = 7;
     private const int NpcNameIndex = 8;
+    private const int TournamentAtkValueIndex = 2;
 
     public const int RegionalRuleSlot0 = 0;
     public const int RegionalRuleSlot1 = 1;
@@ -19,6 +20,8 @@ internal static unsafe class TriadPrepRequestReader
         state.npc = string.Empty;
 
         var baseNode = &addon->AtkUnitBase;
+        state.isTournament = baseNode->AtkValuesCount > TournamentAtkValueIndex &&
+                             baseNode->AtkValues[TournamentAtkValueIndex] is { Type: AtkValueType.Bool, Byte: not 0 };
         var nodeArrL0 = GUINodeUtils.GetImmediateChildNodes(baseNode->RootNode);
         if (nodeArrL0 is { Length: >= MinRootChildCount })
         {

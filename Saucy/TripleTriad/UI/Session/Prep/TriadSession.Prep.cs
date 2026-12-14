@@ -231,9 +231,14 @@ public partial class TriadSession
         }
 
         var parseCtx = new GameUIParser();
-        var npc = parseCtx.ParseNpc(state.npc, false) ?? parseCtx.ParseNpcNameStart(state.npc, false);
+        var npc = state.ToTriadNpc(parseCtx);
         if (npc is null)
         {
+            if (TriadGenericOpponent.IsTournament(preGameNpc))
+            {
+                preGameNpc = null;
+            }
+
             return false;
         }
 
@@ -345,7 +350,10 @@ public partial class TriadSession
             return mods;
         }
 
-        foreach (var ruleIdx in new[] { TriadPrepRequestReader.RegionalRuleSlot0, TriadPrepRequestReader.RegionalRuleSlot1 })
+        int[] ruleSlots = state.isTournament
+            ? [0, 1, 2, 3]
+            : [TriadPrepRequestReader.RegionalRuleSlot0, TriadPrepRequestReader.RegionalRuleSlot1];
+        foreach (var ruleIdx in ruleSlots)
         {
             if (ruleIdx < 0 || ruleIdx >= state.rules.Length)
             {
@@ -353,7 +361,8 @@ public partial class TriadSession
             }
 
             var ruleOb = parseCtx.ParseModifier(state.rules[ruleIdx], false);
-            if (ruleOb is not null and not TriadGameModifierNone)
+            if (ruleOb is not null and not TriadGameModifierNone &&
+                !(state.isTournament && mods.Exists(mod => mod.GetLocalizationId() == ruleOb.GetLocalizationId())))
             {
                 mods.Add(ruleOb);
             }
@@ -368,7 +377,7 @@ public partial class TriadSession
 
         var newPreGameNpc = string.IsNullOrWhiteSpace(state.npc)
             ? preGameNpc
-            : parseCtx.ParseNpc(state.npc, false) ?? parseCtx.ParseNpcNameStart(state.npc, false);
+            : state.ToTriadNpc(parseCtx);
         if (newPreGameNpc == null && !string.IsNullOrWhiteSpace(state.npc))
         {
             parseCtx.OnFailedNpcSilent(state.npc);

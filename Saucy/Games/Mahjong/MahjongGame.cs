@@ -10,6 +10,8 @@ internal static unsafe class MahjongGame
     // EmjGame offsets from IDA (AgentEmj event handler and Update state machine); not in ClientStructs.
     private const int ActionOffset = 0xF88;
     private const int StateOffset = 0xF8C;
+    private const int ResultPageOffset = 0xF94;
+    private const int ResultPageReady = 2;
     private const int OptionsOffset = 0x8;
     private const int OptionCountOffset = 0xFA8;
     private const int AiActionOffset = 0x470;
@@ -30,6 +32,8 @@ internal static unsafe class MahjongGame
     }
 
     public static uint GetState(AgentEmj.EmjGame* game) => *(uint*)((byte*)game + StateOffset);
+
+    public static bool IsResultPageReady(AgentEmj.EmjGame* game) => *(int*)((byte*)game + ResultPageOffset) == ResultPageReady;
 
     public static uint GetAction(AgentEmj.EmjGame* game) => *(uint*)((byte*)game + ActionOffset);
 

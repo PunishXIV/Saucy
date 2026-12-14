@@ -22,6 +22,11 @@ internal static class TriadAutomator
 
         TriadCardFarmSession.TickVerificationCycle();
 
+        if (TriadRunSession.ShouldContinue() && TriadDraftAutomation.Tick())
+        {
+            return;
+        }
+
         if (TriadRun.preGameDecks.Count > 0 && C.UseSimmedDeck)
         {
             var selectedDeck = C.SelectedDeckIndex;
@@ -123,6 +128,12 @@ internal static class TriadAutomator
         }
 
         if (TriadUiState.IsAutomationFlowActive())
+        {
+            return true;
+        }
+
+        if (TriadRun.LastOpponentWasUnknown || TriadBattleHall.IsBattleHallTerritory(Svc.ClientState.TerritoryType) ||
+            TriadBattleHall.IsDraftTournamentTerritory(Svc.ClientState.TerritoryType))
         {
             return true;
         }

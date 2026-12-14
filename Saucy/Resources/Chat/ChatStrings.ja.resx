@@ -104,9 +104,6 @@
   <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
     <value>[Saucy] GATEランナーを停止しました。現在のラウンドを完了してから停止します。</value>
   </data>
-  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve">
-    <value>[Saucy] ゲーム中にGATEランナーがタイムアウトしました。停止します。</value>
-  </data>
   <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
     <value>[Saucy] SaucyからNPCへ移動するには、MappingTheRealmをインストールまたは更新してください。</value>
   </data>
@@ -130,9 +127,6 @@
   </data>
   <data name="SelectingFirstDeck" xml:space="preserve">
     <value>[Saucy] 最初のデッキを選択中...</value>
-  </data>
-  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve">
-    <value>[Saucy] MappingTheRealmをインストールした状態で、ゴールドソーサーにてGATEランナーを開始してください。</value>
   </data>
   <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
     <value>[Saucy] 移動とすべての自動化を停止しました。</value>
@@ -245,5 +239,23 @@
   </data>
   <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
     <value>[Saucy] 自動育成を停止しました。所持品に引退チョコボや新羽チョコボの登録証がありません。自動で最初からやり直すことはありません。</value>
+  </data>
+  <data name="OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] オフィシャルトーナメントの受付が始まりました。現在のラウンドが終わったら向かいます。</value>
+  </data>
+  <data name="CouldNotPlayTheOpenTournamentTryingTheNextOne" xml:space="preserve">
+    <value>[Saucy] 今回のオフィシャルトーナメントには参加できませんでした。次回もう一度試します。</value>
+  </data>
+  <data name="OpenTournamentFinishedInPlaceXWithXPoints" xml:space="preserve">
+    <value>[Saucy] オフィシャルトーナメント終了：{0}位、勝ち点{1}。</value>
+  </data>
+  <data name="TheGATERunnerNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] G.A.T.E.の自動巡回にはMappingTheRealmが必要です。</value>
+  </data>
+  <data name="XDoesNotWorkRightNowTryingItAgainInYMinutes" xml:space="preserve">
+    <value>[Saucy] {0}は現在プレイできません。他のゲームに移り、{1}分後に再試行します。</value>
+  </data>
+  <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
+    <value>[Saucy] 自動繁殖中は{0}をスキップします。</value>
   </data>
 </root>

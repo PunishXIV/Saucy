@@ -1,5 +1,7 @@
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
 using Dalamud.Interface.Components;
+using Dalamud.Interface.Utility.Raii;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.CuffACur;
@@ -10,6 +12,7 @@ using Saucy.Resources.Dependencies;
 using Saucy.Resources.Games;
 using Saucy.Resources.Triad;
 using System;
+using System.Collections.Generic;
 namespace Saucy;
 
 public unsafe partial class PluginUI
@@ -101,38 +104,7 @@ public unsafe partial class PluginUI
     {
         ImGui.TextWrapped(GamesStrings.CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe);
 
-        var activity = C.GoldSaucerGates.BetweenGates;
-        if (ImGui.RadioButton($"{GamesStrings.CuffACurBetweenGATEs}###SaucyGateRunnerCuff", activity == BetweenGatesActivity.CuffACur))
-        {
-            C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.CuffACur;
-            C.Save();
-        }
-
-        if (ImGui.RadioButton($"{GamesStrings.OutOnALimbBetweenGATEs}###SaucyGateRunnerLimb", activity == BetweenGatesActivity.OutOnALimb))
-        {
-            C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.OutOnALimb;
-            C.Save();
-        }
-
-        if (ImGui.RadioButton($"{GamesStrings.ChocoboRacingBetweenGATEs}###SaucyGateRunnerRacing", activity == BetweenGatesActivity.ChocoboRacing))
-        {
-            C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.ChocoboRacing;
-            C.Save();
-        }
-
-        ImGuiComponents.HelpMarker(GamesStrings.ChocoboRacingBetweenGATEsHelp);
-        if (ImGui.RadioButton($"{GamesStrings.DomanMahjongBetweenGATEs}###SaucyGateRunnerMahjong", activity == BetweenGatesActivity.Mahjong))
-        {
-            C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.Mahjong;
-            C.Save();
-        }
-
-        ImGuiComponents.HelpMarker(GamesStrings.DomanMahjongBetweenGATEsHelp);
-        if (ImGui.RadioButton($"{GamesStrings.WaitBetweenGATEs}###SaucyGateRunnerIdle", activity == BetweenGatesActivity.Idle))
-        {
-            C.GoldSaucerGates.BetweenGates = BetweenGatesActivity.Idle;
-            C.Save();
-        }
+        DrawBetweenGatesList();
 
         var bellTrips = C.GoldSaucerGates.RetainerBellTrips;
         if (ImGui.Checkbox($"{GamesStrings.VisitASummoningBellBetweenGATEsWhenRetainersAreReady}###SaucyGateRunnerBell", ref bellTrips))
@@ -144,8 +116,169 @@ public unsafe partial class PluginUI
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(GamesStrings.BellTripHelp);
 
+        if (C.ShowDebugUi)
+        {
+            TriadSettingsUi.DrawJoinTournaments();
+        }
+
         ImGui.TextDisabled(GoldSaucerGateRunner.Status);
     }
+
+    private static void DrawBetweenGatesList()
+    {
+        ImGui.Spacing();
+        ImGui.TextUnformatted(GamesStrings.GamesBetweenGATEs);
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(GamesStrings.GamesBetweenGATEsHelp);
+
+        var entries = C.GoldSaucerGates.BetweenGatesGames;
+        if (entries.Count == 0)
+        {
+            ImGui.TextDisabled(GamesStrings.NoGamesSaucyWaitsBetweenGATEs);
+        }
+
+        for (var i = 0; i < entries.Count; i++)
+        {
+            ImGui.PushID(i);
+            var changed = DrawBetweenGatesEntry(entries, i);
+            ImGui.PopID();
+            if (changed)
+            {
+                C.Save();
+                break;
+            }
+        }
+
+        ImGui.SetNextItemWidth(220 * ImGuiHelpers.GlobalScale);
+        if (ImGui.BeginCombo("###SaucyGateRunnerAdd", GamesStrings.AddAGame))
+        {
+            foreach (var game in Enum.GetValues<BetweenGatesActivity>())
+            {
+                if (game != BetweenGatesActivity.Idle && ImGui.Selectable($"{BetweenGatesList.GetName(game)}###SaucyGateRunnerAdd{game}"))
+                {
+                    entries.Add(new() { Game = game });
+                    C.Save();
+                }
+            }
+
+            ImGui.EndCombo();
+        }
+
+        ImGui.Spacing();
+    }
+
+    private static bool DrawBetweenGatesEntry(List<BetweenGatesEntry> entries, int index)
+    {
+        var entry = entries[index];
+        using (ImRaii.Disabled(index == 0))
+        {
+            if (ImGuiComponents.IconButton("Up", FontAwesomeIcon.ArrowUp))
+            {
+                (entries[index - 1], entries[index]) = (entry, entries[index - 1]);
+                return true;
+            }
+        }
+
+        ImGui.SameLine();
+        using (ImRaii.Disabled(index == entries.Count - 1))
+        {
+            if (ImGuiComponents.IconButton("Down", FontAwesomeIcon.ArrowDown))
+            {
+                (entries[index + 1], entries[index]) = (entry, entries[index + 1]);
+                return true;
+            }
+        }
+
+        ImGui.SameLine();
+        if (ImGuiComponents.IconButton("Remove", FontAwesomeIcon.Trash))
+        {
+            entries.RemoveAt(index);
+            return true;
+        }
+
+        ImGui.SameLine();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextUnformatted($"{index + 1}. {BetweenGatesList.GetName(entry.Game)}");
+        var help = entry.Game switch
+        {
+            BetweenGatesActivity.ChocoboRacing => GamesStrings.ChocoboRacingBetweenGATEsHelp,
+            BetweenGatesActivity.Mahjong => GamesStrings.DomanMahjongBetweenGATEsHelp,
+            BetweenGatesActivity.MiniCactpot => GamesStrings.MiniCactpotBetweenGATEsHelp,
+            _ => null
+        };
+        if (help != null)
+        {
+            ImGui.SameLine();
+            ImGuiComponents.HelpMarker(help);
+        }
+
+        if (GoldSaucerGateRunner.IsRunning)
+        {
+            ImGui.SameLine();
+            ImGui.TextDisabled(BetweenGatesList.Describe(entry));
+        }
+
+        if (entry.Game == BetweenGatesActivity.MiniCactpot)
+        {
+            return false;
+        }
+
+        ImGui.Indent();
+        var changed = entry.Game == BetweenGatesActivity.TripleTriad && DrawTriadOpponent(entry);
+        changed |= DrawGoal(GamesStrings.GoalZeroMeansNoLimit, entry.Goal, 9999, value => entry.Goal = value);
+        if (entry.Game == BetweenGatesActivity.ChocoboRacing)
+        {
+            ImGui.SameLine();
+            changed |= DrawGoal(GamesStrings.StopAtRankZeroMeansOff, entry.RankGoal, ChocoboBreeding.ChocoboBreedingPlan.MaxRank, value => entry.RankGoal = value);
+        }
+
+        ImGui.Unindent();
+        return changed;
+    }
+
+    private static bool DrawGoal(string label, int value, int max, Action<int> set)
+    {
+        ImGui.SetNextItemWidth(GoldSaucerRunSettingsUi.CompactCountInputWidth * ImGuiHelpers.GlobalScale);
+        if (!ImGui.InputInt(label, ref value))
+        {
+            return false;
+        }
+
+        set(Math.Clamp(value, 0, max));
+        return true;
+    }
+
+    private static bool DrawTriadOpponent(BetweenGatesEntry entry)
+    {
+        var changed = false;
+        var chosen = BetweenGatesList.FindTriadNpc(entry);
+        ImGui.SetNextItemWidth(260 * ImGuiHelpers.GlobalScale);
+        if (ImGui.BeginCombo("###Opponent", GetTriadNpcName(chosen) ?? GamesStrings.ChooseAnOpponent))
+        {
+            foreach (var npc in BetweenGatesList.GetTriadNpcs())
+            {
+                if (ImGui.Selectable($"{GetTriadNpcName(npc)}###{npc.triadId}", npc == chosen))
+                {
+                    entry.TriadId = npc.triadId;
+                    changed = true;
+                }
+            }
+
+            ImGui.EndCombo();
+        }
+
+        var untilAllCards = entry.UntilAllCards;
+        if (ImGui.Checkbox(GamesStrings.UntilIOwnAllOfTheirCards, ref untilAllCards))
+        {
+            entry.UntilAllCards = untilAllCards;
+            changed = true;
+        }
+
+        return changed;
+    }
+
+    private static string? GetTriadNpcName(GameNpcInfo? npc) =>
+        npc == null ? null : TriadNpcDB.Get().FindByID(npc.npcId)?.Name;
 
     private static void DrawWindBlowsPanel()
     {

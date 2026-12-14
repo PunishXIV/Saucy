@@ -82,9 +82,10 @@ public unsafe partial class PluginUI : Window
             new(static () => ChocoboRacingSession.IsEnabled, ChocoboRacingSession.SetEnabled)),
         new(NavItem.Mahjong, "OTHER GAMES", ModuleDisplayNames.Mahjong, FontAwesomeIcon.Dice, "NPC tables or Duty Finder matches",
             new(static () => Mahjong.MahjongSession.IsEnabled, Mahjong.MahjongSession.SetEnabled)),
-        new(NavItem.MiniCactpot, "OTHER GAMES", ModuleDisplayNames.MiniCactpot, FontAwesomeIcon.Th, "daily 3\u00d73 scratcher",
+
+        new(NavItem.MiniCactpot, "CACTPOT", ModuleDisplayNames.MiniCactpot, FontAwesomeIcon.Th, "daily 3\u00d73 scratcher",
             ModuleSwitch(ModuleNames.MiniCactpot)),
-        new(NavItem.JumboCactpot, "OTHER GAMES", ModuleDisplayNames.JumboCactpot, FontAwesomeIcon.TicketAlt, "weekly 4-digit raffle",
+        new(NavItem.JumboCactpot, "CACTPOT", ModuleDisplayNames.JumboCactpot, FontAwesomeIcon.TicketAlt, "weekly 4-digit raffle",
             ModuleSwitch(ModuleNames.JumboCactpot)),
 
         new(NavItem.Stats, "SAUCY", "Stats", FontAwesomeIcon.ChartBar),
@@ -445,19 +446,6 @@ public unsafe partial class PluginUI : Window
             ImGui.SliderFloat("Guess leans to strong cards (0 = any card)###SaucyGenericBias", ref TriadGenericOpponent.StrengthBias, 0f, 5f, "%.1f");
             ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
             ImGui.SliderInt("Guesses per move###SaucyGenericGuesses", ref TriadGenericOpponent.GuessesPerMove, 1, 8);
-
-            ImGui.TextUnformatted("Solver for unknown opponents:");
-            ImGui.SameLine();
-            if (ImGui.RadioButton("Guessing###SaucyUnknownGuess", TriadGenericOpponent.Solver == TriadUnknownOpponentSolver.Guessing))
-            {
-                TriadGenericOpponent.Solver = TriadUnknownOpponentSolver.Guessing;
-            }
-
-            ImGui.SameLine();
-            if (ImGui.RadioButton("Look-ahead###SaucyUnknownLook", TriadGenericOpponent.Solver == TriadUnknownOpponentSolver.LookAhead))
-            {
-                TriadGenericOpponent.Solver = TriadUnknownOpponentSolver.LookAhead;
-            }
 
             var npc = TriadRun.lastGameNpc;
             var deck = TriadRun.LastMatchBlueDeck;

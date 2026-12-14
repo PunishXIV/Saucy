@@ -1,13 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lumina.Excel.Sheets;
 namespace Saucy.TripleTriad.GameLogic;
-
-internal enum TriadUnknownOpponentSolver
-{
-    Guessing,
-    LookAhead
-}
 
 internal static class TriadGenericOpponent
 {
@@ -15,13 +10,26 @@ internal static class TriadGenericOpponent
 
     public static float StrengthBias = 1.5f;
 
-    public static TriadNpc CreateNpc(IEnumerable<TriadCard?> excludedCards, Random random)
+    public const int TournamentNpcId = 1_000_000;
+
+    private const uint TournamentAddonRow = 9204; // Tournament
+    private const int TournamentDeckCount = 8;
+
+    public static TriadNpc Tournament => field ??=
+        CreateNpc([], new Random(TournamentNpcId), TournamentNpcId, Svc.Data.GetExcelSheet<Addon>().GetRow(TournamentAddonRow).Text.ToString());
+
+    public static bool IsTournament(TriadNpc? npc) => npc?.Id == TournamentNpcId;
+
+    public static TriadDeck[]? GetOpponentDecks(TriadNpc npc) =>
+        IsTournament(npc) ? CreateDecks(TournamentDeckCount, new Random(TournamentNpcId)) : null;
+
+    public static TriadNpc CreateNpc(IEnumerable<TriadCard?> excludedCards, Random random, int id = -1, string name = "Unknown opponent")
     {
         var pool = BuildPool(excludedCards, random);
-        return new TriadNpc(-1, 0, [], [], [.. pool.Select(card => card.Id)])
+        return new TriadNpc(id, 0, [], [], [.. pool.Select(card => card.Id)])
         {
-            Name = "Unknown opponent",
-            ClientName = "Unknown opponent"
+            Name = name,
+            ClientName = name
         };
     }
 
@@ -70,33 +78,35 @@ internal static class TriadGenericOpponent
         return cardIdx >= 0;
     }
 
-    public static TriadUnknownOpponentSolver Solver = TriadUnknownOpponentSolver.Guessing;
-
     private const int HandSize = 5;
-    private const int LookAheadPoolSize = 6;
 
     public static bool FindMove(TriadGameSolver solver, TriadGameSimulationState state, IReadOnlyCollection<TriadCard> blueHand,
-        IReadOnlyList<TriadCard> redRevealed, int redPlaced, TriadUnknownOpponentSolver kind, Random random, out int cardIdx, out int boardPos)
+        IReadOnlyList<TriadCard> redRevealed, int redPlaced, Random random, out int cardIdx, out int boardPos, IReadOnlyList<ETriadCardRarity>? hiddenRarities = null)
     {
-        var redPlayed = state.board.Where(cell => cell != null && !blueHand.Contains(cell.card)).Select(cell => cell.card).ToList();
-        var shown = redRevealed.Concat(redPlayed).ToList();
-        var excluded = blueHand.Concat(shown).ToList();
-        var unknownLeft = HandSize - redPlaced - redRevealed.Count;
-
-        if (kind == TriadUnknownOpponentSolver.LookAhead)
+        var redPlayed = state.board.Where(cell => cell != null).Select(cell => cell.card).ToList();
+        foreach (var card in blueHand)
         {
-            var pool = unknownLeft > 0 ? DealHand(excluded, shown, LookAheadPoolSize, random) : [];
-            return TriadLookAhead.FindMove(solver, WithRedView(state, redRevealed, pool, redPlaced), out cardIdx, out boardPos);
+            var handIdx = state.deckBlue.GetCardIndex(card);
+            if (handIdx < 0 || state.deckBlue.IsPlaced(handIdx))
+            {
+                redPlayed.Remove(card);
+            }
         }
 
+        var shown = redRevealed.Concat(redPlayed).ToList();
+        var unknownLeft = HandSize - redPlaced - redRevealed.Count;
+
         return FindNextMoveAcrossGuesses(solver, GuessesPerMove,
-            _ => WithRedView(state, redRevealed, unknownLeft > 0 ? DealHand(excluded, shown, unknownLeft, random) : [], redPlaced),
+            _ => WithRedView(state, redRevealed,
+                hiddenRarities != null ? TriadDraft.DealCards(shown, hiddenRarities, random) :
+                unknownLeft > 0 ? DealHand(shown, unknownLeft, random) : [], redPlaced),
             out cardIdx, out boardPos);
     }
 
     public static TriadGameSimulationState WithRedView(TriadGameSimulationState state, IReadOnlyList<TriadCard> known, List<TriadCard> pool, int placed)
     {
-        var view = new TriadGameSimulationState(state);
+        // Every Sudden Death draw the search reaches would start a full set of rollouts and freeze the game.
+        var view = new TriadGameSimulationState(state) { numRestarts = TriadGameModifierSuddenDeath.MaxRestarts };
         var deck = new TriadDeckInstanceManual(new TriadDeck([.. known], pool)) { numPlaced = placed, numUnknownPlaced = placed };
         if (HandSize - known.Count - placed <= 0)
         {
@@ -108,9 +118,9 @@ internal static class TriadGenericOpponent
     }
 
     // Deck rules: at most one 5-star and at most two cards of 4 stars or more.
-    public static List<TriadCard> DealHand(IEnumerable<TriadCard> excludedCards, IReadOnlyCollection<TriadCard> fixedCards, int count, Random random)
+    public static List<TriadCard> DealHand(IReadOnlyCollection<TriadCard> fixedCards, int count, Random random)
     {
-        var excluded = new HashSet<int>(excludedCards.Select(card => card.Id));
+        var excluded = new HashSet<int>(fixedCards.Select(card => card.Id));
         var fiveStars = fixedCards.Count(card => card.Rarity == ETriadCardRarity.Legendary);
         var fourPlus = fixedCards.Count(card => card.Rarity >= ETriadCardRarity.Epic);
         var remaining = TriadCardDB.Get().cards

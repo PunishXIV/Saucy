@@ -92,9 +92,6 @@
   <data name="CountWinsOnly" xml:space="preserve">
     <value>只計勝場</value>
   </data>
-  <data name="CuffACurBetweenGATEs" xml:space="preserve">
-    <value>GATE 之間玩重擊伽美什</value>
-  </data>
   <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
     <value>輪流參加已啟用的 GATE：空軍裝甲駕駛員、快刀斬魔、噴風中的幸存者。需要 MappingTheRealm。快刀斬魔也需要 Boss Mod 和自動移動；噴風中的幸存者需要自動移動。</value>
   </data>
@@ -250,9 +247,6 @@
   </data>
   <data name="Options" xml:space="preserve">
     <value>選項</value>
-  </data>
-  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
-    <value>GATE 之間玩孤樹無援</value>
   </data>
   <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
     <value>你不在安全點上時，自動尋路前往安全點。</value>
@@ -433,9 +427,6 @@
   </data>
   <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
     <value>使用下方的「固定對戰場數」，在完成指定場數後停止。</value>
-  </data>
-  <data name="WaitBetweenGATEs" xml:space="preserve">
-    <value>在 GATE 之間等待</value>
   </data>
   <data name="WaitingForTheRaceToStart" xml:space="preserve">
     <value>等待比賽開始</value>
@@ -665,14 +656,8 @@
   <data name="RecommendedAllStatsEvenly" xml:space="preserve">
     <value>推薦（平均訓練所有屬性）</value>
   </data>
-  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
-    <value>GATE 之間參加陸行鳥競賽</value>
-  </data>
   <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
-    <value>使用陸行鳥競賽頁面中選擇的賽道。僅在下一場 GATE 至少還有 5 分鐘時排隊，以便及時返回。沒有競賽陸行鳥時會原地等待。</value>
-  </data>
-  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
-    <value>GATE 之間玩多瑪方城戰</value>
+    <value>使用陸行鳥競賽頁面中選擇的賽道。僅在下一場 GATE 至少還有 5 分鐘時排隊，以便及時返回。沒有競賽陸行鳥時會進行下一個遊戲。</value>
   </data>
   <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
     <value>使用多瑪方城戰頁面中選擇的對局。僅在下一場 GATE 至少還有 10 分鐘時開始，且絕不會中途離開對局，因此對局或排隊時間過長時可能會錯過 GATE。</value>
@@ -685,5 +670,65 @@
   </data>
   <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
     <value>Questionable 正在完成繁殖所需的任務</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>參加九宮幻卡公開賽</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>每兩小時報名開始後：先打完目前這一局，然後報名、選擇卡牌、打完三輪比賽並返回。公開賽優先於機遇任務。組隊時無法報名。</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>正在參加公開賽</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>GATE 之間進行的遊戲</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>Saucy 會進行清單中第一個尚未達成目標、且能在下一場 GATE 或大賽前完成的遊戲。只會在兩局之間切換。每次啟動自動巡迴時，計數都會重新開始。</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>沒有遊戲：GATE 之間會原地等待。</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>新增遊戲</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>目標（0 = 不限）</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>達到等級後停止（0 = 關閉）</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>直到擁有該對手的所有卡片</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>選擇對手</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>前往櫃檯，用你的 MGP 購買當日的彩券並刮開。</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>稍後重試</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>正在返回金碟遊樂場</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>公開賽</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>下次報名：{0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>現在可以報名</value>
+  </data>
+  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
+    <value>前往賽場由 GATE 自動巡迴負責，因此必須開啟它。在兩次大賽之間會進行 GATE 和遊戲清單。</value>
+  </data>
+  <data name="StartTheGATERunner" xml:space="preserve">
+    <value>啟動 GATE 自動巡迴</value>
   </data>
 </root>

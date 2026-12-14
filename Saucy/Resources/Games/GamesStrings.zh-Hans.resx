@@ -89,9 +89,6 @@
   <data name="CountWinsOnly" xml:space="preserve">
     <value>只计胜场</value>
   </data>
-  <data name="CuffACurBetweenGATEs" xml:space="preserve">
-    <value>机遇任务间隙游玩重击伽美什</value>
-  </data>
   <data name="CyclesThroughEnabledGATEsAirForceOneSliceIsRightAndAnyWayThe" xml:space="preserve">
     <value>轮流参加已启用的机遇任务：空军装甲驾驶员、快刀斩魔、喷风中的幸存者。需要 MappingTheRealm。快刀斩魔还需要 Boss Mod 并开启自动移动。喷风中的幸存者需要开启自动移动。</value>
   </data>
@@ -238,9 +235,6 @@
   </data>
   <data name="Options" xml:space="preserve">
     <value>选项</value>
-  </data>
-  <data name="OutOnALimbBetweenGATEs" xml:space="preserve">
-    <value>机遇任务间隙游玩孤树无援</value>
   </data>
   <data name="PathfindsYouOntoTheSafeSpotWhileYouAreOffIt" xml:space="preserve">
     <value>当你不在安全点上时自动寻路前往。</value>
@@ -415,9 +409,6 @@
   </data>
   <data name="UseFixedMatchCountBelowToStopAfterASetNumberOfGames" xml:space="preserve">
     <value>使用下方的“固定对局次数”可在玩满指定局数后自动停止。</value>
-  </data>
-  <data name="WaitBetweenGATEs" xml:space="preserve">
-    <value>机遇任务间隙原地等待</value>
   </data>
   <data name="WaitingForTheRaceToStart" xml:space="preserve">
     <value>等待比赛开始</value>
@@ -647,14 +638,8 @@
   <data name="RecommendedAllStatsEvenly" xml:space="preserve">
     <value>推荐（平均训练所有属性）</value>
   </data>
-  <data name="ChocoboRacingBetweenGATEs" xml:space="preserve">
-    <value>机遇任务间隙参加陆行鸟竞赛</value>
-  </data>
   <data name="ChocoboRacingBetweenGATEsHelp" xml:space="preserve">
-    <value>使用陆行鸟竞赛页面中选择的赛道。仅在下一场机遇任务至少还有 5 分钟时排队，以便及时返回。没有竞赛陆行鸟时会原地等待。</value>
-  </data>
-  <data name="DomanMahjongBetweenGATEs" xml:space="preserve">
-    <value>机遇任务间隙玩多玛方城战</value>
+    <value>使用陆行鸟竞赛页面中选择的赛道。仅在下一场机遇任务至少还有 5 分钟时排队，以便及时返回。没有竞赛陆行鸟时会进行下一个游戏。</value>
   </data>
   <data name="DomanMahjongBetweenGATEsHelp" xml:space="preserve">
     <value>使用多玛方城战页面中选择的对局。仅在下一场机遇任务至少还有 10 分钟时开始，且绝不会中途离开对局，因此对局或排队时间过长时可能会错过机遇任务。</value>
@@ -667,5 +652,65 @@
   </data>
   <data name="QuestionableIsDoingTheQuest" xml:space="preserve">
     <value>Questionable 正在完成繁殖所需的任务</value>
+  </data>
+  <data name="JoinOpenTournaments" xml:space="preserve">
+    <value>参加九宫幻卡公开赛</value>
+  </data>
+  <data name="JoinOpenTournamentsHelp" xml:space="preserve">
+    <value>每两小时报名开始后：先打完当前这一局，然后报名、选择卡牌、打完三轮比赛并返回。公开赛优先于机遇任务。组队时无法报名。</value>
+  </data>
+  <data name="AtTheOpenTournament" xml:space="preserve">
+    <value>正在参加公开赛</value>
+  </data>
+  <data name="GamesBetweenGATEs" xml:space="preserve">
+    <value>机遇任务之间进行的游戏</value>
+  </data>
+  <data name="GamesBetweenGATEsHelp" xml:space="preserve">
+    <value>Saucy 会进行列表中第一个尚未达成目标、且能在下一场机遇任务或大赛前完成的游戏。只会在两局之间切换。每次启动自动巡回时，计数都会重新开始。</value>
+  </data>
+  <data name="NoGamesSaucyWaitsBetweenGATEs" xml:space="preserve">
+    <value>没有游戏：机遇任务之间会原地等待。</value>
+  </data>
+  <data name="AddAGame" xml:space="preserve">
+    <value>添加游戏</value>
+  </data>
+  <data name="GoalZeroMeansNoLimit" xml:space="preserve">
+    <value>目标（0 = 不限）</value>
+  </data>
+  <data name="StopAtRankZeroMeansOff" xml:space="preserve">
+    <value>达到等级后停止（0 = 关闭）</value>
+  </data>
+  <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
+    <value>直到拥有该对手的所有卡片</value>
+  </data>
+  <data name="ChooseAnOpponent" xml:space="preserve">
+    <value>选择对手</value>
+  </data>
+  <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
+    <value>前往柜台，用你的金碟币购买当日的彩票并刮开。</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="TryingAgainLater" xml:space="preserve">
+    <value>稍后重试</value>
+  </data>
+  <data name="GoingBackToTheGoldSaucer" xml:space="preserve">
+    <value>正在返回金碟游乐场</value>
+  </data>
+  <data name="OpenTournament" xml:space="preserve">
+    <value>公开赛</value>
+  </data>
+  <data name="NextSignUpAtX" xml:space="preserve">
+    <value>下次报名：{0}</value>
+  </data>
+  <data name="SignUpIsOpenNow" xml:space="preserve">
+    <value>现在可以报名</value>
+  </data>
+  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
+    <value>前往赛场由机遇任务自动巡回负责，因此必须开启它。在两次大赛之间会进行机遇任务和游戏列表。</value>
+  </data>
+  <data name="StartTheGATERunner" xml:space="preserve">
+    <value>启动机遇任务自动巡回</value>
   </data>
 </root>

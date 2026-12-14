@@ -47,14 +47,22 @@ internal static unsafe partial class TriadMapNavigation
             return;
         }
 
-        if (npc == null || !TryBeginNavigation(npc, goal))
+        if (npc == null || !TryTravelAndPlay(npc, goal))
         {
             Svc.GameGui.OpenMapWithMapLink(location);
-            return;
+        }
+    }
+
+    public static bool TryTravelAndPlay(TriadNpc npc, TriadNavigationGoal goal)
+    {
+        if (!TryBeginNavigation(npc, goal))
+        {
+            return false;
         }
 
         TriadRunSession.PrepareNavigationRunMode(npc, goal);
         TriadRun.OnNpcSelected(npc, [], true, true);
+        return true;
     }
 
     private static bool TryBeginNavigation(TriadNpc npc, TriadNavigationGoal goal)

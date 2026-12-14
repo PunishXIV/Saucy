@@ -206,4 +206,7 @@
   <data name="DomanMahjong" xml:space="preserve">
     <value>多瑪方城戰</value>
   </data>
+  <data name="CACTPOT" xml:space="preserve">
+    <value>仙人仙彩</value>
+  </data>
 </root>

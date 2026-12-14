@@ -46,6 +46,11 @@ internal static class TriadSettingsUi
         DraftMatchCount = Math.Max(1, C.TriadMatchCount);
 
         SaucyTheme.DrawCard(TriadStrings.RunMode, null, DrawRunModeBody);
+        if (C.ShowDebugUi)
+        {
+            SaucyTheme.DrawCard(GamesStrings.OpenTournament, null, DrawTournamentBody);
+        }
+
         SaucyTheme.DrawCard(GamesStrings.Options, null, DrawOptionsBody);
         SaucyTheme.DrawCard(TriadStrings.Notifications, null, DrawNotificationsBody);
         SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawDependencies);
@@ -55,6 +60,39 @@ internal static class TriadSettingsUi
     {
         SaucyTheme.DrawCard(TriadStrings.Deck, null, DrawDeckBody);
         SaucyTheme.DrawCard(CoreStrings.Cache, null, TriadCacheSettingsUi.Draw);
+    }
+
+    public static void DrawJoinTournaments()
+    {
+        var join = C.GoldSaucerGates.JoinOpenTournaments;
+        if (ImGui.Checkbox($"{GamesStrings.JoinOpenTournaments}###SaucyJoinOpenTournaments", ref join))
+        {
+            C.GoldSaucerGates.JoinOpenTournaments = join;
+            C.Save();
+        }
+
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(GamesStrings.JoinOpenTournamentsHelp);
+    }
+
+    private static void DrawTournamentBody()
+    {
+        DrawJoinTournaments();
+        var now = GoldSaucerGateTimeline.Now;
+        ImGui.TextDisabled(TriadOpenTournament.IsSignUpOpen(now)
+            ? GamesStrings.SignUpIsOpenNow
+            : Loc.Format(GamesStrings.NextSignUpAtX, DateTime.Now.AddSeconds(TriadOpenTournament.SecondsToNextSlot(now)).ToShortTimeString()));
+
+        if (!C.GoldSaucerGates.JoinOpenTournaments || GoldSaucerGateRunner.IsRunning)
+        {
+            return;
+        }
+
+        ImGui.TextWrapped(GamesStrings.TournamentsNeedTheGATERunner);
+        if (ImGui.Button(GamesStrings.StartTheGATERunner))
+        {
+            GoldSaucerGateRunner.Start();
+        }
     }
 
     private static void DrawOptionsBody()

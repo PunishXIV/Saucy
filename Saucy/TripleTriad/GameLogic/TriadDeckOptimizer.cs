@@ -92,6 +92,26 @@ public partial class TriadDeckOptimizer
         }
     }
 
+    public static int FindBestDeck(IReadOnlyList<TriadDeck> decks, List<TriadGameModifier> mods, TriadDeck[] opponentDecks)
+    {
+        var scorer = new TriadDeckOptimizer { redDecks = opponentDecks };
+        var solver = new TriadGameSolver(new TriadGameAgentRandom(null, 0));
+        solver.InitializeSimulation(mods);
+        var bestIdx = 0;
+        var bestScore = -1;
+        for (var idx = 0; idx < decks.Count; idx++)
+        {
+            var score = scorer.GetDeckScore(solver, decks[idx], 0, 1);
+            if (score > bestScore)
+            {
+                bestScore = score;
+                bestIdx = idx;
+            }
+        }
+
+        return bestIdx;
+    }
+
     public Task Process(List<TriadCard?> lockedCards)
     {
         numTestedDecks = 0;

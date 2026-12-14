@@ -104,9 +104,6 @@
   <data name="GATERunnerStoppedFinishingTheCurrentRoundFirst" xml:space="preserve">
     <value>[Saucy] 自动机遇任务已停止，正在完成当前这一局。</value>
   </data>
-  <data name="GATERunnerTimedOutDuringAGameStopping" xml:space="preserve">
-    <value>[Saucy] 自动机遇任务在游戏中超时，正在停止。</value>
-  </data>
   <data name="InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy" xml:space="preserve">
     <value>[Saucy] 请安装或更新 MappingTheRealm 以便从 Saucy 前往 NPC。</value>
   </data>
@@ -130,9 +127,6 @@
   </data>
   <data name="SelectingFirstDeck" xml:space="preserve">
     <value>[Saucy] 正在选择第一个卡组…</value>
-  </data>
-  <data name="StartTheGATERunnerInTheGoldSaucerWithMappingTheRealmInstalle" xml:space="preserve">
-    <value>[Saucy] 请在金碟游乐场内并安装 MappingTheRealm 后再启动自动机遇任务。</value>
   </data>
   <data name="StoppedAllNavigationAndAutomation" xml:space="preserve">
     <value>[Saucy] 已停止所有导航与自动化。</value>
@@ -245,5 +239,23 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   </data>
   <data name="AutomaticBreedingStoppedFormMissing" xml:space="preserve">
     <value>[Saucy] 自动繁殖已停止：背包中没有退役或雏鸟陆行鸟的登记证。Saucy 不会自行重新开始。</value>
+  </data>
+  <data name="OpenTournamentSignUpIsOpenGoingThereAfterTheCurrentRound" xml:space="preserve">
+    <value>[Saucy] 公开赛报名已开始。打完当前这一局后前往。</value>
+  </data>
+  <data name="CouldNotPlayTheOpenTournamentTryingTheNextOne" xml:space="preserve">
+    <value>[Saucy] 无法参加本次公开赛，将在下一次重试。</value>
+  </data>
+  <data name="OpenTournamentFinishedInPlaceXWithXPoints" xml:space="preserve">
+    <value>[Saucy] 公开赛结束：第 {0} 名，积分 {1}。</value>
+  </data>
+  <data name="TheGATERunnerNeedsMappingTheRealm" xml:space="preserve">
+    <value>[Saucy] 机遇任务自动巡回需要 MappingTheRealm。</value>
+  </data>
+  <data name="XDoesNotWorkRightNowTryingItAgainInYMinutes" xml:space="preserve">
+    <value>[Saucy] {0} 目前无法进行。先进行其他游戏，{1} 分钟后重试。</value>
+  </data>
+  <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
+    <value>[Saucy] 自动繁殖进行期间会跳过 {0}。</value>
   </data>
 </root>

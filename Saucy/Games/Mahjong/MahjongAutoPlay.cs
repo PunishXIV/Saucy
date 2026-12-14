@@ -2,6 +2,7 @@ using ECommons;
 using FFXIVClientStructs.FFXIV.Client.Game.Emj;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Saucy.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +22,7 @@ internal static unsafe class MahjongAutoPlay
     private const int DiscardSlot = 7;
     private const int PickOption = 11;
     private const int PickTile = 12;
-    private const int NextRound = 14;
+    private const uint NextButtonNodeId = 97;
     private const uint RiichiOption = 3;
     private const int NoRiichi = -1;
     private const int DrawnTileSlot = -2;
@@ -30,10 +31,12 @@ internal static unsafe class MahjongAutoPlay
     private const uint TsumoOption = 1;
     private const uint RonOption = 2;
     private const long ThinkMs = 700;
+    private const long ResultPageTimeoutMs = 15000;
     private const uint RedFlag = 0x100;
 
     private static uint lastState;
     private static long actAt;
+    private static long resultPageLateAt;
     private static int riichiSlot = NoRiichi;
     private static int chiChoice;
 
@@ -86,6 +89,12 @@ internal static unsafe class MahjongAutoPlay
         var game = agent->Game;
         TrackRiichi(game);
         var state = MahjongGame.GetState(game);
+        if (state is RoundResultState or RonResultState or DrawResultState)
+        {
+            PressNext(game, state);
+            return;
+        }
+
         if (state != lastState)
         {
             lastState = state;
@@ -145,11 +154,6 @@ internal static unsafe class MahjongAutoPlay
                     actAt = Environment.TickCount64 + ThinkMs;
                 }
             }
-            else if (state is RoundResultState or RonResultState or DrawResultState)
-            {
-                Decide("round result: next");
-                MahjongGame.SendInput(agent, NextRound);
-            }
             else if (state == CallChoiceState)
             {
                 Decide($"call: taking choice {chiChoice}");
@@ -166,6 +170,37 @@ internal static unsafe class MahjongAutoPlay
             Svc.Log.Error(ex, "[Mahjong] Auto-play failed; turning it off.");
             Enabled = false;
             MahjongSession.StopForError();
+        }
+    }
+
+    private static void PressNext(AgentEmj.EmjGame* game, uint state)
+    {
+        var now = Environment.TickCount64;
+        var ready = MahjongGame.IsResultPageReady(game);
+        if (state != lastState)
+        {
+            lastState = state;
+            actAt = now + ThinkMs;
+            resultPageLateAt = now + ResultPageTimeoutMs;
+        }
+        else if (!ready)
+        {
+            actAt = now + ThinkMs;
+        }
+
+        // Pressing Next before the page is ready leaves the Mahjong window locked for the rest of the match.
+        if (ready && now >= actAt &&
+            GenericHelpers.TryGetAddonByName<AtkUnitBase>("Emj", out var table) && GenericHelpers.IsAddonReady(table) &&
+            AddonButton.TryClick(table, NextButtonNodeId))
+        {
+            Decide("round result: next");
+            actAt = now + ThinkMs;
+            resultPageLateAt = now + ResultPageTimeoutMs;
+        }
+        else if (now >= resultPageLateAt)
+        {
+            Svc.Log.Warning($"[Mahjong] Next has not been possible for {ResultPageTimeoutMs / 1000} s (state {state}, page ready: {ready})");
+            resultPageLateAt = now + ResultPageTimeoutMs;
         }
     }
 

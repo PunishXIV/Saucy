@@ -228,8 +228,14 @@ public class UIStateTriadPrep
 {
     public List<UIStateTriadPrepDeck> decks = [];
     public string npc = string.Empty;
+    public bool isTournament;
     public string[] rules = new string[4];
 
     public Vector2 screenPos;
     public Vector2 screenSize;
+
+    public TriadNpc? ToTriadNpc(GameUIParser ctx) =>
+        string.IsNullOrWhiteSpace(npc) ? null :
+        isTournament ? TriadGenericOpponent.Tournament :
+        ctx.ParseNpc(npc, false) ?? ctx.ParseNpcNameStart(npc, false);
 }

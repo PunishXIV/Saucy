@@ -13,4 +13,5 @@ public static class ModuleNames
     public const string KeyboundBrawler = "KeyboundBrawler";
     public const string ChocoboRacing = "ChocoboRacing";
     public const string Mahjong = "Mahjong";
+    public const string TripleTriad = "TripleTriad";
 }

@@ -93,6 +93,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         C.MigrateToLanguageCode();
         C.MigrateToBellTrips();
         var movedToRaceRewards = C.MigrateToRaceRewards();
+        C.MigrateToBetweenGatesList();
         C.SetModuleEnabled(ModuleNames.Mahjong, false);
         if (C.ChocoboRacing.StartedByBreedingRun || C.ChocoboRacing.StartedByGateRunner)
         {
@@ -189,6 +190,9 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
         SubscriptionManager.Subscribe();
         Svc.Framework.Update += RunBot;
+#if DEBUG
+        TriadTournamentLogger.Enable();
+#endif
         _initialized = true;
     }
 
@@ -217,6 +221,9 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             ModuleManager.Dispose();
             Verminion.VerminionCommandLogger.Disable();
             GateDirectorLogger.Disable();
+#if DEBUG
+            TriadTournamentLogger.Disable();
+#endif
         }
 
         if (_ecommonsReady)
