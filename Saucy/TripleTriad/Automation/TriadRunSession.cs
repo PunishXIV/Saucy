@@ -209,7 +209,7 @@ internal static class TriadRunSession
 
         SessionInitialPlayCount = Math.Max(1, desiredPlayCount);
 
-        if (TriadUiState.IsResultVisible())
+        if (TriadUiState.IsResultVisible() && !C.TriadWinsOnly)
         {
             MatchesCompletedThisSession = Math.Max(MatchesCompletedThisSession, 1);
         }

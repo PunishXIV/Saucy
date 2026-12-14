@@ -4,8 +4,8 @@ namespace Saucy.TripleTriad.UI;
 
 public partial class TriadSession
 {
-    private const int MinThinkingMs = 1500;
-    private const int MaxThinkingMs = 4500;
+    private const int MinThinkingMs = 3000;
+    private const int MaxThinkingMs = 6000;
 
     public static bool ForceGenericOpponent;
 

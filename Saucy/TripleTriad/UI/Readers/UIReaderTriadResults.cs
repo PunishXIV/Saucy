@@ -1,3 +1,4 @@
+using FFXIVClientStructs.FFXIV.Component.GUI;
 using System;
 namespace Saucy.TripleTriad.UI;
 
@@ -16,6 +17,9 @@ public class UIReaderTriadResults : IUIReader
     public bool HasPendingNotify { get; private set; }
 
     public string GetAddonName() => "TripleTriadResult";
+
+    public static unsafe bool IsWin(AtkUnitBase* result) =>
+        result->AtkValuesCount > OutcomeValueIndex && result->AtkValues[OutcomeValueIndex].Int == 0;
 
     public void OnAddonLost()
     {

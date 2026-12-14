@@ -124,7 +124,8 @@ internal static unsafe class TriadRematchAutomation
             return;
         }
 
-        if (TriadRunSession.PlayXTimes && !TriadRunSession.PlayUntilAllCardsDropOnce && !TriadRunSession.PlayUntilCardDrops)
+        if (TriadRunSession.PlayXTimes && !TriadRunSession.PlayUntilAllCardsDropOnce && !TriadRunSession.PlayUntilCardDrops &&
+            (!C.TriadWinsOnly || UIReaderTriadResults.IsWin(resultAddon)))
         {
             TriadRunSession.MatchesCompletedThisSession++;
             if (TriadRunSession.NumberOfTimes > 0)

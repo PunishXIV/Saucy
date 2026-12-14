@@ -16,6 +16,8 @@ internal static class TriadBattleHall
 
     public static bool IsDraftTournamentTerritory(uint territoryId) => territoryId is OpenTournamentTerritoryId or InvitationalParlorTerritoryId;
 
+    public static bool IsMatchedTerritory(uint territoryId) => IsBattleHallTerritory(territoryId) || IsDraftTournamentTerritory(territoryId);
+
     public static bool IsBattleHallLocation(MapLinkPayload location) =>
         IsBattleHallTerritory(location.TerritoryType.RowId);
 

@@ -18,7 +18,8 @@ internal static class TriadSettingsUi
 
     public static void SetEnabled(bool enabled)
     {
-        if (enabled && !TriadUiState.IsAutomationFlowActive() && !TriadNpcProximity.IsRelevantTriadNpcNearby())
+        if (enabled && !TriadBattleHall.IsMatchedTerritory(Svc.ClientState.TerritoryType) &&
+            !TriadUiState.IsAutomationFlowActive() && !TriadNpcProximity.IsRelevantTriadNpcNearby())
         {
             DuoLog.Warning(TriadNpcProximity.DescribeNoNpcNearby());
             return;
@@ -401,10 +402,17 @@ internal static class TriadSettingsUi
 
             DraftMatchCount = Math.Max(1, count);
 
+            var winsOnly = C.TriadWinsOnly;
+            if (ImGui.Checkbox($"{GamesStrings.CountWinsOnly}###TriadWinsOnly", ref winsOnly))
+            {
+                C.TriadWinsOnly = winsOnly;
+                C.Save();
+            }
+
             var remaining = TriadRunSession.ModuleEnabled
                 ? Math.Max(0, TriadRunSession.NumberOfTimes)
                 : Math.Max(1, C.TriadMatchCount);
-            ImGui.TextDisabled(Loc.Format(TriadStrings.MatchesLeftThisSessionX, remaining));
+            ImGui.TextDisabled(Loc.Format(C.TriadWinsOnly ? GamesStrings.WinsLeftThisSessionX : TriadStrings.MatchesLeftThisSessionX, remaining));
         }
 
         if (ImGui.RadioButton(TriadStrings.StopAfterFirstCardDrop, TriadRunSession.PlayUntilCardDrops))

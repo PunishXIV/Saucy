@@ -19,6 +19,11 @@ internal static class TriadAutomator
             return;
         }
 
+        if (TriadRunSession.ShouldContinue())
+        {
+            TriadMatchRegistrationAutomation.TickMatching();
+        }
+
         if (TriadRunSession.ShouldContinue() && TriadDraftAutomation.Tick())
         {
             return;
@@ -113,8 +118,7 @@ internal static class TriadAutomator
             return true;
         }
 
-        if (TriadRun.LastOpponentWasUnknown || TriadBattleHall.IsBattleHallTerritory(Svc.ClientState.TerritoryType) ||
-            TriadBattleHall.IsDraftTournamentTerritory(Svc.ClientState.TerritoryType))
+        if (TriadRun.LastOpponentWasUnknown || TriadBattleHall.IsMatchedTerritory(Svc.ClientState.TerritoryType))
         {
             return true;
         }

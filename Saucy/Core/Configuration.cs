@@ -44,6 +44,7 @@ public class Configuration : IPluginConfiguration
     public bool ShowDebugUi { get; set; }
 
     public int TriadMatchCount { get; set; } = 1;
+    public bool TriadWinsOnly { get; set; }
 
     public MgpStopSettings TriadMgpStop { get; set; } = new();
 

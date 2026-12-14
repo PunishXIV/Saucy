@@ -15,7 +15,7 @@ internal static unsafe class TriadTournamentLogger
         "TripleTriad", "TripleTriadRequest", "TripleTriadResult", "TripleTriadSelDeck", "TripleTriadRanking", "TripleTriadRule",
         "TripleTriadRuleAnnounce", "TripleTriadRuleSetting", "TripleTriadPlayerInfo", "TripleTriadTournamentResult",
         "TripleTriadTournamentReward", "TripleTriadTournamentMatchList", "TripleTriadTournamentMLReport", "TripleTriadPickUpDeckSelect",
-        "TripleTriadDeckConfirmation", "TripleTriadRoundResult", "GSInfoGeneral"
+        "TripleTriadDeckConfirmation", "TripleTriadRoundResult", "LovmConfirm", "GSInfoGeneral"
     ];
 
     private static readonly string[] SharedWindows = ["SelectString", "SelectIconString", "SelectYesno", "SelectOk", "Talk", "ContentsFinderConfirm"];

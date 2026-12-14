@@ -1,6 +1,7 @@
 using ECommons.Automation.UIInput;
 using ECommons.Throttlers;
 using ECommons.UIHelpers.AddonMasterImplementations;
+using Saucy.Framework;
 using System;
 using static ECommons.GenericHelpers;
 
@@ -11,6 +12,10 @@ internal static unsafe class TriadMatchRegistrationAutomation
     private const int MatchAcceptRetryCooldownFrames = 15;
     private const string DismissThrottleKey = "TriadRequestQuit";
 
+    private const string MatchingWindowName = "LovmConfirm"; // Shared by Lord of Verminion (1) and Triple Triad (2)
+    private const int MatchingGameTriad = 2;
+    private const uint MatchingRegisterButtonId = 35;
+
     private static int framesSinceMatchAcceptAttempt;
 
     public static void ResetSession() => framesSinceMatchAcceptAttempt = 0;
@@ -19,6 +24,17 @@ internal static unsafe class TriadMatchRegistrationAutomation
     {
         TriadRewardDropTracker.ResetSnapshot();
         TryAccept();
+    }
+
+    public static void TickMatching()
+    {
+        if (TriadOpenTournament.TryGetReadyWindow(MatchingWindowName, out var window) &&
+            window->AtkValuesCount > 0 && window->AtkValues[0].Int == MatchingGameTriad &&
+            EzThrottler.Throttle("Saucy.TriadMatching", 1000) &&
+            AddonButton.TryClick(window, MatchingRegisterButtonId))
+        {
+            Svc.Log.Info("[TriadMatching] Opponent found, registering for the match.");
+        }
     }
 
     public static bool TryDismiss()
