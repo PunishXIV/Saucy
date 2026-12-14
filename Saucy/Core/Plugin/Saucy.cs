@@ -211,6 +211,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             ChocoboBreeding.BreedingRun.Stop();
             GoldSaucerGateRunner.Stop();
             TriadBattlehallCup.Stop();
+            TriadCardTour.Stop();
             ChocoboBreeding.StableErrand.Stop();
             PrepareTriadSessionForPluginUnload();
             _triadCollectionHost?.Dispose();
@@ -265,6 +266,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         ChocoboBreeding.BreedingRun.Stop();
         GoldSaucerGateRunner.Stop();
         TriadBattlehallCup.Stop();
+        TriadCardTour.Stop();
         ChocoboBreeding.StableErrand.Stop();
         RetainerBellTrip.Stop();
         JumboCactpot.JumboCactpotBrokerPath.CancelCashierTalk();

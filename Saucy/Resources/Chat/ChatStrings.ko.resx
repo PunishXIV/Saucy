@@ -279,4 +279,25 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
     <value>[Saucy] 대전실 대회를 더 진행할 수 없어 중지합니다.</value>
   </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] 카드 수집 투어를 시작했습니다. 없는 카드를 가진 NPC: {0}. 아직 대전할 수 없는 NPC: {1}.</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] 카드 수집 투어 종료. 새 카드: {0}, 경기: {1}.</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] 카드 수집 투어: {0}은(는) 일단 넘어갑니다 (치른 경기: {1}).</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] 카드 수집 투어: 대전실에 들어갈 수 없어 그곳의 NPC는 일단 넘어갑니다.</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] 카드 수집 투어: 남은 카드를 가진 NPC와 지금은 대전할 수 없습니다.</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] 카드 수집 투어: 다음 경기에 필요한 MGP가 부족합니다.</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] NPC에게서 얻을 수 있는 카드를 모두 모았습니다.</value>
+  </data>
 </root>

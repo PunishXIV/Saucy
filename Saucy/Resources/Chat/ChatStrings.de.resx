@@ -180,4 +180,25 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
     <value>[Saucy] Beim Weltensalon-Turnier ging es nicht weiter, wird beendet.</value>
   </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] Kartentour gestartet. NPCs mit fehlenden Karten: {0}. Noch nicht spielbar: {1}.</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] Kartentour beendet. Neue Karten: {0}, Partien: {1}.</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] Kartentour: {0} wird vorerst übersprungen (gespielte Partien: {1}).</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] Kartentour: Der Weltensalon konnte nicht betreten werden, seine NPCs werden vorerst übersprungen.</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] Kartentour: Gegen die NPCs mit den restlichen fehlenden Karten kann gerade nicht gespielt werden.</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] Kartentour: Nicht genug MGP für die nächste Partie.</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] Du hast alle Karten, die man von NPCs bekommen kann.</value>
+  </data>
 </root>

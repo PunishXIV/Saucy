@@ -761,4 +761,28 @@
   <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
     <value>{0} played, {1} won, {2} points this time, {3} matches left</value>
   </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>Card tour</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>Travels to every NPC that still has a card you are missing, builds a deck and plays until those cards have dropped. Starts with the weakest decks. NPCs you keep losing to, or that drop nothing new, get another try in the next round.</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>Start the tour</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>Matches per NPC without a new card</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>Choosing the next NPC</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>On the way to {0}</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>Playing against {0}</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>New cards: {0}, matches: {1}, NPCs left this round: {2}</value>
+  </data>
 </root>

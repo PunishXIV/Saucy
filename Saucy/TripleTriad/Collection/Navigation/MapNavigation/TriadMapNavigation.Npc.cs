@@ -92,6 +92,7 @@ internal static unsafe partial class TriadMapNavigation
 
         if (TriadRun.IsNavigationBlockedWaitingForOptimizer(pending.Npc))
         {
+            pending.PhaseStartedUtc = DateTime.UtcNow;
             return false;
         }
 

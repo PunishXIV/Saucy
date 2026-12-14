@@ -23,6 +23,7 @@ internal static class GoldSaucerGameActivity
             Mahjong.MahjongSession.IsActive ||
             GoldSaucerGateRunner.IsAtGate ||
             TriadBattlehallCup.IsTalking ||
+            TriadCardTour.IsAtHallDoor ||
             IsGateAutoMovementActive())
         {
             return true;

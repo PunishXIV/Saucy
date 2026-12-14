@@ -761,4 +761,28 @@
   <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
     <value>{0}경기 {1}승, 이번에 {2}점, 남은 경기 {3}</value>
   </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>카드 수집 투어</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>아직 없는 카드를 가진 NPC를 모두 찾아가 덱을 만들고, 그 카드가 나올 때까지 대전합니다. 덱이 약한 NPC부터 시작합니다. 계속 지거나 새 카드가 나오지 않는 NPC는 다음 바퀴에서 다시 도전합니다.</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>투어 시작</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>새 카드 없이 NPC마다 치를 경기 수</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>다음 NPC를 고르는 중</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>{0}에게 이동 중</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>{0}와(과) 대전 중</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>새 카드: {0}, 경기: {1}, 이번 바퀴 남은 NPC: {2}</value>
+  </data>
 </root>

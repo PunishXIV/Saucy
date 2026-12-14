@@ -279,4 +279,25 @@
   <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
     <value>[Saucy] カードバトルルームの大会を続行できないため、終了します。</value>
   </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] カード集めツアーを開始しました。未所持カードを持つNPC：{0}。まだ対戦できないNPC：{1}。</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] カード集めツアーを終了しました。新カード：{0}、対戦数：{1}。</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：{0}はいったん後回しにします（対戦数：{1}）。</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：カードバトルルームに入れなかったため、そこのNPCはいったん後回しにします。</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：残りの未所持カードを持つNPCとは、今は対戦できません。</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] カード集めツアー：次の対戦に必要なMGPが足りません。</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] NPCから入手できるカードはすべて揃っています。</value>
+  </data>
 </root>

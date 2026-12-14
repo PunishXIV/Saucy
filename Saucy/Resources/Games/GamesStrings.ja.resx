@@ -761,4 +761,28 @@
   <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
     <value>{0}戦{1}勝、今回{2}ポイント、残り{3}試合</value>
   </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>カード集めツアー</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>まだ持っていないカードを落とすNPCを順に訪れ、デッキを組んで、そのカードが手に入るまで対戦します。デッキが弱いNPCから始めます。負け続けるNPCや新しいカードが出ないNPCには、次の周回で再挑戦します。</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>ツアーを開始</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>新カードなしで続けるNPCごとの対戦数</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>次のNPCを選んでいます</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>{0}へ移動中</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>{0}と対戦中</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>新カード：{0}、対戦数：{1}、この周回の残りNPC：{2}</value>
+  </data>
 </root>

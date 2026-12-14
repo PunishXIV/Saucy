@@ -93,6 +93,42 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string CardTourCannotPlayTheRemainingNPCs {
+            get {
+                return ResourceManager.GetString("CardTourCannotPlayTheRemainingNPCs", resourceCulture);
+            }
+        }
+
+        internal static string CardTourLeavesXForNowAfterXMatches {
+            get {
+                return ResourceManager.GetString("CardTourLeavesXForNowAfterXMatches", resourceCulture);
+            }
+        }
+
+        internal static string CardTourOutOfMGP {
+            get {
+                return ResourceManager.GetString("CardTourOutOfMGP", resourceCulture);
+            }
+        }
+
+        internal static string CardTourOverXNewCardsXMatches {
+            get {
+                return ResourceManager.GetString("CardTourOverXNewCardsXMatches", resourceCulture);
+            }
+        }
+
+        internal static string CardTourSkipsTheBattlehallForNow {
+            get {
+                return ResourceManager.GetString("CardTourSkipsTheBattlehallForNow", resourceCulture);
+            }
+        }
+
+        internal static string CardTourStartedXNPCsXNotUnlocked {
+            get {
+                return ResourceManager.GetString("CardTourStartedXNPCsXNotUnlocked", resourceCulture);
+            }
+        }
+
         internal static string ChocoboErrandStopped {
             get {
                 return ResourceManager.GetString("ChocoboErrandStopped", resourceCulture);
@@ -498,6 +534,12 @@ namespace Saucy.Resources.Chat {
         internal static string XSTripleTriadIsnTUnlockedYetCompleteXFirst {
             get {
                 return ResourceManager.GetString("XSTripleTriadIsnTUnlockedYetCompleteXFirst", resourceCulture);
+            }
+        }
+
+        internal static string YouAlreadyHaveEveryCardFromNPCs {
+            get {
+                return ResourceManager.GetString("YouAlreadyHaveEveryCardFromNPCs", resourceCulture);
             }
         }
 

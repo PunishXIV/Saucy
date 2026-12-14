@@ -761,4 +761,28 @@
   <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
     <value>{0} gespielt, {1} gewonnen, {2} Punkte diesmal, {3} Partien übrig</value>
   </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>Kartentour</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>Reist zu jedem NPC, von dem dir noch Karten fehlen, baut ein Deck und spielt, bis diese Karten gefallen sind. Beginnt mit den schwächsten Decks. NPCs, gegen die du ständig verlierst oder die nichts Neues hergeben, kommen in der nächsten Runde noch einmal dran.</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>Tour starten</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>Partien pro NPC ohne neue Karte</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>Wähle den nächsten NPC</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>Unterwegs zu {0}</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>Spiele gegen {0}</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>Neue Karten: {0}, Partien: {1}, NPCs übrig in dieser Runde: {2}</value>
+  </data>
 </root>

@@ -761,4 +761,28 @@
   <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
     <value>已打 {0} 場，勝 {1} 場，本次 {2} 分，剩餘 {3} 場</value>
   </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>集卡之旅</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>依次前往仍有你缺少卡片的NPC，組建牌組並對局，直到這些卡片掉落。從牌組最弱的NPC開始。總是輸或沒有掉落新卡的NPC會在下一輪再次挑戰。</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>開始旅程</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>每個NPC無新卡時的對局數</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>正在選擇下一個NPC</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>正在前往 {0}</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>正在與 {0} 對局</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>新卡：{0}，對局：{1}，本輪剩餘NPC：{2}</value>
+  </data>
 </root>

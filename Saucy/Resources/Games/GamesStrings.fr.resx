@@ -761,4 +761,28 @@
   <data name="CupProgressXPlayedXWonXPointsXLeft" xml:space="preserve">
     <value>{0} joués, {1} gagnés, {2} points cette fois, {3} matchs restants</value>
   </data>
+  <data name="CardTour" xml:space="preserve">
+    <value>Tournée des cartes</value>
+  </data>
+  <data name="CardTourHelp" xml:space="preserve">
+    <value>Se rend chez chaque PNJ dont il vous manque des cartes, construit un deck et joue jusqu’à les obtenir. Commence par les decks les plus faibles. Les PNJ contre qui vous perdez souvent ou qui ne donnent rien de nouveau seront réessayés au tour suivant.</value>
+  </data>
+  <data name="StartTheTour" xml:space="preserve">
+    <value>Commencer la tournée</value>
+  </data>
+  <data name="MatchesPerNPCWithoutANewCard" xml:space="preserve">
+    <value>Matchs par PNJ sans nouvelle carte</value>
+  </data>
+  <data name="ChoosingTheNextNPC" xml:space="preserve">
+    <value>Choix du prochain PNJ</value>
+  </data>
+  <data name="OnTheWayToX" xml:space="preserve">
+    <value>En route vers {0}</value>
+  </data>
+  <data name="PlayingAgainstX" xml:space="preserve">
+    <value>Match contre {0}</value>
+  </data>
+  <data name="CardTourProgressXCardsXMatchesXNPCsLeft" xml:space="preserve">
+    <value>Nouvelles cartes : {0}, matchs : {1}, PNJ restants ce tour-ci : {2}</value>
+  </data>
 </root>

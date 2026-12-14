@@ -25,6 +25,11 @@ internal static class TriadSettingsUi
             return;
         }
 
+        if (!enabled)
+        {
+            TriadCardTour.Stop();
+        }
+
         TriadRunSession.ModuleEnabled = enabled;
         if (enabled)
         {
@@ -44,6 +49,7 @@ internal static class TriadSettingsUi
         DraftMatchCount = Math.Max(1, C.TriadMatchCount);
 
         SaucyTheme.DrawCard(TriadStrings.RunMode, null, DrawRunModeBody);
+        SaucyTheme.DrawCard(GamesStrings.CardTour, null, DrawCardTourBody);
         SaucyTheme.DrawCard(GamesStrings.OpenTournament, null, DrawTournamentBody);
         SaucyTheme.DrawCard(GamesStrings.BattlehallCup, null, DrawBattlehallCupBody);
         SaucyTheme.DrawCard(GamesStrings.Options, null, DrawOptionsBody);
@@ -74,6 +80,41 @@ internal static class TriadSettingsUi
         else
         {
             GoldSaucerGateRunner.Start(onlyTournaments: true);
+        }
+    }
+
+    private static void DrawCardTourBody()
+    {
+        ImGui.TextWrapped(GamesStrings.CardTourHelp);
+        var isRunning = TriadCardTour.IsRunning;
+        if (isRunning)
+        {
+            ImGui.TextDisabled(TriadCardTour.Status);
+            ImGui.TextDisabled(TriadCardTour.Progress);
+        }
+
+        ImGui.Text(GamesStrings.MatchesPerNPCWithoutANewCard);
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(GoldSaucerRunSettingsUi.CompactCountInputWidth * ImGuiHelpers.GlobalScale);
+        var limit = C.TriadCardTourMatchLimit;
+        if (ImGui.InputInt("###CardTourMatchLimit", ref limit))
+        {
+            C.TriadCardTourMatchLimit = Math.Clamp(limit, TriadCardTour.MinMatchLimit, TriadCardTour.MaxMatchLimit);
+            C.Save();
+        }
+
+        if (!ImGui.Button($"{(isRunning ? GamesStrings.Stop : GamesStrings.StartTheTour)}###CardTour"))
+        {
+            return;
+        }
+
+        if (isRunning)
+        {
+            TriadCardTour.Stop();
+        }
+        else
+        {
+            TriadCardTour.Start();
         }
     }
 

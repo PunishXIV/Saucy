@@ -279,4 +279,25 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
     <value>[Saucy] Impossible de continuer le tournoi de l’Arène Triple Triade, arrêt.</value>
   </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes commencée. PNJ avec des cartes manquantes : {0}. Pas encore jouables : {1}.</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes arrêtée. Nouvelles cartes : {0}, matchs : {1}.</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : {0} est laissé de côté pour l’instant (matchs joués : {1}).</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : impossible d’entrer dans l’Arène Triple Triade, ses PNJ sont laissés de côté pour l’instant.</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : impossible de jouer pour l’instant contre les PNJ qui ont les cartes restantes.</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] Tournée des cartes : pas assez de PGS pour le prochain match.</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] Vous avez toutes les cartes que les PNJ peuvent donner.</value>
+  </data>
 </root>

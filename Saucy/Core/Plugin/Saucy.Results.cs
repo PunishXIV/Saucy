@@ -90,6 +90,11 @@ public sealed partial class Saucy
             return;
         }
 
+        AnnounceFinishedRun();
+    }
+
+    internal void AnnounceFinishedRun()
+    {
         if (C.PlaySound)
         {
             PlaySound();
@@ -174,6 +179,7 @@ public sealed partial class Saucy
                 }
             }
 
+            TriadCardTour.OnMatchResult(obj.isWin);
             TriadRematchAutomation.RecordMatchResultIfNeeded();
 
             C.Save();

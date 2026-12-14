@@ -47,6 +47,7 @@ internal static unsafe partial class TriadMapNavigation
             return;
         }
 
+        TriadCardTour.Stop();
         if (npc == null || !TryTravelAndPlay(npc, goal))
         {
             Svc.GameGui.OpenMapWithMapLink(location);

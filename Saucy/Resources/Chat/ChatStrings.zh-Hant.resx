@@ -278,4 +278,25 @@
   <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
     <value>[Saucy] 九宮幻卡對戰室大賽無法繼續，正在停止。</value>
   </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] 集卡之旅已開始。有缺少卡片的NPC：{0}。尚無法對局：{1}。</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] 集卡之旅已停止。新卡：{0}，對局：{1}。</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] 集卡之旅：暫時跳過 {0}（已對局：{1}）。</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] 集卡之旅：無法進入九宮幻卡對戰室，暫時跳過那裡的NPC。</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] 集卡之旅：目前無法與仍有缺少卡片的NPC對局。</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] 集卡之旅：MGP不足，無法進行下一場對局。</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] 你已擁有NPC能給的所有卡片。</value>
+  </data>
 </root>

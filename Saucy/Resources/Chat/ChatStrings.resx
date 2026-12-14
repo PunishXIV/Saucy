@@ -279,4 +279,25 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="CouldNotGetAnyFurtherInTheBattlehall" xml:space="preserve">
     <value>[Saucy] Could not get any further with the Battlehall cup, stopping.</value>
   </data>
+  <data name="CardTourStartedXNPCsXNotUnlocked" xml:space="preserve">
+    <value>[Saucy] Card tour started. NPCs with cards you are missing: {0}. Not playable yet: {1}.</value>
+  </data>
+  <data name="CardTourOverXNewCardsXMatches" xml:space="preserve">
+    <value>[Saucy] Card tour stopped. New cards: {0}, matches: {1}.</value>
+  </data>
+  <data name="CardTourLeavesXForNowAfterXMatches" xml:space="preserve">
+    <value>[Saucy] Card tour: leaving {0} for now (matches played: {1}).</value>
+  </data>
+  <data name="CardTourSkipsTheBattlehallForNow" xml:space="preserve">
+    <value>[Saucy] Card tour: could not enter the Battlehall, skipping its NPCs for now.</value>
+  </data>
+  <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
+    <value>[Saucy] Card tour: the NPCs that still have missing cards cannot be played right now.</value>
+  </data>
+  <data name="CardTourOutOfMGP" xml:space="preserve">
+    <value>[Saucy] Card tour: not enough MGP for the next match.</value>
+  </data>
+  <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
+    <value>[Saucy] You have every card that NPCs can give you.</value>
+  </data>
 </root>

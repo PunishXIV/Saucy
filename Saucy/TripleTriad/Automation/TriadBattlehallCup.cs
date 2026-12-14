@@ -19,9 +19,7 @@ namespace Saucy.TripleTriad;
 
 internal static unsafe partial class TriadBattlehallCup
 {
-    private const uint DutyId = 195;
     private const uint RecordkeeperBaseId = 1010479;
-    private const uint ExitBaseId = 2007526;
     private static readonly uint[] AssistantBaseIds = [1016301, 1016302, 1016303, 1016304];
 
     private const string CupSheet = "custom/002/CmnGscTripleTriadCup_00247";
@@ -82,8 +80,6 @@ internal static unsafe partial class TriadBattlehallCup
         ? Loc.Format(GamesStrings.CupProgressXPlayedXWonXPointsXLeft, played, won, points, left)
         : string.Empty;
 
-    private static bool IsInHall => TriadBattleHall.IsBattleHallTerritory(Svc.ClientState.TerritoryType);
-
     private static bool IsOnMatchingList => Svc.Condition[ConditionFlag.RegisteringForTripleTriadMatch];
 
     public static void Start()
@@ -100,6 +96,7 @@ internal static unsafe partial class TriadBattlehallCup
         }
 
         GoldSaucerGateRunner.Stop();
+        TriadCardTour.Stop();
         if (BreedingRun.IsRunning)
         {
             BreedingRun.Stop();
@@ -134,7 +131,7 @@ internal static unsafe partial class TriadBattlehallCup
         }
 
         IsRunning = false;
-        if (IsInHall)
+        if (TriadBattlehallDoor.IsInside)
         {
             Vnavmesh.StopPath();
         }
@@ -142,7 +139,7 @@ internal static unsafe partial class TriadBattlehallCup
         TriadRunSession.StopAllAutomation(announce: false);
         C.TriadRunMode = savedRunMode;
         Svc.Chat.Print(Loc.Format(ChatStrings.BattlehallCupStoppedXPlayedXWonXPoints, played, won, points));
-        if (IsInHall && IsOnMatchingList)
+        if (TriadBattlehallDoor.IsInside && IsOnMatchingList)
         {
             Svc.Chat.PrintError(ChatStrings.YouAreStillOnTheMatchingList);
         }
@@ -163,7 +160,7 @@ internal static unsafe partial class TriadBattlehallCup
         }
 
         ReadMatchWindows();
-        if (IsInHall)
+        if (TriadBattlehallDoor.IsInside)
         {
             wasInside = true;
             TickInside();
@@ -195,20 +192,7 @@ internal static unsafe partial class TriadBattlehallCup
             SetStep(Step.Entering, EnterMinutes);
         }
 
-        if (DutyConfirmHelper.IsVisible())
-        {
-            if (DutyConfirmHelper.IsFor(TriadBattleHall.TerritoryId) && EzThrottler.Throttle($"{ThrottleKey}.Commence", 2000))
-            {
-                DutyConfirmHelper.TryCommence();
-            }
-
-            return;
-        }
-
-        if (!DutyConfirmHelper.IsQueued() && !Svc.Condition[ConditionFlag.BoundByDuty56] && Player.Interactable)
-        {
-            DutyFinderJoin.Tick(DutyId);
-        }
+        TriadBattlehallDoor.TickEnter();
     }
 
     private static void TickInside()
@@ -234,7 +218,7 @@ internal static unsafe partial class TriadBattlehallCup
 
         if (step == Step.Leaving)
         {
-            TickLeaving();
+            TriadBattlehallDoor.TickLeave();
             return;
         }
 
@@ -304,7 +288,7 @@ internal static unsafe partial class TriadBattlehallCup
             return;
         }
 
-        WalkAndTalk(ObjectHelper.FindNearestByBaseId(RecordkeeperBaseId));
+        TriadBattlehallDoor.WalkAndTalk(ObjectHelper.FindNearestByBaseId(RecordkeeperBaseId));
     }
 
     private static void AnswerRecordkeeper(AddonSelectString* menu)
@@ -365,43 +349,7 @@ internal static unsafe partial class TriadBattlehallCup
             }
         }
 
-        WalkAndTalk(assistant);
-    }
-
-    private static void TickLeaving()
-    {
-        if (Svc.Targets.Target?.BaseId == ExitBaseId && SelectYesnoHelper.TryGetVisible(out var yesno))
-        {
-            if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle(ThrottleKey, ClickMs))
-            {
-                SelectYesnoHelper.PressYes(yesno);
-            }
-
-            return;
-        }
-
-        if (!TalkHelper.TryAdvance($"{ThrottleKey}.Talk"))
-        {
-            WalkAndTalk(ObjectHelper.FindNearestByBaseId(ExitBaseId));
-        }
-    }
-
-    private static void WalkAndTalk(IGameObject? target)
-    {
-        if (target == null || !Player.Interactable || Svc.Condition[ConditionFlag.OccupiedInQuestEvent])
-        {
-            return;
-        }
-
-        if (ObjectHelper.IsInInteractRange(target))
-        {
-            Vnavmesh.StopPath();
-            ObjectHelper.TryInteractWithObject(target, $"{ThrottleKey}.Interact");
-        }
-        else if (!Vnavmesh.IsMoving() && EzThrottler.Throttle($"{ThrottleKey}.Walk", ClickMs))
-        {
-            Vnavmesh.TryPathfindAndMoveCloseTo(target.Position, false, 2f);
-        }
+        TriadBattlehallDoor.WalkAndTalk(assistant);
     }
 
     private static void TurnTriadOn()
@@ -476,7 +424,7 @@ internal static unsafe partial class TriadBattlehallCup
     private static void GiveUp()
     {
         Svc.Chat.PrintError(ChatStrings.CouldNotGetAnyFurtherInTheBattlehall);
-        if (IsInHall && step != Step.Leaving)
+        if (TriadBattlehallDoor.IsInside && step != Step.Leaving)
         {
             SetStep(Step.Leaving, LeaveMinutes);
             return;

@@ -329,7 +329,7 @@ public unsafe partial class PluginUI
         {
             status = GoldSaucerGateRunner.PlaysTournamentsOnly ? ModuleDisplayNames.TripleTriad : ModuleDisplayNames.GateRunner;
         }
-        else if (TriadRunSession.ModuleEnabled || TriadBattlehallCup.IsRunning)
+        else if (TriadRunSession.ModuleEnabled || TriadBattlehallCup.IsRunning || TriadCardTour.IsRunning)
         {
             status = ModuleDisplayNames.TripleTriad;
         }

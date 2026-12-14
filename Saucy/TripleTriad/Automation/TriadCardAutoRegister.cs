@@ -27,7 +27,7 @@ internal static unsafe class TriadCardAutoRegister
 
     public static void Tick()
     {
-        if (!C.AutoRegisterTriadCards || !EzThrottler.Throttle(ThrottleKey, IntervalMs))
+        if ((!C.AutoRegisterTriadCards && !TriadCardTour.IsRunning) || !EzThrottler.Throttle(ThrottleKey, IntervalMs))
         {
             return;
         }
@@ -54,6 +54,8 @@ internal static unsafe class TriadCardAutoRegister
             Svc.Log.Warning(ex, "Triple Triad card auto-register failed");
         }
     }
+
+    public static bool HasCardToRegister() => FindUnregisteredCardItem() != null;
 
     private static bool CanUseItemsNow()
     {
@@ -107,7 +109,8 @@ internal static unsafe class TriadCardAutoRegister
                 }
 
                 var card = cardDb.FindByItemId(itemId);
-                if (card == null || TriadMemoryReads.TryIsCardOwned(card.CardId))
+                if (card == null || TriadMemoryReads.TryIsCardOwned(card.CardId) ||
+                    (!C.AutoRegisterTriadCards && !TriadCardTour.HasWon(card.CardId)))
                 {
                     continue;
                 }

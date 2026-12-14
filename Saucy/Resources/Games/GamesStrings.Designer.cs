@@ -201,6 +201,24 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string CardTour {
+            get {
+                return ResourceManager.GetString("CardTour", resourceCulture);
+            }
+        }
+
+        internal static string CardTourHelp {
+            get {
+                return ResourceManager.GetString("CardTourHelp", resourceCulture);
+            }
+        }
+
+        internal static string CardTourProgressXCardsXMatchesXNPCsLeft {
+            get {
+                return ResourceManager.GetString("CardTourProgressXCardsXMatchesXNPCsLeft", resourceCulture);
+            }
+        }
+
         internal static string CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew {
             get {
                 return ResourceManager.GetString("CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew", resourceCulture);
@@ -234,6 +252,12 @@ namespace Saucy.Resources.Games {
         internal static string ChooseAnOpponent {
             get {
                 return ResourceManager.GetString("ChooseAnOpponent", resourceCulture);
+            }
+        }
+
+        internal static string ChoosingTheNextNPC {
+            get {
+                return ResourceManager.GetString("ChoosingTheNextNPC", resourceCulture);
             }
         }
 
@@ -609,6 +633,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string MatchesPerNPCWithoutANewCard {
+            get {
+                return ResourceManager.GetString("MatchesPerNPCWithoutANewCard", resourceCulture);
+            }
+        }
+
         internal static string MatchesToPlay {
             get {
                 return ResourceManager.GetString("MatchesToPlay", resourceCulture);
@@ -771,6 +801,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string OnTheWayToX {
+            get {
+                return ResourceManager.GetString("OnTheWayToX", resourceCulture);
+            }
+        }
+
         internal static string OpenTournament {
             get {
                 return ResourceManager.GetString("OpenTournament", resourceCulture);
@@ -858,6 +894,12 @@ namespace Saucy.Resources.Games {
         internal static string PlayingACupMatch {
             get {
                 return ResourceManager.GetString("PlayingACupMatch", resourceCulture);
+            }
+        }
+
+        internal static string PlayingAgainstX {
+            get {
+                return ResourceManager.GetString("PlayingAgainstX", resourceCulture);
             }
         }
 
@@ -1152,6 +1194,12 @@ namespace Saucy.Resources.Games {
         internal static string StartsInX {
             get {
                 return ResourceManager.GetString("StartsInX", resourceCulture);
+            }
+        }
+
+        internal static string StartTheTour {
+            get {
+                return ResourceManager.GetString("StartTheTour", resourceCulture);
             }
         }
 
