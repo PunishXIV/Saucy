@@ -291,6 +291,12 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string PlayingOpenTournamentsUntilYouStop {
+            get {
+                return ResourceManager.GetString("PlayingOpenTournamentsUntilYouStop", resourceCulture);
+            }
+        }
+
         internal static string QuestX {
             get {
                 return ResourceManager.GetString("QuestX", resourceCulture);
@@ -324,6 +330,12 @@ namespace Saucy.Resources.Chat {
         internal static string StoppedNavigationTravelAndTriadAutomation {
             get {
                 return ResourceManager.GetString("StoppedNavigationTravelAndTriadAutomation", resourceCulture);
+            }
+        }
+
+        internal static string StoppedPlayingOpenTournaments {
+            get {
+                return ResourceManager.GetString("StoppedPlayingOpenTournaments", resourceCulture);
             }
         }
 

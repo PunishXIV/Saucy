@@ -258,4 +258,10 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
     <value>[Saucy] {0} is skipped while automatic breeding is on.</value>
   </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] Playing Open Tournaments until you stop it.</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] Stopped playing Open Tournaments.</value>
+  </data>
 </root>

@@ -675,7 +675,7 @@
     <value>An Manderville-Turnieren (Triple Triad) teilnehmen</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Alle zwei Stunden, sobald die Anmeldung öffnet: beendet die aktuelle Runde, meldet dich an, wählt die Karten aus, spielt alle drei Runden und kehrt zurück. Turniere gehen vor GATEs. In einer Gruppe ist keine Anmeldung möglich.</value>
+    <value>Alle zwei Stunden, sobald die Anmeldung öffnet: beendet die aktuelle Runde, meldet dich an, wählt die Karten aus, spielt alle drei Runden und kehrt zurück. Turniere gehen vor GATEs. In einer Gruppe ist keine Anmeldung möglich. Ein Turnier pro Anmeldung.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>Beim Manderville-Turnier</value>
@@ -725,13 +725,13 @@
   <data name="SignUpIsOpenNow" xml:space="preserve">
     <value>Die Anmeldung ist jetzt offen</value>
   </data>
-  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
-    <value>Die GATE-Automatik bringt dich hin und muss daher laufen. Zwischen den Turnieren spielt sie deine GATEs und die Spieleliste.</value>
-  </data>
-  <data name="StartTheGATERunner" xml:space="preserve">
-    <value>GATE-Automatik starten</value>
-  </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
     <value>Einmal pro Woche, nach der Ziehung: holt an der Kasse deine Gewinne ab und kauft dann beim Händler mit deinen MGP die Lose der Woche. Nutzt die Zahlen von der Seite „Jumbo-Glückskaktor“.</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>Spielt ein Manderville-Turnier nach dem anderen, solange die Anmeldung offen ist (die ersten 30 Minuten alle zwei Stunden), und wartet dann auf das nächste. Saucy reist hin, wählt die Karten und spielt von selbst. Für GATEs und andere Spiele dazwischen nutze die GATE-Automatik: Sie spielt ein Turnier pro Anmeldung.</value>
+  </data>
+  <data name="PlayTournamentsNonstop" xml:space="preserve">
+    <value>Turniere am Stück spielen</value>
   </data>
 </root>

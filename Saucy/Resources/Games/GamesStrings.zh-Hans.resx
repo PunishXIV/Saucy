@@ -657,7 +657,7 @@
     <value>参加九宫幻卡公开赛</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>每两小时报名开始后：先打完当前这一局，然后报名、选择卡牌、打完三轮比赛并返回。公开赛优先于机遇任务。组队时无法报名。</value>
+    <value>每两小时报名开始后：先打完当前这一局，然后报名、选择卡牌、打完三轮比赛并返回。公开赛优先于机遇任务。组队时无法报名。每次报名只参加一场。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>正在参加公开赛</value>
@@ -707,13 +707,13 @@
   <data name="SignUpIsOpenNow" xml:space="preserve">
     <value>现在可以报名</value>
   </data>
-  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
-    <value>前往赛场由机遇任务自动巡回负责，因此必须开启它。在两次大赛之间会进行机遇任务和游戏列表。</value>
-  </data>
-  <data name="StartTheGATERunner" xml:space="preserve">
-    <value>启动机遇任务自动巡回</value>
-  </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
     <value>每周一次，在开奖后：先在兑奖处领取奖金，再用你的金碟币购买本周的彩票。号码使用仙人彩页面中的设置。</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>报名开放期间（每两小时的前 30 分钟）会连续参加公开赛，之后等待下一次报名。移动、选卡和对局全部自动进行。如果想在此期间进行机遇任务和其他游戏，请使用机遇任务自动巡回：每次报名只参加一场。</value>
+  </data>
+  <data name="PlayTournamentsNonstop" xml:space="preserve">
+    <value>连续参加公开赛</value>
   </data>
 </root>

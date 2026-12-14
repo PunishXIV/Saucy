@@ -675,7 +675,7 @@
     <value>Participer aux tournois officiels de Triple Triade</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Toutes les deux heures, dès l’ouverture des inscriptions : termine la partie en cours, vous inscrit, choisit les cartes, joue les trois manches puis revient. Les tournois passent avant les JACTA. L’inscription est impossible en équipe.</value>
+    <value>Toutes les deux heures, dès l’ouverture des inscriptions : termine la partie en cours, vous inscrit, choisit les cartes, joue les trois manches puis revient. Les tournois passent avant les JACTA. L’inscription est impossible en équipe. Un tournoi par période d’inscription.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>Au tournoi officiel</value>
@@ -725,13 +725,13 @@
   <data name="SignUpIsOpenNow" xml:space="preserve">
     <value>Les inscriptions sont ouvertes</value>
   </data>
-  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
-    <value>L’automatisation des JACTA vous y emmène, elle doit donc être active. Entre les tournois, elle joue vos JACTA et votre liste de jeux.</value>
-  </data>
-  <data name="StartTheGATERunner" xml:space="preserve">
-    <value>Démarrer l’automatisation des JACTA</value>
-  </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
     <value>Une fois par semaine, après le tirage : récupère vos gains à la caisse, puis achète vos tickets de la semaine avec vos PGS. Utilise les numéros choisis sur la page du Méga Cactpot.</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>Enchaîne les tournois officiels tant que les inscriptions sont ouvertes (les 30 premières minutes, toutes les deux heures), puis attend les suivants. Saucy se déplace, choisit les cartes et joue tout seul. Pour jouer aux JACTA et à d’autres jeux entre-temps, utilisez l’automatisation des JACTA : elle joue un tournoi par période d’inscription.</value>
+  </data>
+  <data name="PlayTournamentsNonstop" xml:space="preserve">
+    <value>Enchaîner les tournois</value>
   </data>
 </root>

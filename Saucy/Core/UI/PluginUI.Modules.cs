@@ -116,10 +116,15 @@ public unsafe partial class PluginUI
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(GamesStrings.BellTripHelp);
 
-        if (C.ShowDebugUi)
+        var joinTournaments = C.GoldSaucerGates.JoinOpenTournaments;
+        if (ImGui.Checkbox($"{GamesStrings.JoinOpenTournaments}###SaucyGateRunnerTournaments", ref joinTournaments))
         {
-            TriadSettingsUi.DrawJoinTournaments();
+            C.GoldSaucerGates.JoinOpenTournaments = joinTournaments;
+            C.Save();
         }
+
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(GamesStrings.JoinOpenTournamentsHelp);
 
         ImGui.TextDisabled(GoldSaucerGateRunner.Status);
     }
@@ -531,7 +536,7 @@ public unsafe partial class PluginUI
         string status;
         if (GoldSaucerGateRunner.IsRunning)
         {
-            status = ModuleDisplayNames.GateRunner;
+            status = GoldSaucerGateRunner.PlaysTournamentsOnly ? ModuleDisplayNames.TripleTriad : ModuleDisplayNames.GateRunner;
         }
         else if (TriadRunSession.ModuleEnabled)
         {

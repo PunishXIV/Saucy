@@ -45,7 +45,7 @@ public unsafe partial class PluginUI : Window
 
         new(NavItem.Timeline, "GATES", "Timeline", FontAwesomeIcon.Clock, "predicted Gold Saucer GATE schedule"),
         new(NavItem.GateRunner, "GATES", ModuleDisplayNames.GateRunner, FontAwesomeIcon.Route, "travel to and play supported GATEs",
-            new(static () => GoldSaucerGateRunner.IsRunning, static on =>
+            new(static () => GoldSaucerGateRunner.IsRunning && !GoldSaucerGateRunner.PlaysTournamentsOnly, static on =>
             {
                 if (on)
                 {

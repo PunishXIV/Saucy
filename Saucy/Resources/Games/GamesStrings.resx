@@ -675,7 +675,7 @@
     <value>Join Triple Triad Open Tournaments</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Every two hours, as soon as sign-up opens: finishes the current round, signs up, picks the Draft cards, plays all three rounds and comes back. Tournaments go before GATEs. You cannot sign up while in a party.</value>
+    <value>Every two hours, as soon as sign-up opens: finishes the current round, signs up, picks the Draft cards, plays all three rounds and comes back. Tournaments go before GATEs. You cannot sign up while in a party. One tournament per sign-up.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>At the Open Tournament</value>
@@ -725,13 +725,13 @@
   <data name="SignUpIsOpenNow" xml:space="preserve">
     <value>Sign-up is open now</value>
   </data>
-  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
-    <value>The GATE runner takes you there, so it has to be on. Between tournaments it plays your GATEs and game list.</value>
-  </data>
-  <data name="StartTheGATERunner" xml:space="preserve">
-    <value>Start the GATE runner</value>
-  </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
     <value>Once a week, after the drawing: collects your prizes at the cashier, then buys your weekly tickets at the broker with your own MGP. Uses the numbers from the Jumbo Cactpot page.</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>Plays one Open Tournament after another while sign-up is open, the first 30 minutes of every two hours, and then waits for the next one. Saucy travels, picks the cards and plays by itself. To play GATEs and other games in between, use the GATE runner instead: it plays one tournament per sign-up.</value>
+  </data>
+  <data name="PlayTournamentsNonstop" xml:space="preserve">
+    <value>Play tournaments nonstop</value>
   </data>
 </root>

@@ -13,6 +13,7 @@ using Saucy.Mahjong;
 using Saucy.Resources.Chat;
 using Saucy.Resources.Games;
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 using System.Threading.Tasks;
 namespace Saucy;
@@ -74,6 +75,7 @@ internal static unsafe class GoldSaucerGateRunner
     private static long handledTournamentSlot = -1;
     private static bool isTournamentNext;
     private static bool enteredTournament;
+    private static bool tournamentsOnly;
 
     public static bool IsRunning { get; private set; }
 
@@ -86,6 +88,8 @@ internal static unsafe class GoldSaucerGateRunner
         _ => false
     };
 
+    public static bool PlaysTournamentsOnly => IsRunning && tournamentsOnly;
+
     public static bool IsInTournament => IsRunning && phase == Phase.Tournament;
 
     public static bool IsAtGate => IsRunning && phase is (Phase.Travel or Phase.Joining or Phase.Playing or Phase.Tournament);
@@ -93,6 +97,7 @@ internal static unsafe class GoldSaucerGateRunner
     public static string Status => !IsRunning ? GamesStrings.Stopped : phase switch
     {
         Phase.Waiting when !IsInGoldSaucer && !Svc.Condition[ConditionFlag.BoundByDuty56] => GamesStrings.GoingBackToTheGoldSaucer,
+        Phase.Waiting when tournamentsOnly => TriadOpenTournament.SignUpStatus,
         Phase.Waiting when current != null => $"{GamesStrings.BetweenGATEs}: {BetweenGatesList.GetName(current.Game)} ({BetweenGatesList.Describe(current)})",
         Phase.Waiting => GamesStrings.BetweenGATEs,
         Phase.Preparing => GamesStrings.FinishingTheCurrentRound,
@@ -104,11 +109,16 @@ internal static unsafe class GoldSaucerGateRunner
         _ => GamesStrings.Running
     };
 
-    public static bool Start()
+    public static bool Start(bool onlyTournaments = false)
     {
         if (IsRunning)
         {
-            return true;
+            if (tournamentsOnly == onlyTournaments)
+            {
+                return true;
+            }
+
+            Stop();
         }
 
         if (!MappingTheRealm.IsInstalled)
@@ -120,14 +130,16 @@ internal static unsafe class GoldSaucerGateRunner
         ChocoboRacingSession.StopForConflict(ModuleDisplayNames.GateRunner);
         MahjongSession.StopForConflict(ModuleDisplayNames.GateRunner);
         var entries = C.GoldSaucerGates.BetweenGatesGames;
-        var running = entries.Find(static entry => BetweenGatesList.GetMachine(entry.Game) is { } machine && GoldSaucerArcadeMachineHelper.IsEnabled(machine));
+        var running = onlyTournaments ? null : entries.Find(static entry => BetweenGatesList.GetMachine(entry.Game) is { } machine && GoldSaucerArcadeMachineHelper.IsEnabled(machine));
         if (TriadRunSession.ModuleEnabled || (running == null && GoldSaucerArcadeMachineHelper.AnyEnabled()))
         {
             Svc.Chat.Print(ChatStrings.StopTheOtherGameAutomationBeforeStartingTheGATERunner);
             return false;
         }
 
-        if (!IsSupported(Module.GateType.AirForceOne) &&
+        tournamentsOnly = onlyTournaments;
+        if (!onlyTournaments &&
+            !IsSupported(Module.GateType.AirForceOne) &&
             !IsSupported(Module.GateType.SliceIsRight) &&
             !IsSupported(Module.GateType.AnyWayTheWindBlows) &&
             !C.GoldSaucerGates.JoinOpenTournaments &&
@@ -153,7 +165,7 @@ internal static unsafe class GoldSaucerGateRunner
             SetCurrent(running);
         }
 
-        Svc.Chat.Print(ChatStrings.GATERunnerStarted);
+        Svc.Chat.Print(onlyTournaments ? ChatStrings.PlayingOpenTournamentsUntilYouStop : ChatStrings.GATERunnerStarted);
         return true;
     }
 
@@ -177,7 +189,7 @@ internal static unsafe class GoldSaucerGateRunner
         }
 
         StopActivity();
-        Svc.Chat.Print(ChatStrings.GATERunnerStopped);
+        Svc.Chat.Print(tournamentsOnly ? ChatStrings.StoppedPlayingOpenTournaments : ChatStrings.GATERunnerStopped);
     }
 
     public static void Tick()
@@ -373,6 +385,7 @@ internal static unsafe class GoldSaucerGateRunner
                 enteredTournament = true;
                 deadlineUtc = now.AddMinutes(TournamentPlayMinutes);
                 StopRoute();
+                C.GoldSaucerGates.LastOpenTournamentSlot[Svc.PlayerState.ContentId] = handledTournamentSlot;
                 TriadOpenTournament.Begin();
             }
 
@@ -382,6 +395,11 @@ internal static unsafe class GoldSaucerGateRunner
 
         if (enteredTournament)
         {
+            if (tournamentsOnly)
+            {
+                handledTournamentSlot = -1;
+            }
+
             TriadOpenTournament.End();
             phase = Phase.Resume;
             deadlineUtc = now.AddSeconds(4);
@@ -434,10 +452,14 @@ internal static unsafe class GoldSaucerGateRunner
     private static long SecondsToTournament()
     {
         var seconds = GoldSaucerGateTimeline.Now;
-        return !C.GoldSaucerGates.JoinOpenTournaments ? long.MaxValue
-            : TriadOpenTournament.IsSignUpOpen(seconds) && TriadOpenTournament.GetSlot(seconds) != handledTournamentSlot ? 0
+        return !tournamentsOnly && !C.GoldSaucerGates.JoinOpenTournaments ? long.MaxValue
+            : TriadOpenTournament.IsSignUpOpen(seconds) && !HasPlayedTournament(TriadOpenTournament.GetSlot(seconds)) ? 0
             : TriadOpenTournament.SecondsToNextSlot(seconds);
     }
+
+    private static bool HasPlayedTournament(long slot) =>
+        slot == handledTournamentSlot ||
+        (!tournamentsOnly && C.GoldSaucerGates.LastOpenTournamentSlot.GetValueOrDefault(Svc.PlayerState.ContentId) == slot);
 
     private static void TickWaiting(DateTime now)
     {
@@ -470,7 +492,7 @@ internal static unsafe class GoldSaucerGateRunner
             return;
         }
 
-        if (slot != skipNoticeSlot && seconds - slot < open.EntrySeconds && SkipReason(open.Type) is { } reason)
+        if (!tournamentsOnly && slot != skipNoticeSlot && seconds - slot < open.EntrySeconds && SkipReason(open.Type) is { } reason)
         {
             skipNoticeSlot = slot;
             Svc.Chat.Print(Loc.Format(ChatStrings.SkippingTheXGATEX, open.Name.Localized, reason));
@@ -506,7 +528,7 @@ internal static unsafe class GoldSaucerGateRunner
             return;
         }
 
-        var chosen = BetweenGatesList.Choose(SecondsToNextEvent(), current);
+        var chosen = tournamentsOnly ? null : BetweenGatesList.Choose(SecondsToNextEvent(), current);
         if (current != null)
         {
             if (chosen != current)
@@ -545,7 +567,7 @@ internal static unsafe class GoldSaucerGateRunner
         }
 
         candidate = null;
-        if (SecondsToTournament() <= ActivityCutoffSeconds)
+        if (tournamentsOnly || SecondsToTournament() <= ActivityCutoffSeconds)
         {
             TravelTo(SaucerTerritoryId, TriadOpenTournament.OfficialPosition, TriadOpenTournament.OfficialBaseId, 3f);
         }
@@ -639,7 +661,7 @@ internal static unsafe class GoldSaucerGateRunner
             ? !Svc.Condition[ConditionFlag.BoundByDuty95]
             : !GateDirector.IsPlayerOnStage();
 
-    private static bool IsSupported(Module.GateType type) => type switch
+    private static bool IsSupported(Module.GateType type) => !tournamentsOnly && type switch
     {
         Module.GateType.AirForceOne => C.IsModuleEnabled(ModuleNames.AirForceOne),
         Module.GateType.SliceIsRight => C.IsModuleEnabled(ModuleNames.SliceIsRight) && BossMod.IsInstalled &&
@@ -650,6 +672,7 @@ internal static unsafe class GoldSaucerGateRunner
     };
 
     private static bool ShouldVisitBell(long secondsToNextGate) =>
+        !tournamentsOnly &&
         C.GoldSaucerGates.RetainerBellTrips &&
         secondsToNextGate >= BellTripMinSeconds &&
         RetainerBellTrip.CanStart;

@@ -258,4 +258,10 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
     <value>[Saucy] {0} est ignoré tant que l’élevage automatique est actif.</value>
   </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] Participation aux tournois officiels jusqu’à ce que vous arrêtiez.</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] Participation aux tournois officiels arrêtée.</value>
+  </data>
 </root>

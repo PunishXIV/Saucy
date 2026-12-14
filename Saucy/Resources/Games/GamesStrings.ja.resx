@@ -675,7 +675,7 @@
     <value>トリプルトライアドのオフィシャルトーナメントに参加する</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。G.A.T.E.よりもトーナメントを優先します。パーティを組んでいる間は参加登録できません。</value>
+    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。G.A.T.E.よりもトーナメントを優先します。パーティを組んでいる間は参加登録できません。参加は受付ごとに1回です。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>オフィシャルトーナメントに参加中</value>
@@ -725,13 +725,13 @@
   <data name="SignUpIsOpenNow" xml:space="preserve">
     <value>現在受付中</value>
   </data>
-  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
-    <value>移動はG.A.T.E.の自動巡回が行うため、有効にしておく必要があります。大会の合間はG.A.T.E.とゲームリストをプレイします。</value>
-  </data>
-  <data name="StartTheGATERunner" xml:space="preserve">
-    <value>G.A.T.E.の自動巡回を開始</value>
-  </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
     <value>週に1回、抽選後に立ち寄ります。換金窓口で賞金を受け取り、所持しているMGPで1週間分のくじを購入します。番号はジャンボくじテンダーのページの設定を使います。</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>受付中（2時間ごとの最初の30分間）はオフィシャルトーナメントに続けて参加し、その後は次回の受付を待ちます。移動、カード選び、対戦はすべて自動です。合間にG.A.T.E.や他のゲームも遊ぶ場合は、G.A.T.E.の自動巡回を使ってください。こちらは受付ごとに1回だけ参加します。</value>
+  </data>
+  <data name="PlayTournamentsNonstop" xml:space="preserve">
+    <value>大会に連続で参加</value>
   </data>
 </root>

@@ -675,7 +675,7 @@
     <value>參加九宮幻卡公開賽</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>每兩小時報名開始後：先打完目前這一局，然後報名、選擇卡牌、打完三輪比賽並返回。公開賽優先於機遇任務。組隊時無法報名。</value>
+    <value>每兩小時報名開始後：先打完目前這一局，然後報名、選擇卡牌、打完三輪比賽並返回。公開賽優先於機遇任務。組隊時無法報名。每次報名只參加一場。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>正在參加公開賽</value>
@@ -725,13 +725,13 @@
   <data name="SignUpIsOpenNow" xml:space="preserve">
     <value>現在可以報名</value>
   </data>
-  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
-    <value>前往賽場由 GATE 自動巡迴負責，因此必須開啟它。在兩次大賽之間會進行 GATE 和遊戲清單。</value>
-  </data>
-  <data name="StartTheGATERunner" xml:space="preserve">
-    <value>啟動 GATE 自動巡迴</value>
-  </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
     <value>每週一次，在開獎後：先在兌獎處領取獎金，再用你的 MGP 購買本週的彩券。號碼使用仙人仙彩頁面中的設定。</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>報名開放期間（每兩小時的前 30 分鐘）會連續參加公開賽，之後等待下一次報名。移動、選卡和對局全部自動進行。如果想在此期間進行 GATE 和其他遊戲，請使用 GATE 自動巡迴：每次報名只參加一場。</value>
+  </data>
+  <data name="PlayTournamentsNonstop" xml:space="preserve">
+    <value>連續參加公開賽</value>
   </data>
 </root>

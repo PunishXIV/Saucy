@@ -3,6 +3,8 @@ using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Saucy.Framework;
 using Saucy.Resources.Chat;
+using Saucy.Resources.Games;
+using System;
 using System.Numerics;
 using static ECommons.GenericHelpers;
 namespace Saucy.TripleTriad;
@@ -38,6 +40,17 @@ internal static unsafe class TriadOpenTournament
     public static long SecondsToSignUpEnd(long now) => GetSlot(now) + SignUpSeconds - SignUpMarginSeconds - now;
 
     public static long SecondsToNextSlot(long now) => GetSlot(now) + SlotSeconds - now;
+
+    public static string SignUpStatus
+    {
+        get
+        {
+            var now = GoldSaucerGateTimeline.Now;
+            return IsSignUpOpen(now)
+                ? GamesStrings.SignUpIsOpenNow
+                : Loc.Format(GamesStrings.NextSignUpAtX, DateTime.Now.AddSeconds(SecondsToNextSlot(now)).ToShortTimeString());
+        }
+    }
 
     public static void Begin()
     {

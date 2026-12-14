@@ -13,7 +13,6 @@ internal static unsafe class TriadDraftAutomation
 {
     private const string ThrottleKey = "Saucy.TriadDraft";
     private const int ClickCooldownMs = 500;
-    private const int MaxClicksPerDraft = 12;
 
     private const int RulesValueIndex = 1;
     private const int FirstIconValueIndex = 3;
@@ -29,7 +28,7 @@ internal static unsafe class TriadDraftAutomation
     private static readonly uint[] FirstOptionButtonIds = [11, 25, 39];
 
     private static Task<int[]>? pick;
-    private static int clicks;
+    private static int pickedSets;
 
     public static bool Tick()
     {
@@ -52,7 +51,7 @@ internal static unsafe class TriadDraftAutomation
         }
 
         pick = null;
-        clicks = 0;
+        pickedSets = 0;
         if (TryGetReadyWindow("TripleTriadTournamentMLReport", out window))
         {
             TryClick(window, RoundReportOkButtonId);
@@ -87,15 +86,16 @@ internal static unsafe class TriadDraftAutomation
             return;
         }
 
-        var options = pick.IsCompletedSuccessfully && clicks < MaxClicksPerDraft ? pick.Result : [];
-        for (var set = 0; set < options.Length; set++)
+        // A click sent by code counts but never marks the button as checked, so checking for that repeats it forever.
+        var options = pick.IsCompletedSuccessfully ? pick.Result : [];
+        if (pickedSets < options.Length)
         {
-            var button = window->GetComponentButtonById(FirstOptionButtonIds[set] + (uint)options[set]);
-            if (button != null && !button->IsChecked)
+            if (TryClick(window, FirstOptionButtonIds[pickedSets] + (uint)options[pickedSets]))
             {
-                TryClick(window, FirstOptionButtonIds[set] + (uint)options[set]);
-                return;
+                pickedSets++;
             }
+
+            return;
         }
 
         var confirm = window->GetComponentButtonById(ConfirmButtonId);
@@ -148,16 +148,16 @@ internal static unsafe class TriadDraftAutomation
     private static bool TryGetReadyWindow(string name, out AtkUnitBase* window) =>
         TryGetAddonByName(name, out window) && window->IsVisible && IsAddonReady(window);
 
-    private static void TryClick(AtkUnitBase* window, uint buttonId)
+    private static bool TryClick(AtkUnitBase* window, uint buttonId)
     {
         var button = window->GetComponentButtonById(buttonId);
         if (button == null || !button->IsEnabled || !EzThrottler.Throttle(ThrottleKey, ClickCooldownMs))
         {
-            return;
+            return false;
         }
 
-        clicks++;
         Svc.Log.Debug($"[TriadDraft] Clicking button {buttonId}");
         button->ClickAddonButton(window);
+        return true;
     }
 }

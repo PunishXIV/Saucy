@@ -675,7 +675,7 @@
     <value>트리플 트라이어드 오픈 토너먼트 참가</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>2시간마다 접수가 시작되면 현재 라운드를 마치고 참가 신청을 한 뒤, 카드를 고르고 세 라운드를 모두 플레이하고 돌아옵니다. G.A.T.E.보다 토너먼트를 우선합니다. 파티 중에는 참가 신청을 할 수 없습니다.</value>
+    <value>2시간마다 접수가 시작되면 현재 라운드를 마치고 참가 신청을 한 뒤, 카드를 고르고 세 라운드를 모두 플레이하고 돌아옵니다. G.A.T.E.보다 토너먼트를 우선합니다. 파티 중에는 참가 신청을 할 수 없습니다. 접수마다 한 번만 참가합니다.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>오픈 토너먼트 참가 중</value>
@@ -725,13 +725,13 @@
   <data name="SignUpIsOpenNow" xml:space="preserve">
     <value>지금 접수 중</value>
   </data>
-  <data name="TournamentsNeedTheGATERunner" xml:space="preserve">
-    <value>이동은 GATE 자동 순회가 맡으므로 켜 두어야 합니다. 대회 사이에는 GATE와 게임 목록을 플레이합니다.</value>
-  </data>
-  <data name="StartTheGATERunner" xml:space="preserve">
-    <value>GATE 자동 순회 시작</value>
-  </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
     <value>일주일에 한 번, 추첨 후에 들릅니다. 교환소에서 당첨금을 받은 뒤 보유한 MGP로 이번 주 복권을 삽니다. 번호는 점보 카택팟 페이지의 설정을 사용합니다.</value>
+  </data>
+  <data name="TournamentsNonstopHelp" xml:space="preserve">
+    <value>접수 중(2시간마다 처음 30분)에는 오픈 토너먼트에 연달아 참가하고, 그 뒤에는 다음 접수를 기다립니다. 이동, 카드 선택, 대전을 모두 자동으로 합니다. 사이에 GATE와 다른 게임도 하려면 GATE 자동 순회를 사용하세요. 자동 순회는 접수마다 한 번만 참가합니다.</value>
+  </data>
+  <data name="PlayTournamentsNonstop" xml:space="preserve">
+    <value>대회 연속 참가</value>
   </data>
 </root>

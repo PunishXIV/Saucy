@@ -291,4 +291,6 @@ public class GoldSaucerGateSettings
     public bool RetainerBellTrips { get; set; }
 
     public bool JoinOpenTournaments { get; set; }
+
+    public Dictionary<ulong, long> LastOpenTournamentSlot { get; set; } = [];
 }

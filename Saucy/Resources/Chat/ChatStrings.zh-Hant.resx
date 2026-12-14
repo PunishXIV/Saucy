@@ -257,4 +257,10 @@
   <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
     <value>[Saucy] 自動繁殖進行期間會跳過 {0}。</value>
   </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] 將持續參加公開賽，直到你停止。</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] 已停止參加公開賽。</value>
+  </data>
 </root>

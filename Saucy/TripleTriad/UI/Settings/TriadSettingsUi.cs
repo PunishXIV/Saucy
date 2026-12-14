@@ -18,7 +18,7 @@ internal static class TriadSettingsUi
 
     public static void SetEnabled(bool enabled)
     {
-        if (enabled && !TriadNpcProximity.IsRelevantTriadNpcNearby())
+        if (enabled && !TriadUiState.IsAutomationFlowActive() && !TriadNpcProximity.IsRelevantTriadNpcNearby())
         {
             var npcName = TriadNpcProximity.ResolveTriadNpcForProximityCheck()?.Name;
             DuoLog.Warning(string.IsNullOrEmpty(npcName)
@@ -46,11 +46,7 @@ internal static class TriadSettingsUi
         DraftMatchCount = Math.Max(1, C.TriadMatchCount);
 
         SaucyTheme.DrawCard(TriadStrings.RunMode, null, DrawRunModeBody);
-        if (C.ShowDebugUi)
-        {
-            SaucyTheme.DrawCard(GamesStrings.OpenTournament, null, DrawTournamentBody);
-        }
-
+        SaucyTheme.DrawCard(GamesStrings.OpenTournament, null, DrawTournamentBody);
         SaucyTheme.DrawCard(GamesStrings.Options, null, DrawOptionsBody);
         SaucyTheme.DrawCard(TriadStrings.Notifications, null, DrawNotificationsBody);
         SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawDependencies);
@@ -62,36 +58,23 @@ internal static class TriadSettingsUi
         SaucyTheme.DrawCard(CoreStrings.Cache, null, TriadCacheSettingsUi.Draw);
     }
 
-    public static void DrawJoinTournaments()
-    {
-        var join = C.GoldSaucerGates.JoinOpenTournaments;
-        if (ImGui.Checkbox($"{GamesStrings.JoinOpenTournaments}###SaucyJoinOpenTournaments", ref join))
-        {
-            C.GoldSaucerGates.JoinOpenTournaments = join;
-            C.Save();
-        }
-
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(GamesStrings.JoinOpenTournamentsHelp);
-    }
-
     private static void DrawTournamentBody()
     {
-        DrawJoinTournaments();
-        var now = GoldSaucerGateTimeline.Now;
-        ImGui.TextDisabled(TriadOpenTournament.IsSignUpOpen(now)
-            ? GamesStrings.SignUpIsOpenNow
-            : Loc.Format(GamesStrings.NextSignUpAtX, DateTime.Now.AddSeconds(TriadOpenTournament.SecondsToNextSlot(now)).ToShortTimeString()));
-
-        if (!C.GoldSaucerGates.JoinOpenTournaments || GoldSaucerGateRunner.IsRunning)
+        ImGui.TextWrapped(GamesStrings.TournamentsNonstopHelp);
+        var isRunning = GoldSaucerGateRunner.PlaysTournamentsOnly;
+        ImGui.TextDisabled(isRunning ? GoldSaucerGateRunner.Status : TriadOpenTournament.SignUpStatus);
+        if (!ImGui.Button(isRunning ? GamesStrings.Stop : GamesStrings.PlayTournamentsNonstop))
         {
             return;
         }
 
-        ImGui.TextWrapped(GamesStrings.TournamentsNeedTheGATERunner);
-        if (ImGui.Button(GamesStrings.StartTheGATERunner))
+        if (isRunning)
         {
-            GoldSaucerGateRunner.Start();
+            GoldSaucerGateRunner.Stop();
+        }
+        else
+        {
+            GoldSaucerGateRunner.Start(onlyTournaments: true);
         }
     }
 

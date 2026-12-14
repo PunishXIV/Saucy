@@ -258,4 +258,10 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
     <value>[Saucy] 자동 번식 중에는 {0}을(를) 건너뜁니다.</value>
   </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] 중지할 때까지 오픈 토너먼트에 참가합니다.</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] 오픈 토너먼트 참가를 중지했습니다.</value>
+  </data>
 </root>

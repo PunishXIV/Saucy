@@ -258,4 +258,10 @@
   <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
     <value>[Saucy] 自動繁殖中は{0}をスキップします。</value>
   </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] 停止するまでオフィシャルトーナメントに参加し続けます。</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] オフィシャルトーナメントへの参加を停止しました。</value>
+  </data>
 </root>

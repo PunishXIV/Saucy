@@ -258,4 +258,10 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="XIsSkippedWhileAutomaticBreedingRuns" xml:space="preserve">
     <value>[Saucy] 自动繁殖进行期间会跳过 {0}。</value>
   </data>
+  <data name="PlayingOpenTournamentsUntilYouStop" xml:space="preserve">
+    <value>[Saucy] 将持续参加公开赛，直到你停止。</value>
+  </data>
+  <data name="StoppedPlayingOpenTournaments" xml:space="preserve">
+    <value>[Saucy] 已停止参加公开赛。</value>
+  </data>
 </root>

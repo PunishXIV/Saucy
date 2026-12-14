@@ -831,6 +831,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string PlayTournamentsNonstop {
+            get {
+                return ResourceManager.GetString("PlayTournamentsNonstop", resourceCulture);
+            }
+        }
+
         internal static string PraiseDressageWhenYouRetireIt {
             get {
                 return ResourceManager.GetString("PraiseDressageWhenYouRetireIt", resourceCulture);
@@ -1101,12 +1107,6 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string StartTheGATERunner {
-            get {
-                return ResourceManager.GetString("StartTheGATERunner", resourceCulture);
-            }
-        }
-
         internal static string StatisticalSafeSpot {
             get {
                 return ResourceManager.GetString("StatisticalSafeSpot", resourceCulture);
@@ -1233,9 +1233,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string TournamentsNeedTheGATERunner {
+        internal static string TournamentsNonstopHelp {
             get {
-                return ResourceManager.GetString("TournamentsNeedTheGATERunner", resourceCulture);
+                return ResourceManager.GetString("TournamentsNonstopHelp", resourceCulture);
             }
         }
 
