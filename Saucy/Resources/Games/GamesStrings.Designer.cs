@@ -525,6 +525,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string GrabTheSmallItem {
+            get {
+                return ResourceManager.GetString("GrabTheSmallItem", resourceCulture);
+            }
+        }
+
         internal static string HaveTheRaceChocoboTrainerRemoveXWithY {
             get {
                 return ResourceManager.GetString("HaveTheRaceChocoboTrainerRemoveXWithY", resourceCulture);
@@ -534,6 +540,12 @@ namespace Saucy.Resources.Games {
         internal static string High {
             get {
                 return ResourceManager.GetString("High", resourceCulture);
+            }
+        }
+
+        internal static string HitTheMovingTarget {
+            get {
+                return ResourceManager.GetString("HitTheMovingTarget", resourceCulture);
             }
         }
 
@@ -729,18 +741,6 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string NoCuffACurMachineNearbyMoveCloserToAPunchingMachine {
-            get {
-                return ResourceManager.GetString("NoCuffACurMachineNearbyMoveCloserToAPunchingMachine", resourceCulture);
-            }
-        }
-
-        internal static string NoCuffACurMachineNearbyMoveCloserToTheMachine {
-            get {
-                return ResourceManager.GetString("NoCuffACurMachineNearbyMoveCloserToTheMachine", resourceCulture);
-            }
-        }
-
         internal static string NoFinerMinerMachineNearbyMoveCloserToTheMachine {
             get {
                 return ResourceManager.GetString("NoFinerMinerMachineNearbyMoveCloserToTheMachine", resourceCulture);
@@ -930,6 +930,12 @@ namespace Saucy.Resources.Games {
         internal static string PlayNPCsWhileWaitingHelp {
             get {
                 return ResourceManager.GetString("PlayNPCsWhileWaitingHelp", resourceCulture);
+            }
+        }
+
+        internal static string PlaysByItselfWhileYouStandAtTheMachine {
+            get {
+                return ResourceManager.GetString("PlaysByItselfWhileYouStandAtTheMachine", resourceCulture);
             }
         }
 
@@ -1131,12 +1137,6 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP {
-            get {
-                return ResourceManager.GetString("RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP", resourceCulture);
-            }
-        }
-
         internal static string SaucyTriesToStayInOrBetweenTheseLanes {
             get {
                 return ResourceManager.GetString("SaucyTriesToStayInOrBetweenTheseLanes", resourceCulture);
@@ -1266,6 +1266,12 @@ namespace Saucy.Resources.Games {
         internal static string Stopped {
             get {
                 return ResourceManager.GetString("Stopped", resourceCulture);
+            }
+        }
+
+        internal static string SwingTheHammer {
+            get {
+                return ResourceManager.GetString("SwingTheHammer", resourceCulture);
             }
         }
 
@@ -1524,6 +1530,12 @@ namespace Saucy.Resources.Games {
         internal static string WordActionMinigame {
             get {
                 return ResourceManager.GetString("WordActionMinigame", resourceCulture);
+            }
+        }
+
+        internal static string XNoMachineNearbyMoveCloserToIt {
+            get {
+                return ResourceManager.GetString("XNoMachineNearbyMoveCloserToIt", resourceCulture);
             }
         }
 

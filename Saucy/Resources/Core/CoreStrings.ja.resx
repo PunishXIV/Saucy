@@ -212,4 +212,13 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>チョコボ交配</value>
   </data>
+  <data name="CrystalTowerStriker" xml:space="preserve">
+    <value>クリスタルタワーストライカー</value>
+  </data>
+  <data name="MonsterToss" xml:space="preserve">
+    <value>モンスタートス</value>
+  </data>
+  <data name="TheMooglesPaw" xml:space="preserve">
+    <value>モーグリキャッチャー</value>
+  </data>
 </root>

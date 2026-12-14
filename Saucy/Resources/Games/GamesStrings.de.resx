@@ -197,12 +197,6 @@
   <data name="MoveUp" xml:space="preserve">
     <value>nach oben</value>
   </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
-    <value>Kein Automat für Hau den Gilli in der Nähe. Geh näher an einen Boxautomaten.</value>
-  </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
-    <value>Kein Automat für Hau den Gilli in der Nähe. Geh näher an den Automaten.</value>
-  </data>
   <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>Kein Minenmeister-Automat in der Nähe. Geh näher an den Automaten.</value>
   </data>
@@ -325,9 +319,6 @@
   </data>
   <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
     <value>Läuft nach Aktivierung automatisch und spielt Luftwaffe, Feuer frei! für dich.</value>
-  </data>
-  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
-    <value>Läuft nach Aktivierung automatisch. Starte das Spiel am Boxautomaten im Gold Saucer.</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
     <value>Saucy versucht, auf oder zwischen diesen Spuren zu bleiben.</value>
@@ -796,5 +787,20 @@
   </data>
   <data name="CollectThePrize" xml:space="preserve">
     <value>Preis abholen</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}: kein Automat in der Nähe. Geh näher heran.</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>Spielt von selbst, solange du am Automaten stehst.</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>den Hammer schwingen</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>das wandernde Ziel treffen</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>den kleinen Preis greifen</value>
   </data>
 </root>

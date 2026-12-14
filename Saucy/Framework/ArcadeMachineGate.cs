@@ -3,6 +3,8 @@ using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 namespace Saucy.Framework;
 
 internal static class ArcadeMachineScopes
@@ -10,6 +12,9 @@ internal static class ArcadeMachineScopes
     public const string Limb = "Arcade.Limb";
     public const string Cuff = "Arcade.Cuff";
     public const string Miner = "Arcade.Miner";
+    public const string Striker = "Arcade.Striker";
+    public const string Toss = "Arcade.Toss";
+    public const string Paw = "Arcade.Paw";
 }
 
 internal static class ArcadeMachineBaseIds
@@ -20,7 +25,6 @@ internal static class ArcadeMachineBaseIds
 
     internal static readonly uint[] Miner = [2006037u, 197372u];
 
-    // Not automated yet.
     internal static readonly uint[] MonsterToss = [2004804u, 197369u];
 
     internal static readonly uint[] MooglesPaw = [2005036u, 197368u];
@@ -30,50 +34,16 @@ internal static class ArcadeMachineBaseIds
 
 public static unsafe class ArcadeMachineGate
 {
-    private static readonly TimedFlowWindow LimbFlow = new(TimeSpan.FromSeconds(45));
-    private static readonly TimedFlowWindow CuffFlow = new(TimeSpan.FromSeconds(45));
-    private static readonly TimedFlowWindow MinerFlow = new(TimeSpan.FromSeconds(45));
-
-    public static bool IsInFlow(string scope) =>
-        scope switch
-        {
-            ArcadeMachineScopes.Limb => LimbFlow.IsActive,
-            ArcadeMachineScopes.Cuff => CuffFlow.IsActive,
-            ArcadeMachineScopes.Miner => MinerFlow.IsActive,
-            var _ => false
-        };
-
-    public static void MarkFlow(string scope)
+    private static readonly Dictionary<string, TimedFlowWindow> Flows = new[]
     {
-        switch (scope)
-        {
-            case ArcadeMachineScopes.Limb:
-                LimbFlow.Mark();
-                break;
-            case ArcadeMachineScopes.Cuff:
-                CuffFlow.Mark();
-                break;
-            case ArcadeMachineScopes.Miner:
-                MinerFlow.Mark();
-                break;
-        }
-    }
+        ArcadeMachineScopes.Limb, ArcadeMachineScopes.Cuff, ArcadeMachineScopes.Miner, ArcadeMachineScopes.Striker, ArcadeMachineScopes.Toss, ArcadeMachineScopes.Paw
+    }.ToDictionary(static scope => scope, static _ => new TimedFlowWindow(TimeSpan.FromSeconds(45)));
 
-    public static void ClearFlow(string scope)
-    {
-        switch (scope)
-        {
-            case ArcadeMachineScopes.Limb:
-                LimbFlow.Clear();
-                break;
-            case ArcadeMachineScopes.Cuff:
-                CuffFlow.Clear();
-                break;
-            case ArcadeMachineScopes.Miner:
-                MinerFlow.Clear();
-                break;
-        }
-    }
+    public static bool IsInFlow(string scope) => Flows.TryGetValue(scope, out var flow) && flow.IsActive;
+
+    public static void MarkFlow(string scope) => Flows.GetValueOrDefault(scope)?.Mark();
+
+    public static void ClearFlow(string scope) => Flows.GetValueOrDefault(scope)?.Clear();
 
     public static bool IsUsingMachine() =>
         ObjectHelper.GetActiveEventId(EventHandlerContent.GoldSaucerArcadeMachine) != 0;

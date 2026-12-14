@@ -28,6 +28,7 @@ public class UIReaderGamesResults : IUIReader
     public Action<UIStateCuffResults>? OnCuffUpdated;
     public Action<UIStateLimbResults>? OnLimbUpdated;
     public Action<UIStateMinerResults>? OnMinerUpdated;
+    internal Action<GoldSaucerArcadeMachine, int>? OnMachineUpdated;
 
     public bool HasResultsUI { get; private set; }
 
@@ -96,6 +97,14 @@ public class UIReaderGamesResults : IUIReader
         if (GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Miner))
         {
             OnMinerUpdated?.Invoke(new() { numMGP = mgp });
+        }
+
+        foreach (var machine in new[] { GoldSaucerArcadeMachine.Striker, GoldSaucerArcadeMachine.Toss, GoldSaucerArcadeMachine.Paw })
+        {
+            if (GoldSaucerArcadeMachineHelper.IsEnabled(machine))
+            {
+                OnMachineUpdated?.Invoke(machine, mgp);
+            }
         }
     }
 

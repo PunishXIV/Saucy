@@ -27,6 +27,9 @@ public partial class PluginUI
         DrawStatsCard(CoreStrings.CuffACur, CuffHeadline(life), () => DrawCuffRows(life, sess));
         DrawStatsCard(CoreStrings.OutOnALimb, LimbHeadline(life), () => DrawLimbRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.FinerMiner), MinerHeadline(life), () => DrawMinerRows(life, sess));
+        DrawMachineCard(GoldSaucerArcadeMachine.Striker, static stats => (stats.StrikerGamesPlayed, stats.StrikerMGP));
+        DrawMachineCard(GoldSaucerArcadeMachine.Toss, static stats => (stats.TossGamesPlayed, stats.TossMGP));
+        DrawMachineCard(GoldSaucerArcadeMachine.Paw, static stats => (stats.PawGamesPlayed, stats.PawMGP));
         DrawStatsCard(CoreStrings.AirForceOne, AirForceHeadline(life), () => DrawAirForceRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.KeyboundBrawler), BrawlerHeadline(life), () => DrawBrawlerRows(life, sess));
         DrawStatsCard(Loc.T(ModuleDisplayNames.ChocoboRacing), ChocoboRacingHeadline(life), () => DrawChocoboRacingRows(life, sess));
@@ -196,6 +199,26 @@ public partial class PluginUI
             perHour: SessionCountPerHour(sess.MinerGamesPlayed, StatsSessionClock.GetMinerElapsedHours()));
         StatsRow(StatsStrings.MGPWon, $"{life.MinerMGP:N0}", $"{sess.MinerMGP:N0}", true,
             perHour: SessionMgpPerHour(sess.MinerMGP, StatsSessionClock.GetMinerElapsedHours()));
+    }
+
+    private static void DrawMachineCard(GoldSaucerArcadeMachine machine, Func<Stats, (int Games, int Mgp)> read)
+    {
+        var (life, sess) = (read(C.Stats), read(C.SessionStats));
+        DrawStatsCard(Loc.T(GoldSaucerArcadeMachineHelper.GetDisplayName(machine)),
+            life.Games == 0 ? StatsStrings.NoGamesPlayed : Loc.Format(StatsStrings.XGames, life.Games.ToString("N0")),
+            () =>
+            {
+                using var table = ImRaii.Table($"##stats_{machine}", 4, ImGuiTableFlags.NoBordersInBody | ImGuiTableFlags.SizingStretchProp);
+                if (!table)
+                {
+                    return;
+                }
+
+                var hours = StatsSessionClock.GetMachineElapsedHours(machine);
+                StatsHeader();
+                StatsRow(StatsStrings.Games, life.Games, sess.Games, perHour: SessionCountPerHour(sess.Games, hours));
+                StatsRow(StatsStrings.MGPWon, $"{life.Mgp:N0}", $"{sess.Mgp:N0}", true, perHour: SessionMgpPerHour(sess.Mgp, hours));
+            });
     }
 
     private static void DrawAirForceRows(Stats life, Stats sess)

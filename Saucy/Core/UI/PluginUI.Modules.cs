@@ -2,7 +2,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
-using Saucy.CuffACur;
+using Saucy.Arcade;
 using Saucy.JumboCactpot;
 using Saucy.KeyboundBrawler;
 using Saucy.Resources.Core;
@@ -14,17 +14,18 @@ namespace Saucy;
 
 public unsafe partial class PluginUI
 {
-    private void DrawCuffPanel()
+    private static void DrawArcadePanel(GoldSaucerArcadeMachine machine)
     {
+        var player = ArcadePlayer.Find(machine)!;
         if (C.ShowDebugUi)
         {
-            ImGuiEx.EzTabBar("###Cuff",
-                ($"{CoreStrings.Main}###SaucyCuffMain", CuffACurAutomation.DrawSettings, null, false),
-                ($"{CoreStrings.Debug}###SaucyCuffDebug", CuffACurAutomation.DrawDebug, null, false));
+            ImGuiEx.EzTabBar($"###Arcade{machine}",
+                ($"{CoreStrings.Main}###SaucyArcadeMain{machine}", player.DrawSettings, null, false),
+                ($"{CoreStrings.Debug}###SaucyArcadeDebug{machine}", player.DrawDebug, null, false));
         }
         else
         {
-            CuffACurAutomation.DrawSettings();
+            player.DrawSettings();
         }
     }
 
@@ -345,9 +346,9 @@ public unsafe partial class PluginUI
         {
             status = ModuleDisplayNames.Mahjong;
         }
-        else if (CuffACurAutomation.IsEnabled)
+        else if (ArcadePlayer.FindEnabled() is { } player)
         {
-            status = ModuleDisplayNames.CuffACur;
+            status = GoldSaucerArcadeMachineHelper.GetDisplayName(player.Machine);
         }
         else if (GoldSaucerArcadeMachineHelper.IsEnabled(GoldSaucerArcadeMachine.Limb))
         {
@@ -383,6 +384,7 @@ public unsafe partial class PluginUI
         }
 
         var sessionDelta = C.SessionStats.MGPWon + C.SessionStats.CuffMGP + C.SessionStats.LimbMGP + C.SessionStats.MinerMGP +
+                           C.SessionStats.StrikerMGP + C.SessionStats.TossMGP + C.SessionStats.PawMGP +
                            C.SessionStats.AirForceMGP + C.SessionStats.BrawlerMGP + C.SessionStats.TournamentMGP;
 
         return new()

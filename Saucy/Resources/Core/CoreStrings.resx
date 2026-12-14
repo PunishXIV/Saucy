@@ -212,4 +212,13 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>Chocobo Breeding</value>
   </data>
+  <data name="CrystalTowerStriker" xml:space="preserve">
+    <value>Crystal Tower Striker</value>
+  </data>
+  <data name="MonsterToss" xml:space="preserve">
+    <value>Monster Toss</value>
+  </data>
+  <data name="TheMooglesPaw" xml:space="preserve">
+    <value>The Moogle's Paw</value>
+  </data>
 </root>

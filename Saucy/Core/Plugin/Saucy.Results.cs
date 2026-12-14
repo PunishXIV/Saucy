@@ -38,6 +38,34 @@ public sealed partial class Saucy
         }
     }
 
+    private void CheckMachineResults(GoldSaucerArcadeMachine machine, int mgp)
+    {
+        StatsSessionClock.MarkMachineActive(machine);
+        var bonusMgp = StatsBonusHelper.ApplyMgpBonus(mgp);
+        C.UpdateStats(stats =>
+        {
+            switch (machine)
+            {
+                case GoldSaucerArcadeMachine.Striker:
+                    stats.StrikerGamesPlayed++;
+                    stats.StrikerMGP += bonusMgp;
+                    break;
+                case GoldSaucerArcadeMachine.Toss:
+                    stats.TossGamesPlayed++;
+                    stats.TossMGP += bonusMgp;
+                    break;
+                case GoldSaucerArcadeMachine.Paw:
+                    stats.PawGamesPlayed++;
+                    stats.PawMGP += bonusMgp;
+                    break;
+            }
+        });
+
+        uiReaderGamesResults.SetIsResultsUI(false);
+        C.Save();
+        TryDismissGoldSaucerReward();
+    }
+
     private void CheckCuffResults(UIStateCuffResults obj)
     {
         try

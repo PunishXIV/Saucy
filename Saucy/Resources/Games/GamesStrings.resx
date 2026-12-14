@@ -197,12 +197,6 @@
   <data name="MoveUp" xml:space="preserve">
     <value>move up</value>
   </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
-    <value>No Cuff-a-Cur machine nearby. Move closer to a punching machine.</value>
-  </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
-    <value>No Cuff-a-Cur machine nearby. Move closer to the machine.</value>
-  </data>
   <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>No Finer Miner machine nearby. Move closer to the machine.</value>
   </data>
@@ -325,9 +319,6 @@
   </data>
   <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
     <value>Runs automatically when enabled. Plays the Air Force One ride-shooting minigame for you.</value>
-  </data>
-  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
-    <value>Runs automatically when enabled. Start the minigame at the Gold Saucer punching machine.</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
     <value>Saucy tries to stay in or between these lanes.</value>
@@ -796,5 +787,20 @@
   </data>
   <data name="CollectThePrize" xml:space="preserve">
     <value>Collect the prize</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}: no machine nearby. Move closer to it.</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>Plays by itself while you stand at the machine.</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>swing the hammer</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>hit the moving target</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>grab the small item</value>
   </data>
 </root>

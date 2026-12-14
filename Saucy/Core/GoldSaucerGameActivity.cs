@@ -3,6 +3,7 @@ using Saucy.Cactpot;
 using Saucy.Framework;
 using Saucy.KeyboundBrawler;
 using Saucy.OtherGames;
+using System;
 
 namespace Saucy;
 
@@ -10,9 +11,7 @@ internal static class GoldSaucerGameActivity
 {
     public static bool IsAnyGamePlaying()
     {
-        if (IsCuffSessionActive() ||
-            IsLimbSessionActive() ||
-            IsMinerSessionActive() ||
+        if (Array.Exists(GoldSaucerArcadeMachineHelper.All, IsArcadeMachineSessionActive) ||
             IsTriadSessionActive() ||
             IsMiniCactpotSessionActive() ||
             IsJumboCactpotSessionActive() ||
@@ -38,15 +37,6 @@ internal static class GoldSaucerGameActivity
         (ArcadeMachineSession.IsInteractPending(machine) ||
          Svc.Condition[ConditionFlag.OccupiedInQuestEvent] ||
          GoldSaucerRewardHelper.IsVisible());
-
-    private static bool IsCuffSessionActive() =>
-        IsArcadeMachineSessionActive(GoldSaucerArcadeMachine.Cuff);
-
-    private static bool IsLimbSessionActive() =>
-        IsArcadeMachineSessionActive(GoldSaucerArcadeMachine.Limb);
-
-    private static bool IsMinerSessionActive() =>
-        IsArcadeMachineSessionActive(GoldSaucerArcadeMachine.Miner);
 
     private static bool IsTriadSessionActive() =>
         TriadRunSession.ModuleEnabled &&

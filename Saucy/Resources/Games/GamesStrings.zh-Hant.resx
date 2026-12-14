@@ -197,12 +197,6 @@
   <data name="MoveUp" xml:space="preserve">
     <value>向上移動</value>
   </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
-    <value>附近沒有重擊伽美什機台。請靠近打樁機台。</value>
-  </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
-    <value>附近沒有重擊伽美什機台。請靠近機台。</value>
-  </data>
   <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>附近沒有採礦達人機台。請靠近機台。</value>
   </data>
@@ -325,9 +319,6 @@
   </data>
   <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
     <value>啟用後自動執行，代你遊玩空軍裝甲駕駛員騎乘射擊小遊戲。</value>
-  </data>
-  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
-    <value>啟用後自動執行。請在金碟遊樂場的打樁機台開始小遊戲。</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
     <value>Saucy 會盡量保持在這些賽道線上或其之間。</value>
@@ -796,5 +787,20 @@
   </data>
   <data name="CollectThePrize" xml:space="preserve">
     <value>領取獎品</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}：附近沒有機台，請靠近機台。</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>站在機台前時會自動遊玩。</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>揮動鎚子</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>命中移動的目標</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>抓住小獎品</value>
   </data>
 </root>

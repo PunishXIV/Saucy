@@ -2,7 +2,7 @@ using Dalamud.Game.ClientState.Conditions;
 using Saucy.Cactpot;
 using Saucy.ChocoboBreeding;
 using Saucy.ChocoboRacing;
-using Saucy.CuffACur;
+using Saucy.Arcade;
 using Saucy.Framework;
 using Saucy.JumboCactpot;
 using Saucy.IPC;
@@ -23,6 +23,9 @@ internal static unsafe partial class GoldSaucerGateRunner
     private static readonly Vector3 CuffPosition = new(27.477905f, -5f, -49.841244f);
     private static readonly Vector3 LimbPosition = new(26.67197f, 0.009055138f, 22.626127f);
     private static readonly Vector3 MinerPosition = new(32.80517f, 0.1999006f, 9.413593f);
+    private static readonly Vector3 StrikerPosition = new(24.34f, 4.92f, 102.54f);
+    private static readonly Vector3 TossPosition = new(43.49f, 5.19f, 17.05f);
+    private static readonly Vector3 PawPosition = new(112.21f, -5f, -57.23f);
 
     private static BetweenGatesEntry? current;
     private static BetweenGatesEntry? candidate;
@@ -70,6 +73,18 @@ internal static unsafe partial class GoldSaucerGateRunner
 
             case BetweenGatesActivity.FinerMiner:
                 StartMachine(entry, ArcadeMachineBaseIds.Miner, ChocoboSquareTerritoryId, MinerPosition);
+                return;
+
+            case BetweenGatesActivity.CrystalTowerStriker:
+                StartMachine(entry, ArcadeMachineBaseIds.CrystalTowerStriker, SaucerTerritoryId, StrikerPosition);
+                return;
+
+            case BetweenGatesActivity.MonsterToss:
+                StartMachine(entry, ArcadeMachineBaseIds.MonsterToss, SaucerTerritoryId, TossPosition);
+                return;
+
+            case BetweenGatesActivity.MooglesPaw:
+                StartMachine(entry, ArcadeMachineBaseIds.MooglesPaw, SaucerTerritoryId, PawPosition);
                 return;
 
             case BetweenGatesActivity.ChocoboRacing:
@@ -359,7 +374,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     }
 
     private static bool IsArcadeMinigameActive() =>
-        CuffACurAutomation.IsInActiveMinigame || P.LimbManager.IsInActiveMinigame || P.MinerManager.IsInActiveMinigame ||
+        Array.Exists(ArcadePlayer.All, static player => player.IsInActiveMinigame) || P.LimbManager.IsInActiveMinigame || P.MinerManager.IsInActiveMinigame ||
         ArcadeMachineGate.IsUsingMachine();
 
     private static bool IsRoundRunning() =>

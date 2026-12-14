@@ -7,7 +7,7 @@ using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
 using PunishLib.ImGuiMethods;
 using Saucy.ChocoboRacing;
-using Saucy.CuffACur;
+using Saucy.Arcade;
 using Saucy.Framework;
 using Saucy.Resources.Core;
 using Saucy.Resources.Triad;
@@ -38,10 +38,10 @@ public unsafe partial class PluginUI : Window
             new(static () => C.IsModuleEnabled(ModuleNames.FinerMiner), static on => P.MinerManager.SetEnabled(on),
                 static () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Miner),
                 "Walk up to the Finer Miner machine, set how many games to play, and Saucy runs them.")),
-        new(NavItem.CuffACur, "MACHINES", ModuleDisplayNames.CuffACur, FontAwesomeIcon.HandRock, "punch the cactuar",
-            new(static () => CuffACurAutomation.IsEnabled, CuffACurAutomation.SetEnabled,
-                static () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(GoldSaucerArcadeMachine.Cuff),
-                "Use \"Fixed match count\" below to stop after a set number of games.")),
+        new(NavItem.CuffACur, "MACHINES", ModuleDisplayNames.CuffACur, FontAwesomeIcon.HandRock, "punch the cactuar", ArcadeSwitch(GoldSaucerArcadeMachine.Cuff)),
+        new(NavItem.CrystalTowerStriker, "MACHINES", ModuleDisplayNames.CrystalTowerStriker, FontAwesomeIcon.Hammer, "swing the hammer", ArcadeSwitch(GoldSaucerArcadeMachine.Striker)),
+        new(NavItem.MonsterToss, "MACHINES", ModuleDisplayNames.MonsterToss, FontAwesomeIcon.BasketballBall, "hit the moving target", ArcadeSwitch(GoldSaucerArcadeMachine.Toss)),
+        new(NavItem.MooglesPaw, "MACHINES", ModuleDisplayNames.MooglesPaw, FontAwesomeIcon.Paw, "grab the small item", ArcadeSwitch(GoldSaucerArcadeMachine.Paw)),
 
         new(NavItem.Timeline, "GATES", "Timeline", FontAwesomeIcon.Clock, "predicted Gold Saucer GATE schedule"),
         new(NavItem.GateRunner, "GATES", ModuleDisplayNames.GateRunner, FontAwesomeIcon.Route, "travel to and play supported GATEs",
@@ -143,6 +143,11 @@ public unsafe partial class PluginUI : Window
             _selectedNav = NavItem.Home;
         }
     }
+
+    private static GameSwitch ArcadeSwitch(GoldSaucerArcadeMachine machine) =>
+        new(() => GoldSaucerArcadeMachineHelper.IsEnabled(machine), ArcadePlayer.Find(machine)!.SetEnabled,
+            () => GoldSaucerRunSettingsUi.CommitDraftMatchCount(machine),
+            "Use \"Fixed match count\" below to stop after a set number of games.");
 
     private static GameSwitch ModuleSwitch(string moduleName) =>
         new(() => C.IsModuleEnabled(moduleName), on =>
@@ -385,7 +390,10 @@ public unsafe partial class PluginUI : Window
             case NavItem.KeyboundBrawler: DrawKeyboundBrawlerPanel(); break;
             case NavItem.ChocoboRacing: DrawChocoboPanel(); break;
             case NavItem.Mahjong: DrawMahjongPanel(); break;
-            case NavItem.CuffACur: DrawCuffPanel(); break;
+            case NavItem.CuffACur: DrawArcadePanel(GoldSaucerArcadeMachine.Cuff); break;
+            case NavItem.CrystalTowerStriker: DrawArcadePanel(GoldSaucerArcadeMachine.Striker); break;
+            case NavItem.MonsterToss: DrawArcadePanel(GoldSaucerArcadeMachine.Toss); break;
+            case NavItem.MooglesPaw: DrawArcadePanel(GoldSaucerArcadeMachine.Paw); break;
             case NavItem.OutOnALimb: DrawLimbPanel(); break;
             case NavItem.FinerMiner: DrawMinerPanel(); break;
             case NavItem.GateRunner: DrawGateRunnerPanel(); break;
@@ -495,6 +503,7 @@ public unsafe partial class PluginUI : Window
             }
 
             ImGui.TextDisabled("Lines start with [Verminion]. Turn it off after the match.");
+            DrawVerminionDebug();
         });
 
         ImGuiLayout.DrawCollapsingSection(CoreStrings.TripleTriadNPCMenu, "SaucyDebugTriadMenu", ImGuiTreeNodeFlags.DefaultOpen, () =>
@@ -543,6 +552,9 @@ public unsafe partial class PluginUI : Window
         ChocoboRacing,
         Mahjong,
         CuffACur,
+        CrystalTowerStriker,
+        MonsterToss,
+        MooglesPaw,
         OutOnALimb,
         FinerMiner,
         GateRunner,

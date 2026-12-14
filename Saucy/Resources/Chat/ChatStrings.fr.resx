@@ -295,7 +295,7 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
     <value>[Saucy] Tournée des cartes : impossible de jouer pour l’instant contre les PNJ qui ont les cartes restantes.</value>
   </data>
   <data name="CardTourOutOfMGP" xml:space="preserve">
-    <value>[Saucy] Tournée des cartes : pas assez de PGS pour le prochain match.</value>
+    <value>[Saucy] Tournée des cartes : pas assez de MGP pour le prochain match.</value>
   </data>
   <data name="YouAlreadyHaveEveryCardFromNPCs" xml:space="preserve">
     <value>[Saucy] Vous avez toutes les cartes que les PNJ peuvent donner.</value>

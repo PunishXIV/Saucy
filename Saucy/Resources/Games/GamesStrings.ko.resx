@@ -197,12 +197,6 @@
   <data name="MoveUp" xml:space="preserve">
     <value>위로 이동</value>
   </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
-    <value>근처에 커프 어 커 기계가 없습니다. 펀칭 기계에 가까이 가세요.</value>
-  </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
-    <value>근처에 커프 어 커 기계가 없습니다. 기계에 가까이 가세요.</value>
-  </data>
   <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>근처에 파이너 마이너 기계가 없습니다. 기계에 가까이 가세요.</value>
   </data>
@@ -325,9 +319,6 @@
   </data>
   <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
     <value>활성화하면 자동으로 실행합니다. 에어포스 원 라이드 슈팅 미니게임을 대신 진행합니다.</value>
-  </data>
-  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
-    <value>활성화하면 자동으로 실행합니다. 골드 소서 펀칭 기계에서 미니게임을 시작하세요.</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
     <value>Saucy가 이 레인 안이나 사이에 머무르려고 합니다.</value>
@@ -796,5 +787,20 @@
   </data>
   <data name="CollectThePrize" xml:space="preserve">
     <value>상품 받기</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}: 근처에 기계가 없습니다. 기계에 가까이 가세요.</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>기계 앞에 서 있는 동안 자동으로 플레이합니다.</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>망치 휘두르기</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>움직이는 목표 맞히기</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>작은 상품 집기</value>
   </data>
 </root>

@@ -1,5 +1,5 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
-using Saucy.CuffACur;
+using Saucy.Arcade;
 using Saucy.FinerMiner;
 using Saucy.OutOnALimb;
 using Saucy.Resources.Dependencies;
@@ -11,7 +11,10 @@ internal enum GoldSaucerArcadeMachine
 {
     Cuff,
     Limb,
-    Miner
+    Miner,
+    Striker,
+    Toss,
+    Paw
 }
 
 [Serializable]
@@ -59,9 +62,6 @@ internal static class GoldSaucerArcadeLifecycle
     {
         switch (machine)
         {
-            case GoldSaucerArcadeMachine.Cuff:
-                CuffACurAutomation.PrepareSession();
-                break;
             case GoldSaucerArcadeMachine.Limb:
                 LimbManager.PrepareSession();
                 break;
@@ -69,7 +69,8 @@ internal static class GoldSaucerArcadeLifecycle
                 MinerManager.PrepareSession();
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(machine));
+                ArcadePlayer.Find(machine)!.PrepareSession();
+                break;
         }
 
         GoldSaucerArcadeRunSession.BeginSession(machine);
@@ -79,9 +80,6 @@ internal static class GoldSaucerArcadeLifecycle
     {
         switch (machine)
         {
-            case GoldSaucerArcadeMachine.Cuff:
-                CuffACurAutomation.ResetSession();
-                break;
             case GoldSaucerArcadeMachine.Limb:
                 LimbManager.ResetSession();
                 break;
@@ -89,14 +87,15 @@ internal static class GoldSaucerArcadeLifecycle
                 MinerManager.ResetSession();
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(machine));
+                ArcadePlayer.Find(machine)!.ResetSession();
+                break;
         }
     }
 }
 
 internal static class GoldSaucerArcadeRunSession
 {
-    private static readonly MachineRunState[] States = [new(), new(), new()];
+    private static readonly MachineRunState[] States = Array.ConvertAll(GoldSaucerArcadeMachineHelper.All, static _ => new MachineRunState());
 
     public static GoldSaucerArcadeRunSettings GetSettings(GoldSaucerArcadeMachine machine) =>
         machine switch
@@ -104,6 +103,9 @@ internal static class GoldSaucerArcadeRunSession
             GoldSaucerArcadeMachine.Cuff => C.CuffArcadeRun,
             GoldSaucerArcadeMachine.Limb => C.LimbArcadeRun,
             GoldSaucerArcadeMachine.Miner => C.MinerArcadeRun,
+            GoldSaucerArcadeMachine.Striker => C.StrikerArcadeRun,
+            GoldSaucerArcadeMachine.Toss => C.TossArcadeRun,
+            GoldSaucerArcadeMachine.Paw => C.PawArcadeRun,
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
@@ -177,13 +179,7 @@ internal static class GoldSaucerArcadeRunSession
         GetState(machine).StopForDutyFinder = value;
 
     private static MachineRunState GetState(GoldSaucerArcadeMachine machine) =>
-        machine switch
-        {
-            GoldSaucerArcadeMachine.Cuff => States[0],
-            GoldSaucerArcadeMachine.Limb => States[1],
-            GoldSaucerArcadeMachine.Miner => States[2],
-            var _ => throw new ArgumentOutOfRangeException(nameof(machine))
-        };
+        States[(int)machine];
 
     private sealed class MachineRunState
     {
@@ -194,19 +190,19 @@ internal static class GoldSaucerArcadeRunSession
 
 internal static class GoldSaucerArcadeFakeBreak
 {
-    private static readonly DateTime?[] PlayWindowStartUtc = new DateTime?[3];
-    private static readonly DateTime?[] BreakEndsUtc = new DateTime?[3];
+    private static readonly DateTime?[] PlayWindowStartUtc = new DateTime?[GoldSaucerArcadeMachineHelper.All.Length];
+    private static readonly DateTime?[] BreakEndsUtc = new DateTime?[GoldSaucerArcadeMachineHelper.All.Length];
 
     public static void ResetPlayWindow(GoldSaucerArcadeMachine machine)
     {
-        var index = ToIndex(machine);
+        var index = (int)machine;
         PlayWindowStartUtc[index] = DateTime.UtcNow;
         BreakEndsUtc[index] = null;
     }
 
     public static void Clear(GoldSaucerArcadeMachine machine)
     {
-        var index = ToIndex(machine);
+        var index = (int)machine;
         PlayWindowStartUtc[index] = null;
         BreakEndsUtc[index] = null;
     }
@@ -219,7 +215,7 @@ internal static class GoldSaucerArcadeFakeBreak
             return false;
         }
 
-        var index = ToIndex(machine);
+        var index = (int)machine;
         if (PlayWindowStartUtc[index] == null)
         {
             ResetPlayWindow(machine);
@@ -258,7 +254,7 @@ internal static class GoldSaucerArcadeFakeBreak
             return false;
         }
 
-        var index = ToIndex(machine);
+        var index = (int)machine;
         var breakEnd = BreakEndsUtc[index];
         if (breakEnd == null || DateTime.UtcNow >= breakEnd)
         {
@@ -274,13 +270,4 @@ internal static class GoldSaucerArcadeFakeBreak
         line = Loc.Format(DependenciesStrings.OnBreakXXRemaining, remaining.Minutes.ToString("D2"), remaining.Seconds.ToString("D2"));
         return true;
     }
-
-    private static int ToIndex(GoldSaucerArcadeMachine machine) =>
-        machine switch
-        {
-            GoldSaucerArcadeMachine.Cuff => 0,
-            GoldSaucerArcadeMachine.Limb => 1,
-            GoldSaucerArcadeMachine.Miner => 2,
-            var _ => throw new ArgumentOutOfRangeException(nameof(machine))
-        };
 }

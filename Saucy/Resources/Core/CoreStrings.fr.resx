@@ -212,4 +212,13 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>Élevage de chocobos</value>
   </data>
+  <data name="CrystalTowerStriker" xml:space="preserve">
+    <value>Catapultour de Cristal</value>
+  </data>
+  <data name="MonsterToss" xml:space="preserve">
+    <value>Lance-bombo</value>
+  </data>
+  <data name="TheMooglesPaw" xml:space="preserve">
+    <value>Attrap'Mog</value>
+  </data>
 </root>

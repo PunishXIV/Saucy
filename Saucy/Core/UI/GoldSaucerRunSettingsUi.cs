@@ -10,7 +10,7 @@ internal static class GoldSaucerRunSettingsUi
 {
     internal const float CompactCountInputWidth = 56f;
 
-    private static readonly int[] DraftMatchCounts = [1, 1, 1];
+    private static readonly int[] DraftMatchCounts = Array.ConvertAll(GoldSaucerArcadeMachineHelper.All, static _ => 1);
 
     public static void CommitDraftMatchCount(GoldSaucerArcadeMachine machine)
     {

@@ -119,9 +119,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         TriadRunSession.ModuleEnabled = false;
         TriadCardFarmSession.DeactivateSession(clearProgress: true);
         TriadRunSession.ResetRunModeForPluginLoad();
-        C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
-        C.SetModuleEnabled(ModuleNames.CuffACur, false);
-        C.SetModuleEnabled(ModuleNames.FinerMiner, false);
+        SwitchOffArcadeMachines();
         C.Save();
         PrepareTriadSessionForPluginLoad();
 #if DEBUG
@@ -136,15 +134,10 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         }
 #endif
         P = this;
-        ArcadeMachineSession.WireCompleteShutdown(
-            GoldSaucerArcadeMachine.Cuff,
-            static isFinished => P.DisableArcadeModule(GoldSaucerArcadeMachine.Cuff, isFinished));
-        ArcadeMachineSession.WireCompleteShutdown(
-            GoldSaucerArcadeMachine.Limb,
-            static isFinished => P.DisableArcadeModule(GoldSaucerArcadeMachine.Limb, isFinished));
-        ArcadeMachineSession.WireCompleteShutdown(
-            GoldSaucerArcadeMachine.Miner,
-            static isFinished => P.DisableArcadeModule(GoldSaucerArcadeMachine.Miner, isFinished));
+        foreach (var machine in GoldSaucerArcadeMachineHelper.All)
+        {
+            ArcadeMachineSession.WireCompleteShutdown(machine, isFinished => DisableArcadeModule(machine, isFinished));
+        }
 
         EzConfigGui.Init(_pluginUi);
         Svc.PluginInterface.UiBuilder.OpenMainUi += EzConfigGui.Open;
@@ -173,6 +166,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         uiReaderGamesResults.OnCuffUpdated += CheckCuffResults;
         uiReaderGamesResults.OnLimbUpdated += CheckLimbResults;
         uiReaderGamesResults.OnMinerUpdated += CheckMinerResults;
+        uiReaderGamesResults.OnMachineUpdated += CheckMachineResults;
 
         uiReaderScheduler = new(Svc.GameGui);
         uiReaderScheduler.AddObservedAddon(uiReaderGame);
@@ -213,6 +207,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             TriadBattlehallCup.Stop();
             TriadCardTour.Stop();
             TriadCupPrize.Stop();
+            Verminion.VerminionRun.Stop();
             ChocoboBreeding.StableErrand.Stop();
             PrepareTriadSessionForPluginUnload();
             _triadCollectionHost?.Dispose();
@@ -262,6 +257,14 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
     private static Task? travelCommandRoute;
 
+    private static void SwitchOffArcadeMachines()
+    {
+        foreach (var machine in GoldSaucerArcadeMachineHelper.All)
+        {
+            C.SetModuleEnabled(GoldSaucerArcadeMachineHelper.GetModuleName(machine), false);
+        }
+    }
+
     internal static void StopEverything()
     {
         ChocoboBreeding.BreedingRun.Stop();
@@ -269,6 +272,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         TriadBattlehallCup.Stop();
         TriadCardTour.Stop();
         TriadCupPrize.Stop();
+        Verminion.VerminionRun.Stop();
         ChocoboBreeding.StableErrand.Stop();
         RetainerBellTrip.Stop();
         JumboCactpot.JumboCactpotBrokerPath.CancelCashierTalk();
@@ -278,9 +282,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         }
 
         TriadRunSession.StopAllAutomation(announce: false);
-        C.SetModuleEnabled(ModuleNames.CuffACur, false);
-        C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
-        C.SetModuleEnabled(ModuleNames.FinerMiner, false);
+        SwitchOffArcadeMachines();
         KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = false;
         C.SetModuleEnabled(ModuleNames.ChocoboRacing, false);
         C.SetModuleEnabled(ModuleNames.Mahjong, false);
@@ -412,5 +414,6 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         uiReaderGamesResults.OnCuffUpdated = null;
         uiReaderGamesResults.OnLimbUpdated = null;
         uiReaderGamesResults.OnMinerUpdated = null;
+        uiReaderGamesResults.OnMachineUpdated = null;
     }
 }

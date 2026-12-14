@@ -188,12 +188,6 @@
   <data name="MoveUp" xml:space="preserve">
     <value>向上移动</value>
   </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
-    <value>附近没有重击伽美什街机，请走到街机前再试。</value>
-  </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
-    <value>附近没有重击伽美什街机，请靠近街机。</value>
-  </data>
   <data name="NoOutOnALimbMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>附近没有孤树无援街机，请靠近街机。</value>
   </data>
@@ -310,9 +304,6 @@
   </data>
   <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
     <value>启用后自动运行，代你完成空军装甲驾驶员飞行射击小游戏。</value>
-  </data>
-  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
-    <value>启用后自动运行。请在金碟游乐场的重击伽美什街机处开始小游戏。</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
     <value>Saucy 会尽量保持在这些赛道线上或其之间。</value>
@@ -778,5 +769,20 @@
   </data>
   <data name="CollectThePrize" xml:space="preserve">
     <value>领取奖品</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}：附近没有机台，请靠近机台。</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>站在机台前时会自动游玩。</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>挥动锤子</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>命中移动的目标</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>抓住小奖品</value>
   </data>
 </root>

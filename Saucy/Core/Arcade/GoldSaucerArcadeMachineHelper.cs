@@ -7,7 +7,7 @@ namespace Saucy;
 internal static class GoldSaucerArcadeMachineHelper
 {
     internal static readonly GoldSaucerArcadeMachine[] All =
-        [GoldSaucerArcadeMachine.Cuff, GoldSaucerArcadeMachine.Limb, GoldSaucerArcadeMachine.Miner];
+        Enum.GetValues<GoldSaucerArcadeMachine>();
 
     public static bool IsEnabled(GoldSaucerArcadeMachine machine) =>
         C.IsModuleEnabled(GetModuleName(machine));
@@ -18,6 +18,21 @@ internal static class GoldSaucerArcadeMachineHelper
             GoldSaucerArcadeMachine.Cuff => ModuleNames.CuffACur,
             GoldSaucerArcadeMachine.Limb => ModuleNames.OutOnALimb,
             GoldSaucerArcadeMachine.Miner => ModuleNames.FinerMiner,
+            GoldSaucerArcadeMachine.Striker => ModuleNames.CrystalTowerStriker,
+            GoldSaucerArcadeMachine.Toss => ModuleNames.MonsterToss,
+            GoldSaucerArcadeMachine.Paw => ModuleNames.MooglesPaw,
+            var _ => throw new ArgumentOutOfRangeException(nameof(machine))
+        };
+
+    public static string GetDisplayName(GoldSaucerArcadeMachine machine) =>
+        machine switch
+        {
+            GoldSaucerArcadeMachine.Cuff => ModuleDisplayNames.CuffACur,
+            GoldSaucerArcadeMachine.Limb => ModuleDisplayNames.OutOnALimb,
+            GoldSaucerArcadeMachine.Miner => ModuleDisplayNames.FinerMiner,
+            GoldSaucerArcadeMachine.Striker => ModuleDisplayNames.CrystalTowerStriker,
+            GoldSaucerArcadeMachine.Toss => ModuleDisplayNames.MonsterToss,
+            GoldSaucerArcadeMachine.Paw => ModuleDisplayNames.MooglesPaw,
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
@@ -40,51 +55,29 @@ internal static class GoldSaucerArcadeMachineHelper
             GoldSaucerArcadeMachine.Cuff => ArcadeMachineScopes.Cuff,
             GoldSaucerArcadeMachine.Limb => ArcadeMachineScopes.Limb,
             GoldSaucerArcadeMachine.Miner => ArcadeMachineScopes.Miner,
+            GoldSaucerArcadeMachine.Striker => ArcadeMachineScopes.Striker,
+            GoldSaucerArcadeMachine.Toss => ArcadeMachineScopes.Toss,
+            GoldSaucerArcadeMachine.Paw => ArcadeMachineScopes.Paw,
             var _ => throw new ArgumentOutOfRangeException(nameof(machine))
         };
 
-    public static string GetDeclineStartThrottleKey(GoldSaucerArcadeMachine machine) =>
-        machine switch
-        {
-            GoldSaucerArcadeMachine.Cuff => "Saucy.CuffACur.DeclineStart",
-            GoldSaucerArcadeMachine.Limb => "Saucy.OutOnALimb.DeclineStart",
-            GoldSaucerArcadeMachine.Miner => "Saucy.FinerMiner.DeclineStart",
-            var _ => throw new ArgumentOutOfRangeException(nameof(machine))
-        };
+    public static string GetDeclineStartThrottleKey(GoldSaucerArcadeMachine machine) => $"Saucy.{GetModuleName(machine)}.DeclineStart";
 
     public static void DisableConflictingModules(GoldSaucerArcadeMachine? keeping = null)
     {
         ChocoboBreeding.StableErrand.Stop();
-        var enabling = keeping switch
-        {
-            GoldSaucerArcadeMachine.Cuff => ModuleDisplayNames.CuffACur,
-            GoldSaucerArcadeMachine.Limb => ModuleDisplayNames.OutOnALimb,
-            GoldSaucerArcadeMachine.Miner => ModuleDisplayNames.FinerMiner,
-            var _ => ModuleDisplayNames.TripleTriad
-        };
+        var enabling = keeping is { } kept ? GetDisplayName(kept) : ModuleDisplayNames.TripleTriad;
         ChocoboRacing.ChocoboRacingSession.StopForConflict(enabling);
         Mahjong.MahjongSession.StopForConflict(enabling);
         var disabled = new List<string>();
 
-        if (keeping != GoldSaucerArcadeMachine.Cuff &&
-            IsEnabled(GoldSaucerArcadeMachine.Cuff))
+        foreach (var machine in All)
         {
-            C.SetModuleEnabled(ModuleNames.CuffACur, false);
-            disabled.Add(ModuleDisplayNames.CuffACur);
-        }
-
-        if (keeping != GoldSaucerArcadeMachine.Limb &&
-            IsEnabled(GoldSaucerArcadeMachine.Limb))
-        {
-            C.SetModuleEnabled(ModuleNames.OutOnALimb, false);
-            disabled.Add(ModuleDisplayNames.OutOnALimb);
-        }
-
-        if (keeping != GoldSaucerArcadeMachine.Miner &&
-            IsEnabled(GoldSaucerArcadeMachine.Miner))
-        {
-            C.SetModuleEnabled(ModuleNames.FinerMiner, false);
-            disabled.Add(ModuleDisplayNames.FinerMiner);
+            if (machine != keeping && IsEnabled(machine))
+            {
+                C.SetModuleEnabled(GetModuleName(machine), false);
+                disabled.Add(GetDisplayName(machine));
+            }
         }
 
         if (keeping != null && TriadRunSession.ModuleEnabled)

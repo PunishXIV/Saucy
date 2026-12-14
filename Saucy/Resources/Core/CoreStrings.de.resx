@@ -212,4 +212,13 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>Chocobo-Zucht</value>
   </data>
+  <data name="CrystalTowerStriker" xml:space="preserve">
+    <value>Kaktor-Katapult</value>
+  </data>
+  <data name="MonsterToss" xml:space="preserve">
+    <value>Bomberball</value>
+  </data>
+  <data name="TheMooglesPaw" xml:space="preserve">
+    <value>Mogry-Greifer</value>
+  </data>
 </root>

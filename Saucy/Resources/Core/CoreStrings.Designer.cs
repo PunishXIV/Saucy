@@ -99,6 +99,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string CrystalTowerStriker {
+            get {
+                return ResourceManager.GetString("CrystalTowerStriker", resourceCulture);
+            }
+        }
+
         internal static string CuffACur {
             get {
                 return ResourceManager.GetString("CuffACur", resourceCulture);
@@ -210,6 +216,12 @@ namespace Saucy.Resources.Core {
         internal static string Minigames {
             get {
                 return ResourceManager.GetString("Minigames", resourceCulture);
+            }
+        }
+
+        internal static string MonsterToss {
+            get {
+                return ResourceManager.GetString("MonsterToss", resourceCulture);
             }
         }
 
@@ -348,6 +360,12 @@ namespace Saucy.Resources.Core {
         internal static string TheFinerMiner {
             get {
                 return ResourceManager.GetString("TheFinerMiner", resourceCulture);
+            }
+        }
+
+        internal static string TheMooglesPaw {
+            get {
+                return ResourceManager.GetString("TheMooglesPaw", resourceCulture);
             }
         }
 

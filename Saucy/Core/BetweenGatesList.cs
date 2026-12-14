@@ -33,11 +33,8 @@ internal static class BetweenGatesList
         }
     }
 
-    public static string GetName(BetweenGatesActivity game) => Loc.T(game switch
+    public static string GetName(BetweenGatesActivity game) => Loc.T(GetMachine(game) is { } machine ? GoldSaucerArcadeMachineHelper.GetDisplayName(machine) : game switch
     {
-        BetweenGatesActivity.CuffACur => ModuleDisplayNames.CuffACur,
-        BetweenGatesActivity.OutOnALimb => ModuleDisplayNames.OutOnALimb,
-        BetweenGatesActivity.FinerMiner => ModuleDisplayNames.FinerMiner,
         BetweenGatesActivity.ChocoboRacing => ModuleDisplayNames.ChocoboRacing,
         BetweenGatesActivity.ChocoboBreeding => ModuleDisplayNames.ChocoboBreeding,
         BetweenGatesActivity.Mahjong => ModuleDisplayNames.Mahjong,
@@ -47,11 +44,8 @@ internal static class BetweenGatesList
         _ => ModuleDisplayNames.Idle
     });
 
-    public static string GetModuleName(BetweenGatesActivity game) => game switch
+    public static string GetModuleName(BetweenGatesActivity game) => GetMachine(game) is { } machine ? GoldSaucerArcadeMachineHelper.GetModuleName(machine) : game switch
     {
-        BetweenGatesActivity.CuffACur => ModuleNames.CuffACur,
-        BetweenGatesActivity.OutOnALimb => ModuleNames.OutOnALimb,
-        BetweenGatesActivity.FinerMiner => ModuleNames.FinerMiner,
         BetweenGatesActivity.ChocoboRacing or BetweenGatesActivity.ChocoboBreeding => ModuleNames.ChocoboRacing,
         BetweenGatesActivity.Mahjong => ModuleNames.Mahjong,
         BetweenGatesActivity.MiniCactpot => ModuleNames.MiniCactpot,
@@ -67,6 +61,9 @@ internal static class BetweenGatesList
         BetweenGatesActivity.CuffACur => GoldSaucerArcadeMachine.Cuff,
         BetweenGatesActivity.OutOnALimb => GoldSaucerArcadeMachine.Limb,
         BetweenGatesActivity.FinerMiner => GoldSaucerArcadeMachine.Miner,
+        BetweenGatesActivity.CrystalTowerStriker => GoldSaucerArcadeMachine.Striker,
+        BetweenGatesActivity.MonsterToss => GoldSaucerArcadeMachine.Toss,
+        BetweenGatesActivity.MooglesPaw => GoldSaucerArcadeMachine.Paw,
         _ => null
     };
 
@@ -260,6 +257,9 @@ internal static class BetweenGatesList
         BetweenGatesActivity.CuffACur => C.Stats.CuffGamesPlayed,
         BetweenGatesActivity.OutOnALimb => C.Stats.LimbGamesPlayed,
         BetweenGatesActivity.FinerMiner => C.Stats.MinerGamesPlayed,
+        BetweenGatesActivity.CrystalTowerStriker => C.Stats.StrikerGamesPlayed,
+        BetweenGatesActivity.MonsterToss => C.Stats.TossGamesPlayed,
+        BetweenGatesActivity.MooglesPaw => C.Stats.PawGamesPlayed,
         BetweenGatesActivity.ChocoboRacing or BetweenGatesActivity.ChocoboBreeding => C.Stats.ChocoboRacesRun,
         BetweenGatesActivity.Mahjong => C.Stats.MahjongMatches,
         BetweenGatesActivity.MiniCactpot => MiniCactpot.MiniCactpotErrand.TicketsPlayed,

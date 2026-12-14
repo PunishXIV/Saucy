@@ -197,12 +197,6 @@
   <data name="MoveUp" xml:space="preserve">
     <value>上へ移動</value>
   </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
-    <value>近くにカフ ア カーの筐体がありません。パンチングマシンに近づいてください。</value>
-  </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
-    <value>近くにカフ ア カーの筐体がありません。筐体に近づいてください。</value>
-  </data>
   <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>近くにファイナー・マイナーの筐体がありません。筐体に近づいてください。</value>
   </data>
@@ -325,9 +319,6 @@
   </data>
   <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
     <value>有効にすると自動でプレイし、出撃！ エアフォースパイロットのライドシューティングを代行します。</value>
-  </data>
-  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
-    <value>有効にすると自動でプレイします。ゴールドソーサーのパンチングマシンでミニゲームを開始してください。</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
     <value>Saucyはこのレーン上かその間にとどまろうとします。</value>
@@ -796,5 +787,20 @@
   </data>
   <data name="CollectThePrize" xml:space="preserve">
     <value>賞品を受け取る</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0}：近くに筐体がありません。筐体に近づいてください。</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>筐体の前に立っている間、自動でプレイします。</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>ハンマーを振る</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>動く的に当てる</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>小さい景品をつかむ</value>
   </data>
 </root>

@@ -71,6 +71,9 @@ public class Configuration : IPluginConfiguration
     public MinerConfig MinerConfig { get; set; } = new();
 
     public GoldSaucerArcadeRunSettings CuffArcadeRun { get; set; } = new();
+    public GoldSaucerArcadeRunSettings StrikerArcadeRun { get; set; } = new();
+    public GoldSaucerArcadeRunSettings TossArcadeRun { get; set; } = new();
+    public GoldSaucerArcadeRunSettings PawArcadeRun { get; set; } = new();
 
     public GoldSaucerArcadeRunSettings LimbArcadeRun { get; set; } = new();
 
@@ -253,7 +256,10 @@ public enum BetweenGatesActivity
     MiniCactpot,
     TripleTriad,
     JumboCactpot,
-    ChocoboBreeding
+    ChocoboBreeding,
+    CrystalTowerStriker,
+    MonsterToss,
+    MooglesPaw
 }
 
 [Serializable]

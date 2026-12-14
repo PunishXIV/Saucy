@@ -197,12 +197,6 @@
   <data name="MoveUp" xml:space="preserve">
     <value>aller en haut</value>
   </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToAPunchingMachine" xml:space="preserve">
-    <value>Aucune machine Gilg-a-Moche à proximité. Approchez-vous d’une machine à frapper.</value>
-  </data>
-  <data name="NoCuffACurMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
-    <value>Aucune machine Gilg-a-Moche à proximité. Approchez-vous de la machine.</value>
-  </data>
   <data name="NoFinerMinerMachineNearbyMoveCloserToTheMachine" xml:space="preserve">
     <value>Aucune machine Bonne pioche ! à proximité. Approchez-vous de la machine.</value>
   </data>
@@ -325,9 +319,6 @@
   </data>
   <data name="RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM" xml:space="preserve">
     <value>S’exécute automatiquement une fois activé. Joue pour vous au mini-jeu de tir à bord As de l’air.</value>
-  </data>
-  <data name="RunsAutomaticallyWhenEnabledStartTheMinigameAtTheGoldSaucerP" xml:space="preserve">
-    <value>S’exécute automatiquement une fois activé. Lancez le mini-jeu à la machine à frapper du Gold Saucer.</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
     <value>Saucy essaie de rester sur ces voies ou entre elles.</value>
@@ -702,7 +693,7 @@
     <value>Choisir un adversaire</value>
   </data>
   <data name="MiniCactpotBetweenGATEsHelp" xml:space="preserve">
-    <value>Va voir le vendeur, achète vos tickets du jour avec vos PGS et les joue.</value>
+    <value>Va voir le vendeur, achète vos tickets du jour avec vos MGP et les joue.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>terminé</value>
@@ -723,7 +714,7 @@
     <value>Les inscriptions sont ouvertes</value>
   </data>
   <data name="JumboCactpotBetweenGATEsHelp" xml:space="preserve">
-    <value>Une fois par semaine, après le tirage : récupère vos gains à la caisse, puis achète vos tickets de la semaine avec vos PGS. Utilise les numéros choisis sur la page du Méga Cactpot.</value>
+    <value>Une fois par semaine, après le tirage : récupère vos gains à la caisse, puis achète vos tickets de la semaine avec vos MGP. Utilise les numéros choisis sur la page du Méga Cactpot.</value>
   </data>
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>Se rend au tournoi officiel, choisit les cartes et joue pour vous, encore et encore tant que les inscriptions sont ouvertes. Elles ouvrent toutes les deux heures, pendant 30 minutes. Pour jouer aussi aux JACTA et à d’autres jeux entre-temps, utilisez l’automatisation des JACTA : elle joue un tournoi par période d’inscription.</value>
@@ -796,5 +787,20 @@
   </data>
   <data name="CollectThePrize" xml:space="preserve">
     <value>Récupérer la récompense</value>
+  </data>
+  <data name="XNoMachineNearbyMoveCloserToIt" xml:space="preserve">
+    <value>{0} : aucune machine à proximité. Approchez-vous.</value>
+  </data>
+  <data name="PlaysByItselfWhileYouStandAtTheMachine" xml:space="preserve">
+    <value>Joue tout seul tant que vous êtes devant la machine.</value>
+  </data>
+  <data name="SwingTheHammer" xml:space="preserve">
+    <value>manier le marteau</value>
+  </data>
+  <data name="HitTheMovingTarget" xml:space="preserve">
+    <value>toucher la cible mobile</value>
+  </data>
+  <data name="GrabTheSmallItem" xml:space="preserve">
+    <value>attraper le petit lot</value>
   </data>
 </root>
