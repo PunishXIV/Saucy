@@ -344,9 +344,6 @@
   <data name="SelfBuffs" xml:space="preserve">
     <value>자기 강화</value>
   </data>
-  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>다음 키를 보조 키 없이 설정하세요: {0}</value>
-  </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>GATE 중 통계상 안전한 지점을 표시합니다.</value>
   </data>
@@ -696,7 +693,7 @@
     <value>목표 (0 = 제한 없음)</value>
   </data>
   <data name="StopAtRankZeroMeansOff" xml:space="preserve">
-    <value>종료 랭크 (0 = 끔)</value>
+    <value>종료 레이스 랭크 (0 = 끔)</value>
   </data>
   <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
     <value>상대의 카드를 모두 얻을 때까지</value>
@@ -731,7 +728,10 @@
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>접수 중(2시간마다 처음 30분)에는 오픈 토너먼트에 연달아 참가하고, 그 뒤에는 다음 접수를 기다립니다. 이동, 카드 선택, 대전을 모두 자동으로 합니다. 사이에 GATE와 다른 게임도 하려면 GATE 자동 순회를 사용하세요. 자동 순회는 접수마다 한 번만 참가합니다.</value>
   </data>
-  <data name="PlayTournamentsNonstop" xml:space="preserve">
-    <value>대회 연속 참가</value>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>대회 참가</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>구입, 등록, 능력 습득, 레이스, 은퇴, 교배를 혈통 레벨 9 초코보가 랭크 50이 될 때까지 진행합니다. MGP와 길이 들며, 은퇴는 되돌릴 수 없습니다. 새끼 초코보를 기다리는 동안 다음 게임을 합니다. 다음 GATE까지 5분 이상 남았을 때만 시작합니다.</value>
   </data>
 </root>

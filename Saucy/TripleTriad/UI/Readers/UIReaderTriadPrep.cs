@@ -237,5 +237,5 @@ public class UIStateTriadPrep
     public TriadNpc? ToTriadNpc(GameUIParser ctx) =>
         string.IsNullOrWhiteSpace(npc) ? null :
         isTournament ? TriadGenericOpponent.Tournament :
-        ctx.ParseNpc(npc, false) ?? ctx.ParseNpcNameStart(npc, false);
+        ctx.ParseNpc(npc, false) ?? ctx.ParseNpcNameStart(npc, false) ?? TriadGenericOpponent.Player;
 }

@@ -199,7 +199,7 @@ public partial class TriadSession
             {
                 if (result.TimedOut || result.Aborted)
                 {
-                    PrintOptimizerChat(result.TimedOut && !TriadGenericOpponent.IsTournament(result.Npc)
+                    PrintOptimizerChat(result.TimedOut && !TriadGenericOpponent.HasUnknownDeck(result.Npc)
                         ? FormatOptimizerTimedOutFallbackMessage()
                         : FormatOptimizerAbortedFallbackMessage(), true);
                 }
@@ -468,8 +468,8 @@ public partial class TriadSession
 
     private bool TryAdoptExistingSaucyDeckLocked(TriadNpc npc, List<TriadGameModifier> regionMods)
     {
-        // The saved tournament deck can be from an earlier tournament with other rules.
-        if (profileGS == null || profileGS.HasErrors || TriadGenericOpponent.IsTournament(npc))
+        // A saved deck for an unknown opponent can be from an earlier match with other rules.
+        if (profileGS == null || profileGS.HasErrors || TriadGenericOpponent.HasUnknownDeck(npc))
         {
             return false;
         }

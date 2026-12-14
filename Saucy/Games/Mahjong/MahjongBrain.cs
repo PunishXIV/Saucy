@@ -8,6 +8,8 @@ namespace Saucy.Mahjong;
 internal static class MahjongBrain
 {
     public const int Kinds = 34;
+    public static bool OpenTanyaoCounts { get; set; } = true;
+
     private static readonly int[] Terminals = [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33];
 
     public static int Shanten(int[] counts, int melds)
@@ -109,7 +111,7 @@ internal static class MahjongBrain
     private static bool Simple(int tile) => tile < 27 && tile % 9 is not (0 or 8);
 
     public static bool Tanyao(int[] hand, IReadOnlyList<MeldInfo> melds, int allowedTerminals) =>
-        melds.All(m => Simple(m.Tile) && (!m.Sequence || Simple(m.Tile + 2))) && Terminals.Sum(t => hand[t]) <= allowedTerminals;
+        (melds.Count == 0 || OpenTanyaoCounts) && melds.All(m => Simple(m.Tile) && (!m.Sequence || Simple(m.Tile + 2))) && Terminals.Sum(t => hand[t]) <= allowedTerminals;
 
     public static bool Honitsu(int[] hand, IReadOnlyList<MeldInfo> melds, int allowedOffSuit)
     {
@@ -522,6 +524,15 @@ internal static class MahjongBrain
             failures.Add("push/fold: expected fold at one-away with a cheap hand, push at tenpai with a yaku");
         }
 
+        var countsBefore = OpenTanyaoCounts;
+        OpenTanyaoCounts = false;
+        if (CallKeepsYaku(Counts([7, 7, 11, 12, 13, 14, 15, 16, 20, 21, 30]), [new MeldInfo(3, true)], [])
+            || !Tanyao(Counts([1, 2, 3, 12, 13, 14, 21, 22]), [], 0))
+        {
+            failures.Add("kuitan off: all-simples must count for a closed hand only");
+        }
+
+        OpenTanyaoCounts = countsBefore;
         return failures.Count == 0 ? "Mahjong self-check passed." : "Mahjong self-check failed: " + string.Join("; ", failures);
     }
 }

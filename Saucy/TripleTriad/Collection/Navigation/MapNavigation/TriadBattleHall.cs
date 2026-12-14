@@ -5,7 +5,7 @@ namespace Saucy.TripleTriad;
 internal static class TriadBattleHall
 {
     public const uint TerritoryId = 579;
-    private const uint OpenTournamentTerritoryId = 940;
+    public const uint OpenTournamentTerritoryId = 940;
     private const uint InvitationalParlorTerritoryId = 941;
 
     public static string NavigationBlockedMessage => ChatStrings.TheBattlehallIsADutyFinderInstanceSaucyCannotPathThereEnterV;

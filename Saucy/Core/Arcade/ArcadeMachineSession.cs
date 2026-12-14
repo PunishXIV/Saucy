@@ -9,7 +9,7 @@ internal static unsafe class ArcadeMachineSession
     private static readonly TimeSpan StaleInteractPendingTimeout = TimeSpan.FromSeconds(10);
     private static readonly RunState[] States = [new(), new(), new()];
 
-    public static void WireCompleteShutdown(GoldSaucerArcadeMachine machine, Action callback) =>
+    public static void WireCompleteShutdown(GoldSaucerArcadeMachine machine, Action<bool> callback) =>
         GetState(machine).CompleteShutdown = callback;
 
     public static void ResetRunState(GoldSaucerArcadeMachine machine)
@@ -22,12 +22,15 @@ internal static unsafe class ArcadeMachineSession
         state.InteractPending = false;
         state.InteractPendingUtc = null;
         state.CountedCurrentReward = false;
+        state.GoalReached = false;
+        state.HasPlayed = false;
     }
 
     public static void OnRewardScreenOpened(GoldSaucerArcadeMachine machine)
     {
         var state = GetState(machine);
         state.PlayingFinalRound = false;
+        state.HasPlayed = true;
         if (!GoldSaucerArcadeRunSession.PlayXTimes(machine) || state.CountedCurrentReward)
         {
             return;
@@ -36,7 +39,7 @@ internal static unsafe class ArcadeMachineSession
         state.CountedCurrentReward = true;
         if (GoldSaucerArcadeRunSession.TryCompleteGame(machine))
         {
-            RequestShutdown(machine);
+            RequestShutdown(machine, goalReached: true);
         }
     }
 
@@ -54,15 +57,16 @@ internal static unsafe class ArcadeMachineSession
     public static bool BlocksAnotherStart(GoldSaucerArcadeMachine machine) =>
         BlocksRewardHandling(machine) || GetState(machine).PlayingFinalRound;
 
-    public static void RequestShutdown(GoldSaucerArcadeMachine machine)
+    public static void RequestShutdown(GoldSaucerArcadeMachine machine, bool goalReached = false)
     {
         var state = GetState(machine);
         state.PendingShutdown = true;
+        state.GoalReached = goalReached;
         state.ShutdownArmedUtc = DateTime.UtcNow;
         state.DeclinedStartMenu = false;
     }
 
-    public static bool TickPendingShutdown(GoldSaucerArcadeMachine machine)
+    public static bool TickPendingShutdown(GoldSaucerArcadeMachine machine, bool isPlaying)
     {
         var state = GetState(machine);
         if (!state.PendingShutdown)
@@ -74,6 +78,12 @@ internal static unsafe class ArcadeMachineSession
         {
             state.DeclinedStartMenu = false;
             return true;
+        }
+
+        if (isPlaying)
+        {
+            state.ShutdownArmedUtc = DateTime.UtcNow;
+            return false;
         }
 
         if (SelectStringHelper.TryGetArcadeMenu(out var menu) &&
@@ -100,7 +110,7 @@ internal static unsafe class ArcadeMachineSession
         state.PendingShutdown = false;
         state.ShutdownArmedUtc = null;
         state.DeclinedStartMenu = false;
-        state.CompleteShutdown?.Invoke();
+        state.CompleteShutdown?.Invoke(state.GoalReached && state.HasPlayed);
         return true;
     }
 
@@ -163,9 +173,11 @@ internal static unsafe class ArcadeMachineSession
 
     private sealed class RunState
     {
-        public Action? CompleteShutdown;
+        public Action<bool>? CompleteShutdown;
         public bool CountedCurrentReward;
         public bool DeclinedStartMenu;
+        public bool GoalReached;
+        public bool HasPlayed;
         public bool InteractPending;
         public DateTime? InteractPendingUtc;
         public bool PendingShutdown;

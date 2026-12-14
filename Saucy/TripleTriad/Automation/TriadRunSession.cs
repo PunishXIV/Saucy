@@ -12,11 +12,15 @@ internal static class TriadRunSession
 {
     public static bool ModuleEnabled;
 
-    private static bool stopAfterCurrentForDutyFinder;
+    private static bool stopAfterCurrentMatch;
 
     public static int NumberOfTimes = 1;
 
     public static int MatchesCompletedThisSession;
+
+    public static bool HasPlayedMatch;
+
+    public static bool IsFinishedRun => HasPlayedMatch && !stopAfterCurrentMatch;
 
     public static int SessionInitialPlayCount = 1;
 
@@ -158,6 +162,8 @@ internal static class TriadRunSession
     public static void BeginAutomationSession()
     {
         MatchesCompletedThisSession = 0;
+        HasPlayedMatch = false;
+        ClearDutyFinderDefer();
         TriadRewardDropTracker.ResetSessionFlag();
         if (NavigationInfiniteRematch)
         {
@@ -322,7 +328,7 @@ internal static class TriadRunSession
             return;
         }
 
-        stopAfterCurrentForDutyFinder = true;
+        stopAfterCurrentMatch = true;
 
         if (PlayXTimes)
         {
@@ -349,23 +355,23 @@ internal static class TriadRunSession
 
         var isMatchOpen = TriadUiState.IsBoardVisible() || TriadUiState.IsResultVisible() || TriadUiState.IsMatchRegistrationVisible();
         // Between two windows of a starting match the run would end here and leave the board unplayed.
-        if (!ModuleEnabled || stopAfterCurrentForDutyFinder || (!isMatchOpen && (TriadUiState.IsPrepDeckSelectVisible() || IsOccupied())))
+        if (!ModuleEnabled || stopAfterCurrentMatch || (!isMatchOpen && (TriadUiState.IsPrepDeckSelectVisible() || IsOccupied())))
         {
             return;
         }
 
-        stopAfterCurrentForDutyFinder = true;
+        stopAfterCurrentMatch = true;
         NavigationInfiniteRematch = false;
         C.TriadRunMode = TriadRunMode.None;
         TriadCardFarmSession.DeactivateSession();
         TriadRematchAutomation.RequestSessionEndDismiss();
     }
 
-    public static void ClearDutyFinderDefer() => stopAfterCurrentForDutyFinder = false;
+    public static void ClearDutyFinderDefer() => stopAfterCurrentMatch = false;
 
     public static bool ShouldContinue()
     {
-        if (stopAfterCurrentForDutyFinder || C.TriadMgpStop.IsReached())
+        if (stopAfterCurrentMatch || (C.TriadMgpStop.IsReached() && !TriadOpenTournament.IsInside))
         {
             return false;
         }
@@ -410,11 +416,6 @@ internal static class TriadRunSession
         !TriadUiState.IsResultVisible() &&
         !TriadUiState.IsMatchRegistrationVisible() &&
         !TriadUiState.IsPrepDeckSelectVisible();
-
-    public static bool ShouldPlayRunCompleteSound() =>
-        MatchesCompletedThisSession > 0 ||
-        TriadCardFarmSession.GetCompletedCount() > 0 ||
-        PlayUntilAnyCardDropped;
 
     public static bool Logout()
     {

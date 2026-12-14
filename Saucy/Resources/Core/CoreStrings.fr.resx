@@ -209,4 +209,7 @@
   <data name="CACTPOT" xml:space="preserve">
     <value>CACTPOT</value>
   </data>
+  <data name="ChocoboBreeding" xml:space="preserve">
+    <value>Élevage de chocobos</value>
+  </data>
 </root>

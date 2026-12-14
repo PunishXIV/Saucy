@@ -247,7 +247,7 @@ public unsafe partial class MinerManager(MinerConfig cfg)
                 return;
             }
 
-            if (ArcadeMachineSession.TickPendingShutdown(Machine))
+            if (ArcadeMachineSession.TickPendingShutdown(Machine, IsInActiveMinigame))
             {
                 return;
             }
@@ -281,9 +281,9 @@ public unsafe partial class MinerManager(MinerConfig cfg)
 
             if (!GoldSaucerArcadeRunSession.ShouldContinue(Machine))
             {
-                if (GoldSaucerArcadeRunSession.HasStopCondition(Machine))
+                if (GoldSaucerArcadeRunSession.IsGoalReached(Machine))
                 {
-                    ArcadeMachineSession.RequestShutdown(Machine);
+                    ArcadeMachineSession.RequestShutdown(Machine, goalReached: true);
                 }
 
                 return;

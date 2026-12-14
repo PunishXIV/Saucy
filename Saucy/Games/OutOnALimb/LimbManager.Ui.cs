@@ -46,7 +46,7 @@ public unsafe partial class LimbManager
             save |= DrawDifficultyCombo();
 
             ImGui.SetNextItemWidth(120f);
-            save |= ImGui.DragInt(GamesStrings.Step, ref Cfg.Step, 0.05f);
+            save |= ImGui.DragInt(GamesStrings.Step, ref Cfg.Step, 0.05f, 1, 100);
             ImGui.SameLine();
             if (ImGui.Button($"{GamesStrings.Default}###SaucyLimbStepDefault"))
             {

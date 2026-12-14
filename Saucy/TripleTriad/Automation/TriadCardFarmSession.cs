@@ -511,7 +511,7 @@ internal static unsafe class TriadCardFarmSession
         {
             TriadRematchAutomation.RecordMatchResultIfNeeded((nint)resultAddon);
         }
-        else if (!TriadRematchAutomation.RematchPending)
+        else if (!TriadRematchAutomation.RematchPending && TriadRunSession.ShouldContinue())
         {
             TriadRematchAutomation.RequestRematch();
         }

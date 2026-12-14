@@ -67,8 +67,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
             return false;
         }
 
-        var cardFarmActive = TriadCardFarmSession.IsModeActive() && TriadCardFarmSession.HasPendingDrops();
-        if (!TriadRunSession.ShouldContinue() && !cardFarmActive)
+        if (!TriadRunSession.ShouldContinue())
         {
             return false;
         }
@@ -139,8 +138,7 @@ internal static unsafe partial class TriadDeckSelectAutomation
 
             boardVisibleFrames = 0;
 
-            var cardFarmActive = TriadCardFarmSession.IsModeActive() && TriadCardFarmSession.HasPendingDrops();
-            if (!TriadRunSession.ShouldContinue() && !cardFarmActive)
+            if (!TriadRunSession.ShouldContinue())
             {
                 TryCloseDeckSelectGracefully(addon);
                 if (IsDeckSelectAddonPresent())

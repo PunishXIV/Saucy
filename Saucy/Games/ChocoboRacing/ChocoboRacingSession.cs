@@ -48,6 +48,7 @@ internal static unsafe class ChocoboRacingSession
     private static int racesDone;
     private static bool raceStarted;
     private static bool resultHandled;
+    private static bool finishPending;
     private static bool cooldownArmed;
     private static long nextQueueAt;
     private static long rewardUntil;
@@ -84,9 +85,10 @@ internal static unsafe class ChocoboRacingSession
         if (on)
         {
             StableErrand.Stop();
-            DisableConflictingModules(ModuleDisplayNames.ChocoboRacing);
+            DisableConflictingModules(ModuleDisplayNames.ChocoboRacing, startedByBreedingRun && BreedingRun.IsOwnedByGateRunner);
             racesDone = 0;
             nextQueueAt = 0;
+            finishPending = false;
         }
 
         C.SetModuleEnabled(ModuleNames.ChocoboRacing, on);
@@ -99,6 +101,7 @@ internal static unsafe class ChocoboRacingSession
         Cfg.StartedByBreedingRun = true;
         rankCheckPending = true;
         rankCheckUntil = 0;
+        C.SetModuleEnabled(ModuleNames.ChocoboRacing, true);
         C.Save();
     }
 
@@ -119,6 +122,7 @@ internal static unsafe class ChocoboRacingSession
         ChocoboRaceCourse.Reset();
         raceStarted = false;
         resultHandled = false;
+        finishPending = false;
         rewardUntil = 0;
         lastMgp = -1;
         Status = "Waiting";
@@ -145,7 +149,14 @@ internal static unsafe class ChocoboRacingSession
         }
 
         TickRewards();
+        if (finishPending && !IsInRace && !IsWaitingForReward)
+        {
+            Svc.Chat.Print(Loc.Format(ChatStrings.ChocoboRacingFinishedXRacesTurningItOff, racesDone));
+            SetEnabled(false);
+        }
     }
+
+    private static bool IsWaitingForReward => lastMgp >= 0 && Environment.TickCount64 <= rewardUntil;
 
     private static void TrackTerritory()
     {
@@ -195,8 +206,14 @@ internal static unsafe class ChocoboRacingSession
 
     private static void TickResult()
     {
-        if (resultHandled || !ChocoboRaceReader.TryGetResultLeaveButton(out var addon) || !EzThrottler.Throttle("Saucy.ChocoboRacing.Leave", 1000))
+        if (!ChocoboRaceReader.TryGetResultLeaveButton(out var addon) || !EzThrottler.Throttle("Saucy.ChocoboRacing.Leave", resultHandled ? 3000 : 1000))
         {
+            return;
+        }
+
+        if (resultHandled)
+        {
+            addon->LeaveButton->ClickAddonButton(&addon->AtkUnitBase);
             return;
         }
 
@@ -229,14 +246,13 @@ internal static unsafe class ChocoboRacingSession
         rankCheckPending = true;
         if (Cfg.RankGoal == 0 && RemainingRaces == 0 && !GoldSaucerGateRunner.Owns(ModuleNames.ChocoboRacing))
         {
-            Svc.Chat.Print(Loc.Format(ChatStrings.ChocoboRacingFinishedXRacesTurningItOff, racesDone));
-            SetEnabled(false);
+            finishPending = true;
         }
     }
 
     private static void TickRewards()
     {
-        if (Environment.TickCount64 > rewardUntil || lastMgp < 0)
+        if (!IsWaitingForReward)
         {
             return;
         }
@@ -247,6 +263,7 @@ internal static unsafe class ChocoboRacingSession
             var gained = mgp - lastMgp;
             C.UpdateStats(stats => stats.ChocoboRaceMGP += gained);
             C.Save();
+            rewardUntil = 0;
         }
 
         lastMgp = mgp;
@@ -296,6 +313,7 @@ internal static unsafe class ChocoboRacingSession
             Svc.Condition[ConditionFlag.BetweenAreas51] ||
             Svc.Condition[ConditionFlag.WaitingForDuty] ||
             Environment.TickCount64 < nextQueueAt ||
+            finishPending ||
             !GoldSaucerGateRunner.MayQueue(ModuleNames.ChocoboRacing))
         {
             Status = "Waiting";
@@ -359,6 +377,11 @@ internal static unsafe class ChocoboRacingSession
             return false;
         }
 
+        if (RaceChocobo.Progress.Rank >= Cfg.RankGoal && IsWaitingForReward)
+        {
+            return false;
+        }
+
         rankCheckPending = false;
         rankCheckUntil = 0;
         if (RaceChocobo.Progress.Rank < Cfg.RankGoal)
@@ -388,7 +411,7 @@ internal static unsafe class ChocoboRacingSession
         }
     }
 
-    public static void DisableConflictingModules(string label)
+    public static void DisableConflictingModules(string label, bool keepGateRunner = false)
     {
         void Disabled(string name) => DuoLog.Warning(Loc.Format(ChatStrings.DisabledXToEnableX, Loc.T(name), Loc.T(label)));
 
@@ -415,7 +438,7 @@ internal static unsafe class ChocoboRacingSession
             Disabled(ModuleDisplayNames.TripleTriad);
         }
 
-        if (GoldSaucerGateRunner.IsRunning)
+        if (GoldSaucerGateRunner.IsRunning && !keepGateRunner)
         {
             GoldSaucerGateRunner.Stop();
             Disabled(ModuleDisplayNames.GateRunner);

@@ -170,7 +170,7 @@ internal static unsafe class StableErrand
             ChocoboRacingSession.SetEnabled(false);
         }
 
-        ChocoboRacingSession.DisableConflictingModules("Breeding");
+        ChocoboRacingSession.DisableConflictingModules("Breeding", BreedingRun.IsOwnedByGateRunner && BreedingRun.IsBusy);
 
         errand = step;
         playersTurn = false;
@@ -212,6 +212,12 @@ internal static unsafe class StableErrand
 
     public static void Tick()
     {
+        if (!Svc.ClientState.IsLoggedIn)
+        {
+            Stop();
+            return;
+        }
+
         if (!IsRunning || !Player.Available || Svc.Condition[ConditionFlag.BetweenAreas] || Svc.Condition[ConditionFlag.BetweenAreas51])
         {
             return;

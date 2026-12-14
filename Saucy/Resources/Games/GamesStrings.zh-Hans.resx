@@ -329,9 +329,6 @@
   <data name="SelfBuffs" xml:space="preserve">
     <value>自我增益</value>
   </data>
-  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>请将以下按键设置为不带修饰键：{0}</value>
-  </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>在机遇任务期间显示统计学安全点。</value>
   </data>
@@ -678,7 +675,7 @@
     <value>目标（0 = 不限）</value>
   </data>
   <data name="StopAtRankZeroMeansOff" xml:space="preserve">
-    <value>达到等级后停止（0 = 关闭）</value>
+    <value>达到竞赛等级后停止（0 = 关闭）</value>
   </data>
   <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
     <value>直到拥有该对手的所有卡片</value>
@@ -713,7 +710,10 @@
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>报名开放期间（每两小时的前 30 分钟）会连续参加公开赛，之后等待下一次报名。移动、选卡和对局全部自动进行。如果想在此期间进行机遇任务和其他游戏，请使用机遇任务自动巡回：每次报名只参加一场。</value>
   </data>
-  <data name="PlayTournamentsNonstop" xml:space="preserve">
-    <value>连续参加公开赛</value>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>参加公开赛</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>购买、登记、学习技能、比赛、退役和繁殖，直到你拥有一只等级 50 的血统等级 9 陆行鸟。这会花费 MGP 和金币，且退役无法撤销。等待雏鸟期间会进行下一个游戏。仅在下一场机遇任务至少还有 5 分钟时开始。</value>
   </data>
 </root>

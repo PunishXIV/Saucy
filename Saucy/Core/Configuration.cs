@@ -249,7 +249,8 @@ public enum BetweenGatesActivity
     FinerMiner,
     MiniCactpot,
     TripleTriad,
-    JumboCactpot
+    JumboCactpot,
+    ChocoboBreeding
 }
 
 [Serializable]

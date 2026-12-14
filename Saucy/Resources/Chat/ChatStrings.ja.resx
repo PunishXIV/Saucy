@@ -53,9 +53,6 @@
   <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
     <value>[Saucy] チョコボレースを{0}回終えました。オフにします。</value>
   </data>
-  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>[Saucy] チョコボレースには、修飾キーなしで次のキー割り当てが必要です：{0}。</value>
-  </data>
   <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
     <value>[Saucy] チョコボレースは、報酬ありのレースを走るようになりました。これまでのコースでは経験値もMGPも獲得できませんでした。チョコボレースのページで元に戻せます。</value>
   </data>

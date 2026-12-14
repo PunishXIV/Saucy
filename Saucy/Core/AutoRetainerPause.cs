@@ -72,6 +72,14 @@ internal static unsafe class AutoRetainerPause
         BeginHandling();
     }
 
+    public static void Stop()
+    {
+        if (IsHandling && Svc.Framework.IsInFrameworkUpdateThread)
+        {
+            Reset(forceStopAutoRetainer: true);
+        }
+    }
+
     private static void BeginHandling()
     {
         IsHandling = true;
@@ -84,11 +92,24 @@ internal static unsafe class AutoRetainerPause
 
     private static void TickHandling()
     {
-        var elapsed = DateTime.UtcNow - handlingStartedUtc;
-        if (elapsed.TotalSeconds > HandlingTimeoutSeconds)
+        if (AutoRetainerIpc.IsBusyNow() && !closingUi)
+        {
+            handlingStartedUtc = DateTime.UtcNow;
+        }
+
+        if ((DateTime.UtcNow - handlingStartedUtc).TotalSeconds > HandlingTimeoutSeconds)
         {
             Svc.Chat.Print(ChatStrings.AutoRetainerPauseTimedOutResumingAutomation);
-            Reset(forceStopAutoRetainer: true);
+            if (closingUi || !bellInteracted)
+            {
+                Reset(forceStopAutoRetainer: true);
+                return;
+            }
+
+            // Closing a retainer's menu reopens the list, so closing each window once left the player at the bell.
+            autoRetainerBusySeen = true;
+            handlingStartedUtc = DateTime.UtcNow;
+            TickClosingUi();
             return;
         }
 
@@ -103,7 +124,7 @@ internal static unsafe class AutoRetainerPause
             return;
         }
 
-        if (!autoRetainerEnableSent &&
+        if (!closingUi && !autoRetainerEnableSent &&
             Svc.Condition[ConditionFlag.OccupiedSummoningBell] &&
             AutoRetainerIpc.AreAnyRetainersReady())
         {
@@ -117,7 +138,7 @@ internal static unsafe class AutoRetainerPause
             autoRetainerBusySeen = true;
         }
 
-        if (autoRetainerBusySeen && !AutoRetainerIpc.IsBusyNow())
+        if (closingUi || autoRetainerBusySeen && !AutoRetainerIpc.IsBusyNow())
         {
             TickClosingUi();
         }

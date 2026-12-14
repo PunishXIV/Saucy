@@ -210,4 +210,7 @@
   <data name="CACTPOT" xml:space="preserve">
     <value>카택팟</value>
   </data>
+  <data name="ChocoboBreeding" xml:space="preserve">
+    <value>초코보 교배</value>
+  </data>
 </root>

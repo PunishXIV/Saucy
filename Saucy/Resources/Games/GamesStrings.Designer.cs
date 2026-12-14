@@ -207,6 +207,12 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string ChocoboBreedingBetweenGATEsHelp {
+            get {
+                return ResourceManager.GetString("ChocoboBreedingBetweenGATEsHelp", resourceCulture);
+            }
+        }
+
         internal static string ChocoboRacingBetweenGATEsHelp {
             get {
                 return ResourceManager.GetString("ChocoboRacingBetweenGATEsHelp", resourceCulture);
@@ -831,9 +837,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string PlayTournamentsNonstop {
+        internal static string PlayTournaments {
             get {
-                return ResourceManager.GetString("PlayTournamentsNonstop", resourceCulture);
+                return ResourceManager.GetString("PlayTournaments", resourceCulture);
             }
         }
 
@@ -1056,12 +1062,6 @@ namespace Saucy.Resources.Games {
         internal static string SelfBuffs {
             get {
                 return ResourceManager.GetString("SelfBuffs", resourceCulture);
-            }
-        }
-
-        internal static string SetTheseKeybindsWithoutAModifierKeyX {
-            get {
-                return ResourceManager.GetString("SetTheseKeybindsWithoutAModifierKeyX", resourceCulture);
             }
         }
 

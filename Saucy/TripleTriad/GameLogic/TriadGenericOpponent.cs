@@ -10,18 +10,23 @@ internal static class TriadGenericOpponent
 
     public static float StrengthBias = 1.5f;
 
-    public const int TournamentNpcId = 1_000_000;
+    private const int TournamentNpcId = 1_000_000;
+    private const int PlayerNpcId = 1_000_001;
 
     private const uint TournamentAddonRow = 9204; // Tournament
-    private const int TournamentDeckCount = 8;
+    private const uint PlayerAddonRow = 9206; // Opponent
+    private const int OpponentDeckCount = 8;
 
     public static TriadNpc Tournament => field ??=
         CreateNpc([], new Random(TournamentNpcId), TournamentNpcId, Svc.Data.GetExcelSheet<Addon>().GetRow(TournamentAddonRow).Text.ToString());
 
-    public static bool IsTournament(TriadNpc? npc) => npc?.Id == TournamentNpcId;
+    public static TriadNpc Player => field ??=
+        CreateNpc([], new Random(PlayerNpcId), PlayerNpcId, Svc.Data.GetExcelSheet<Addon>().GetRow(PlayerAddonRow).Text.ToString());
+
+    public static bool HasUnknownDeck(TriadNpc? npc) => npc?.Id is TournamentNpcId or PlayerNpcId;
 
     public static TriadDeck[]? GetOpponentDecks(TriadNpc npc) =>
-        IsTournament(npc) ? CreateDecks(TournamentDeckCount, new Random(TournamentNpcId)) : null;
+        HasUnknownDeck(npc) ? CreateDecks(OpponentDeckCount, new Random(TournamentNpcId)) : null;
 
     public static TriadNpc CreateNpc(IEnumerable<TriadCard?> excludedCards, Random random, int id = -1, string name = "Unknown opponent")
     {

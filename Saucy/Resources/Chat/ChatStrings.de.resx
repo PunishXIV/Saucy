@@ -47,9 +47,6 @@
   <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
     <value>[Saucy] Chocobo-Rennen hat {0} Rennen beendet und wird ausgeschaltet.</value>
   </data>
-  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>[Saucy] Chocobo-Rennen braucht diese Tastenbelegungen ohne Zusatztaste: {0}.</value>
-  </data>
   <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
     <value>[Saucy] Chocobo-Rennen fährt jetzt Rennen mit Belohnungen. Deine bisherige Strecke gab weder Routine noch MGP. Du kannst das auf der Seite „Chocobo-Rennen“ zurückstellen.</value>
   </data>

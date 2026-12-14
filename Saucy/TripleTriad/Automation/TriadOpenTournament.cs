@@ -48,7 +48,7 @@ internal static unsafe class TriadOpenTournament
             var now = GoldSaucerGateTimeline.Now;
             return IsSignUpOpen(now)
                 ? GamesStrings.SignUpIsOpenNow
-                : Loc.Format(GamesStrings.NextSignUpAtX, DateTime.Now.AddSeconds(SecondsToNextSlot(now)).ToShortTimeString());
+                : Loc.Format(GamesStrings.NextSignUpAtX, DateTimeOffset.FromUnixTimeSeconds(GetSlot(now) + SlotSeconds).LocalDateTime.ToShortTimeString());
         }
     }
 
@@ -57,6 +57,7 @@ internal static unsafe class TriadOpenTournament
         savedRunMode = C.TriadRunMode;
         result = null;
         C.TriadRunMode = TriadRunMode.None;
+        TriadRunSession.ClearDutyFinderDefer();
         TriadRunSession.ModuleEnabled = true;
     }
 
@@ -120,6 +121,6 @@ internal static unsafe class TriadOpenTournament
         }
     }
 
-    private static bool TryGetReadyWindow(string name, out AtkUnitBase* window) =>
+    public static bool TryGetReadyWindow(string name, out AtkUnitBase* window) =>
         TryGetAddonByName(name, out window) && window->IsVisible && IsAddonReady(window);
 }

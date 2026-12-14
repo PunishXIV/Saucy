@@ -11,6 +11,7 @@ internal static class BetweenGatesList
     private const int ArcadeSeconds = 120;
     private const int RaceSeconds = 300;
     private const int MahjongSeconds = 600;
+    private const int AwaySeconds = 600;
     private const int TriadStartSeconds = 300;
     private const int JumboSeconds = 240;
     private const int TriadRematchSeconds = 120;
@@ -23,7 +24,14 @@ internal static class BetweenGatesList
 
     private static List<BetweenGatesEntry> Entries => C.GoldSaucerGates.BetweenGatesGames;
 
-    public static void Reset() => States.Clear();
+    public static void Reset()
+    {
+        States.Clear();
+        if (!BreedingRun.IsRunning)
+        {
+            BreedingRun.ForgetPayments();
+        }
+    }
 
     public static string GetName(BetweenGatesActivity game) => Loc.T(game switch
     {
@@ -31,6 +39,7 @@ internal static class BetweenGatesList
         BetweenGatesActivity.OutOnALimb => ModuleDisplayNames.OutOnALimb,
         BetweenGatesActivity.FinerMiner => ModuleDisplayNames.FinerMiner,
         BetweenGatesActivity.ChocoboRacing => ModuleDisplayNames.ChocoboRacing,
+        BetweenGatesActivity.ChocoboBreeding => ModuleDisplayNames.ChocoboBreeding,
         BetweenGatesActivity.Mahjong => ModuleDisplayNames.Mahjong,
         BetweenGatesActivity.MiniCactpot => ModuleDisplayNames.MiniCactpot,
         BetweenGatesActivity.JumboCactpot => ModuleDisplayNames.JumboCactpot,
@@ -43,7 +52,7 @@ internal static class BetweenGatesList
         BetweenGatesActivity.CuffACur => ModuleNames.CuffACur,
         BetweenGatesActivity.OutOnALimb => ModuleNames.OutOnALimb,
         BetweenGatesActivity.FinerMiner => ModuleNames.FinerMiner,
-        BetweenGatesActivity.ChocoboRacing => ModuleNames.ChocoboRacing,
+        BetweenGatesActivity.ChocoboRacing or BetweenGatesActivity.ChocoboBreeding => ModuleNames.ChocoboRacing,
         BetweenGatesActivity.Mahjong => ModuleNames.Mahjong,
         BetweenGatesActivity.MiniCactpot => ModuleNames.MiniCactpot,
         BetweenGatesActivity.JumboCactpot => ModuleNames.JumboCactpot,
@@ -77,6 +86,10 @@ internal static class BetweenGatesList
     private static int SecondsNeeded(BetweenGatesEntry entry, bool isCurrent) => entry.Game switch
     {
         BetweenGatesActivity.ChocoboRacing => RaceSeconds,
+        BetweenGatesActivity.ChocoboBreeding => isCurrent && BreedingRun.IsBusy ? ArcadeSeconds
+            : BreedingRun.IsStepKnown && BreedingRun.UpcomingStep?.Kind is BreedingStepKind.BuyFirstForm or BreedingStepKind.UnlockCovering or
+                BreedingStepKind.Cover or BreedingStepKind.Collect ? AwaySeconds
+            : RaceSeconds,
         BetweenGatesActivity.Mahjong => MahjongSeconds,
         BetweenGatesActivity.TripleTriad => isCurrent ? TriadRematchSeconds : TriadStartSeconds,
         BetweenGatesActivity.JumboCactpot => isCurrent ? ArcadeSeconds : JumboSeconds,
@@ -99,18 +112,33 @@ internal static class BetweenGatesList
         return entry.Game switch
         {
             BetweenGatesActivity.ChocoboRacing => entry.RankGoal > 0 && RaceChocobo.Progress.Rank >= entry.RankGoal,
+            BetweenGatesActivity.ChocoboBreeding => BreedingRun.IsStepKnown && BreedingRun.UpcomingStep == null,
             BetweenGatesActivity.TripleTriad => C.TriadMgpStop.IsReached() ||
                                                 (entry.UntilAllCards && FindTriadNpc(entry) is { } npc && TriadCardFarmSession.HasAllNpcRewardsOwned(npc)),
             _ => false
         };
     }
 
-    public static bool IsResting(BetweenGatesEntry entry) => DateTime.UtcNow < GetState(entry).RestUntilUtc || IsCactpotDone(entry);
+    public static bool IsResting(BetweenGatesEntry entry) =>
+        DateTime.UtcNow < GetState(entry).RestUntilUtc || IsCactpotDone(entry) || IsWaitingForFledgling(entry);
+
+    private static bool IsWaitingForFledgling(BetweenGatesEntry entry) =>
+        entry.Game == BetweenGatesActivity.ChocoboBreeding && BreedingRun.IsStepKnown && BreedingRun.UpcomingStep?.Kind == BreedingStepKind.Wait;
 
     // Automatic breeding stops itself when it sees one of these two games switched on.
     private static bool IsBlockedByBreeding(BetweenGatesEntry entry)
     {
-        if (!BreedingRun.IsRunning || entry.Game is not (BetweenGatesActivity.FinerMiner or BetweenGatesActivity.TripleTriad))
+        if (!BreedingRun.IsRunning || BreedingRun.IsOwnedByGateRunner)
+        {
+            return false;
+        }
+
+        if (entry.Game == BetweenGatesActivity.ChocoboBreeding)
+        {
+            return true;
+        }
+
+        if (entry.Game is not (BetweenGatesActivity.FinerMiner or BetweenGatesActivity.TripleTriad))
         {
             return false;
         }
@@ -213,6 +241,14 @@ internal static class BetweenGatesList
             return IsCactpotDone(entry) ? GamesStrings.Done : IsResting(entry) ? GamesStrings.TryingAgainLater : string.Empty;
         }
 
+        if (entry.Game == BetweenGatesActivity.ChocoboBreeding)
+        {
+            return IsDone(entry) ? GamesStrings.Done
+                : DateTime.UtcNow < GetState(entry).RestUntilUtc ? GamesStrings.TryingAgainLater
+                : BreedingRun.IsStepKnown ? RaceChocobo.Describe(BreedingRun.UpcomingStep!)
+                : string.Empty;
+        }
+
         var progress = entry.Goal > 0 ? $"{played}/{entry.Goal}" : $"{played}";
         return IsDone(entry) ? $"{progress} {GamesStrings.Done}"
             : IsResting(entry) ? $"{progress} {GamesStrings.TryingAgainLater}"
@@ -224,7 +260,7 @@ internal static class BetweenGatesList
         BetweenGatesActivity.CuffACur => C.Stats.CuffGamesPlayed,
         BetweenGatesActivity.OutOnALimb => C.Stats.LimbGamesPlayed,
         BetweenGatesActivity.FinerMiner => C.Stats.MinerGamesPlayed,
-        BetweenGatesActivity.ChocoboRacing => C.Stats.ChocoboRacesRun,
+        BetweenGatesActivity.ChocoboRacing or BetweenGatesActivity.ChocoboBreeding => C.Stats.ChocoboRacesRun,
         BetweenGatesActivity.Mahjong => C.Stats.MahjongMatches,
         BetweenGatesActivity.MiniCactpot => MiniCactpot.MiniCactpotErrand.TicketsPlayed,
         BetweenGatesActivity.TripleTriad => C.Stats.GamesPlayedWithSaucy,

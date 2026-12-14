@@ -99,12 +99,6 @@ namespace Saucy.Resources.Chat {
             }
         }
 
-        internal static string ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX {
-            get {
-                return ResourceManager.GetString("ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX", resourceCulture);
-            }
-        }
-
         internal static string ChocoboRacingNowRunsRacesWithRewards {
             get {
                 return ResourceManager.GetString("ChocoboRacingNowRunsRacesWithRewards", resourceCulture);

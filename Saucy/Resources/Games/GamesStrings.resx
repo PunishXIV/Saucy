@@ -344,9 +344,6 @@
   <data name="SelfBuffs" xml:space="preserve">
     <value>Self buffs</value>
   </data>
-  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>Set these keybinds without a modifier key: {0}</value>
-  </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>Shows the statistical safe spot during the GATE.</value>
   </data>
@@ -696,7 +693,7 @@
     <value>Goal (0 = no limit)</value>
   </data>
   <data name="StopAtRankZeroMeansOff" xml:space="preserve">
-    <value>Stop at rank (0 = off)</value>
+    <value>Stop at racing rank (0 = off)</value>
   </data>
   <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
     <value>Until I own all of their cards</value>
@@ -731,7 +728,10 @@
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>Plays one Open Tournament after another while sign-up is open, the first 30 minutes of every two hours, and then waits for the next one. Saucy travels, picks the cards and plays by itself. To play GATEs and other games in between, use the GATE runner instead: it plays one tournament per sign-up.</value>
   </data>
-  <data name="PlayTournamentsNonstop" xml:space="preserve">
-    <value>Play tournaments nonstop</value>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>Play tournaments</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>Buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. This costs MGP and gil, and retiring cannot be undone. While a fledgling is not ready yet, Saucy plays the next game. It only starts if the next GATE is at least 5 minutes away.</value>
   </data>
 </root>

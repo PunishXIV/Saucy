@@ -206,4 +206,7 @@
   <data name="CACTPOT" xml:space="preserve">
     <value>仙人彩</value>
   </data>
+  <data name="ChocoboBreeding" xml:space="preserve">
+    <value>陆行鸟繁殖</value>
+  </data>
 </root>

@@ -209,4 +209,7 @@
   <data name="CACTPOT" xml:space="preserve">
     <value>くじテンダー</value>
   </data>
+  <data name="ChocoboBreeding" xml:space="preserve">
+    <value>チョコボ交配</value>
+  </data>
 </root>

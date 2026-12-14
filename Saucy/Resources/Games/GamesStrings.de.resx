@@ -344,9 +344,6 @@
   <data name="SelfBuffs" xml:space="preserve">
     <value>Eigene Verstärkungen</value>
   </data>
-  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>Belege diese Tasten ohne Zusatztaste: {0}</value>
-  </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>Zeigt während des GATEs den statistisch sichersten Punkt.</value>
   </data>
@@ -696,7 +693,7 @@
     <value>Ziel (0 = kein Limit)</value>
   </data>
   <data name="StopAtRankZeroMeansOff" xml:space="preserve">
-    <value>Stopp bei Rang (0 = aus)</value>
+    <value>Stopp bei Rennrang (0 = aus)</value>
   </data>
   <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
     <value>Bis ich alle ihre Karten besitze</value>
@@ -731,7 +728,10 @@
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>Spielt ein Manderville-Turnier nach dem anderen, solange die Anmeldung offen ist (die ersten 30 Minuten alle zwei Stunden), und wartet dann auf das nächste. Saucy reist hin, wählt die Karten und spielt von selbst. Für GATEs und andere Spiele dazwischen nutze die GATE-Automatik: Sie spielt ein Turnier pro Anmeldung.</value>
   </data>
-  <data name="PlayTournamentsNonstop" xml:space="preserve">
-    <value>Turniere am Stück spielen</value>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>Turniere spielen</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>Kauft, registriert, bringt bei, läuft Rennen, versetzt in den Ruhestand und züchtet, bis du einen Chocobo mit Zuchtqualität 9 auf Rang 50 hast. Das kostet MGP und Gil, und der Ruhestand kann nicht rückgängig gemacht werden. Solange ein Jung-Chocobo noch nicht bereit ist, spielt Saucy das nächste Spiel. Beginnt nur, wenn das nächste GATE mindestens 5 Minuten entfernt ist.</value>
   </data>
 </root>

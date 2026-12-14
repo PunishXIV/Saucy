@@ -6,7 +6,6 @@ using Saucy.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static ECommons.GenericHelpers;
 namespace Saucy.TripleTriad;
 
 internal static unsafe class TriadDraftAutomation
@@ -38,13 +37,13 @@ internal static unsafe class TriadDraftAutomation
             return false;
         }
 
-        if (TryGetReadyWindow("TripleTriadDeckConfirmation", out var window))
+        if (TriadOpenTournament.TryGetReadyWindow("TripleTriadDeckConfirmation", out var window))
         {
             TryClick(window, ConfirmDeckButtonId);
             return true;
         }
 
-        if (TryGetReadyWindow("TripleTriadPickUpDeckSelect", out window))
+        if (TriadOpenTournament.TryGetReadyWindow("TripleTriadPickUpDeckSelect", out window))
         {
             TickDraft(window);
             return true;
@@ -52,7 +51,7 @@ internal static unsafe class TriadDraftAutomation
 
         pick = null;
         pickedSets = 0;
-        if (TryGetReadyWindow("TripleTriadTournamentMLReport", out window))
+        if (TriadOpenTournament.TryGetReadyWindow("TripleTriadTournamentMLReport", out window))
         {
             TryClick(window, RoundReportOkButtonId);
             return true;
@@ -144,9 +143,6 @@ internal static unsafe class TriadDraftAutomation
                 .OfType<TriadGameModifier>()
         ];
     }
-
-    private static bool TryGetReadyWindow(string name, out AtkUnitBase* window) =>
-        TryGetAddonByName(name, out window) && window->IsVisible && IsAddonReady(window);
 
     private static bool TryClick(AtkUnitBase* window, uint buttonId)
     {

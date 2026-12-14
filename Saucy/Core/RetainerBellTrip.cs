@@ -48,6 +48,7 @@ internal static class RetainerBellTrip
     public static void Stop()
     {
         StopRoute();
+        AutoRetainerPause.Stop();
         step = Step.None;
     }
 
@@ -82,7 +83,7 @@ internal static class RetainerBellTrip
                     route = null;
                     AutoRetainerPause.BeginAtBell();
                     step = Step.AtBell;
-                    deadlineUtc = now.AddMinutes(3);
+                    deadlineUtc = now.AddMinutes(15);
                     return;
                 }
 
@@ -106,6 +107,7 @@ internal static class RetainerBellTrip
                     return;
                 }
 
+                AutoRetainerPause.Stop();
                 BeginReturn(now);
                 return;
 

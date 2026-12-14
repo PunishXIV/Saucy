@@ -81,6 +81,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string ChocoboBreeding {
+            get {
+                return ResourceManager.GetString("ChocoboBreeding", resourceCulture);
+            }
+        }
+
         internal static string ChocoboRacing {
             get {
                 return ResourceManager.GetString("ChocoboRacing", resourceCulture);

@@ -77,7 +77,7 @@ public sealed partial class Saucy
 
     private static void TryDismissGoldSaucerReward() => GoldSaucerRewardHelper.TryDismiss();
 
-    internal void DisableArcadeModule(string moduleName)
+    internal void DisableArcadeModule(string moduleName, bool isFinished)
     {
         if (moduleName == ModuleNames.CuffACur)
         {
@@ -100,8 +100,8 @@ public sealed partial class Saucy
 
         C.Save();
 
-        // A finished list entry would log the player out in the middle of the runner.
-        if (GoldSaucerGateRunner.IsRunning)
+        // A run that is only stopped, or an entry of the runner's list, must not log the player out.
+        if (!isFinished || GoldSaucerGateRunner.IsRunning)
         {
             return;
         }

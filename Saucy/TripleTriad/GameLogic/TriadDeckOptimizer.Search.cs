@@ -79,7 +79,7 @@ public partial class TriadDeckOptimizer
             }
         }
 
-        TriadDeck bestDeck;
+        TriadDeck? bestDeck;
         if (bestIdx >= 0)
         {
             bestDeck = finalDecks[bestIdx];
@@ -87,7 +87,7 @@ public partial class TriadDeckOptimizer
         }
         else
         {
-            bestDeck = ranked.Count > 0 ? decks[ranked[0]] : new TriadDeck(PlayerSettingsDB.Get().starterCards);
+            bestDeck = ranked.Count > 0 ? decks[ranked[0]] : bAbort ? null : new TriadDeck(PlayerSettingsDB.Get().starterCards);
         }
 
         Logger.WriteLine($"Deck search: {ranked.Count} decks ranked on {numGamesToPlay / QuickPassGamesDiv} games, top {numFinalists} re-scored on {numGamesToPlay}");
@@ -187,6 +187,11 @@ public partial class TriadDeckOptimizer
         {
             loopPauseEvent.Reset();
             IsPaused = true;
+            // An abort that lands between the two lines above would leave the search asleep for good.
+            if (bAbort)
+            {
+                loopPauseEvent.Set();
+            }
         }
         else if (!wantsPaused && IsPaused)
         {

@@ -1,4 +1,5 @@
 using ECommons;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Emj;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -31,6 +32,9 @@ internal static unsafe class MahjongAutoPlay
     private const uint TsumoOption = 1;
     private const uint RonOption = 2;
     private const long ThinkMs = 700;
+    private const long EndMatchRetryMs = 3000;
+    private const ushort FullMatchWithoutKuitan = 650;
+    private const ushort QuickMatchWithoutKuitan = 769;
     private const long ResultPageTimeoutMs = 15000;
     private const uint RedFlag = 0x100;
 
@@ -56,6 +60,12 @@ internal static unsafe class MahjongAutoPlay
             Svc.Log.Information($"[Mahjong] Auto-play {(value ? "on" : "off")}");
             if (value)
             {
+                lastState = 0;
+                actAt = 0;
+                riichiSlot = NoRiichi;
+                chiChoice = 0;
+                matchReported = false;
+                Array.Clear(riichiMarks);
                 Svc.Framework.Update += OnUpdate;
             }
             else
@@ -108,6 +118,7 @@ internal static unsafe class MahjongAutoPlay
         }
 
         actAt = 0;
+        MahjongBrain.OpenTanyaoCounts = GameMain.Instance()->CurrentContentFinderConditionId is not (FullMatchWithoutKuitan or QuickMatchWithoutKuitan);
         try
         {
             if (state == MahjongGame.OwnTurnState && riichiSlot != NoRiichi)
@@ -148,6 +159,7 @@ internal static unsafe class MahjongAutoPlay
                 {
                     Decide("match result: end match");
                     results->FireCallbackInt(-1);
+                    actAt = Environment.TickCount64 + EndMatchRetryMs;
                 }
                 else
                 {
@@ -338,7 +350,7 @@ internal static unsafe class MahjongAutoPlay
             var yaku = MahjongBrain.CallKeepsYaku(counts, after, view.Valued);
             var worth = WorthCalling(counts, after, view);
             counts[tile] += 2;
-            if (yaku && worth && (view.Valued.Contains(tile) || shanten < current))
+            if (yaku && worth && ((view.Valued.Contains(tile) && counts[tile] < 3) || shanten < current))
             {
                 Decide($"call: pon tile {tile} (shanten {current} -> {shanten}), options [{string.Join(", ", options)}]");
                 MahjongGame.SendInput(agent, PickOption, options.IndexOf(PonOption));

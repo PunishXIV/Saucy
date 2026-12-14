@@ -5,7 +5,9 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Excel.Sheets;
 using System;
+using System.Linq;
 using AgentId = FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentId;
 namespace Saucy.Framework;
 
@@ -32,6 +34,10 @@ public static unsafe class AgentHelper
 
 public static unsafe class DutyConfirmHelper
 {
+    private const int DutyNameValueIndex = 1;
+
+    private static (string Name, uint TerritoryId, bool Matches) checkedPopUp;
+
     public static bool IsVisible() => TryGet(out _);
 
     public static bool IsQueued()
@@ -40,6 +46,28 @@ public static unsafe class DutyConfirmHelper
         return (finder != null && finder->QueueInfo.QueueState != ContentsFinderQueueState.None) ||
                Svc.Condition[ConditionFlag.WaitingForDuty] ||
                Svc.Condition[ConditionFlag.WaitingForDutyFinder];
+    }
+
+    public static bool IsFor(uint territoryId)
+    {
+        if (!TryGet(out var confirm) || confirm->AtkUnitBase.AtkValuesCount <= DutyNameValueIndex)
+        {
+            return false;
+        }
+
+        var name = confirm->AtkUnitBase.AtkValues[DutyNameValueIndex].GetValueAsString();
+        if (checkedPopUp.Name == name && checkedPopUp.TerritoryId == territoryId)
+        {
+            return checkedPopUp.Matches;
+        }
+
+        var duties = Svc.Data.GetExcelSheet<ContentFinderCondition>();
+        var popped = ContentsFinder.Instance()->QueueInfo.PoppedQueueEntry;
+        var matchesEntry = popped.ContentType == ContentsType.Regular && duties.GetRowOrDefault(popped.Id)?.TerritoryType.RowId == territoryId;
+        var matchesName = duties.Any(duty => duty.TerritoryType.RowId == territoryId && duty.Name.ExtractText().Equals(name, StringComparison.OrdinalIgnoreCase));
+        checkedPopUp = (name, territoryId, matchesEntry || matchesName);
+        Svc.Log.Information($"[GateRunner] Pop-up \"{name}\" ({popped.ContentType} {popped.Id}) for territory {territoryId}: entry {matchesEntry}, name {matchesName}");
+        return checkedPopUp.Matches;
     }
 
     public static bool TryCommence() =>

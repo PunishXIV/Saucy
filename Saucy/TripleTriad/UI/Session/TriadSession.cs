@@ -102,7 +102,7 @@ public partial class TriadSession
     }
 
     public bool ShouldBuildOptimizedDeck() =>
-        ShouldBuildOptimizedNpcDeck || (C.UseSimmedDeck && TriadGenericOpponent.IsTournament(preGameNpc));
+        ShouldBuildOptimizedNpcDeck || (C.UseSimmedDeck && TriadGenericOpponent.HasUnknownDeck(preGameNpc));
 
     private static bool ShouldBuildOptimizedNpcDeck =>
         C.UseSimmedDeck &&

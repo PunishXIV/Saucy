@@ -53,9 +53,6 @@
   <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
     <value>[Saucy] Chocobo Racing finished {0} races. Turning it off.</value>
   </data>
-  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>[Saucy] Chocobo Racing needs these keybinds set without a modifier key: {0}.</value>
-  </data>
   <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
     <value>[Saucy] Chocobo Racing now runs races with rewards. Your old track gave no EXP or MGP. You can change it back on the Chocobo Racing page.</value>
   </data>

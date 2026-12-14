@@ -9,7 +9,7 @@ internal static class TriadDeckOptimizerJobs
 {
     private static readonly object Sync = new();
     private static readonly TimeSpan StalePausedCancelAfter = TimeSpan.FromMinutes(3);
-    private static readonly TimeSpan TournamentTimeLimit = TimeSpan.FromSeconds(20);
+    private static readonly TimeSpan UnknownDeckTimeLimit = TimeSpan.FromSeconds(20);
     private static int passId;
     private static TriadDeckOptimizerJob? activeJob;
 
@@ -126,7 +126,7 @@ internal static class TriadDeckOptimizerJobs
             var optimizer = new TriadDeckOptimizer();
             var cts = request.NavigationRequest
                 ? new()
-                : new CancellationTokenSource(TriadGenericOpponent.IsTournament(request.Npc) ? TournamentTimeLimit : TimeSpan.FromMinutes(timeoutMinutes));
+                : new CancellationTokenSource(TriadGenericOpponent.HasUnknownDeck(request.Npc) ? UnknownDeckTimeLimit : TimeSpan.FromMinutes(timeoutMinutes));
             optimizer.OnFoundDeck += (deck, estWinChance) =>
             {
                 lock (Sync)

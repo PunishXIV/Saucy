@@ -344,9 +344,6 @@
   <data name="SelfBuffs" xml:space="preserve">
     <value>自己強化</value>
   </data>
-  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>次のキーを修飾キーなしで割り当ててください：{0}</value>
-  </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>G.A.T.E.中に統計上の安全地帯を表示します。</value>
   </data>
@@ -696,7 +693,7 @@
     <value>目標（0＝無制限）</value>
   </data>
   <data name="StopAtRankZeroMeansOff" xml:space="preserve">
-    <value>終了ランク（0＝オフ）</value>
+    <value>終了レースランク（0＝オフ）</value>
   </data>
   <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
     <value>相手のカードをすべて入手するまで</value>
@@ -731,7 +728,10 @@
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>受付中（2時間ごとの最初の30分間）はオフィシャルトーナメントに続けて参加し、その後は次回の受付を待ちます。移動、カード選び、対戦はすべて自動です。合間にG.A.T.E.や他のゲームも遊ぶ場合は、G.A.T.E.の自動巡回を使ってください。こちらは受付ごとに1回だけ参加します。</value>
   </data>
-  <data name="PlayTournamentsNonstop" xml:space="preserve">
-    <value>大会に連続で参加</value>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>大会に参加</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>購入、登録、アビリティの習得、レース、引退、交配を、血統レベル9のチョコボがランク50になるまで行います。MGPとギルを使い、引退は取り消せません。新羽チョコボを待つ間は次のゲームに移ります。次のG.A.T.E.まで5分以上ある場合のみ開始します。</value>
   </data>
 </root>

@@ -234,7 +234,7 @@ public partial class TriadSession
         var npc = state.ToTriadNpc(parseCtx);
         if (npc is null)
         {
-            if (TriadGenericOpponent.IsTournament(preGameNpc))
+            if (TriadGenericOpponent.HasUnknownDeck(preGameNpc))
             {
                 preGameNpc = null;
             }
@@ -242,7 +242,7 @@ public partial class TriadSession
             return false;
         }
 
-        var newMods = ParsePrepRegionMods(state, parseCtx);
+        var newMods = ParsePrepRegionMods(state, parseCtx, npc);
         regionModsChanged = preGameNpc == null ||
                             preGameNpc.Id != npc.Id ||
                             !RegionModsEqual(preGameMods, newMods);
@@ -342,15 +342,16 @@ public partial class TriadSession
         ApplyRunTargetNpc(syncedNpc);
     }
 
-    private static List<TriadGameModifier> ParsePrepRegionMods(UIStateTriadPrep state, GameUIParser parseCtx)
+    private static List<TriadGameModifier> ParsePrepRegionMods(UIStateTriadPrep state, GameUIParser parseCtx, TriadNpc? npc)
     {
+        var hasUnknownDeck = TriadGenericOpponent.HasUnknownDeck(npc);
         var mods = new List<TriadGameModifier>();
         if (state?.rules == null)
         {
             return mods;
         }
 
-        int[] ruleSlots = state.isTournament
+        int[] ruleSlots = hasUnknownDeck
             ? [0, 1, 2, 3]
             : [TriadPrepRequestReader.RegionalRuleSlot0, TriadPrepRequestReader.RegionalRuleSlot1];
         foreach (var ruleIdx in ruleSlots)
@@ -362,7 +363,7 @@ public partial class TriadSession
 
             var ruleOb = parseCtx.ParseModifier(state.rules[ruleIdx], false);
             if (ruleOb is not null and not TriadGameModifierNone &&
-                !(state.isTournament && mods.Exists(mod => mod.GetLocalizationId() == ruleOb.GetLocalizationId())))
+                !(hasUnknownDeck && mods.Exists(mod => mod.GetLocalizationId() == ruleOb.GetLocalizationId())))
             {
                 mods.Add(ruleOb);
             }
@@ -383,7 +384,7 @@ public partial class TriadSession
             parseCtx.OnFailedNpcSilent(state.npc);
         }
 
-        var newPreGameMods = ParsePrepRegionMods(state, parseCtx);
+        var newPreGameMods = ParsePrepRegionMods(state, parseCtx, newPreGameNpc);
 
         lastGameNpc = newPreGameNpc ?? preGameNpc;
 

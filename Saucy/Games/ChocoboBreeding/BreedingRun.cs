@@ -29,14 +29,26 @@ internal static class BreedingRun
     private static bool mayBuyFirstForm;
     private static bool triedGates;
     private static long questActiveAt;
+    private static bool startedByGateRunner;
+    private static string lastNotice = string.Empty;
 
     public static bool IsRunning { get; private set; }
+
+    public static bool IsOwnedByGateRunner => IsRunning && startedByGateRunner;
+
+    public static bool IsBusy => IsRunning && (errand != null || questActiveAt != 0);
+
+    public static bool IsRetrying => IsRunning && tries > 0;
+
+    public static bool IsStepKnown => RaceChocobo.IsLoaded && RaceChocobo.AreBagsLoaded;
+
+    public static BreedingStep? UpcomingStep => ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps(), ShouldTrain());
 
     public static string Status { get; private set; } = string.Empty;
 
     public static bool CanStart =>
-        !IsRunning && MappingTheRealm.IsInstalled && RaceChocobo.IsLoaded && RaceChocobo.AreBagsLoaded &&
-        ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps(), ShouldTrain()) is { } step &&
+        !IsRunning && MappingTheRealm.IsInstalled && IsStepKnown &&
+        UpcomingStep is { } step &&
         (StableErrand.CanStart || (ChocoboRacingSession.IsActive && step.Kind == BreedingStepKind.Race));
 
     public static (int Mgp, int Gil, int Manuals, int Feed) EstimateCosts()
@@ -56,7 +68,14 @@ internal static class BreedingRun
             Math.Min(ChocoboBreedingPlan.MaxRank, RaceChocobo.TrainedStats.Count * MaxSessionsPerStat) * StableErrand.PriceOf(RaceChocobo.FeedId(0)));
     }
 
-    public static void Start()
+    public static void ForgetPayments()
+    {
+        paid.Clear();
+        mayBuyFirstForm = true;
+        lastNotice = string.Empty;
+    }
+
+    public static void Start(bool byGateRunner = false)
     {
         if (!CanStart)
         {
@@ -64,7 +83,9 @@ internal static class BreedingRun
         }
 
         raceGoal = 0;
-        if (ChocoboRacingSession.IsActive && ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps()) is { Kind: BreedingStepKind.Race } race)
+        var isRacing = ChocoboRacingSession.IsActive;
+        ChocoboRacingSession.DisableConflictingModules("Breeding", byGateRunner);
+        if (isRacing && ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps()) is { Kind: BreedingStepKind.Race } race)
         {
             raceGoal = race.Number;
             ChocoboRacingSession.ContinueForBreedingRun(raceGoal);
@@ -74,12 +95,15 @@ internal static class BreedingRun
             ChocoboRacingSession.SetEnabled(false);
         }
 
-        ChocoboRacingSession.DisableConflictingModules("Breeding");
-        paid.Clear();
+        startedByGateRunner = byGateRunner;
+        if (!byGateRunner)
+        {
+            ForgetPayments();
+        }
+
         errand = null;
         tries = 0;
         waitUntil = 0;
-        mayBuyFirstForm = true;
         triedGates = false;
         questActiveAt = 0;
         Status = string.Empty;
@@ -95,6 +119,11 @@ internal static class BreedingRun
         }
 
         IsRunning = false;
+        if (errand != null && StableErrand.Spent > 0)
+        {
+            paid.Add(PaymentFor(errand));
+        }
+
         errand = null;
         raceGoal = 0;
         StableErrand.Stop();
@@ -227,6 +256,13 @@ internal static class BreedingRun
     {
         if (ChocoboRacingSession.IsEnabled && C.ChocoboRacing.StartedByBreedingRun)
         {
+            if (!ChocoboRacingSession.IsActive && IsStepKnown && UpcomingStep?.Kind == BreedingStepKind.Train)
+            {
+                ChocoboRacingSession.SetEnabled(false);
+                raceGoal = 0;
+                return true;
+            }
+
             Status = $"{Loc.Format(GamesStrings.RaceUntilRankX, raceGoal)}: {Loc.T(ChocoboRacingSession.Status)}";
             return false;
         }
@@ -258,7 +294,7 @@ internal static class BreedingRun
             return;
         }
 
-        var step = ChocoboBreedingPlan.RunStep(RaceChocobo.GetSteps(), ShouldTrain());
+        var step = UpcomingStep;
         if (step == null)
         {
             StopWith(ChatStrings.AutomaticBreedingDone, isError: false);
@@ -269,11 +305,15 @@ internal static class BreedingRun
         Status = RaceChocobo.Describe(step);
         if (step.Kind == BreedingStepKind.Wait)
         {
-            Wait(step);
+            if (!startedByGateRunner)
+            {
+                Wait(step);
+            }
+
             return;
         }
 
-        if (GoldSaucerGateRunner.IsRunning)
+        if (GoldSaucerGateRunner.IsRunning && !startedByGateRunner)
         {
             if (!GoldSaucerGateRunner.IsAtGate && !GoldSaucerGateRunner.IsInDutyActivity)
             {
@@ -324,7 +364,13 @@ internal static class BreedingRun
     private static bool ShouldTrain()
     {
         var sessions = RaceChocobo.TrainingPlan.Sum();
-        return sessions >= SessionsPerTrip || (sessions > 0 && RaceChocobo.Progress.Rank >= ChocoboBreedingPlan.MaxRank);
+        if (sessions > 0 && RaceChocobo.Progress.Rank >= ChocoboBreedingPlan.MaxRank)
+        {
+            return true;
+        }
+
+        var step = new BreedingStep(BreedingStepKind.Train);
+        return sessions >= SessionsPerTrip && StableErrand.TryGetCost(step, out var cost) && StableErrand.CanAfford(step, cost);
     }
 
     private static void Wait(BreedingStep step)
@@ -355,6 +401,12 @@ internal static class BreedingRun
     private static void StopWith(string message, bool isError = true)
     {
         Stop();
+        if (startedByGateRunner && message == lastNotice)
+        {
+            return;
+        }
+
+        lastNotice = message;
         if (isError)
         {
             Svc.Chat.PrintError(message);
@@ -364,7 +416,7 @@ internal static class BreedingRun
             Svc.Chat.Print(message);
         }
 
-        if (C.PlaySound)
+        if (C.PlaySound && !startedByGateRunner)
         {
             P.PlaySound();
         }

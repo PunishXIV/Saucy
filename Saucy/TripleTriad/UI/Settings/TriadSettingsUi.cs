@@ -63,7 +63,7 @@ internal static class TriadSettingsUi
         ImGui.TextWrapped(GamesStrings.TournamentsNonstopHelp);
         var isRunning = GoldSaucerGateRunner.PlaysTournamentsOnly;
         ImGui.TextDisabled(isRunning ? GoldSaucerGateRunner.Status : TriadOpenTournament.SignUpStatus);
-        if (!ImGui.Button(isRunning ? GamesStrings.Stop : GamesStrings.PlayTournamentsNonstop))
+        if (!ImGui.Button(isRunning ? GamesStrings.Stop : GamesStrings.PlayTournaments))
         {
             return;
         }

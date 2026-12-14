@@ -120,7 +120,11 @@ public partial class TriadDeckOptimizer
         return Task.Run(() => { FindDecksScored(lockedCards); });
     }
 
-    public void AbortProcess() => bAbort = true;
+    public void AbortProcess()
+    {
+        bAbort = true;
+        loopPauseEvent.Set();
+    }
 
     public bool IsAborted() => bAbort;
 

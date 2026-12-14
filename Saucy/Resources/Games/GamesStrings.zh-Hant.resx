@@ -344,9 +344,6 @@
   <data name="SelfBuffs" xml:space="preserve">
     <value>自我增益</value>
   </data>
-  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>請將以下按鍵設定為不帶修飾鍵：{0}</value>
-  </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>在 GATE 期間顯示統計推算的安全點。</value>
   </data>
@@ -696,7 +693,7 @@
     <value>目標（0 = 不限）</value>
   </data>
   <data name="StopAtRankZeroMeansOff" xml:space="preserve">
-    <value>達到等級後停止（0 = 關閉）</value>
+    <value>達到競賽等級後停止（0 = 關閉）</value>
   </data>
   <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
     <value>直到擁有該對手的所有卡片</value>
@@ -731,7 +728,10 @@
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>報名開放期間（每兩小時的前 30 分鐘）會連續參加公開賽，之後等待下一次報名。移動、選卡和對局全部自動進行。如果想在此期間進行 GATE 和其他遊戲，請使用 GATE 自動巡迴：每次報名只參加一場。</value>
   </data>
-  <data name="PlayTournamentsNonstop" xml:space="preserve">
-    <value>連續參加公開賽</value>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>參加公開賽</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>購買、登記、學習技能、比賽、退役和繁殖，直到你擁有一隻等級 50 的血統等級 9 陸行鳥。這會花費 MGP 和金幣，且退役無法復原。等待雛鳥期間會進行下一個遊戲。僅在下一場 GATE 至少還有 5 分鐘時開始。</value>
   </data>
 </root>

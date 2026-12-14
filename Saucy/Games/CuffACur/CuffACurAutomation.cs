@@ -83,7 +83,7 @@ public unsafe class CuffACurAutomation
         var addon = Svc.GameGui.GetAddonByName("PunchingMachine");
         try
         {
-            if (ArcadeMachineSession.TickPendingShutdown(Machine))
+            if (ArcadeMachineSession.TickPendingShutdown(Machine, IsInActiveMinigame))
             {
                 return;
             }
@@ -153,9 +153,9 @@ public unsafe class CuffACurAutomation
 
             if (!GoldSaucerArcadeRunSession.ShouldContinue(Machine))
             {
-                if (GoldSaucerArcadeRunSession.HasStopCondition(Machine))
+                if (GoldSaucerArcadeRunSession.IsGoalReached(Machine))
                 {
-                    ArcadeMachineSession.RequestShutdown(Machine);
+                    ArcadeMachineSession.RequestShutdown(Machine, goalReached: true);
                 }
 
                 return;

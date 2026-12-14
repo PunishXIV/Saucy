@@ -194,7 +194,7 @@ public unsafe partial class LimbManager(LimbConfig cfg)
     private void Reset()
     {
         Results.Clear();
-        for (var i = 0; i <= 100; i += Cfg.Step)
+        for (var i = 0; i <= 100; i += Math.Max(1, Cfg.Step))
         {
             Results.Add(new(i, HitPower.Unobserved));
         }
@@ -279,7 +279,7 @@ public unsafe partial class LimbManager(LimbConfig cfg)
                 return;
             }
 
-            if (ArcadeMachineSession.TickPendingShutdown(Machine))
+            if (ArcadeMachineSession.TickPendingShutdown(Machine, IsInActiveMinigame))
             {
                 return;
             }
@@ -313,9 +313,9 @@ public unsafe partial class LimbManager(LimbConfig cfg)
 
             if (!GoldSaucerArcadeRunSession.ShouldContinue(Machine))
             {
-                if (GoldSaucerArcadeRunSession.HasStopCondition(Machine))
+                if (GoldSaucerArcadeRunSession.IsGoalReached(Machine))
                 {
-                    ArcadeMachineSession.RequestShutdown(Machine);
+                    ArcadeMachineSession.RequestShutdown(Machine, goalReached: true);
                 }
 
                 return;

@@ -127,7 +127,10 @@ internal static class TriadAutomator
             return true;
         }
 
-        if (TriadUiState.IsAutomationFlowActive())
+        // Between the deck window and the board no window is open, and a player opponent has no NPC nearby.
+        if (TriadUiState.IsAutomationFlowActive() ||
+            Svc.Condition[ConditionFlag.PlayingMiniGame] ||
+            Svc.Condition[ConditionFlag.WaitingForTripleTriadMatch])
         {
             return true;
         }

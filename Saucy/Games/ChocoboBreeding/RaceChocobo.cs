@@ -25,7 +25,6 @@ internal static unsafe class RaceChocobo
         [InventoryType.Inventory1, InventoryType.Inventory2, InventoryType.Inventory3, InventoryType.Inventory4];
 
     private static List<BreedingForm> forms = [];
-    private static ulong requestedFor;
 
     private static RaceChocoboManager* Manager => RaceChocoboManager.Instance();
 
@@ -122,7 +121,8 @@ internal static unsafe class RaceChocobo
 
     public static void RequestOnce()
     {
-        if (requestedFor != Svc.PlayerState.ContentId && Manager != null && Manager->State == RaceChocoboManager.RaceChocoboState.Invalid)
+        if (Manager != null && Manager->State == RaceChocoboManager.RaceChocoboState.Invalid && CanRequest &&
+            EzThrottler.Throttle("Saucy.ChocoboBreeding.Request", 10000))
         {
             Request();
         }
@@ -132,7 +132,6 @@ internal static unsafe class RaceChocobo
     {
         if (Manager != null && CanRequest)
         {
-            requestedFor = Svc.PlayerState.ContentId;
             Manager->RequestParameters();
         }
     }

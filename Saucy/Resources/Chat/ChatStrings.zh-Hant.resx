@@ -53,9 +53,6 @@
   <data name="ChocoboRacingFinishedXRacesTurningItOff" xml:space="preserve">
     <value>[Saucy] 陸行鳥競賽已完成 {0} 場，現已關閉。</value>
   </data>
-  <data name="ChocoboRacingNeedsTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>[Saucy] 陸行鳥競賽需要以下按鍵設定不帶修飾鍵：{0}。</value>
-  </data>
   <data name="ChocoboRacingNowRunsRacesWithRewards" xml:space="preserve">
     <value>[Saucy] 陸行鳥競賽現在會參加有獎勵的比賽。之前的賽道不提供經驗值和 MGP。你可以在陸行鳥競賽頁面改回來。</value>
   </data>

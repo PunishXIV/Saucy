@@ -344,9 +344,6 @@
   <data name="SelfBuffs" xml:space="preserve">
     <value>Bonus personnels</value>
   </data>
-  <data name="SetTheseKeybindsWithoutAModifierKeyX" xml:space="preserve">
-    <value>Définissez ces raccourcis sans touche de modification : {0}</value>
-  </data>
   <data name="ShowsTheStatisticalSafeSpotDuringTheGATE" xml:space="preserve">
     <value>Affiche la zone sûre statistique pendant le JACTA.</value>
   </data>
@@ -696,7 +693,7 @@
     <value>Objectif (0 = sans limite)</value>
   </data>
   <data name="StopAtRankZeroMeansOff" xml:space="preserve">
-    <value>Arrêt au rang (0 = désactivé)</value>
+    <value>Arrêt au rang de course (0 = désactivé)</value>
   </data>
   <data name="UntilIOwnAllOfTheirCards" xml:space="preserve">
     <value>Jusqu’à posséder toutes ses cartes</value>
@@ -731,7 +728,10 @@
   <data name="TournamentsNonstopHelp" xml:space="preserve">
     <value>Enchaîne les tournois officiels tant que les inscriptions sont ouvertes (les 30 premières minutes, toutes les deux heures), puis attend les suivants. Saucy se déplace, choisit les cartes et joue tout seul. Pour jouer aux JACTA et à d’autres jeux entre-temps, utilisez l’automatisation des JACTA : elle joue un tournoi par période d’inscription.</value>
   </data>
-  <data name="PlayTournamentsNonstop" xml:space="preserve">
-    <value>Enchaîner les tournois</value>
+  <data name="PlayTournaments" xml:space="preserve">
+    <value>Jouer aux tournois</value>
+  </data>
+  <data name="ChocoboBreedingBetweenGATEsHelp" xml:space="preserve">
+    <value>Achète, enregistre, enseigne, court, met à la retraite et fait saillir jusqu’à obtenir un chocobo de pedigree 9 au rang 50. Cela coûte des MGP et des gils, et la mise à la retraite est irréversible. Tant qu’un jeune chocobo n’est pas prêt, Saucy passe au jeu suivant. Ne commence que si la prochaine JACTA est dans au moins 5 minutes.</value>
   </data>
 </root>
