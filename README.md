@@ -19,6 +19,9 @@ Automates Gold Saucer mini-games and tracks your stats.
 
 ## Games
 
-Triple Triad · Mini Cactpot · Jumbo Cactpot · Cuff-a-Cur · Out on a Limb · The Finer Miner · Air Force One · GATE (Slice is Right / Wind Blows)
+- **Machines:** Out on a Limb · The Finer Miner · Cuff-a-Cur · Crystal Tower Striker · Monster Toss · The Moogle's Paw
+- **GATEs:** GATE runner (travels to and plays each GATE, plays other games in between) · GATE timeline · The Slice Is Right · Any Way the Wind Blows · Air Force One
+- **Other games:** Triple Triad (NPCs, Battle Hall cups, Open Tournament) · Keybound Brawler · Chocobo Racing · Chocobo Breeding · Doman Mahjong
+- **Cactpot:** Mini Cactpot · Jumbo Cactpot
 
 Open Saucy in-game, pick a game, turn it on. If something needs another plugin, Saucy will tell you.

@@ -2,7 +2,7 @@
   "Author": "Taurenkey, Kagekazu, Knightmore, kawaii, wah",
   "Name": "Saucy",
   "Punchline": "When working for MGP is too much effort.",
-  "Description": "Automates certain Gold Saucer mini-games.",
+  "Description": "Automates Gold Saucer games: Triple Triad, GATEs, the arcade machines, Chocobo Racing and Breeding, Doman Mahjong, Keybound Brawler, and Mini and Jumbo Cactpot. Tracks your MGP and stats.",
   "InternalName": "Saucy",
   "IconUrl": "https://s3.puni.sh/media/plugin/7/icon-bl3wub19h2u.png",
   "RepoUrl": "https://github.com/PunishXIV/Saucy",
@@ -10,6 +10,7 @@
   "Tags": [
     "gold saucer",
     "mgp",
+    "triple triad",
     "automation"
   ]
 }
