@@ -625,7 +625,7 @@ internal static unsafe class ChocoboRaceDriver
 
         insideLaneCheckedAt = now;
         var lengths = ChocoboRaceTrack.GetLaneLengthsAhead(lanes, Player.Position, CornerLookAhead);
-        if (lengths.Any(length => length <= 0f || length > CornerLookAhead * 2f))
+        if (lengths.Any(length => length is <= 0f or > CornerLookAhead * 2f))
         {
             return insideLane; // a lane projected onto another part of the course, such as across a bridge
         }
