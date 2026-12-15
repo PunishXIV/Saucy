@@ -9,7 +9,6 @@ namespace Saucy;
 internal static unsafe partial class GoldSaucerGateRunner
 {
     private const int TournamentJoinMinutes = 5;
-    private const int TournamentPlayMinutes = 20;
 
     private static long handledTournamentSlot = -1;
     private static bool isTournamentNext;
@@ -20,10 +19,11 @@ internal static unsafe partial class GoldSaucerGateRunner
     {
         if (TriadOpenTournament.IsInside)
         {
+            // A fixed time limit dropped long tournaments halfway through.
+            deadlineUtc = DateTime.MaxValue;
             if (!enteredTournament)
             {
                 enteredTournament = true;
-                deadlineUtc = now.AddMinutes(TournamentPlayMinutes);
                 StopRoute();
                 C.GoldSaucerGates.LastOpenTournamentSlot[Svc.PlayerState.ContentId] = handledTournamentSlot;
                 TriadOpenTournament.Begin();
@@ -71,6 +71,17 @@ internal static unsafe partial class GoldSaucerGateRunner
         {
             TravelToOfficial();
         }
+    }
+
+    // Without this a tournament the player queued for by hand is never played.
+    private static void AdoptTournament()
+    {
+        StopRoute();
+        isTournamentNext = false;
+        enteredTournament = false;
+        handledTournamentSlot = TriadOpenTournament.GetSlot(GoldSaucerGateTimeline.Now);
+        phase = Phase.Tournament;
+        deadlineUtc = DateTime.MaxValue;
     }
 
     private static void GiveUpTournament()

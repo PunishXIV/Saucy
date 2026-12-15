@@ -21,7 +21,10 @@ internal static class PersonalSpace
     private static readonly float[] Radii = [2.5f, 2f, 1.5f];
     private static readonly TimeSpan StepInterval = TimeSpan.FromSeconds(10);
 
+    private const int CrowdedChecksBeforeStep = 5;
+
     private static DateTime lastStepUtc;
+    private static int crowdedChecks;
 
     public static void KeepNear(Vector3 anchor)
     {
@@ -37,22 +40,26 @@ internal static class PersonalSpace
         var position = Player.Position;
         var others = Positions(Svc.Objects.OfType<IPlayerCharacter>().Where(other => other.Address != Svc.Objects.LocalPlayer?.Address));
         var gap = Gap(position, others);
-        if (gap >= MinGap)
+        // Reacting to the first check made the player step aside for everyone who walked past.
+        crowdedChecks = gap < MinGap ? crowdedChecks + 1 : 0;
+        if (crowdedChecks < CrowdedChecksBeforeStep)
         {
             return;
         }
 
+        crowdedChecks = 0;
         lastStepUtc = DateTime.UtcNow;
         var npcs = Positions(Svc.Objects.Where(static obj => obj.ObjectKind == ObjectKind.EventNpc && obj.IsTargetable));
         var spots = FindSpots(anchor, position.Y).Where(spot => Gap(spot, npcs) >= MinNpcGap).ToArray();
         // Two players on one spot would pick the same nearest spot again without the random choice.
         var free = spots.Where(spot => Gap(spot, others) >= MinGap).OrderBy(spot => Distance(spot, position)).Take(3).ToArray();
-        var destination = free.Length > 0 ? free[Random.Shared.Next(free.Length)] : spots.OrderByDescending(spot => Gap(spot, others)).FirstOrDefault(position);
-        if (Gap(destination, others) <= gap)
+        if (free.Length == 0)
         {
             Svc.Log.Info($"[GateRunner] Someone is standing here, but no free spot near {anchor}.");
             return;
         }
+
+        var destination = free[Random.Shared.Next(free.Length)];
 
         if (Vnavmesh.TryPathfindAndMoveTo(destination))
         {

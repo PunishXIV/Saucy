@@ -328,6 +328,13 @@ internal static class TriadRunSession
             return;
         }
 
+        // The Open Tournament queue is a duty queue too; stopping for it left the tournament unplayed.
+        if (DutyConfirmHelper.IsFor(TriadBattleHall.OpenTournamentTerritoryId))
+        {
+            stopAfterCurrentMatch = false;
+            return;
+        }
+
         stopAfterCurrentMatch = true;
 
         if (PlayXTimes)

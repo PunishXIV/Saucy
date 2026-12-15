@@ -3,6 +3,7 @@ using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.Automation;
 using ECommons.GameHelpers;
+using ECommons.Throttlers;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Saucy.Framework;
@@ -138,7 +139,15 @@ internal static unsafe class AutoRetainerPause
             autoRetainerBusySeen = true;
         }
 
-        if (closingUi || autoRetainerBusySeen && !AutoRetainerIpc.IsBusyNow())
+        // As AutoDuty does: AutoRetainer can stop with retainers left, so it is started again instead of waiting out the timeout.
+        if (autoRetainerBusySeen && !closingUi && !AutoRetainerIpc.IsBusyNow() && AutoRetainerIpc.AreAnyRetainersReady() &&
+            EzThrottler.Throttle("Saucy.AutoRetainer.Restart", 5000))
+        {
+            Chat.ExecuteCommand("/autoretainer e");
+        }
+
+        // AutoRetainer is briefly idle between retainers; without the ready check the bell closed with retainers left.
+        if (closingUi || autoRetainerBusySeen && !AutoRetainerIpc.IsBusyNow() && !AutoRetainerIpc.AreAnyRetainersReady())
         {
             TickClosingUi();
         }

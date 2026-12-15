@@ -38,6 +38,9 @@ public partial class TriadSession
         return [];
     }
 
+    public List<TriadGameModifier>? GetRulesSeenInMatch(TriadNpc npc) =>
+        _rememberedRegionalModsByNpcId.TryGetValue(npc.Id, out var seen) || TriadOptimizedDeckCacheStore.TryGetRegionalMods(npc.Id, out seen) ? seen : null;
+
     private IReadOnlyCollection<TriadGameModifier> ResolvePreviewRulesForNpc(TriadNpc? npc) =>
         ResolveRegionModsForNpc(npc);
 

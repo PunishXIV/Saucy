@@ -328,6 +328,11 @@ internal static unsafe partial class GoldSaucerGateRunner
         {
             isEnding = true;
             endingSinceUtc = DateTime.UtcNow;
+            // Without it a machine like Out on a Limb starts round after round and the runner never leaves for the GATE.
+            if (BetweenGatesList.GetMachine(current.Game) is { } machine && IsRoundRunning())
+            {
+                ArcadeMachineSession.RequestShutdown(machine);
+            }
         }
 
         var waitingSinceUtc = endingSinceUtc > lastAliveUtc ? endingSinceUtc : lastAliveUtc;

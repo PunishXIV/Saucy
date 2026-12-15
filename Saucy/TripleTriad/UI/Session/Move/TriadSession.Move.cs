@@ -159,6 +159,7 @@ public partial class TriadSession
             return;
         }
 
+        ((TriadGameAgentGraphExplorer)solver.agent).AdversarialOpponent = true;
         var parseCtx = new GameUIParser();
         var redRevealed = stateOb.redDeck
             .Where(card => card.isPresent && !card.IsHidden)

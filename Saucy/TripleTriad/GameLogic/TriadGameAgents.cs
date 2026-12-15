@@ -124,9 +124,11 @@ public class TriadGameAgentDerpyCarlo : TriadGameAgentGraphExplorer
 
     protected virtual bool CanRunRandomExploration(TriadGameSolver solver, TriadGameSimulationState gameState, int searchLevel) => searchLevel > 0;
 
+    protected virtual int RolloutCount => SaucyParallelism.RolloutWorkerCount;
+
     protected virtual SolverResult FindWinningProbability(TriadGameSolver solver, TriadGameSimulationState gameState)
     {
-        var maxWorkers = SaucyParallelism.RolloutWorkerCount;
+        var maxWorkers = RolloutCount;
         var numWinningWorkers = 0;
         var numDrawingWorkers = 0;
         var completedWorkers = 0;
@@ -188,8 +190,15 @@ public class TriadGameAgentCarloTheExplorer : TriadGameAgentDerpyCarlo
         }
     }
 
+    // Against a player every reply is searched one level deeper; full search from one card later keeps the time the same.
     protected override bool CanRunRandomExploration(TriadGameSolver solver, TriadGameSimulationState gameState, int searchLevel) =>
-        (searchLevel > 0) && (gameState.numCardsPlaced < minPlacedToExplore);
+        AdversarialOpponent
+            ? (searchLevel > 1) && (gameState.numCardsPlaced <= minPlacedToExplore)
+            : (searchLevel > 0) && (gameState.numCardsPlaced < minPlacedToExplore);
+
+    protected override int RolloutCount => AdversarialOpponent ? AdversarialRolloutCount : base.RolloutCount;
+
+    public const int AdversarialRolloutCount = 128;
 }
 
 public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
@@ -201,6 +210,8 @@ public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
     protected int sessionSeed;
 
     public List<(int CardIdx, int BoardPos, SolverResult Result)>? RootActions;
+
+    public bool AdversarialOpponent;
 
     public override void Initialize(TriadGameSolver? solver, int seed) => sessionSeed = seed;
 
@@ -253,6 +264,7 @@ public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
         float numWinsTotal = 0;
         float numDrawsTotal = 0;
         long numGamesTotal = 0;
+        var worstActionResult = SolverResult.Zero;
 
         solver.FindAvailableActions(gameState, out var availBoardMask, out var numAvailBoard, out var availCardsMask, out var numAvailCards);
         if (numAvailCards > 0 && numAvailBoard > 0)
@@ -301,6 +313,11 @@ public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
                             bestBoardPos = boardIdx;
                         }
 
+                        if (worstActionResult.IsBetterThan(branchResult) || !hasValidPlacements)
+                        {
+                            worstActionResult = branchResult;
+                        }
+
                         numWinsTotal += branchResult.numWins;
                         numDrawsTotal += branchResult.numDraws;
                         numGamesTotal += branchResult.numGames;
@@ -319,6 +336,8 @@ public abstract class TriadGameAgentGraphExplorer : TriadGameAgent
         }
 
         var isOwnerTurn = (searchLevel % 2) == 0;
-        return isOwnerTurn ? bestActionResult : new(numWinsTotal, numDrawsTotal, numGamesTotal);
+        return isOwnerTurn ? bestActionResult
+            : AdversarialOpponent ? worstActionResult
+            : new(numWinsTotal, numDrawsTotal, numGamesTotal);
     }
 }

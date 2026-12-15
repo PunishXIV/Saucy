@@ -7,8 +7,8 @@ namespace Saucy;
 
 public partial class PluginUI
 {
-    private static readonly string[] VerminionDifficulties = ["Master Battle", "Master Battle (Hard)", "Master Battle (Extreme)"];
-    private static int verminionDifficulty;
+    private static readonly string[] VerminionMatchNames = ["Master Battle", "Master Battle (Hard)", "Master Battle (Extreme)", "Player Battle (RP)", "Challenge stage (start it yourself)", "Challenge stages (all, from the highest unlocked)"];
+    private static int verminionMatch;
     private static int verminionMatches = 1;
 
     private static void DrawVerminionDebug()
@@ -17,7 +17,7 @@ public partial class PluginUI
         using (ImRaii.Disabled(VerminionRun.IsRunning))
         {
             ImGui.SetNextItemWidth(220f * ImGuiHelpers.GlobalScale);
-            ImGui.Combo("Match###SaucyVerminionDifficulty", ref verminionDifficulty, VerminionDifficulties, VerminionDifficulties.Length);
+            ImGui.Combo("Match###SaucyVerminionDifficulty", ref verminionMatch, VerminionMatchNames, VerminionMatchNames.Length);
             ImGui.SetNextItemWidth(120f * ImGuiHelpers.GlobalScale);
             ImGui.InputInt("Matches###SaucyVerminionMatches", ref verminionMatches);
         }
@@ -31,7 +31,7 @@ public partial class PluginUI
         }
         else if (ImGui.Button("Play###SaucyVerminionPlay"))
         {
-            VerminionRun.Start(VerminionRun.MasterBattles[verminionDifficulty], verminionMatches);
+            VerminionRun.Start(VerminionRun.Duties[verminionMatch], verminionMatches);
         }
 
         ImGui.TextDisabled($"{VerminionRun.Status} | played {VerminionRun.Played}, won {VerminionRun.Wins}, left {VerminionRun.MatchesLeft}");

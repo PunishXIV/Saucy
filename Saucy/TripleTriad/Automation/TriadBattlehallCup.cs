@@ -13,6 +13,7 @@ using Saucy.Mahjong;
 using Saucy.Resources.Chat;
 using Saucy.Resources.Games;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 namespace Saucy.TripleTriad;
@@ -383,7 +384,11 @@ internal static unsafe partial class TriadBattlehallCup
             return;
         }
 
-        TriadRun.OnNpcSelected(TriadGenericOpponent.Tournament, [new TriadGameModifierRoulette()], startOptimizer: true);
+        // Building for Roulette between matches meant the deck for the cup's own rules was never ready in time.
+        var rules = TriadRun.GetRulesSeenInMatch(TriadGenericOpponent.Tournament) is { Count: > 0 } seen && !seen.Exists(rule => rule is TriadGameModifierDraft)
+            ? [.. seen]
+            : new List<TriadGameModifier> { new TriadGameModifierRoulette() };
+        TriadRun.OnNpcSelected(TriadGenericOpponent.Tournament, rules, startOptimizer: true);
     }
 
     private static void TurnTriadOn()

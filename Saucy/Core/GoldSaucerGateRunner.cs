@@ -198,6 +198,11 @@ internal static unsafe partial class GoldSaucerGateRunner
             return;
         }
 
+        if (TriadOpenTournament.IsInside && phase != Phase.Tournament)
+        {
+            AdoptTournament();
+        }
+
         if (Svc.Condition[ConditionFlag.WaitingForDutyFinder] && phase is not (Phase.Joining or Phase.Playing or Phase.Tournament) ||
             phase == Phase.Waiting && !IsInGoldSaucer && !IsOnBreedingErrand)
         {

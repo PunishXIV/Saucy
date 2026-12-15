@@ -24,6 +24,8 @@ internal static class GoldSaucerGameActivity
             TriadBattlehallCup.IsTalking ||
             TriadCardTour.IsAtHallDoor ||
             TriadCupPrize.IsRunning ||
+            Verminion.VerminionRun.IsInMatch ||
+            Verminion.VerminionRun.IsStartingStage ||
             IsGateAutoMovementActive())
         {
             return true;

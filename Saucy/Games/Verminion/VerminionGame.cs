@@ -36,15 +36,20 @@ internal sealed record VerminionStructure(int Index, bool IsAlive, int Hp, Vecto
     };
 }
 
+internal sealed record VerminionQueued(uint MinionId, int Gate);
+
 internal sealed record VerminionMinion(uint EntityId, uint MinionId, int Hp, int MaxHp, bool IsSpecialReady);
 
 internal static unsafe class VerminionGame
 {
     // VerminionDirector offsets from IDA; not in ClientStructs.
     private const int PhaseOffset = 0x628;
+    private const int StageOffset = 0x62D;
     private const int RuleOffset = 0x62E;
     private const int IsLoadedOffset = 0x630;
     private const int SideOffset = 0x631;
+    private const int SummonWaitOffset = 0x65C;
+    private const int SummonWaitTotalOffset = 0x660;
     private const int QueueOffset = 0x664;
     private const int QueueEntrySize = 8;
     private const int QueueCountOffset = 0x6B4;
@@ -61,6 +66,8 @@ internal static unsafe class VerminionGame
 
     private const int MoveCommand = 2000;
     private const int SpecialCommand = 2003;
+    private const int TriggerTrapCommand = 2004;
+    private const int WithdrawCommand = 2005;
     private const int RuleLargerStart = 8; // C120 Briefing
     private const int PaletteEventKind = 2;
     private const int PaletteFirstGateValue = 7;
@@ -98,6 +105,8 @@ internal static unsafe class VerminionGame
 
     public static VerminionPhase GetPhase(GoldSaucerDirector* director) => (VerminionPhase)(*(int*)((byte*)director + PhaseOffset));
 
+    public static byte GetStage(GoldSaucerDirector* director) => *((byte*)director + StageOffset);
+
     public static byte GetRule(GoldSaucerDirector* director) => *((byte*)director + RuleOffset);
 
     public static int GetSide(GoldSaucerDirector* director) => *((byte*)director + SideOffset) == 0 ? 0 : 1;
@@ -115,13 +124,17 @@ internal static unsafe class VerminionGame
         _ => 0
     };
 
-    public static List<uint> GetQueue(GoldSaucerDirector* director)
+    public static (float Left, float Total) GetSummonWait(GoldSaucerDirector* director) =>
+        (*(float*)((byte*)director + SummonWaitOffset), *(float*)((byte*)director + SummonWaitTotalOffset));
+
+    public static List<VerminionQueued> GetQueue(GoldSaucerDirector* director)
     {
-        var queue = new List<uint>();
+        var queue = new List<VerminionQueued>();
         var count = *((byte*)director + QueueCountOffset);
         for (var i = 0; i < count && i < 10; i++)
         {
-            queue.Add(*(uint*)((byte*)director + QueueOffset + (i * QueueEntrySize) + 4));
+            var entry = (byte*)director + QueueOffset + (i * QueueEntrySize);
+            queue.Add(new(*(uint*)(entry + 4), entry[1]));
         }
 
         return queue;
@@ -178,6 +191,10 @@ internal static unsafe class VerminionGame
     }
 
     public static void UseSpecial(uint entityId) => GameMain.ExecuteCommand(SpecialCommand, (int)entityId, 0, 0, 0);
+
+    public static void Withdraw(uint entityId) => GameMain.ExecuteCommand(WithdrawCommand, (int)entityId, 0, 0, 0);
+
+    public static void TriggerTrap() => GameMain.ExecuteCommand(TriggerTrapCommand, 0, 0, 0, 0);
 
     public static void SelectGate(int gate)
     {
