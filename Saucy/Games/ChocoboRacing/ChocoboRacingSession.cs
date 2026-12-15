@@ -186,7 +186,7 @@ internal static unsafe class ChocoboRacingSession
             raceStarted = true;
             lastMgp = ChocoboRaceReader.GetMgp();
             progressBeforeRace = RaceChocobo.Progress;
-            ChocoboRaceCourse.Reset(); // the course and gates passed belong to the previous race until now
+            ChocoboRaceCourse.Reset();
         }
 
         if (raceStarted)

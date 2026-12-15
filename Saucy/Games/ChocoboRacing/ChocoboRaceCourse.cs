@@ -11,12 +11,7 @@ using GameObjectStruct = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 
 namespace Saucy.ChocoboRacing;
 
-// Each race course is a layer named GS_CRACE_* in the track's planlive.lgb. It holds the course's panels and treasure boxes
-// as event objects, and 4-7 thin event-range walls across the track (scale 1 x 10 x 12) in course order. The server's use of
-// the walls is unknown. Here they mark course sections: crossing them tells which part of the track the player is on, so
-// lane projections can ignore parts of the course that pass close by, such as the Costa del Sol bridge, where the route
-// runs about 6 units above itself roughly 1000 units later.
-// The course is identified from the layout instance id of any spawned panel or treasure box, which is unique to one layer.
+// Race courses are GS_CRACE_* layers in planlive.lgb. Their thin event-range walls are used as section gates.
 internal static unsafe class ChocoboRaceCourse
 {
     private const float SectionMargin = 40f;
@@ -28,7 +23,6 @@ internal static unsafe class ChocoboRaceCourse
 
     private sealed record Course(string Name, HashSet<uint> LayoutIds, List<Gate> Gates)
     {
-        // Distance along each lane to each gate, in gate order.
         public float[][] Along { get; set; } = [];
     }
 
@@ -39,11 +33,7 @@ internal static unsafe class ChocoboRaceCourse
     private static Vector3? lastPosition;
     private static long nextIdentifyAt;
 
-    public static string? CourseName => current?.Name;
-
     public static int GatesPassed { get; private set; }
-
-    public static int GateCount => current?.Gates.Count ?? 0;
 
     public static void Reset()
     {
@@ -82,9 +72,7 @@ internal static unsafe class ChocoboRaceCourse
         lastPosition = position;
     }
 
-    // The server's race progress, as a share of the middle lane, gives the gates passed roughly. It sets the count when the
-    // course is found partway through the race, and corrects it if crossings were missed. Gates are 65+ apart along the
-    // lane, so a gap of two gates is never just the estimate being off.
+    // Corrects the gate count from race progress when the course was found late or crossings were missed.
     private static void SyncWithProgress(float progress, bool force)
     {
         if (current == null || currentLanes == null || current.Along.Length == 0)
@@ -102,7 +90,6 @@ internal static unsafe class ChocoboRaceCourse
         }
     }
 
-    // The part of the lane, as distance along it, from the last gate passed to the gate after next, with a margin.
     public static bool TryGetWindow(List<Vector3> lane, out float min, out float max)
     {
         min = float.MinValue;
@@ -173,7 +160,6 @@ internal static unsafe class ChocoboRaceCourse
             return;
         }
 
-        // Check the next two gates, in case one was missed.
         for (var i = GatesPassed; i < Math.Min(GatesPassed + 2, current.Gates.Count); i++)
         {
             var gate = current.Gates[i];
@@ -192,8 +178,6 @@ internal static unsafe class ChocoboRaceCourse
         }
     }
 
-    // Each gate's distance along the lane, searching only past the previous gate so a gate near another part of the
-    // course still lands on the right part.
     private static float[] GateAlong(List<Vector3> lane, List<Gate> gates)
     {
         var result = new float[gates.Count];
@@ -270,10 +254,9 @@ internal static unsafe class ChocoboRaceCourse
         var yaw = transform.Rotation.Y;
         if (MathF.Abs(transform.Rotation.X) > 1.5f && MathF.Abs(transform.Rotation.Z) > 1.5f)
         {
-            yaw = MathF.PI - yaw; // a half turn on X and Z is the same box as yaw mirrored
+            yaw = MathF.PI - yaw;
         }
 
-        // The thin axis of the box points along the track.
         var normal = transform.Scale.X < transform.Scale.Z
             ? new Vector2(MathF.Cos(yaw), -MathF.Sin(yaw))
             : new Vector2(MathF.Sin(yaw), MathF.Cos(yaw));

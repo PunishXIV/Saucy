@@ -36,5 +36,5 @@ public class ChocoboRacingSettings
     public List<uint> ExcludedItems { get; set; } = [];
     public bool UseAbilities { get; set; } = true;
     public List<uint> ExcludedAbilities { get; set; } = [];
-    public bool ShowSteeringOverlay { get; set; } // debug only
+    public bool ShowSteeringOverlay { get; set; }
 }

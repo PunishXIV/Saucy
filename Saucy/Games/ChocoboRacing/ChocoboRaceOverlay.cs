@@ -6,17 +6,14 @@ using System.Numerics;
 
 namespace Saucy.ChocoboRacing;
 
-// Debug overlay, drawn over the game: the lanes ahead, where the steering is heading, where the chocobo would come to
-// rest if the turn were let go now, and the panel or box it has picked. Every marker has a text label, so colour is never
-// the only signal.
 internal static class ChocoboRaceOverlay
 {
-    private const float MarkerAhead = 18f; // units along the track where the target and resting point are drawn
+    private const float MarkerAhead = 18f;
     private const float LaneFrom = -6f;
     private const float LaneTo = 60f;
     private const float LaneStep = 3f;
 
-    // Artisan status colours (dark palette); the overlay sits over the game, so it does not follow the light theme.
+    // Artisan dark status colours.
     private static readonly Vector4 LaneColour = new(0.93f, 0.93f, 0.93f, 0.35f);
     private static readonly Vector4 TargetColour = Hex(0x6EA2F7);
     private static readonly Vector4 RestColour = Hex(0xF5C542);
@@ -52,7 +49,7 @@ internal static class ChocoboRaceOverlay
 
             if (hasRest)
             {
-                draw.AddLine(rest, aim, U32(RestColour with { W = 0.6f }), 1.5f * scale); // how far off it would stop
+                draw.AddLine(rest, aim, U32(RestColour with { W = 0.6f }), 1.5f * scale);
             }
 
             draw.AddCircle(aim, 9f * scale, U32(TargetColour), 0, 3f * scale);
@@ -138,7 +135,6 @@ internal static class ChocoboRaceOverlay
         _ => "none"
     };
 
-    // Text centred on `at`, on a dark box with a coloured bar on the left.
     private static void Label(ImDrawListPtr draw, Vector2 at, string text, Vector4 colour, float scale)
     {
         var size = ImGui.CalcTextSize(text);

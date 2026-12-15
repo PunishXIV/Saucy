@@ -17,12 +17,7 @@ using System.Numerics;
 namespace Saucy.ChocoboRacing;
 
 // Steering, acceleration and item use from Chocoholic by kawaii.
-//
-// Race input goes through RaceChocoboDirector.HandleInput, which runs every frame from the director's update. It polls the
-// movement and jump binds and sends director event commands when a state changes: 10/11 accelerate on/off, 12/13 turn left
-// on/off, 14/15 turn right on/off, 22/23 brake on/off, 16 jump. The on/off state is kept in IsAccelerating, IsTurningLeft,
-// IsTurningRight and IsDecelerating. While driving, the hook replaces that function and sends the same commands from what
-// Drive() wants. Otherwise, it calls the original, so the game handles the player's input and turns off anything still on.
+// While driving, the HandleInput hook sends the race commands itself instead of reading the player's binds.
 internal static unsafe class ChocoboRaceDriver
 {
     private enum Command
@@ -50,18 +45,31 @@ internal static unsafe class ChocoboRaceDriver
     private const float CrowdRange = 10f;
     private const long GoAroundCommitMs = 2500;
     private const long DriveStaleMs = 500;
-    private const float SteerStart = 0.35f; // lanes off target (after prediction) before a turn starts
-    private const float SteerStop = 0.12f; // lanes off target (after prediction) at which a turn ends
-    private const float TurnAcceleration = 2.6f; // lanes/s² of sideways speed a turn adds while the server applies it
-    private const float DefaultCoastSeconds = 0.8f; // sideways speed times this is how far the chocobo slides after a turn
-    private const float DefaultReleaseDelay = 0.26f; // seconds from sending a release to the server ending the turn
+    private const float SteerStart = 0.35f;
+    private const float SteerStop = 0.12f;
+    private const float LaneSnap = 0.3f; // lanes from the target at which the game likely clamps the chocobo onto it
+    private const float TurnAcceleration = 3.4f; // yalms/s², fitted from race logs (2.6 lanes/s² at the median 1.3 yalm lane)
+    private const float MinLaneWidth = 0.5f; // yalms; where the outer lanes meet, the spacing says nothing about the turn
+    private const float MaxLaneWidth = 2.5f;
+    private const float DefaultCoastSeconds = 0.8f;
+    private const float DefaultReleaseDelay = 0.26f;
+    private const float DefaultShortestTurn = 0.45f;
     private const long SlideTimeoutMs = 1500;
-    private const float SlideRestart = 0.75f; // lanes the slide's resting point may be off target before a turn starts mid-slide
+    private const float SlideRestart = 0.75f;
+    // Steering back soon after a turn needs this many lanes off target. Even a tap is stretched by the server and moves
+    // the chocobo 0.1-0.9 lanes, so smaller corrections overshoot the other way and the chocobo sways.
+    private const float CounterSteerStart = 1.0f;
+    private const long CounterSteerWindowMs = 2000;
+    private const float CornerLookAhead = 40f; // yalms of track to find the inside lane over, with no preferred lane
+    private const float CornerMinSaving = 1.5f; // yalms the inside lane must save over that stretch to count as a corner
+    private const float CornerSwitchMargin = 0.5f; // yalms another lane must be shorter by to become the inside lane
+    private const long InsideLaneCheckMs = 250;
+    private const float TargetRange = 60f; // yalms ahead to go for or dodge objects; they were taken from ~120-150 before
+    private const float TapDistance = 0.5f; // yalms the shortest turn moves the chocobo sideways, median from race logs
     private const long BlockedAfterMs = 700;
-    private const float BlockedSpeed = 0.3f; // lanes per second
-    private const int BadPanelClearance = 3; // lanes to keep between the chocobo and a purple or red panel
-    private const float PanelHalfWidth = 1.5f; // lanes either side of a panel's center it can catch the chocobo
-    private const float TrackPerLaneChange = 3f; // track a lane change needs at least; nearer targets in other lanes are skipped
+    private const float BlockedSpeed = 0.3f;
+    private const int BadPanelClearance = 4;
+    private const float TrackPerLaneChange = 3f;
     private const uint Heavy = 630;
     private const uint Tireless = 631;
     private const uint Frenzied = 632;
@@ -80,16 +88,21 @@ internal static unsafe class ChocoboRaceDriver
     private static long goAroundUntil;
     private static Command? steering;
     private static long steeringSince;
-    private static float steeringFromSpeed; // sideways speed when the turn started
+    private static float steeringFromSpeed;
     private static long settleUntil;
     private static float lastLateral = float.NaN;
-    private static float lateralSpeed; // lanes per second, towards higher lane numbers
-    private static float learnedLead = float.NaN; // coasting time in seconds; kept between races
-    private static readonly List<float> ReleaseDelays = []; // seconds, the most recent ones; kept between races
+    private static float lateralSpeed;
+    private static float learnedLead = float.NaN; // kept between races, as are the samples below
+    private static readonly List<float> ReleaseDelays = [];
     private static long releasedAt;
     private static int lastServerTurn;
-    private static (float Lateral, float Speed, long At)? drift; // the slide after a turn, from when the server ended it
-    private static (ulong Id, bool Bad, int DodgeLane)? commitment; // the panel or box being taken or dodged
+    private static int insideLane = -1;
+    private static long insideLaneCheckedAt;
+    private static (int Sign, long At) lastTurnEnd; // the server's last turn, from when it ended
+    private static long serverTurnSince;
+    private static readonly List<float> ShortestTurns = [];
+    private static (float Lateral, float Speed, long At)? drift;
+    private static (ulong Id, bool Bad, int DodgeLane)? commitment;
 
     public static bool IsPausedForManualInput => !EzThrottler.Check("Saucy.ChocoboRacing.ManualInput");
 
@@ -99,7 +112,7 @@ internal static unsafe class ChocoboRaceDriver
 
     private static ChocoboRacingSettings Cfg => C.ChocoboRacing;
 
-    // What the steering is doing, for the debug overlay. Positions are across the track, in lanes.
+    // For the debug overlay.
     internal readonly record struct SteerState(
         float Lateral, float? Target, float Rest, int Steering, int ServerTurn, bool Sliding, string Reason, ulong? ObjectId, bool ObjectBad);
 
@@ -150,7 +163,6 @@ internal static unsafe class ChocoboRaceDriver
         var hasRacer = ChocoboRaceReader.TryGetLocalRacer(out var racer);
         if (hasRacer && racer.HasFinished)
         {
-            // The race stays in Racing until everyone is in, but nothing done after the line counts.
             Release();
             return;
         }
@@ -163,7 +175,6 @@ internal static unsafe class ChocoboRaceDriver
 
         if (IsPausedForManualInput)
         {
-            // The player is steering, so the turn state and the drift being measured are not ours.
             StopSteering();
         }
         else if (!ChocoboRaceTrack.IsInNoSteerArea(Svc.ClientState.TerritoryType, Player.Position))
@@ -173,7 +184,8 @@ internal static unsafe class ChocoboRaceDriver
             UseHotbar();
             if (ChocoboRaceTrack.TryGetLateral(lanes, Player.Position, out var lateral))
             {
-                Steer(lateral, GetSteerTarget(lanes, currentLane, lateral), hasRacer ? ServerTurn(racer) : 0, commands);
+                var laneWidth = Math.Clamp(ChocoboRaceTrack.GetLaneWidth(lanes, Player.Position), MinLaneWidth, MaxLaneWidth);
+                Steer(lateral, GetSteerTarget(lanes, currentLane, lateral), hasRacer ? ServerTurn(racer) : 0, laneWidth, commands);
             }
             else
             {
@@ -190,7 +202,6 @@ internal static unsafe class ChocoboRaceDriver
         lastDriveAt = Environment.TickCount64;
     }
 
-    // Hands control back to the game. Its HandleInput turns off anything still on at the next frame.
     public static void Release()
     {
         Wanted.Clear();
@@ -202,6 +213,8 @@ internal static unsafe class ChocoboRaceDriver
         goAroundUntil = 0;
         settleUntil = 0;
         commitment = null;
+        insideLane = -1;
+        insideLaneCheckedAt = 0;
         StopSteering();
     }
 
@@ -213,6 +226,8 @@ internal static unsafe class ChocoboRaceDriver
         drift = null;
         releasedAt = 0;
         lastServerTurn = 0;
+        lastTurnEnd = default;
+        serverTurnSince = 0;
         State = null;
     }
 
@@ -272,7 +287,7 @@ internal static unsafe class ChocoboRaceDriver
         return player != null && player->Mode == CharacterModes.RaceChocobo;
     }
 
-    // The same inputs and stick threshold that HandleInput reads. Nothing is injected, so anything here is the player.
+    // The same inputs HandleInput reads.
     private static bool HasManualInput()
     {
         var input = UIInputData.Instance();
@@ -318,18 +333,9 @@ internal static unsafe class ChocoboRaceDriver
         return sprinting;
     }
 
-    // Steers towards a position across the track, in lanes. Higher lane numbers are to the right.
-    //
-    // The server runs the race; the client only sends turn on/off. While the server applies a turn, the chocobo's
-    // sideways speed builds up (about 2.6 lanes/s²). Once it stops, the chocobo keeps sliding and only slowly
-    // straightens, roughly 1-2 lanes from full speed. The server also ends a turn 0.1-0.75 s after the release is sent,
-    // and the turn keeps adding speed until then. Racer.Turn shows the server's turn, so:
-    // - a turn is let go once the chocobo would come to rest on the target, counting the speed the typical release
-    //   delay still adds and the slide after it;
-    // - no new turn starts while the server is still turning, nor while the chocobo is still sliding unless it would
-    //   stop well off target; small corrections during the slide are what made it swing from side to side;
-    // - the slide is measured from when the server actually ended the turn, and the release delays from the server.
-    private static void Steer(float lateral, float? target, int serverTurn, HashSet<Command> commands)
+    // Turns build sideways speed while the server applies them, and the chocobo slides on afterwards. The server ends a
+    // turn late and stretches taps, so turns are let go when the predicted resting point reaches the target.
+    private static void Steer(float lateral, float? target, int serverTurn, float laneWidth, HashSet<Command> commands)
     {
         var dt = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework.Instance()->FrameDeltaTime;
         if (!float.IsNaN(lastLateral) && dt > 0f)
@@ -339,16 +345,27 @@ internal static unsafe class ChocoboRaceDriver
 
         lastLateral = lateral;
         var now = Environment.TickCount64;
+        if (serverTurn != 0 && lastServerTurn == 0)
+        {
+            serverTurnSince = now;
+        }
+
+        if (serverTurn == 0 && lastServerTurn != 0)
+        {
+            lastTurnEnd = (lastServerTurn, now);
+        }
+
         if (serverTurn == 0 && lastServerTurn != 0 && steering == null)
         {
             var delay = (now - releasedAt) / 1000f;
-            if (releasedAt > 0 && delay < 1.5f)
+            var heldAfterStart = (releasedAt - serverTurnSince) / 1000f;
+            if (releasedAt > 0 && serverTurnSince > 0 && heldAfterStart < 0.15f)
             {
-                ReleaseDelays.Add(delay);
-                if (ReleaseDelays.Count > 30)
-                {
-                    ReleaseDelays.RemoveAt(0);
-                }
+                AddSample(ShortestTurns, (now - serverTurnSince) / 1000f);
+            }
+            else if (releasedAt > 0 && heldAfterStart >= 0.6f && delay < 1.5f)
+            {
+                AddSample(ReleaseDelays, delay);
             }
 
             drift = (lateral, lateralSpeed, now);
@@ -361,7 +378,7 @@ internal static unsafe class ChocoboRaceDriver
             {
                 var observed = Math.Clamp((lateral - d.Lateral) / d.Speed, 0.05f, 1.5f);
                 learnedLead = float.IsNaN(learnedLead) ? observed : learnedLead * 0.7f + observed * 0.3f;
-                Svc.Log.Debug($"[ChocoboRacing] Slid {lateral - d.Lateral:F2} lanes after the server ended a turn at {d.Speed:F2} lanes/s; coasting time now {learnedLead:F2}s, release delay {GetReleaseDelay():F2}s");
+                Svc.Log.Debug($"[ChocoboRacing] Slid {lateral - d.Lateral:F2} lanes after the server ended a turn at {d.Speed:F2} lanes/s; coasting time now {learnedLead:F2}s, release delay {GetReleaseDelay():F2}s, shortest turn {Median(ShortestTurns, DefaultShortestTurn):F2}s");
             }
 
             drift = null;
@@ -369,16 +386,19 @@ internal static unsafe class ChocoboRaceDriver
 
         var coast = float.IsNaN(learnedLead) ? DefaultCoastSeconds : learnedLead;
         var releaseDelay = GetReleaseDelay();
+        var shortestTurn = Median(ShortestTurns, DefaultShortestTurn);
 
-        // Where the chocobo comes to rest if the server turns `direction` for `seconds` more and then lets go.
+        float TurnLeft(bool serverStarted) =>
+            MathF.Max(releaseDelay, shortestTurn - (serverStarted ? (now - serverTurnSince) / 1000f : 0f));
+
         float Rest(float seconds, int direction)
         {
-            var push = direction * TurnAcceleration;
+            var push = direction * TurnAcceleration / laneWidth; // narrow lanes are crossed faster
             return lateral + lateralSpeed * seconds + 0.5f * push * seconds * seconds + (lateralSpeed + push * seconds) * coast;
         }
 
         var steeringSign = steering == Command.Right ? 1 : steering == Command.Left ? -1 : 0;
-        State = new SteerState(lateral, target, steeringSign != 0 ? Rest(releaseDelay, steeringSign) : Rest(0f, 0), steeringSign,
+        State = new SteerState(lateral, target, steeringSign != 0 ? Rest(TurnLeft(serverTurn == steeringSign), steeringSign) : Rest(0f, 0), steeringSign,
             serverTurn, drift != null, steerReason, commitment?.Id, commitment?.Bad == true);
 
         if (steering is { } held)
@@ -386,7 +406,7 @@ internal static unsafe class ChocoboRaceDriver
             var sign = held == Command.Right ? 1 : -1;
             if (now - steeringSince > BlockedAfterMs && (lateralSpeed - steeringFromSpeed) * sign < BlockedSpeed)
             {
-                // Held for a while without the sideways speed changing: a rail or another chocobo is in the way.
+                // Blocked by a rail or another chocobo.
                 steering = null;
                 releasedAt = now;
                 settleUntil = now + 400;
@@ -395,11 +415,11 @@ internal static unsafe class ChocoboRaceDriver
 
             if (serverTurn != sign && now - steeringSince < 300)
             {
-                commands.Add(held); // hold until the server has the turn
+                commands.Add(held);
                 return;
             }
 
-            if (target is { } aim && (aim - Rest(releaseDelay, sign)) * sign > SteerStop)
+            if (target is { } aim && MathF.Abs(aim - lateral) > LaneSnap && (aim - Rest(TurnLeft(serverTurn == sign), sign)) * sign > SteerStop)
             {
                 commands.Add(held);
                 return;
@@ -417,31 +437,45 @@ internal static unsafe class ChocoboRaceDriver
 
         var off = goal - Rest(0f, 0);
         var direction = off > 0f ? 1 : -1;
-        if (MathF.Abs(off) <= (drift != null ? SlideRestart : SteerStart) ||
-            (goal - Rest(releaseDelay, direction)) * direction <= SteerStop)
+        var counterSteer = direction == -lastTurnEnd.Sign && now - lastTurnEnd.At < CounterSteerWindowMs;
+        // A turn is only worth starting if even a tap leaves the chocobo nearer the goal than not turning. The turn model
+        // makes a tap about three times too big, which blocked every single lane change, so a measured tap is used here.
+        if (MathF.Abs(goal - lateral) <= LaneSnap ||
+            MathF.Abs(off) <= (counterSteer ? CounterSteerStart : drift != null ? SlideRestart : SteerStart) ||
+            MathF.Abs(off - direction * TapDistance / laneWidth) >= MathF.Abs(off))
         {
-            return; // close enough, or even the shortest turn would overshoot
+            return;
         }
 
-        drift = null; // a turn during the slide spoils its measurement
+        drift = null;
         steering = direction > 0 ? Command.Right : Command.Left;
         steeringSince = now;
         steeringFromSpeed = lateralSpeed;
         commands.Add(steering.Value);
     }
 
-    private static float GetReleaseDelay()
+    private static float GetReleaseDelay() => Median(ReleaseDelays, DefaultReleaseDelay);
+
+    private static float Median(List<float> samples, float fallback)
     {
-        if (ReleaseDelays.Count < 3)
+        if (samples.Count < 3)
         {
-            return DefaultReleaseDelay;
+            return fallback;
         }
 
-        var sorted = ReleaseDelays.Order().ToList();
+        var sorted = samples.Order().ToList();
         return sorted[sorted.Count / 2];
     }
 
-    // Racer.Turn as a direction across the track: 1 is left, 2 is right.
+    private static void AddSample(List<float> samples, float value)
+    {
+        samples.Add(value);
+        if (samples.Count > 30)
+        {
+            samples.RemoveAt(0);
+        }
+    }
+
     private static int ServerTurn(RaceChocoboDirector.Racer racer) => (int)racer.Turn switch
     {
         1 => -1,
@@ -449,19 +483,19 @@ internal static unsafe class ChocoboRaceDriver
         _ => 0
     };
 
-    // Where to steer to, as a position across the track, or null to hold course.
     private static float? GetSteerTarget(List<List<Vector3>> lanes, int currentLane, float lateral)
     {
         var target = ChooseTarget(lanes, lateral, out var committed);
         if (committed)
         {
-            steerReason = commitment?.Bad == true ? "Dodging a purple or red panel" : "Going for a panel or box";
+            steerReason = commitment?.Bad == true ? "Dodging a purple or red panel or a hazard" : "Going for a panel or box";
             return target;
         }
 
-        // A racer close ahead in the lane: pass it in the next lane over, and stay on that side for a while.
         var now = Environment.TickCount64;
-        if (goAroundLane >= 0 && goAroundLane < lanes.Count && goAroundLane != currentLane && now < goAroundUntil)
+        // The go-around lane stays the target until the time is up, even once the chocobo is nearest to it. Dropping it
+        // halfway across sent the chocobo back, as the racer being passed also counts as ahead in the lane next to it.
+        if (goAroundLane >= 0 && goAroundLane < lanes.Count && now < goAroundUntil)
         {
             steerReason = $"Going around a racer (lane {goAroundLane + 1})";
             return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
@@ -469,28 +503,35 @@ internal static unsafe class ChocoboRaceDriver
 
         if (currentLane >= 0 && ChocoboRaceTrack.IsRacerAhead(lanes[currentLane], Player.Position, BlockRange))
         {
-            goAroundLane = Beside(currentLane, lanes.Count - 1);
+            goAroundLane = Beside(lanes, currentLane);
             goAroundUntil = now + GoAroundCommitMs;
             steerReason = $"Going around a racer (lane {goAroundLane + 1})";
             return ChocoboRaceTrack.GetLaneLateral(lanes, goAroundLane, Player.Position);
         }
 
-        steerReason = target == null ? "Holding course" : "Back to the preferred lanes";
+        steerReason = target == null ? "Holding course" : Cfg.FreeLane ? $"Taking the inside of the corner (lane {insideLane + 1})" : "Back to the preferred lanes";
         return target;
     }
 
-    private static int Beside(int lane, int last)
+    // The lane next to this one to pass in: one with no racer ahead if there is one, otherwise towards the middle.
+    private static int Beside(List<List<Vector3>> lanes, int lane)
     {
-        if (lane > 0 && lane < last)
+        var last = lanes.Count - 1;
+        int[] sides = lane > 0 && lane < last
+            ? lane <= last / 2 ? [lane + 1, lane - 1] : [lane - 1, lane + 1]
+            : [lane == 0 ? 1 : last - 1];
+        foreach (var side in sides)
         {
-            return lane <= last / 2 ? lane + 1 : lane - 1;
+            if (!ChocoboRaceTrack.IsRacerAhead(lanes[side], Player.Position, BlockRange))
+            {
+                return side;
+            }
         }
 
-        return lane == 0 ? 1 : last - 1;
+        return sides[0];
     }
 
-    // Picks a panel or box to take, or a purple or red panel to dodge, and sticks with it until it is passed or gone, so
-    // moving towards it cannot change the choice. committed is true while one is being followed.
+    // Only the next object ahead counts. A choice sticks until it is passed.
     private static float? ChooseTarget(List<List<Vector3>> lanes, float lateral, out bool committed)
     {
         committed = false;
@@ -498,72 +539,73 @@ internal static unsafe class ChocoboRaceDriver
         var objects = Svc.Objects
             .Where(o => o.BaseId.EqualsAny(ChocoboRaceTrack.FlyingTreasures) ||
                         o.BaseId.EqualsAny(ChocoboRaceTrack.GroundTreasures) ||
-                        o.BaseId.EqualsAny(ChocoboRaceTrack.BadTreasures))
-            .Select(o => (Id: o.GameObjectId, Bad: o.BaseId.EqualsAny(ChocoboRaceTrack.BadTreasures), o.Position))
+                        o.BaseId.EqualsAny(ChocoboRaceTrack.BadTreasures) ||
+                        ChocoboRaceTrack.IsHazard(o))
+            .Select(o => (Id: o.GameObjectId, Bad: o.BaseId.EqualsAny(ChocoboRaceTrack.BadTreasures) || ChocoboRaceTrack.IsHazard(o),
+                Moves: ChocoboRaceTrack.IsHazard(o), o.Position))
             .ToArray();
         var ahead = ChocoboRaceTrack.GetTargetsAhead(lanes, Player.Position, [.. objects.Select(o => o.Position)])
-            .Select(t => (t.Gap, t.Distance, t.InAir, objects[t.Index].Id, objects[t.Index].Bad,
+            .Where(t => t.Gap <= TargetRange)
+            .Select(t => (t.Gap, t.Distance, t.InAir, objects[t.Index].Id, objects[t.Index].Bad, objects[t.Index].Moves,
                 Lateral: ChocoboRaceTrack.TryGetLateral(lanes, objects[t.Index].Position, out var l) ? Math.Clamp(l, 0f, last) : t.Lane))
             .ToList();
 
-        if (commitment is { } kept)
+        if (ahead.Count == 0)
         {
-            var index = ahead.FindIndex(t => t.Id == kept.Id);
-            if (index >= 0)
+            commitment = null;
+        }
+        else
+        {
+            var next = ahead[0];
+            if (commitment is { } kept && kept.Id == next.Id)
             {
-                var t = ahead[index];
+                committed = true;
                 if (kept.Bad)
                 {
-                    committed = true;
+                    // A hazard can move into the lane picked to dodge it: pick again from where it is now.
+                    if (next.Moves && MathF.Abs(kept.DodgeLane - next.Lateral) < BadPanelClearance)
+                    {
+                        var redodge = DodgeLane((int)MathF.Round(next.Lateral), (int)MathF.Round(lateral), last);
+                        commitment = kept with { DodgeLane = redodge };
+                        return ChocoboRaceTrack.GetLaneLateral(lanes, redodge, Player.Position);
+                    }
+
                     return ChocoboRaceTrack.GetLaneLateral(lanes, kept.DodgeLane, Player.Position);
                 }
 
-                if (!IsBlocked(ahead, t.Gap, lateral, t.Lateral))
-                {
-                    committed = true;
-                    Jump(t.InAir, t.Distance);
-                    return t.Lateral;
-                }
+                Jump(next.InAir, next.Distance);
+                return next.Lateral;
             }
 
             commitment = null;
-        }
-
-        // Nearest first. A purple or red panel is dodged when it is close to the chocobo's line; a panel or box is taken
-        // when there is room to reach it and no purple or red panel sits between.
-        foreach (var t in ahead)
-        {
-            if (t.Bad)
+            if (next.Bad && MathF.Abs(next.Lateral - lateral) < BadPanelClearance)
             {
-                if (MathF.Abs(t.Lateral - lateral) >= BadPanelClearance)
-                {
-                    continue;
-                }
-
-                var dodge = DodgeLane((int)MathF.Round(t.Lateral), (int)MathF.Round(lateral), last);
-                commitment = (t.Id, true, dodge);
+                var dodge = DodgeLane((int)MathF.Round(next.Lateral), (int)MathF.Round(lateral), last);
+                commitment = (next.Id, true, dodge);
                 committed = true;
                 return ChocoboRaceTrack.GetLaneLateral(lanes, dodge, Player.Position);
             }
 
-            if (t.Gap < MathF.Abs(t.Lateral - lateral) * TrackPerLaneChange || IsBlocked(ahead, t.Gap, lateral, t.Lateral))
+            if (!next.Bad && next.Gap >= MathF.Abs(next.Lateral - lateral) * TrackPerLaneChange)
             {
-                continue;
+                commitment = (next.Id, false, -1);
+                committed = true;
+                Jump(next.InAir, next.Distance);
+                return next.Lateral;
             }
-
-            commitment = (t.Id, false, -1);
-            committed = true;
-            Jump(t.InAir, t.Distance);
-            return t.Lateral;
         }
 
-        // Nothing to go for: hold course inside the preferred lanes, or drift back into them. The settings allow lanes
-        // 1-8; a track with fewer lanes uses its outermost one.
         var min = Math.Clamp(Cfg.PreferredLaneMin - 1, 0, last);
         var max = Math.Clamp(Cfg.PreferredLaneMax - 1, min, last);
         var minLateral = ChocoboRaceTrack.GetLaneLateral(lanes, min, Player.Position);
         var maxLateral = ChocoboRaceTrack.GetLaneLateral(lanes, max, Player.Position);
-        if (Cfg.FreeLane || (lateral >= minLateral - 0.5f && lateral <= maxLateral + 0.5f))
+        if (Cfg.FreeLane)
+        {
+            var inside = GetInsideLane(lanes);
+            return inside >= 0 ? ChocoboRaceTrack.GetLaneLateral(lanes, inside, Player.Position) : null;
+        }
+
+        if (lateral >= minLateral - 0.5f && lateral <= maxLateral + 0.5f)
         {
             return null;
         }
@@ -571,13 +613,34 @@ internal static unsafe class ChocoboRaceDriver
         return lateral < minLateral ? minLateral : maxLateral;
     }
 
-    // A purple or red panel nearer than the target, on the way from the chocobo to it.
-    private static bool IsBlocked(List<(float Gap, float Distance, bool InAir, ulong Id, bool Bad, float Lateral)> ahead,
-        float gap, float from, float to)
+    // The inside lane of the corners coming up, or -1 on a straight. It changes only when another lane is clearly
+    // shorter, so it does not flick between lanes that are about as long.
+    private static int GetInsideLane(List<List<Vector3>> lanes)
     {
-        var low = MathF.Min(from, to) - PanelHalfWidth;
-        var high = MathF.Max(from, to) + PanelHalfWidth;
-        return ahead.Any(t => t.Bad && t.Gap < gap && t.Lateral >= low && t.Lateral <= high);
+        var now = Environment.TickCount64;
+        if (now - insideLaneCheckedAt < InsideLaneCheckMs)
+        {
+            return insideLane;
+        }
+
+        insideLaneCheckedAt = now;
+        var lengths = ChocoboRaceTrack.GetLaneLengthsAhead(lanes, Player.Position, CornerLookAhead);
+        if (lengths.Any(length => length <= 0f || length > CornerLookAhead * 2f))
+        {
+            return insideLane; // a lane projected onto another part of the course, such as across a bridge
+        }
+
+        var shortest = Array.IndexOf(lengths, lengths.Min());
+        if (lengths.Max() - lengths[shortest] < CornerMinSaving)
+        {
+            insideLane = -1;
+        }
+        else if (insideLane < 0 || insideLane >= lengths.Length || lengths[insideLane] - lengths[shortest] > CornerSwitchMargin)
+        {
+            insideLane = shortest;
+        }
+
+        return insideLane;
     }
 
     private static void Jump(bool inAir, float distance)
@@ -588,7 +651,6 @@ internal static unsafe class ChocoboRaceDriver
         }
     }
 
-    // The lane nearest the chocobo that is clear of the panel, towards the middle when two are as near.
     private static int DodgeLane(int panelLane, int currentLane, int last)
     {
         var best = -1;
@@ -607,7 +669,6 @@ internal static unsafe class ChocoboRaceDriver
             }
         }
 
-        // No lane is clear on a narrow stretch: go as far from the panel as possible.
         return best >= 0 ? best : panelLane * 2 <= last ? last : 0;
     }
 

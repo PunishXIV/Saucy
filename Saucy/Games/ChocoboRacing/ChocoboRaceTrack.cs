@@ -1,3 +1,5 @@
+using Dalamud.Game.ClientState.Objects.Enums;
+using Dalamud.Game.ClientState.Objects.Types;
 using ECommons.Configuration;
 using ECommons.GameHelpers;
 using Lumina.Excel.Sheets;
@@ -14,12 +16,14 @@ internal static class ChocoboRaceTrack
 {
     public const uint RacingChocoboDataId = 3705;
 
-    // From the shared groups the event objects use (bgcommon/world/chr/shared/for_bg/sgbg_w_chr_00N_01a.sgb).
     public static readonly uint[] GroundTreasures = [2005038, 2005041]; // blue panel, green panel
     public static readonly uint[] FlyingTreasures = [2005025, 2005024]; // silver treasure box, gold treasure box
     public static readonly uint[] BadTreasures = [2005039, 2005040]; // purple panel, red panel
 
-    // A projection outside the course section is only used when it is this much closer than the best one inside it.
+    // Track NPCs such as the Costa del Sol shore jellyfish (BNpcName 6287).
+    public static bool IsHazard(IGameObject obj) =>
+        obj.ObjectKind == ObjectKind.BattleNpc && obj.BaseId != RacingChocoboDataId;
+
     private const float OutsideSectionPreference = 3f;
 
     private static readonly Dictionary<uint, (Vector2 Point, float Radius)> NoSteerAreas = new()
@@ -64,8 +68,7 @@ internal static class ChocoboRaceTrack
                     break;
                 }
 
-                // 391_7.json used to be a copy of 391_1.json, which made steering on Tranquil Paths treat one lane as two.
-                // An old copy can still sit in the output folder.
+                // An old 391_7.json duplicating 391_1.json can still be in the output folder.
                 if (trackLanes.Any(existing => existing.SequenceEqual(points)))
                 {
                     Svc.Log.Warning($"[ChocoboRacing] Skipped {Path.GetFileName(path)}: it repeats an earlier lane");
@@ -82,8 +85,7 @@ internal static class ChocoboRaceTrack
         return result;
     }
 
-    // Position across the track in lanes: 0 on the first lane, lanes.Count - 1 on the last, fractions between. Measured
-    // along the line between the closest points on the two outer lanes, so it is smooth where the inner lanes bunch up.
+    // Position across the track in lanes, measured between the two outer lanes.
     public static bool TryGetLateral(List<List<Vector3>> trackLanes, Vector3 position, out float lateral)
     {
         lateral = 0f;
@@ -98,20 +100,45 @@ internal static class ChocoboRaceTrack
         var width = across.LengthSquared();
         if (width < 1f)
         {
-            return false; // the outer lanes meet here, so there is no direction to measure along
+            return false;
         }
 
         lateral = Vector2.Dot(new Vector2(position.X - first.X, position.Z - first.Z), across) / width * (trackLanes.Count - 1);
         return true;
     }
 
-    // Where a lane runs at this point of the track, on the same scale as TryGetLateral. Lanes are not evenly spaced, so
-    // lane 3 can sit at 3.3.
+    // Average lane spacing in yalms at this point of the track, on the same scale as TryGetLateral.
+    public static float GetLaneWidth(List<List<Vector3>> trackLanes, Vector3 position)
+    {
+        if (trackLanes.Count < 2)
+        {
+            return 0f;
+        }
+
+        var first = Project(trackLanes[0], position, float.MinValue).Point;
+        var last = Project(trackLanes[^1], position, float.MinValue).Point;
+        return new Vector2(last.X - first.X, last.Z - first.Z).Length() / (trackLanes.Count - 1);
+    }
+
     public static float GetLaneLateral(List<List<Vector3>> trackLanes, int lane, Vector3 position) =>
         TryGetLateral(trackLanes, Project(trackLanes[lane], position, float.MinValue).Point, out var lateral) ? lateral : lane;
 
-    // The world point at a position across the track (same scale as TryGetLateral), `ahead` units further along than
-    // `position`. Used to draw the steering.
+    // How far each lane runs from beside `position` to `ahead` yalms further on (measured along the middle lane). The
+    // shortest is the inside of the corners in that stretch.
+    public static float[] GetLaneLengthsAhead(List<List<Vector3>> trackLanes, Vector3 position, float ahead)
+    {
+        var middle = trackLanes[trackLanes.Count / 2];
+        var end = GetPointAlong(middle, DistanceAlongLane(middle, position) + ahead);
+        var lengths = new float[trackLanes.Count];
+        for (var i = 0; i < trackLanes.Count; i++)
+        {
+            var from = DistanceAlongLane(trackLanes[i], position);
+            lengths[i] = DistanceAlongLaneFrom(trackLanes[i], end, from) - from;
+        }
+
+        return lengths;
+    }
+
     public static Vector3 GetPointAhead(List<List<Vector3>> trackLanes, Vector3 position, float lateral, float ahead)
     {
         var first = GetPointAlong(trackLanes[0], Project(trackLanes[0], position, float.MinValue).Along + ahead);
@@ -169,7 +196,6 @@ internal static class ChocoboRaceTrack
         return result;
     }
 
-    // Every target ahead with its lane and how far ahead it is along that lane, nearest first.
     public static List<(int Index, int Lane, float Gap, float Distance, bool InAir)> GetTargetsAhead(
         List<List<Vector3>> trackLanes, Vector3 from, IReadOnlyList<Vector3> targets)
     {
@@ -232,14 +258,12 @@ internal static class ChocoboRaceTrack
 
     private static float DistanceAlongLane(List<Vector3> lane, Vector3 position) => Project(lane, position, float.MinValue).Along;
 
-    // Distance along the lane, only considering the lane from minAlong on.
     public static float DistanceAlongLaneFrom(List<Vector3> lane, Vector3 position, float minAlong) =>
         Project(lane, position, minAlong, useSection: false).Along;
 
     private static bool IsAboveLane(List<Vector3> lane, Vector3 position) => position.Y > Project(lane, position, float.MinValue).Point.Y + 2f;
 
-    // The closest point on the lane. While the course section is known, points in it win unless a point outside it is
-    // clearly closer, so a part of the course that passes nearby is not mistaken for the current one.
+    // Prefers the current course section, so nearby parts of the course (the Costa del Sol bridge) are not picked.
     private static (Vector3 Point, float Distance, float Along) Project(List<Vector3> lane, Vector3 position, float minAlong, bool useSection = true)
     {
         var cumulative = GetCumulative(lane);
