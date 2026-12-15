@@ -332,6 +332,11 @@ internal static class TriadRunSession
         if (DutyConfirmHelper.IsFor(TriadBattleHall.OpenTournamentTerritoryId))
         {
             stopAfterCurrentMatch = false;
+            if (PlayXTimes)
+            {
+                NumberOfTimes = Math.Max(0, SessionInitialPlayCount - MatchesCompletedThisSession);
+            }
+
             return;
         }
 

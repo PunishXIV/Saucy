@@ -8,7 +8,7 @@ namespace Saucy.MiniCactpot;
 
 internal static class MiniCactpotErrand
 {
-    public static readonly Vector3 BrokerPosition = new(-49.2812f, 1.602174f, 22.21936f);
+    public static Vector3 BrokerPosition => LayoutPositions.Get(144, CactpotNpcs.MiniBrokerBaseId);
 
     // The broker stands behind a counter: the nearest reachable spot is 3.5 away and every closer route fails.
     public const float BrokerRange = 4.5f;

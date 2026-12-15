@@ -126,15 +126,13 @@ internal static class JumboCactpotBrokerPath
         path = null;
     }
 
-    private static readonly System.Numerics.Vector3 CashierPosition = new(126.421f, 12.955f, -20.249f);
-
     private static System.Threading.Tasks.Task? cashierRoute;
     private static DateTime? cashierTalkDeadlineUtc;
 
     internal static System.Threading.Tasks.Task TravelToCashier()
     {
         cashierTalkDeadlineUtc = null;
-        cashierRoute = MappingTheRealm.PathToInteractable(144, CashierPosition, CactpotNpcs.CashierBaseId, BrokerInteractRange);
+        cashierRoute = MappingTheRealm.PathToInteractable(144, LayoutPositions.Get(144, CactpotNpcs.CashierBaseId), CactpotNpcs.CashierBaseId, BrokerInteractRange);
         return cashierRoute;
     }
 

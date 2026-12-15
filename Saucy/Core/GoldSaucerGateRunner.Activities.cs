@@ -111,7 +111,7 @@ internal static unsafe partial class GoldSaucerGateRunner
                 return;
 
             case BetweenGatesActivity.Mahjong:
-                if (!MahjongSources.TablePositions.TryGetValue(C.Mahjong.Source, out var table) ||
+                if (!MahjongSources.IsTable(C.Mahjong.Source) ||
                     (Svc.ClientState.TerritoryType == SaucerTerritoryId && ObjectHelper.FindNearestByBaseId(C.Mahjong.Source) != null))
                 {
                     StopRoute();
@@ -122,7 +122,7 @@ internal static unsafe partial class GoldSaucerGateRunner
                 }
                 else
                 {
-                    TravelTo(SaucerTerritoryId, table, C.Mahjong.Source, 3f);
+                    TravelTo(SaucerTerritoryId, LayoutPositions.Get(SaucerTerritoryId, C.Mahjong.Source), C.Mahjong.Source, 3f);
                 }
 
                 return;

@@ -213,7 +213,7 @@ internal static unsafe class MahjongSession
         var table = ObjectHelper.FindNearestByBaseId(Cfg.Source);
         if (table == null)
         {
-            WalkToTable(MahjongSources.TablePositions[Cfg.Source]);
+            WalkToTable(LayoutPositions.Get(MahjongSources.GoldSaucerTerritory, Cfg.Source));
             return;
         }
 
@@ -264,7 +264,7 @@ internal static unsafe class MahjongSession
             return;
         }
 
-        WalkToTable(MahjongSources.TablePositions[Cfg.Source]);
+        WalkToTable(LayoutPositions.Get(MahjongSources.GoldSaucerTerritory, Cfg.Source));
     }
 
     private static void WalkToTable(Vector3 position)

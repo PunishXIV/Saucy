@@ -17,7 +17,6 @@ using Saucy.Resources.Games;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using static ECommons.GenericHelpers;
@@ -61,10 +60,6 @@ internal static unsafe class StableErrand
     private const long PurchaseTimeoutMs = 15000;
     private const long PlayerDoneAfterMs = 2000;
 
-    private static readonly Vector3 TraderPosition = new(-7.6f, 0f, -68.6f);
-    private static readonly Vector3 TrainerPosition = new(-2.6f, 0f, -68.2f);
-    private static readonly Vector3 KateringPosition = new(-53.2f, 0.3f, 69.4f);
-    private static readonly Vector3 FeathertraderPosition = new(-53.2f, 0f, 66.1f);
     private static readonly uint[] RaceShops = [1769546, 1769547, 1769548];
 
     private static uint wantedItem;
@@ -657,12 +652,12 @@ internal static unsafe class StableErrand
     private static void GoToNpc(StableAction action)
     {
         var npcId = NpcFor(action);
-        var (territory, position, travelling, arrived) = npcId switch
+        var (territory, travelling, arrived) = npcId switch
         {
-            Katering => (CentralShroud, KateringPosition, "Travelling to Katering", "Talking to Katering"),
-            Feathertrader => (CentralShroud, FeathertraderPosition, "Travelling to the feathertrader", "Buying at the feathertrader"),
-            Trader => (ChocoboSquare, TraderPosition, "Travelling to Chocobo Square", "Buying at the tack & feed trader"),
-            _ => (ChocoboSquare, TrainerPosition, "Travelling to Chocobo Square", "At the race chocobo trainer")
+            Katering => (CentralShroud, "Travelling to Katering", "Talking to Katering"),
+            Feathertrader => (CentralShroud, "Travelling to the feathertrader", "Buying at the feathertrader"),
+            Trader => (ChocoboSquare, "Travelling to Chocobo Square", "Buying at the tack & feed trader"),
+            _ => (ChocoboSquare, "Travelling to Chocobo Square", "At the race chocobo trainer")
         };
         var npc = Svc.ClientState.TerritoryType == territory ? ObjectHelper.FindNearestByBaseId(npcId) : null;
         if (npc != null && ObjectHelper.IsInInteractRange(npc))
@@ -692,7 +687,7 @@ internal static unsafe class StableErrand
 
         if (EzThrottler.Throttle("Saucy.Stable.Route", 5000))
         {
-            route = MappingTheRealm.PathToInteractable(territory, position, npcId);
+            route = MappingTheRealm.PathToInteractable(territory, LayoutPositions.Get(territory, npcId), npcId);
         }
     }
 

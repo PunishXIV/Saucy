@@ -638,10 +638,9 @@ internal static unsafe class KeyboundBrawlerAutomation
     }
 
     public const uint QueueTerritoryId = 1360;
-    private static readonly Vector3 QueueNpcPosition = new(-12.099f, 0.333f, -31.283f);
 
     public static System.Threading.Tasks.Task TravelToEntryNpc() =>
-        MappingTheRealm.PathToInteractable(QueueTerritoryId, QueueNpcPosition, QueueNpcBaseId, 3f);
+        MappingTheRealm.PathToInteractable(QueueTerritoryId, LayoutPositions.Get(QueueTerritoryId, QueueNpcBaseId), QueueNpcBaseId, 3f);
 
     private static int BubblePriority(HudTarget* entry) => entry->BubbleType == 2 || entry->BubbleType == 4 || entry->CastProgress > 0
                                                                    ? 1
