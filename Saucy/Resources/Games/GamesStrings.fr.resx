@@ -663,7 +663,7 @@
     <value>Participer aux tournois officiels de Triple Triade</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Toutes les deux heures, dès l’ouverture des inscriptions : termine la partie en cours, vous inscrit, choisit les cartes, joue les trois manches puis revient. Les tournois passent avant les JACTA. L’inscription est impossible en équipe. Un tournoi par période d’inscription.</value>
+    <value>Toutes les deux heures, dès l’ouverture des inscriptions : termine la partie en cours, vous inscrit, choisit les cartes, joue les trois manches puis revient. Un JACTA déjà ouvert est joué d’abord si les inscriptions restent ouvertes assez longtemps, puis le tournoi. L’inscription est impossible en équipe. Un tournoi par période d’inscription.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>Au tournoi officiel</value>
@@ -802,5 +802,17 @@
   </data>
   <data name="GrabTheSmallItem" xml:space="preserve">
     <value>attraper le petit lot</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>Arrêter après la tâche en cours</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>Termine ce qui est en cours (JACTA, tournoi, passage à la sonnette ou manche en cours), puis s'arrête.</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>Permis de saillie à comparer par pedigree</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>À chaque pedigree, Saucy achète ce nombre de permis de saillie et accouple avec celui dont les étoiles génétiques aident le plus. Chacun coûte des PGS (640 au grade 1 jusqu’à 2 950 au grade 9) et demande un emplacement libre. Avec 1, il en achète un et l’utilise.</value>
   </data>
 </root>

@@ -35,7 +35,7 @@ internal static unsafe class CoveringWindow
         }
 
         if (!EzThrottler.Throttle("Saucy.Stable.Cover", 1000) ||
-            !RaceChocobo.TryFindSlotKey(cover.FormId, out var parent) || !RaceChocobo.TryFindSlotKey(cover.MateId, out var mate))
+            !RaceChocobo.TryFindSlotKey(cover.FormId, out var parent) || !RaceChocobo.TryFindSlotKey(cover.MateId, cover.MateSlot, out var mate))
         {
             return true;
         }

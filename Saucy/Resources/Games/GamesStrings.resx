@@ -663,7 +663,7 @@
     <value>Join Triple Triad Open Tournaments</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Every two hours, as soon as sign-up opens: finishes the current round, signs up, picks the Draft cards, plays all three rounds and comes back. Tournaments go before GATEs. You cannot sign up while in a party. One tournament per sign-up.</value>
+    <value>Every two hours, as soon as sign-up opens: finishes the current round, signs up, picks the Draft cards, plays all three rounds and comes back. A GATE that is already open is played first when sign-up stays open long enough, then the tournament. You cannot sign up while in a party. One tournament per sign-up.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>At the Open Tournament</value>
@@ -802,5 +802,17 @@
   </data>
   <data name="GrabTheSmallItem" xml:space="preserve">
     <value>grab the small item</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>Stop after the current task</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>Finishes what it is doing now (the GATE, the tournament, the bell visit or the current round of a game), then stops the runner.</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>Covering permissions to compare per pedigree</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>At each pedigree Saucy buys this many covering permissions and breeds with the one whose genetic stars help most. Each costs MGP (640 at grade 1 up to 2,950 at grade 9) and needs a free bag slot. Set 1 to buy one and use it.</value>
   </data>
 </root>

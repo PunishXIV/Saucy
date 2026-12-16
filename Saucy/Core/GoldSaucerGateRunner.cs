@@ -18,6 +18,7 @@ namespace Saucy;
 internal static unsafe partial class GoldSaucerGateRunner
 {
     private const int EntryCloseMarginSeconds = 30;
+    private const int GateBeforeTournamentSeconds = 600; // longest GATE play time plus the walk back
     private const int BellTripMinSeconds = 600;
     private const int MaxFailedRoutes = 4;
     private const int SlotsAhead = 6;
@@ -66,6 +67,8 @@ internal static unsafe partial class GoldSaucerGateRunner
     public static bool PlaysTournamentsOnly => IsRunning && tournamentsOnly;
 
     public static bool IsInTournament => IsRunning && phase == Phase.Tournament;
+
+    public static bool StopAfterCurrent { get; set; }
 
     public static bool IsAtGate => IsRunning && phase is (Phase.Travel or Phase.Joining or Phase.Playing or Phase.Tournament);
 
@@ -125,6 +128,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         }
 
         IsRunning = true;
+        StopAfterCurrent = false;
         phase = Phase.Waiting;
         handledSlot = -1;
         handledTournamentSlot = -1;
@@ -363,8 +367,26 @@ internal static unsafe partial class GoldSaucerGateRunner
 
     private static void TickWaiting(DateTime now)
     {
+        if (StopAfterCurrent)
+        {
+            if (TryEndActivity())
+            {
+                Stop();
+            }
+
+            return;
+        }
+
         var seconds = GoldSaucerGateTimeline.Now;
-        if (SecondsToTournament() == 0)
+        var slot = seconds / GoldSaucerGateTimeline.SlotSeconds * GoldSaucerGateTimeline.SlotSeconds;
+        var open = GoldSaucerGateTimeline.Predict(slot);
+        var liveGate = GateDirector.GetCurrentGate();
+        var isGateOpen = slot != handledSlot && IsSupported(open.Type) &&
+                         (liveGate == Module.GateType.None || liveGate == open.Type) &&
+                         seconds - slot < open.EntrySeconds - EntryCloseMarginSeconds;
+        // Sign-up stays open about 28 minutes, so an open GATE no longer gets skipped for the tournament.
+        var isGateFirst = isGateOpen && TriadOpenTournament.SecondsToSignUpEnd(seconds) > slot + open.EntrySeconds - seconds + GateBeforeTournamentSeconds;
+        if (SecondsToTournament() == 0 && !isGateFirst)
         {
             handledTournamentSlot = TriadOpenTournament.GetSlot(seconds);
             isTournamentNext = true;
@@ -374,12 +396,7 @@ internal static unsafe partial class GoldSaucerGateRunner
             return;
         }
 
-        var slot = seconds / GoldSaucerGateTimeline.SlotSeconds * GoldSaucerGateTimeline.SlotSeconds;
-        var open = GoldSaucerGateTimeline.Predict(slot);
-        var liveGate = GateDirector.GetCurrentGate();
-        if (slot != handledSlot && IsSupported(open.Type) &&
-            (liveGate == Module.GateType.None || liveGate == open.Type) &&
-            seconds - slot < open.EntrySeconds - EntryCloseMarginSeconds)
+        if (isGateOpen)
         {
             handledSlot = slot;
             gate = open.Type;

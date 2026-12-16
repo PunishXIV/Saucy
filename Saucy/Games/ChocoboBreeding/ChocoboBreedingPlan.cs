@@ -58,7 +58,8 @@ internal sealed record BreedingForm(
     byte Ability = 0,
     DateTime ReadyAt = default,
     int[]? SireStars = null,
-    int[]? DamStars = null);
+    int[]? DamStars = null,
+    uint SlotKey = 0);
 
 internal sealed record OwnChocobo(int Rank, int Pedigree, int Sessions, bool NeedsDressage, bool LearnedDressage, byte AbilityToUnlearn = 0);
 
@@ -68,7 +69,8 @@ internal sealed record BreedingStep(
     uint MateId = 0,
     int Number = 0,
     bool Female = false,
-    DateTime At = default);
+    DateTime At = default,
+    uint MateSlot = 0);
 
 internal static class ChocoboBreedingPlan
 {
@@ -77,17 +79,18 @@ internal static class ChocoboBreedingPlan
     public const int RetireRank = 40;
     private const int FullStat = 100;
     private const int PointsPerSession = 3;
+    private const int MaxStars = 4;
 
     public static int TargetRank(int pedigree) => pedigree >= MaxPedigree ? MaxRank : RetireRank;
 
-    public static List<BreedingStep> GetSteps(OwnChocobo? own, IReadOnlyCollection<BreedingForm> forms, DateTime now, bool canCover = true)
+    public static List<BreedingStep> GetSteps(OwnChocobo? own, IReadOnlyCollection<BreedingForm> forms, DateTime now, bool canCover = true, int permissionsPerPedigree = 1)
     {
         if (own != null)
         {
             return OwnSteps(own);
         }
 
-        var step = FormStep(forms, now);
+        var step = FormStep(forms, now, Math.Max(1, permissionsPerPedigree));
         return [!canCover && step.Kind is (BreedingStepKind.BuyPermission or BreedingStepKind.Cover) ? new(BreedingStepKind.UnlockCovering) : step];
     }
 
@@ -161,7 +164,7 @@ internal static class ChocoboBreedingPlan
         return steps;
     }
 
-    private static BreedingStep FormStep(IReadOnlyCollection<BreedingForm> forms, DateTime now)
+    private static BreedingStep FormStep(IReadOnlyCollection<BreedingForm> forms, DateTime now, int permissionsPerPedigree)
     {
         if (forms.FirstOrDefault(f => f.Kind == FormKind.Proof) is { } proof)
         {
@@ -182,12 +185,36 @@ internal static class ChocoboBreedingPlan
             return new(BreedingStepKind.BuyFirstForm);
         }
 
-        var mate = forms
-            .Where(f => f.Capacity > 0 && f.Female != parent.Female && IsWorthUsing(f, parent.Pedigree))
-            .MinBy(f => f.Pedigree);
-        return mate != null
-            ? new(BreedingStepKind.Cover, parent.ItemId, mate.ItemId, Math.Min(parent.Pedigree + 1, MaxPedigree))
-            : new(BreedingStepKind.BuyPermission, parent.ItemId, Number: parent.Pedigree, Female: !parent.Female);
+        // One random permission per pedigree left most genes weak; players roll several and keep the best.
+        var mates = forms.Where(f => f.Capacity > 0 && f.Female != parent.Female && IsWorthUsing(f, parent.Pedigree)).ToList();
+        if (mates.Count(f => f.Kind == FormKind.Permission) < permissionsPerPedigree && !mates.Exists(f => f.Kind == FormKind.Retired))
+        {
+            return new(BreedingStepKind.BuyPermission, parent.ItemId, Number: parent.Pedigree, Female: !parent.Female);
+        }
+
+        var mate = mates.OrderByDescending(f => GeneScore(parent, f)).ThenBy(f => f.Pedigree).First();
+        return new(BreedingStepKind.Cover, parent.ItemId, mate.ItemId, Math.Min(parent.Pedigree + 1, MaxPedigree), MateSlot: mate.SlotKey);
+    }
+
+    // Foals take one random gene per stat from each parent; full stars on both sides lock a stat in.
+    internal static double GeneScore(BreedingForm parent, BreedingForm mate)
+    {
+        if (mate.SireStars is not { } sire || mate.DamStars is not { } dam)
+        {
+            return 0;
+        }
+
+        var score = 0.0;
+        for (var stat = 0; stat < sire.Length && stat < dam.Length; stat++)
+        {
+            var mateFull = ((sire[stat] == MaxStars ? 1 : 0) + (dam[stat] == MaxStars ? 1 : 0)) / 2.0;
+            var parentFull = parent.SireStars is { } ps && parent.DamStars is { } pd
+                ? ((ps[stat] == MaxStars ? 1 : 0) + (pd[stat] == MaxStars ? 1 : 0)) / 2.0
+                : 0;
+            score += ((sire[stat] + dam[stat]) / 2.0) + (parentFull * mateFull);
+        }
+
+        return score;
     }
 
     private static bool IsWorthUsing(BreedingForm mate, int pedigree) => mate.Kind switch
@@ -203,6 +230,7 @@ internal static class ChocoboBreedingPlan
         var now = new DateTime(2026, 1, 10);
         BreedingForm Retired(int pedigree, bool female, int capacity = 1) => new(1, FormKind.Retired, female, pedigree, capacity);
         BreedingForm Permission(int pedigree, bool female) => new(2, FormKind.Permission, female, pedigree, 1);
+        BreedingForm Stars(uint slot, int[] sire, int[] dam) => new(2, FormKind.Permission, true, 2, 1, SireStars: sire, DamStars: dam, SlotKey: slot);
         BreedingForm Fledgling(int pedigree) => new(3, FormKind.Fledgling, false, pedigree, 0);
         BreedingForm Proof(int day) => new(4, FormKind.Proof, false, 0, 0, ReadyAt: new(2026, 1, day));
         string Own(int rank, int pedigree, int sessions = 0, bool teach = false, bool learned = false, byte unlearn = 0) =>
@@ -220,6 +248,10 @@ internal static class ChocoboBreedingPlan
                Own(40, 9, sessions: 2) == "Train2,Race50" &&
                Own(50, 9) == "Done0" &&
                Bags() == "BuyFirstForm0" &&
+               GetSteps(null, [Retired(2, false), Permission(2, true)], now, permissionsPerPedigree: 3)[0].Kind == BreedingStepKind.BuyPermission &&
+               GetSteps(null, [Retired(2, false), Stars(10, [1, 1, 1, 1, 1], [2, 2, 2, 2, 2]), Stars(11, [4, 4, 4, 4, 4], [3, 3, 3, 3, 3]),
+                   Stars(12, [2, 2, 2, 2, 2], [2, 2, 2, 2, 2])], now, permissionsPerPedigree: 3)[0] is { Kind: BreedingStepKind.Cover, MateSlot: 11 } &&
+               GetSteps(null, [Retired(2, false), Retired(3, true), Permission(2, true)], now, permissionsPerPedigree: 3)[0].Kind == BreedingStepKind.Cover &&
                Bags(Fledgling(1)) == "Register0" &&
                Bags(Fledgling(1), Retired(3, true)) == "BuyPermission3" &&
                Bags(Fledgling(4), Retired(3, true)) == "Register0" &&

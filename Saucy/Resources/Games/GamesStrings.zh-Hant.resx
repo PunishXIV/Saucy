@@ -663,7 +663,7 @@
     <value>參加九宮幻卡公開賽</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>每兩小時報名開始後：先打完目前這一局，然後報名、選擇卡牌、打完三輪比賽並返回。公開賽優先於機遇任務。組隊時無法報名。每次報名只參加一場。</value>
+    <value>每兩小時報名開始後：先打完目前這一局，然後報名、選擇卡牌、打完三輪比賽並返回。若報名時間充足，會先完成已開始的機遇任務，再參加公開賽。組隊時無法報名。每次報名只參加一場。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>正在參加公開賽</value>
@@ -802,5 +802,17 @@
   </data>
   <data name="GrabTheSmallItem" xml:space="preserve">
     <value>抓住小獎品</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>完成目前任務後停止</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>完成正在進行的事（機遇任務、錦標賽、傳喚鈴或遊戲的目前回合）後停止。</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>每個血統等級比較的配種許可證數量</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>每個血統等級購買這麼多配種許可證，並與遺傳星級最好的那張配種。每張花費金碟幣（1級640到9級2,950），並需要一個空背包格。設為1則買一張直接使用。</value>
   </data>
 </root>

@@ -57,6 +57,18 @@ public unsafe partial class PluginUI
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(GamesStrings.JoinOpenTournamentsHelp);
 
+        if (GoldSaucerGateRunner.IsRunning)
+        {
+            var stopAfter = GoldSaucerGateRunner.StopAfterCurrent;
+            if (ImGui.Checkbox($"{GamesStrings.StopAfterCurrentTask}###SaucyGateRunnerStopAfter", ref stopAfter))
+            {
+                GoldSaucerGateRunner.StopAfterCurrent = stopAfter;
+            }
+
+            ImGui.SameLine();
+            ImGuiComponents.HelpMarker(GamesStrings.StopAfterCurrentTaskHelp);
+        }
+
         ImGui.TextDisabled(GoldSaucerGateRunner.Status);
     }
 

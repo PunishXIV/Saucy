@@ -663,7 +663,7 @@
     <value>트리플 트라이어드 오픈 토너먼트 참가</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>2시간마다 접수가 시작되면 현재 라운드를 마치고 참가 신청을 한 뒤, 카드를 고르고 세 라운드를 모두 플레이하고 돌아옵니다. G.A.T.E.보다 토너먼트를 우선합니다. 파티 중에는 참가 신청을 할 수 없습니다. 접수마다 한 번만 참가합니다.</value>
+    <value>2시간마다 접수가 시작되면 현재 라운드를 마치고 참가 신청을 한 뒤, 카드를 고르고 세 라운드를 모두 플레이하고 돌아옵니다. 접수 시간이 충분하면 이미 열린 G.A.T.E.를 먼저 플레이한 뒤 토너먼트에 참가합니다. 파티 중에는 참가 신청을 할 수 없습니다. 접수마다 한 번만 참가합니다.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>오픈 토너먼트 참가 중</value>
@@ -802,5 +802,17 @@
   </data>
   <data name="GrabTheSmallItem" xml:space="preserve">
     <value>작은 상품 집기</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>현재 작업 후 중지</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>진행 중인 작업(G.A.T.E., 토너먼트, 호출벨 방문, 게임의 현재 라운드)을 마친 뒤 중지합니다.</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>혈통마다 비교할 교배 허가증 수</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>혈통 레벨마다 이만큼 교배 허가증을 구입하고, 유전 별이 가장 좋은 것과 교배합니다. 한 장마다 MGP가 들고(1등급 640 ~ 9등급 2,950) 빈 소지품 칸이 필요합니다. 1이면 한 장을 사서 바로 사용합니다.</value>
   </data>
 </root>

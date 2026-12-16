@@ -663,7 +663,7 @@
     <value>トリプルトライアドのオフィシャルトーナメントに参加する</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。G.A.T.E.よりもトーナメントを優先します。パーティを組んでいる間は参加登録できません。参加は受付ごとに1回です。</value>
+    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。受付時間に余裕があれば、開催中のG.A.T.E.を先にプレイしてからトーナメントに参加します。パーティを組んでいる間は参加登録できません。参加は受付ごとに1回です。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>オフィシャルトーナメントに参加中</value>
@@ -802,5 +802,17 @@
   </data>
   <data name="GrabTheSmallItem" xml:space="preserve">
     <value>小さい景品をつかむ</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>現在の作業が終わったら停止</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>進行中の作業（G.A.T.E.、トーナメント、呼び鈴、ゲームの現在のラウンド）を終えてから停止します。</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>血統ごとに比較する交配許可証の数</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>各血統レベルでこの数だけ交配許可証を購入し、遺伝の星が最も良いものと交配します。1枚ごとにMGPがかかり（グレード1で640～グレード9で2,950）、空きの所持枠が必要です。1にすると1枚買ってそのまま使います。</value>
   </data>
 </root>

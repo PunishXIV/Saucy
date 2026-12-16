@@ -139,6 +139,16 @@ public unsafe partial class PluginUI
         }
 
         ImGuiComponents.HelpMarker(GamesStrings.AnswerTheRetiringQuestionsForMeHelp);
+        var permissions = RaceCfg.PermissionsPerPedigree;
+        ImGui.SetNextItemWidth(100f * ImGuiHelpers.GlobalScale);
+        if (ImGui.InputInt($"{GamesStrings.CoveringPermissionsToCompare}###SaucyPermissionsPerPedigree", ref permissions))
+        {
+            RaceCfg.PermissionsPerPedigree = Math.Clamp(permissions, 1, 20);
+            C.Save();
+        }
+
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(GamesStrings.CoveringPermissionsToCompareHelp);
         ImGui.TextUnformatted(GamesStrings.FeedTrainingAtPedigree9);
         ImGuiComponents.HelpMarker(GamesStrings.FeedTrainingAtPedigree9Help);
         var recommended = RaceCfg.TrainRecommendedStats;

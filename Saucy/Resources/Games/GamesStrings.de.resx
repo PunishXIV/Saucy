@@ -663,7 +663,7 @@
     <value>An Manderville-Turnieren (Triple Triad) teilnehmen</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Alle zwei Stunden, sobald die Anmeldung öffnet: beendet die aktuelle Runde, meldet dich an, wählt die Karten aus, spielt alle drei Runden und kehrt zurück. Turniere gehen vor GATEs. In einer Gruppe ist keine Anmeldung möglich. Ein Turnier pro Anmeldung.</value>
+    <value>Alle zwei Stunden, sobald die Anmeldung öffnet: beendet die aktuelle Runde, meldet dich an, wählt die Karten aus, spielt alle drei Runden und kehrt zurück. Ein bereits offenes GATE wird zuerst gespielt, wenn die Anmeldung lange genug offen bleibt, danach das Turnier. In einer Gruppe ist keine Anmeldung möglich. Ein Turnier pro Anmeldung.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>Beim Manderville-Turnier</value>
@@ -802,5 +802,17 @@
   </data>
   <data name="GrabTheSmallItem" xml:space="preserve">
     <value>den kleinen Preis greifen</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>Nach der aktuellen Aufgabe stoppen</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>Beendet, was gerade läuft (GATE, Turnier, Besuch an der Glocke oder die aktuelle Runde eines Spiels), und stoppt dann.</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>Deckerlaubnisse zum Vergleichen je Stammbaum</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>Auf jeder Stammbaumstufe kauft Saucy so viele Deckerlaubnisse und züchtet mit der, deren Genetik-Sterne am meisten bringen. Jede kostet MGP (640 auf Stufe 1 bis 2.950 auf Stufe 9) und braucht einen freien Inventarplatz. Bei 1 wird eine gekauft und benutzt.</value>
   </data>
 </root>

@@ -88,6 +88,20 @@ internal static unsafe class RaceChocobo
         return false;
     }
 
+    // Permissions of one grade share an item id, so the gene-picked copy is found by its slot.
+    public static bool TryFindSlotKey(uint form, uint wantedKey, out uint key)
+    {
+        var container = wantedKey == 0 ? null : InventoryManager.Instance()->GetInventoryContainer((InventoryType)(wantedKey >> 16));
+        var entry = container == null ? null : container->GetInventorySlot((int)(wantedKey & 0xFFFF));
+        if (entry != null && entry->GetBaseItemId() == form && entry->GetCondition() > 0)
+        {
+            key = wantedKey;
+            return true;
+        }
+
+        return TryFindSlotKey(form, out key);
+    }
+
     public static bool IsFemaleForm(uint form) => FormRows.TryGetValue(form, out var row) && IsFemale(row);
 
     public static int CoveringFee(uint form, uint mate) => FeeAt(Math.Max(Pedigree(FormRows[form]), Pedigree(FormRows[mate])));
@@ -136,7 +150,7 @@ internal static unsafe class RaceChocobo
         }
     }
 
-    public static List<BreedingStep> GetSteps() => ChocoboBreedingPlan.GetSteps(GetOwn(), GetForms(), DateTime.Now, CanCover);
+    public static List<BreedingStep> GetSteps() => ChocoboBreedingPlan.GetSteps(GetOwn(), GetForms(), DateTime.Now, CanCover, C.ChocoboRacing.PermissionsPerPedigree);
 
     public static bool CanCover => QuestManager.IsQuestComplete(CoveringQuest);
 
@@ -231,7 +245,7 @@ internal static unsafe class RaceChocobo
                 var slot = container->GetInventorySlot(i);
                 if (slot != null && FormRows.TryGetValue(slot->GetBaseItemId(), out var row))
                 {
-                    result.Add(ReadForm(slot, row));
+                    result.Add(ReadForm(slot, row) with { SlotKey = ((uint)bag << 16) | (uint)i });
                 }
             }
         }

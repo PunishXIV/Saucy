@@ -645,7 +645,7 @@
     <value>参加九宫幻卡公开赛</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>每两小时报名开始后：先打完当前这一局，然后报名、选择卡牌、打完三轮比赛并返回。公开赛优先于机遇任务。组队时无法报名。每次报名只参加一场。</value>
+    <value>每两小时报名开始后：先打完当前这一局，然后报名、选择卡牌、打完三轮比赛并返回。若报名时间充足，会先完成已开始的机遇任务，再参加公开赛。组队时无法报名。每次报名只参加一场。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>正在参加公开赛</value>
@@ -784,5 +784,17 @@
   </data>
   <data name="GrabTheSmallItem" xml:space="preserve">
     <value>抓住小奖品</value>
+  </data>
+  <data name="StopAfterCurrentTask" xml:space="preserve">
+    <value>完成当前任务后停止</value>
+  </data>
+  <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
+    <value>完成正在进行的事（机遇任务、锦标赛、传唤铃或游戏的当前回合）后停止。</value>
+  </data>
+  <data name="CoveringPermissionsToCompare" xml:space="preserve">
+    <value>每个血统等级比较的配种许可证数量</value>
+  </data>
+  <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
+    <value>每个血统等级购买这么多配种许可证，并与遗传星级最好的那张配种。每张花费金碟币（1级640到9级2,950），并需要一个空背包格。设为1则买一张直接使用。</value>
   </data>
 </root>

@@ -3,6 +3,7 @@ using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using Saucy.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -12,6 +13,8 @@ internal static unsafe class TriadDraftAutomation
 {
     private const string ThrottleKey = "Saucy.TriadDraft";
     private const int ClickCooldownMs = 500;
+    private const int PickDelayMs = 10000;
+    private const int PickJitterMs = 10000;
 
     private const int RulesValueIndex = 1;
     private const int FirstIconValueIndex = 3;
@@ -28,6 +31,7 @@ internal static unsafe class TriadDraftAutomation
 
     private static Task<int[]>? pick;
     private static int pickedSets;
+    private static long pickAt;
 
     public static bool Tick()
     {
@@ -78,9 +82,11 @@ internal static unsafe class TriadDraftAutomation
             var sets = ReadSets(window);
             var rules = ReadRules(window);
             pick = sets == null ? Task.FromResult<int[]>([]) : Task.Run(() => TriadDraft.PickOptions(sets, rules));
+            // Every player sees who has drafted; an instant pick stood out, so wait 11-20 s like a person reading the cards.
+            pickAt = Environment.TickCount64 + PickDelayMs + Random.Shared.Next(1000, PickJitterMs + 1);
         }
 
-        if (!pick.IsCompleted)
+        if (!pick.IsCompleted || Environment.TickCount64 < pickAt)
         {
             return;
         }
