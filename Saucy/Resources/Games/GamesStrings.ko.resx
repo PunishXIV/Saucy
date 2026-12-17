@@ -827,4 +827,7 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>교배할 때마다 비교용으로 산 해당 등급의 남은 허가증을 버립니다. 다음 초코보는 등급이 높아 사용할 수 없고, 팔거나 거래할 수도 없습니다. 9등급 허가증은 남겨 둡니다.</value>
   </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>남는 트리플 트라이어드 카드 판매 중</value>
+  </data>
 </root>

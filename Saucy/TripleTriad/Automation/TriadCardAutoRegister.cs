@@ -15,7 +15,7 @@ internal static unsafe class TriadCardAutoRegister
     private const int IntervalMs = 1500;
     private const int MaxAttemptsPerItem = 3;
 
-    private static readonly InventoryType[] Containers =
+    internal static readonly InventoryType[] Containers =
     [
         InventoryType.Inventory1,
         InventoryType.Inventory2,
@@ -57,7 +57,7 @@ internal static unsafe class TriadCardAutoRegister
 
     public static bool HasCardToRegister() => FindUnregisteredCardItem() != null;
 
-    private static bool CanUseItemsNow()
+    internal static bool CanUseItemsNow()
     {
         if (TriadRunSession.ModuleEnabled ||
             TriadMapNavigation.IsNavigationActive ||

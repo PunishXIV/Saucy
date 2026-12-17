@@ -20,6 +20,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     private const int EntryCloseMarginSeconds = 30;
     private const int GateBeforeTournamentSeconds = 600; // longest GATE play time plus the walk back
     private const int BellTripMinSeconds = 600;
+    private const int CardTripMinSeconds = 180;
     private const int MaxFailedRoutes = 4;
     private const int SlotsAhead = 6;
     private const int PlayingSettleSeconds = 5;
@@ -84,6 +85,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         Phase.Tournament => GamesStrings.AtTheOpenTournament,
         Phase.Resume => GamesStrings.ReturningToBetweenGATEActivity,
         Phase.Bell => GamesStrings.VisitingASummoningBell,
+        Phase.Cards => GamesStrings.SellingSpareTripleTriadCards,
         _ => GamesStrings.Running
     };
 
@@ -109,7 +111,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         MahjongSession.StopForConflict(ModuleDisplayNames.GateRunner);
         var entries = C.GoldSaucerGates.BetweenGatesGames;
         var running = onlyTournaments ? null : entries.Find(static entry => BetweenGatesList.GetMachine(entry.Game) is { } machine && GoldSaucerArcadeMachineHelper.IsEnabled(machine));
-        if (TriadRunSession.ModuleEnabled || TriadBattlehallCup.IsRunning || TriadCardTour.IsRunning || TriadCupPrize.IsRunning || (running == null && GoldSaucerArcadeMachineHelper.AnyEnabled()))
+        if (TriadRunSession.ModuleEnabled || TriadBattlehallCup.IsRunning || TriadCardTour.IsRunning || TriadCupPrize.IsRunning || TriadSpareCards.IsRunning || (running == null && GoldSaucerArcadeMachineHelper.AnyEnabled()))
         {
             Svc.Chat.Print(ChatStrings.StopTheOtherGameAutomationBeforeStartingTheGATERunner);
             return false;
@@ -159,6 +161,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         StopRoute();
         TriadOpenTournament.End();
         RetainerBellTrip.Stop();
+        TriadSpareCards.Stop();
         if (current != null && BetweenGatesList.GetMachine(current.Game) is { } machine && IsArcadeMinigameActive())
         {
             ArcadeMachineSession.RequestShutdown(machine);
@@ -237,6 +240,15 @@ internal static unsafe partial class GoldSaucerGateRunner
         {
             case Phase.Bell:
                 if (RetainerBellTrip.IsActive)
+                {
+                    return;
+                }
+
+                phase = Phase.Waiting;
+                return;
+
+            case Phase.Cards:
+                if (TriadSpareCards.IsRunning)
                 {
                     return;
                 }
@@ -337,6 +349,11 @@ internal static unsafe partial class GoldSaucerGateRunner
                 phase = Phase.Waiting;
                 return;
 
+            case Phase.Cards:
+                TriadSpareCards.Stop();
+                phase = Phase.Waiting;
+                return;
+
             case Phase.Tournament:
                 GiveUpTournament();
                 return;
@@ -411,6 +428,20 @@ internal static unsafe partial class GoldSaucerGateRunner
         {
             skipNoticeSlot = slot;
             Svc.Chat.Print(Loc.Format(ChatStrings.SkippingTheXGATEX, open.Name.Localized, reason));
+        }
+
+        if (SecondsToNextSlot() >= CardTripMinSeconds && TriadSpareCards.ShouldVisitTrader)
+        {
+            if (!TryEndActivity())
+            {
+                return;
+            }
+
+            StopRoute();
+            TriadSpareCards.Start();
+            phase = Phase.Cards;
+            deadlineUtc = now.AddMinutes(10);
+            return;
         }
 
         if (ShouldVisitBell())
@@ -524,6 +555,8 @@ internal static unsafe partial class GoldSaucerGateRunner
         {
             RetainerBellTrip.Stop();
         }
+
+        TriadSpareCards.Stop();
 
         phase = Phase.Waiting;
         candidate = null;
@@ -746,6 +779,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     {
         Waiting,
         Bell,
+        Cards,
         Preparing,
         Travel,
         Joining,

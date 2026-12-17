@@ -528,4 +528,13 @@ Saucy kann dort keinen Weg berechnen.</value>
   <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve">
     <value>Du besitzt bereits alle Karten dieses NPCs. Deaktiviere „Nur fehlende Karten“ oder wähle einen anderen NPC.</value>
   </data>
+  <data name="OpenCardPacksAndSellSpareCards" xml:space="preserve">
+    <value>Kartenpakete öffnen und überzählige Karten verkaufen</value>
+  </data>
+  <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
+    <value>Öffnet Triple-Triad-Kartenpakete im Inventar, solange die Triad-Automatisierung ruht. Karten, die schon in deiner Sammlung sind, werden beim Triple-Triad-Händler für MGP verkauft: immer wenn das Kartenverkaufsfenster offen ist, und im GATE-Runner, sobald sich 5 oder mehr überzählige Karten angesammelt haben (benötigt Mapping the Realm). Karten, die noch nicht in deiner Sammlung sind, werden nie verkauft, nichts wird weggeworfen, und der Verkauf stoppt an der MGP-Obergrenze.</value>
+  </data>
+  <data name="SellSpareCardsNow" xml:space="preserve">
+    <value>Überzählige Karten jetzt verkaufen</value>
+  </data>
 </root>

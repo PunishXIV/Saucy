@@ -827,4 +827,7 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>Après chaque saillie, Saucy jette les permis de ce grade achetés en trop pour comparer. Votre prochain chocobo est d’un grade supérieur et ne peut pas les utiliser, et ils ne se vendent ni ne s’échangent. Les permis de grade 9 sont conservés.</value>
   </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>Vente des cartes de Triple Triade en trop</value>
+  </data>
 </root>

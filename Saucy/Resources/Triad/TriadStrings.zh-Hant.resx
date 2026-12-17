@@ -527,4 +527,13 @@
   <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve">
     <value>你已持有此 NPC 的所有卡片。請取消勾選「僅限缺少的卡片」或選擇其他 NPC。</value>
   </data>
+  <data name="OpenCardPacksAndSellSpareCards" xml:space="preserve">
+    <value>打開卡包並出售多餘的卡片</value>
+  </data>
+  <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
+    <value>在九宮幻卡自動化閒置時打開背包裡的九宮幻卡卡包。已收錄的卡片會在九宮幻卡商人處換成 MGP：卡片出售視窗開啟時，以及機遇任務巡迴中多餘卡片累積到 5 張或以上時（需要 Mapping the Realm）。尚未收錄的卡片絕不會出售，不會丟棄任何物品，達到 MGP 上限時停止出售。</value>
+  </data>
+  <data name="SellSpareCardsNow" xml:space="preserve">
+    <value>立即出售多餘的卡片</value>
+  </data>
 </root>

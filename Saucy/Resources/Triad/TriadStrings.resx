@@ -528,4 +528,13 @@ Saucy cannot path there.</value>
   <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve">
     <value>You already have every card from this NPC. Uncheck "Missing cards only" or choose a different NPC.</value>
   </data>
+  <data name="OpenCardPacksAndSellSpareCards" xml:space="preserve">
+    <value>Open card packs and sell spare cards</value>
+  </data>
+  <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
+    <value>Opens Triple Triad card packs in your bags while triad automation is idle. Cards already in your collection are sold for MGP at the Triple Triad trader: whenever the card selling window is open, and during the GATE runner once 5 or more spare copies pile up (needs Mapping the Realm). Cards not in your collection yet are never sold, nothing is discarded, and selling stops at the MGP cap.</value>
+  </data>
+  <data name="SellSpareCardsNow" xml:space="preserve">
+    <value>Sell spare cards now</value>
+  </data>
 </root>

@@ -64,6 +64,7 @@ public class Configuration : IPluginConfiguration
     public string SelectedSound { get; set; } = "Moogle";
     public bool OnlyUnobtainedCards { get; set; }
     public bool AutoRegisterTriadCards { get; set; }
+    public bool SellSpareTriadCards { get; set; }
     public bool OpenAutomatically { get; set; }
 
     public LimbConfig LimbConfig { get; set; } = new();

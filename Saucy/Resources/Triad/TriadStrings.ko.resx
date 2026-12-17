@@ -173,5 +173,14 @@ Saucy가 경로를 찾을 수 없습니다.</value></data>
   <data name="XXX" xml:space="preserve"><value>{0}{1} · {2}</value></data>
   <data name="XXXX" xml:space="preserve"><value>{0} ({1}){2} · {3}</value></data>
   <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve"><value>이 NPC의 카드를 모두 보유했습니다. &quot;부족한 카드만&quot;을 해제하거나 다른 NPC를 선택하세요.</value></data>
+  <data name="OpenCardPacksAndSellSpareCards" xml:space="preserve">
+    <value>카드 팩을 열고 남는 카드 팔기</value>
+  </data>
+  <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
+    <value>트리플 트라이어드 자동화가 쉬는 동안 소지품의 트리플 트라이어드 카드 팩을 엽니다. 이미 수집한 카드는 트리플 트라이어드 상인에게 MGP를 받고 팝니다. 카드 판매 창이 열려 있을 때, 그리고 GATE 러너 중 남는 카드가 5장 이상 쌓였을 때입니다(Mapping the Realm 필요). 아직 수집하지 않은 카드는 절대 팔지 않고, 아무것도 버리지 않으며, MGP 상한에서 판매를 멈춥니다.</value>
+  </data>
+  <data name="SellSpareCardsNow" xml:space="preserve">
+    <value>남는 카드 지금 팔기</value>
+  </data>
 </root>
 

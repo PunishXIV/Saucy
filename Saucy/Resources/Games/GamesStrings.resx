@@ -827,4 +827,7 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>After each cover, Saucy throws away the extra permissions of that grade it bought to compare. Your next chocobo is a higher grade and cannot use them, and they cannot be sold or traded. Grade 9 permissions are kept.</value>
   </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>Selling spare Triple Triad cards</value>
+  </data>
 </root>

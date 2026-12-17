@@ -47,6 +47,19 @@ public unsafe partial class PluginUI
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(GamesStrings.BellTripHelp);
 
+        if (C.ShowDebugUi)
+        {
+            var sellSpare = C.SellSpareTriadCards;
+            if (ImGui.Checkbox($"{TriadStrings.OpenCardPacksAndSellSpareCards}###SaucyGateRunnerSpareCards", ref sellSpare))
+            {
+                C.SellSpareTriadCards = sellSpare;
+                C.Save();
+            }
+
+            ImGui.SameLine();
+            ImGuiComponents.HelpMarker(TriadStrings.OpenCardPacksAndSellSpareCardsHelp);
+        }
+
         var joinTournaments = C.GoldSaucerGates.JoinOpenTournaments;
         if (ImGui.Checkbox($"{GamesStrings.JoinOpenTournaments}###SaucyGateRunnerTournaments", ref joinTournaments))
         {

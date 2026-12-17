@@ -809,4 +809,7 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>每次配种后，Saucy会丢弃为比较而多买的该等级许可证。下一只陆行鸟等级更高，无法使用它们，且无法出售或交易。9级许可证会保留。</value>
   </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>正在出售多余的九宫幻卡卡牌</value>
+  </data>
 </root>

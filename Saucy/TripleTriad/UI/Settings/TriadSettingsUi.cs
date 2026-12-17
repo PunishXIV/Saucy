@@ -199,6 +199,30 @@ internal static class TriadSettingsUi
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(
             "Uses Triple Triad card items in your inventory that aren't in your collection yet, once triad automation is idle.");
+
+        if (!C.ShowDebugUi)
+        {
+            return;
+        }
+
+        var sellSpare = C.SellSpareTriadCards;
+        if (ImGui.Checkbox(TriadStrings.OpenCardPacksAndSellSpareCards, ref sellSpare))
+        {
+            C.SellSpareTriadCards = sellSpare;
+            C.Save();
+        }
+
+        ImGui.SameLine();
+        ImGuiComponents.HelpMarker(TriadStrings.OpenCardPacksAndSellSpareCardsHelp);
+        if (sellSpare)
+        {
+            using var indent = ImRaii.PushIndent();
+            using var disabled = ImRaii.Disabled(TriadSpareCards.IsRunning);
+            if (ImGui.Button(TriadStrings.SellSpareCardsNow))
+            {
+                TriadSpareCards.StartFromButton();
+            }
+        }
     }
 
     private static void DrawDeckOptimizerSettings()

@@ -827,4 +827,7 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>Nach jedem Decken wirft Saucy die zum Vergleich gekauften übrigen Erlaubnisse dieser Stufe weg. Dein nächster Chocobo hat eine höhere Stufe und kann sie nicht nutzen; verkaufen oder handeln kann man sie nicht. Erlaubnisse der Stufe 9 werden behalten.</value>
   </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>Verkaufe überzählige Triple-Triad-Karten</value>
+  </data>
 </root>

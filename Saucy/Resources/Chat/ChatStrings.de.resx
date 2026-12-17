@@ -213,4 +213,13 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
     <value>[Saucy] Die Turnierpartie hat nicht auf die NPC-Partie gewartet. In diesem Durchlauf gibt es keine NPC-Partien mehr.</value>
   </data>
+  <data name="GoingToTheTripleTriadTraderToSellSpareCards" xml:space="preserve">
+    <value>[Saucy] Gehe zum Triple-Triad-Händler, um überzählige Karten zu verkaufen.</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadTrader" xml:space="preserve">
+    <value>[Saucy] Überzählige Karten konnten beim Triple-Triad-Händler nicht verkauft werden.</value>
+  </data>
+  <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
+    <value>[Saucy] Überzählige Triple-Triad-Karten für {0} MGP verkauft.</value>
+  </data>
 </root>

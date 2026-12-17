@@ -47,6 +47,7 @@ public sealed partial class Saucy
             TriadBattlehallCup.Tick();
             TriadCardTour.Tick();
             TriadCupPrize.Tick();
+            TriadSpareCards.Tick();
             Verminion.VerminionRun.Tick();
             ChocoboBreeding.BreedingRun.Tick();
             ChocoboBreeding.StableErrand.Tick();

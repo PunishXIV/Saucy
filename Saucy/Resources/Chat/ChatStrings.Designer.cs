@@ -584,5 +584,23 @@ namespace Saucy.Resources.Chat {
                 return ResourceManager.GetString("YourChocoboReachedRankXChocoboRacingIsOffNextY", resourceCulture);
             }
         }
+
+        internal static string GoingToTheTripleTriadTraderToSellSpareCards {
+            get {
+                return ResourceManager.GetString("GoingToTheTripleTriadTraderToSellSpareCards", resourceCulture);
+            }
+        }
+
+        internal static string CouldNotReachTheTripleTriadTrader {
+            get {
+                return ResourceManager.GetString("CouldNotReachTheTripleTriadTrader", resourceCulture);
+            }
+        }
+
+        internal static string SoldSpareTripleTriadCardsForXMGP {
+            get {
+                return ResourceManager.GetString("SoldSpareTripleTriadCardsForXMGP", resourceCulture);
+            }
+        }
     }
 }

@@ -528,4 +528,13 @@ Saucy 无法寻路前往。</value>
   <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve">
     <value>你已拥有该 NPC 的全部卡牌。请取消勾选“仅缺少的卡牌”或选择其他 NPC。</value>
   </data>
+  <data name="OpenCardPacksAndSellSpareCards" xml:space="preserve">
+    <value>打开卡包并出售多余的卡牌</value>
+  </data>
+  <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
+    <value>在九宫幻卡自动化空闲时打开背包里的九宫幻卡卡包。已收录的卡牌会在九宫幻卡商人处换成 MGP：卡牌出售窗口打开时，以及机遇任务巡回中多余卡牌累积到 5 张或以上时（需要 Mapping the Realm）。尚未收录的卡牌绝不会出售，不会丢弃任何物品，达到 MGP 上限时停止出售。</value>
+  </data>
+  <data name="SellSpareCardsNow" xml:space="preserve">
+    <value>立即出售多余的卡牌</value>
+  </data>
 </root>

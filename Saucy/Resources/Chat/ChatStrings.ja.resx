@@ -312,4 +312,13 @@
   <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
     <value>[Saucy] NPCとの対戦中に大会の対戦が流れました。今回はもうNPCとは対戦しません。</value>
   </data>
+  <data name="GoingToTheTripleTriadTraderToSellSpareCards" xml:space="preserve">
+    <value>[Saucy] 余ったカードを売りにトリプルトライアド・トレーダーへ向かいます。</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadTrader" xml:space="preserve">
+    <value>[Saucy] トリプルトライアド・トレーダーで余ったカードを売れませんでした。</value>
+  </data>
+  <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
+    <value>[Saucy] 余ったトリプルトライアドのカードを {0} MGP で売りました。</value>
+  </data>
 </root>

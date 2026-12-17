@@ -312,4 +312,13 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
     <value>[Saucy] The cup match did not wait for the NPC match. No more NPC matches during this run.</value>
   </data>
+  <data name="GoingToTheTripleTriadTraderToSellSpareCards" xml:space="preserve">
+    <value>[Saucy] Going to the Triple Triad trader to sell spare cards.</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadTrader" xml:space="preserve">
+    <value>[Saucy] Could not sell spare cards at the Triple Triad trader.</value>
+  </data>
+  <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
+    <value>[Saucy] Sold spare Triple Triad cards for {0} MGP.</value>
+  </data>
 </root>

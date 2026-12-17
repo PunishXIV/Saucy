@@ -311,4 +311,13 @@
   <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
     <value>[Saucy] 大賽對局沒有等待與NPC的對局結束。本次執行不再與NPC對局。</value>
   </data>
+  <data name="GoingToTheTripleTriadTraderToSellSpareCards" xml:space="preserve">
+    <value>[Saucy] 前往九宮幻卡商人出售多餘的卡片。</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadTrader" xml:space="preserve">
+    <value>[Saucy] 未能在九宮幻卡商人處出售多餘的卡片。</value>
+  </data>
+  <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
+    <value>[Saucy] 已出售多餘的九宮幻卡卡片，獲得 {0} MGP。</value>
+  </data>
 </root>

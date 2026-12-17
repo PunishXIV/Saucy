@@ -528,4 +528,13 @@ Saucy ne peut pas s'y déplacer.</value>
   <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve">
     <value>Vous avez déjà toutes les cartes de ce PNJ. Désactivez « Cartes manquantes uniquement » ou choisissez un autre PNJ.</value>
   </data>
+  <data name="OpenCardPacksAndSellSpareCards" xml:space="preserve">
+    <value>Ouvrir les paquets de cartes et vendre les cartes en trop</value>
+  </data>
+  <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
+    <value>Ouvre les paquets de cartes Triple Triade de vos sacs quand l'automatisation de Triple Triade est inactive. Les cartes déjà dans votre collection sont vendues contre des MGP au marchand de Triple Triade : dès que la fenêtre de vente de cartes est ouverte, et pendant le parcours des JACTA dès que 5 cartes en trop ou plus s'accumulent (nécessite Mapping the Realm). Les cartes pas encore dans votre collection ne sont jamais vendues, rien n'est jeté, et la vente s'arrête au plafond de MGP.</value>
+  </data>
+  <data name="SellSpareCardsNow" xml:space="preserve">
+    <value>Vendre les cartes en trop maintenant</value>
+  </data>
 </root>

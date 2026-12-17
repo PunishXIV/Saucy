@@ -204,4 +204,13 @@ Saucy は移動できません。</value></data>
   <data name="XXX" xml:space="preserve"><value>{0}{1} · {2}</value></data>
   <data name="XXXX" xml:space="preserve"><value>{0}（{1}）{2} · {3}</value></data>
   <data name="YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC" xml:space="preserve"><value>このNPCのカードはすべて所持しています。「不足カードのみ」のチェックを外すか、別のNPCを選択してください。</value></data>
+  <data name="OpenCardPacksAndSellSpareCards" xml:space="preserve">
+    <value>カードパックを開けて余ったカードを売る</value>
+  </data>
+  <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
+    <value>トリプルトライアドの自動化が止まっている間に、所持品のトリプルトライアドのカードパックを開けます。登録済みのカードはトリプルトライアド・トレーダーで MGP に換えます。カード売却ウィンドウが開いているときと、GATE ランナー中に余ったカードが 5 枚以上たまったときです（Mapping the Realm が必要）。未登録のカードは売らず、何も捨てず、MGP の上限で売却を止めます。</value>
+  </data>
+  <data name="SellSpareCardsNow" xml:space="preserve">
+    <value>余ったカードを今すぐ売る</value>
+  </data>
 </root>

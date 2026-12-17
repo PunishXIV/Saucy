@@ -312,4 +312,13 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="NoMoreNPCMatchesWhileWaiting" xml:space="preserve">
     <value>[Saucy] 대회 경기가 NPC 경기를 기다려 주지 않았습니다. 이번 실행에서는 더 이상 NPC와 대전하지 않습니다.</value>
   </data>
+  <data name="GoingToTheTripleTriadTraderToSellSpareCards" xml:space="preserve">
+    <value>[Saucy] 남는 카드를 팔러 트리플 트라이어드 상인에게 갑니다.</value>
+  </data>
+  <data name="CouldNotReachTheTripleTriadTrader" xml:space="preserve">
+    <value>[Saucy] 트리플 트라이어드 상인에게 남는 카드를 팔지 못했습니다.</value>
+  </data>
+  <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
+    <value>[Saucy] 남는 트리플 트라이어드 카드를 {0} MGP에 팔았습니다.</value>
+  </data>
 </root>

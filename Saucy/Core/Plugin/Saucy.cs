@@ -207,6 +207,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
             TriadBattlehallCup.Stop();
             TriadCardTour.Stop();
             TriadCupPrize.Stop();
+            TriadSpareCards.Stop();
             Verminion.VerminionRun.Stop();
             ChocoboBreeding.StableErrand.Stop();
             PrepareTriadSessionForPluginUnload();
@@ -272,6 +273,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         TriadBattlehallCup.Stop();
         TriadCardTour.Stop();
         TriadCupPrize.Stop();
+        TriadSpareCards.Stop();
         Verminion.VerminionRun.Stop();
         ChocoboBreeding.StableErrand.Stop();
         RetainerBellTrip.Stop();

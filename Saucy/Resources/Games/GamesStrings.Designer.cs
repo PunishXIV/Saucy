@@ -1616,5 +1616,11 @@ namespace Saucy.Resources.Games {
                 return ResourceManager.GetString("YourTurnAnswerTheTrainer", resourceCulture);
             }
         }
+
+        internal static string SellingSpareTripleTriadCards {
+            get {
+                return ResourceManager.GetString("SellingSpareTripleTriadCards", resourceCulture);
+            }
+        }
     }
 }

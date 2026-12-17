@@ -1016,5 +1016,23 @@ namespace Saucy.Resources.Triad {
                 return ResourceManager.GetString("YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC", resourceCulture);
             }
         }
+
+        internal static string OpenCardPacksAndSellSpareCards {
+            get {
+                return ResourceManager.GetString("OpenCardPacksAndSellSpareCards", resourceCulture);
+            }
+        }
+
+        internal static string OpenCardPacksAndSellSpareCardsHelp {
+            get {
+                return ResourceManager.GetString("OpenCardPacksAndSellSpareCardsHelp", resourceCulture);
+            }
+        }
+
+        internal static string SellSpareCardsNow {
+            get {
+                return ResourceManager.GetString("SellSpareCardsNow", resourceCulture);
+            }
+        }
     }
 }

@@ -827,4 +827,7 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>每次配種後，Saucy會丟棄為比較而多買的該等級許可證。下一隻陸行鳥等級更高，無法使用它們，且無法出售或交易。9級許可證會保留。</value>
   </data>
+  <data name="SellingSpareTripleTriadCards" xml:space="preserve">
+    <value>正在出售多餘的九宮幻卡卡片</value>
+  </data>
 </root>
