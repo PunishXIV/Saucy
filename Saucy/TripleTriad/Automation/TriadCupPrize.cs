@@ -128,7 +128,7 @@ internal static unsafe class TriadCupPrize
         hasTalked |= Svc.Condition[ConditionFlag.OccupiedInQuestEvent];
         if (SelectYesnoHelper.TryGetVisible(out var yesno))
         {
-            if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle(ThrottleKey, ClickMs))
+            if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle($"{ThrottleKey}.Yesno", ClickMs))
             {
                 if (TriadBattlehallCup.IsCupQuestion(yesno, TriadBattlehallCup.AcceptPrizeRow))
                 {

@@ -51,6 +51,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     private static int failedRoutes;
     private static DateTime enteredGateUtc;
     private static DateTime lastConfirmUtc;
+    private static DateTime lastCommenceUtc;
     private static DateTime joinStartedUtc;
     private static DateTime lastDutyActivityUtc;
 
@@ -245,6 +246,7 @@ internal static unsafe partial class GoldSaucerGateRunner
                 }
 
                 phase = Phase.Waiting;
+                awaySinceUtc = now - AwayDelay;
                 return;
 
             case Phase.Cards:
@@ -648,8 +650,9 @@ internal static unsafe partial class GoldSaucerGateRunner
             deadlineUtc = now + patience;
         }
 
-        if (isOurs && isPopped && now - lastConfirmUtc > TimeSpan.FromSeconds(2) && DutyConfirmHelper.TryCommence())
+        if (isOurs && isPopped && now - lastCommenceUtc > TimeSpan.FromSeconds(2) && DutyConfirmHelper.TryCommence())
         {
+            lastCommenceUtc = now;
             lastConfirmUtc = now;
         }
 

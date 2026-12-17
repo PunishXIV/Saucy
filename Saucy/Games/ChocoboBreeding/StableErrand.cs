@@ -700,7 +700,7 @@ internal static unsafe class StableErrand
         {
             TalkHelper.TryAdvance("Saucy.Stable.Talk");
         }
-        else if (TryGetShop(out var shop) && EzThrottler.Throttle("Saucy.Stable.Shop", 1000))
+        else if (TryGetShop(out var shop) && EzThrottler.Throttle("Saucy.Stable.ShopClose", 1000))
         {
             shop->Close(true);
         }

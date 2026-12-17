@@ -33,6 +33,7 @@ internal static unsafe class MahjongAutoPlay
     private const uint TsumoOption = 1;
     private const uint RonOption = 2;
     private const long ThinkMs = 700;
+    private const long TableThinkMs = 300;
     private const int MinPlayerThinkMs = 1500;
     private const int MaxPlayerThinkMs = 3000;
     private const long EndMatchRetryMs = 3000;
@@ -232,7 +233,7 @@ internal static unsafe class MahjongAutoPlay
     {
         if (state != MahjongGame.OwnTurnState || riichiSlot != NoRiichi || Svc.ClientState.TerritoryType != MahjongSources.DutyTerritory)
         {
-            return ThinkMs;
+            return Svc.ClientState.TerritoryType == MahjongSources.DutyTerritory ? ThinkMs : TableThinkMs;
         }
 
         var pause = Random.Shared.Next(MinPlayerThinkMs, MaxPlayerThinkMs + 1);

@@ -123,7 +123,7 @@ public class UIReaderTriadResults : IUIReader
             return false;
         }
 
-        if (cachedState.numMGP < 0)
+        if (cachedState.numMGP < 0 && cachedState.isWin)
         {
             return false;
         }

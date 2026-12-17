@@ -279,7 +279,7 @@ internal static unsafe partial class TriadBattlehallCup
         {
             if (SelectYesnoHelper.TryGetVisible(out var yesno))
             {
-                if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle(ThrottleKey, ClickMs))
+                if (!SelectYesnoHelper.IsBlockedSystemPrompt(yesno) && EzThrottler.Throttle($"{ThrottleKey}.Yesno", ClickMs))
                 {
                     _ = IsCupQuestion(yesno, CupEnterQuestionRow) || IsCupQuestion(yesno, AcceptPrizeRow)
                         ? SelectYesnoHelper.PressYes(yesno)
@@ -340,7 +340,7 @@ internal static unsafe partial class TriadBattlehallCup
         {
             if (SelectYesnoHelper.TryGetVisible(out var yesno))
             {
-                if (IsQuestion(yesno, MatchingSheet, MatchingQuestionRow) && EzThrottler.Throttle(ThrottleKey, ClickMs))
+                if (IsQuestion(yesno, MatchingSheet, MatchingQuestionRow) && EzThrottler.Throttle($"{ThrottleKey}.Yesno", ClickMs))
                 {
                     SelectYesnoHelper.PressYes(yesno);
                 }

@@ -23,7 +23,6 @@ public partial class TriadSession
     public const int DeckSelectPostProfileWriteFrames = 45;
     private static readonly TimeSpan OptimizedDeckRebuildCooldown = TimeSpan.FromMinutes(15);
     private static readonly TimeSpan OptimizerStartFailureCooldown = TimeSpan.FromMinutes(2);
-    private static readonly TimeSpan MoveHighlightGracePeriod = TimeSpan.FromMilliseconds(800);
     private static readonly List<TriadCard?> UnlockedDeckSlots = [null, null, null, null, null];
 
     private readonly Lock _preGameLock = new();
@@ -346,7 +345,7 @@ public partial class TriadSession
         return !hasMove ||
                (TriadRunSession.ModuleEnabled && !IsTriadBuddyLoaded()) ||
                TriadCardFarmSession.IsModeActive() ||
-               (_moveReadyUtc.HasValue && DateTime.UtcNow - _moveReadyUtc.Value >= MoveHighlightGracePeriod);
+               _moveReadyUtc.HasValue;
     }
 
     private static bool IsTriadBuddyLoaded() =>
