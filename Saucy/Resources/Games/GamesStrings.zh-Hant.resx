@@ -815,4 +815,16 @@
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
     <value>每個血統等級購買這麼多配種許可證，並與遺傳星級最好的那張配種。每張花費金碟幣（1級640到9級2,950），並需要一個空背包格。設為1則買一張直接使用。</value>
   </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>幼鳥成長期間參加GATE</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>關閉時，Saucy會在賽鳥陸行鳥調教師處等待，直到幼鳥準備好。</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>丟棄剩餘的配種許可證</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>每次配種後，Saucy會丟棄為比較而多買的該等級許可證。下一隻陸行鳥等級更高，無法使用它們，且無法出售或交易。9級許可證會保留。</value>
+  </data>
 </root>

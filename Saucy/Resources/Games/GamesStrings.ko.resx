@@ -815,4 +815,16 @@
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
     <value>혈통 레벨마다 이만큼 교배 허가증을 구입하고, 유전 별이 가장 좋은 것과 교배합니다. 한 장마다 MGP가 들고(1등급 640 ~ 9등급 2,950) 빈 소지품 칸이 필요합니다. 1이면 한 장을 사서 바로 사용합니다.</value>
   </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>새끼가 자라는 동안 GATE 참여</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>끄면 새끼가 준비될 때까지 레이스 초코보 조련사 앞에서 기다립니다.</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>남은 교배 허가증 버리기</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>교배할 때마다 비교용으로 산 해당 등급의 남은 허가증을 버립니다. 다음 초코보는 등급이 높아 사용할 수 없고, 팔거나 거래할 수도 없습니다. 9등급 허가증은 남겨 둡니다.</value>
+  </data>
 </root>

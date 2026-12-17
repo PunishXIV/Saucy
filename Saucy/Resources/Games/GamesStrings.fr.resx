@@ -815,4 +815,16 @@
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
     <value>À chaque pedigree, Saucy achète ce nombre de permis de saillie et accouple avec celui dont les étoiles génétiques aident le plus. Chacun coûte des PGS (640 au grade 1 jusqu’à 2 950 au grade 9) et demande un emplacement libre. Avec 1, il en achète un et l’utilise.</value>
   </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>Faire des JACTA pendant que le poussin grandit</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>Désactivé, Saucy attend auprès de l’entraîneur de chocobos de course jusqu’à ce que le poussin soit prêt.</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>Jeter les permis de saillie restants</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>Après chaque saillie, Saucy jette les permis de ce grade achetés en trop pour comparer. Votre prochain chocobo est d’un grade supérieur et ne peut pas les utiliser, et ils ne se vendent ni ne s’échangent. Les permis de grade 9 sont conservés.</value>
+  </data>
 </root>

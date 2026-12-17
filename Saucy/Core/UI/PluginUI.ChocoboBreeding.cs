@@ -149,6 +149,22 @@ public unsafe partial class PluginUI
 
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(GamesStrings.CoveringPermissionsToCompareHelp);
+        var gates = RaceCfg.GatesWhileWaiting;
+        if (ImGui.Checkbox($"{GamesStrings.GatesWhileWaiting}###SaucyGatesWhileWaiting", ref gates))
+        {
+            RaceCfg.GatesWhileWaiting = gates;
+            C.Save();
+        }
+
+        ImGuiComponents.HelpMarker(GamesStrings.GatesWhileWaitingHelp);
+        var discard = RaceCfg.DiscardLeftoverPermissions;
+        if (ImGui.Checkbox($"{GamesStrings.DiscardLeftoverPermissions}###SaucyDiscardLeftoverPermissions", ref discard))
+        {
+            RaceCfg.DiscardLeftoverPermissions = discard;
+            C.Save();
+        }
+
+        ImGuiComponents.HelpMarker(GamesStrings.DiscardLeftoverPermissionsHelp);
         ImGui.TextUnformatted(GamesStrings.FeedTrainingAtPedigree9);
         ImGuiComponents.HelpMarker(GamesStrings.FeedTrainingAtPedigree9Help);
         var recommended = RaceCfg.TrainRecommendedStats;

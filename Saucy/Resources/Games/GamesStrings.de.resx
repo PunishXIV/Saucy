@@ -815,4 +815,16 @@
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
     <value>Auf jeder Stammbaumstufe kauft Saucy so viele Deckerlaubnisse und züchtet mit der, deren Genetik-Sterne am meisten bringen. Jede kostet MGP (640 auf Stufe 1 bis 2.950 auf Stufe 9) und braucht einen freien Inventarplatz. Bei 1 wird eine gekauft und benutzt.</value>
   </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>GATEs spielen, während das Küken wächst</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>Wenn aus, wartet Saucy beim Rennchocobo-Trainer, bis das Küken bereit ist.</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>Übrige Deckerlaubnisse wegwerfen</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>Nach jedem Decken wirft Saucy die zum Vergleich gekauften übrigen Erlaubnisse dieser Stufe weg. Dein nächster Chocobo hat eine höhere Stufe und kann sie nicht nutzen; verkaufen oder handeln kann man sie nicht. Erlaubnisse der Stufe 9 werden behalten.</value>
+  </data>
 </root>

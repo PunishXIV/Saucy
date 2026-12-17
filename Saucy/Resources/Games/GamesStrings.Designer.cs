@@ -591,6 +591,30 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string GatesWhileWaiting {
+            get {
+                return ResourceManager.GetString("GatesWhileWaiting", resourceCulture);
+            }
+        }
+
+        internal static string GatesWhileWaitingHelp {
+            get {
+                return ResourceManager.GetString("GatesWhileWaitingHelp", resourceCulture);
+            }
+        }
+
+        internal static string DiscardLeftoverPermissions {
+            get {
+                return ResourceManager.GetString("DiscardLeftoverPermissions", resourceCulture);
+            }
+        }
+
+        internal static string DiscardLeftoverPermissionsHelp {
+            get {
+                return ResourceManager.GetString("DiscardLeftoverPermissionsHelp", resourceCulture);
+            }
+        }
+
         internal static string JoinOpenTournaments {
             get {
                 return ResourceManager.GetString("JoinOpenTournaments", resourceCulture);

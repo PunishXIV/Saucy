@@ -24,6 +24,7 @@ internal static class BreedingRun
     private static readonly HashSet<BreedingStepKind> paid = [];
     private static BreedingStep? errand;
     private static int tries;
+    private static int permissionsBought;
     private static int raceGoal;
     private static long waitUntil;
     private static bool mayBuyFirstForm;
@@ -36,7 +37,7 @@ internal static class BreedingRun
 
     public static bool IsOwnedByGateRunner => IsRunning && startedByGateRunner;
 
-    public static bool IsBusy => IsRunning && (errand != null || questActiveAt != 0);
+    public static bool IsBusy => IsRunning && (errand != null || questActiveAt != 0 || PermissionDiscard.IsRunning);
 
     public static bool IsRetrying => IsRunning && tries > 0;
 
@@ -71,6 +72,7 @@ internal static class BreedingRun
     public static void ForgetPayments()
     {
         paid.Clear();
+        permissionsBought = 0;
         mayBuyFirstForm = true;
         lastNotice = string.Empty;
     }
@@ -121,11 +123,12 @@ internal static class BreedingRun
         IsRunning = false;
         if (errand != null && StableErrand.Spent > 0)
         {
-            paid.Add(PaymentFor(errand));
+            MarkPaid(errand);
         }
 
         errand = null;
         raceGoal = 0;
+        PermissionDiscard.Stop();
         StableErrand.Stop();
         if (triedGates)
         {
@@ -190,6 +193,12 @@ internal static class BreedingRun
             return;
         }
 
+        if (PermissionDiscard.IsRunning)
+        {
+            PermissionDiscard.Tick();
+            return;
+        }
+
         if ((raceGoal > 0 && !FinishRacing()) || Environment.TickCount64 < waitUntil || !Player.Interactable || AutoRetainerPause.IsBlocking)
         {
             return;
@@ -204,7 +213,7 @@ internal static class BreedingRun
         errand = null;
         if (StableErrand.Spent > 0)
         {
-            paid.Add(PaymentFor(step));
+            MarkPaid(step);
         }
 
         switch (StableErrand.Result)
@@ -214,6 +223,13 @@ internal static class BreedingRun
                 if (step.Kind == BreedingStepKind.Register)
                 {
                     paid.Clear();
+                    permissionsBought = 0;
+                }
+
+                if (step.Kind == BreedingStepKind.Cover && C.ChocoboRacing.DiscardLeftoverPermissions &&
+                    RaceChocobo.GetForms().Any(f => f.ItemId == step.MateId && f.Kind == FormKind.Permission && f.Pedigree < step.Number))
+                {
+                    PermissionDiscard.Start(step.MateId);
                 }
 
                 break;
@@ -348,7 +364,7 @@ internal static class BreedingRun
             return;
         }
 
-        if (!StableErrand.TryGetCost(step, out var cost) || (step.Kind != BreedingStepKind.Train && cost > 0 && paid.Contains(PaymentFor(step))) || !StableErrand.CanAfford(step, cost))
+        if (!StableErrand.TryGetCost(step, out var cost) || (cost > 0 && IsPaid(step)) || !StableErrand.CanAfford(step, cost))
         {
             StopAt(step);
             return;
@@ -356,6 +372,11 @@ internal static class BreedingRun
 
         if (StableErrand.CanStart)
         {
+            if (step.Kind == BreedingStepKind.Cover)
+            {
+                LogCoverChoice(step);
+            }
+
             errand = step;
             StableErrand.Start(step, retire: true);
         }
@@ -387,6 +408,11 @@ internal static class BreedingRun
             return;
         }
 
+        if (!C.ChocoboRacing.GatesWhileWaiting)
+        {
+            return;
+        }
+
         triedGates = true;
         GoldSaucerGateRunner.Start();
     }
@@ -394,6 +420,33 @@ internal static class BreedingRun
     // Both buy the same manual, so together they may pay once per chocobo.
     private static BreedingStepKind PaymentFor(BreedingStep step) =>
         step.Kind == BreedingStepKind.UnlearnAbility ? BreedingStepKind.TeachDressage : step.Kind;
+
+    private static void LogCoverChoice(BreedingStep step)
+    {
+        var forms = RaceChocobo.GetForms();
+        var parent = forms.FirstOrDefault(f => f.ItemId == step.FormId);
+        static string Stars(BreedingForm f) => $"sire {string.Join("", f.SireStars ?? [])} dam {string.Join("", f.DamStars ?? [])}";
+        var mates = forms.Where(f => f.ItemId == step.MateId).Select(f =>
+            $"{(f.SlotKey == step.MateSlot ? "*" : "")}{f.SlotKey:X} {Stars(f)} score {(parent == null ? 0 : ChocoboBreedingPlan.GeneScore(parent, f)):0.##}");
+        Svc.Log.Information($"[ChocoboBreeding] Cover {RaceChocobo.ItemName(step.FormId)} ({(parent == null ? "?" : Stars(parent))}) with {RaceChocobo.ItemName(step.MateId)} slot {step.MateSlot:X}; candidates: {string.Join("; ", mates)}");
+    }
+
+    private static void MarkPaid(BreedingStep step)
+    {
+        paid.Add(PaymentFor(step));
+        if (step.Kind == BreedingStepKind.BuyPermission)
+        {
+            permissionsBought++;
+        }
+    }
+
+    // The plan buys several permissions per pedigree to compare, so one purchase must not block the next.
+    private static bool IsPaid(BreedingStep step) => step.Kind switch
+    {
+        BreedingStepKind.Train => false,
+        BreedingStepKind.BuyPermission => permissionsBought >= Math.Max(1, C.ChocoboRacing.PermissionsPerPedigree),
+        _ => paid.Contains(PaymentFor(step)),
+    };
 
     private static void StopAt(BreedingStep step) =>
         StopWith(Loc.Format(ChatStrings.AutomaticBreedingStoppedAtX, RaceChocobo.Describe(step)));

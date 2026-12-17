@@ -797,4 +797,16 @@
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
     <value>每个血统等级购买这么多配种许可证，并与遗传星级最好的那张配种。每张花费金碟币（1级640到9级2,950），并需要一个空背包格。设为1则买一张直接使用。</value>
   </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>幼鸟成长期间参加机遇任务</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>关闭时，Saucy会在赛鸟陆行鸟调教师处等待，直到幼鸟准备好。</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>丢弃剩余的配种许可证</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>每次配种后，Saucy会丢弃为比较而多买的该等级许可证。下一只陆行鸟等级更高，无法使用它们，且无法出售或交易。9级许可证会保留。</value>
+  </data>
 </root>

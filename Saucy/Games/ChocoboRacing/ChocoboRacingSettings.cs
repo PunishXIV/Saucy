@@ -25,6 +25,8 @@ public class ChocoboRacingSettings
     public bool RetireAutomatically { get; set; }
 
     public int PermissionsPerPedigree { get; set; } = 10;
+    public bool GatesWhileWaiting { get; set; } = true;
+    public bool DiscardLeftoverPermissions { get; set; }
     public bool TrainRecommendedStats { get; set; }
     public List<int> TrainedStats { get; set; } = [];
     public bool StartedByBreedingRun { get; set; }

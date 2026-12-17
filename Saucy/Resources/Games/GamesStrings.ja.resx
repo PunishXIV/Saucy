@@ -815,4 +815,16 @@
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
     <value>各血統レベルでこの数だけ交配許可証を購入し、遺伝の星が最も良いものと交配します。1枚ごとにMGPがかかり（グレード1で640～グレード9で2,950）、空きの所持枠が必要です。1にすると1枚買ってそのまま使います。</value>
   </data>
+  <data name="GatesWhileWaiting" xml:space="preserve">
+    <value>雛が育つ間にG.A.T.E.に参加する</value>
+  </data>
+  <data name="GatesWhileWaitingHelp" xml:space="preserve">
+    <value>オフの場合、雛の準備ができるまでレース用チョコボ調教師の前で待ちます。</value>
+  </data>
+  <data name="DiscardLeftoverPermissions" xml:space="preserve">
+    <value>余った交配許可証を捨てる</value>
+  </data>
+  <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
+    <value>交配のたびに、比較用に買ったその等級の余りの許可証を捨てます。次のチョコボは等級が上がるため使えず、売却も取引もできません。グレード9の許可証は残します。</value>
+  </data>
 </root>

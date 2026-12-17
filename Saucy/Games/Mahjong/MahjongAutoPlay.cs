@@ -33,6 +33,8 @@ internal static unsafe class MahjongAutoPlay
     private const uint TsumoOption = 1;
     private const uint RonOption = 2;
     private const long ThinkMs = 700;
+    private const int MinPlayerThinkMs = 1500;
+    private const int MaxPlayerThinkMs = 3000;
     private const long EndMatchRetryMs = 3000;
     private const long LeaveDelayMs = 3000;
     private const ushort FullMatchWithoutKuitan = 650;
@@ -149,7 +151,7 @@ internal static unsafe class MahjongAutoPlay
         if (state != lastState)
         {
             lastState = state;
-            actAt = Environment.TickCount64 + ThinkMs;
+            actAt = Environment.TickCount64 + ThinkTime(state);
             return;
         }
 
@@ -224,6 +226,18 @@ internal static unsafe class MahjongAutoPlay
             Enabled = false;
             MahjongSession.StopForError();
         }
+    }
+
+    private static long ThinkTime(uint state)
+    {
+        if (state != MahjongGame.OwnTurnState || riichiSlot != NoRiichi || Svc.ClientState.TerritoryType != MahjongSources.DutyTerritory)
+        {
+            return ThinkMs;
+        }
+
+        var pause = Random.Shared.Next(MinPlayerThinkMs, MaxPlayerThinkMs + 1);
+        Svc.Log.Information($"[Mahjong] thinking {pause} ms before discarding");
+        return pause;
     }
 
     private static void PressNext(AgentEmj.EmjGame* game, uint state)
