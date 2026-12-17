@@ -55,7 +55,6 @@ internal static unsafe class TriadSpareCards
     private static DateTime retryAfterUtc;
     private static bool hasTalked;
     private static DateTime closeSentUtc;
-    private static bool shouldVisit;
 
     public static bool IsRunning { get; private set; }
 
@@ -70,11 +69,13 @@ internal static unsafe class TriadSpareCards
 
             if (EzThrottler.Throttle($"{ThrottleKey}.Count", 5000))
             {
-                shouldVisit = ReadMgp() < MgpCap && CountSpareCopies() >= CopiesWorthATrip && MappingTheRealm.IsInstalled;
+                field = ReadMgp() < MgpCap && CountSpareCopies() >= CopiesWorthATrip && MappingTheRealm.IsInstalled;
             }
 
-            return shouldVisit;
+            return field;
         }
+
+        private set;
     }
 
     public static void StartFromButton()
@@ -115,7 +116,7 @@ internal static unsafe class TriadSpareCards
         route = null;
         hasTalked = false;
         closeSentUtc = default;
-        shouldVisit = false;
+        ShouldVisitTrader = false;
         soldMgp = 0;
         sellTries.Clear();
         deadlineUtc = DateTime.UtcNow.AddMinutes(LimitMinutes);
