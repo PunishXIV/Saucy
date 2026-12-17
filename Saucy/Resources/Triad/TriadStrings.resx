@@ -51,10 +51,10 @@
     <value>All</value>
   </data>
   <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve">
-    <value>At match prep, builds a deck from your owned cards when no valid cache or existing "NPC (Saucy)" profile deck fits this NPC and rules. Rebuilds if you have gained {0} or more new cards since the last build for that NPC. Saves to profile slot 5 and selects it. Cannot be combined with Use cached deck.</value>
+    <value>At match prep, builds the best deck from your cards for this NPC and rules and picks it. Reuses the last build unless you have gained {0} or more cards since. Replaces the deck in profile slot 5.</value>
   </data>
   <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve">
-    <value>At match prep, loads a matching cached deck into profile slot 5 when one exists for this NPC and rules. Auto-pick still sims your profile decks and picks the highest opening win %. Cannot be combined with Build optimized deck.</value>
+    <value>At match prep, loads the deck Saucy built earlier for this NPC and rules, if there is one, then still picks your best deck. Replaces the deck in profile slot 5.</value>
   </data>
   <data name="AutoPickBestDeck" xml:space="preserve">
     <value>Auto-pick best deck</value>
@@ -69,7 +69,7 @@
     <value>Build optimized deck</value>
   </data>
   <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve">
-    <value>Builds a deck from your owned cards and saves it to profile slot 5. Run this before travel so it is ready at match prep.</value>
+    <value>Run this before travelling so the deck is ready at match prep. Replaces the deck in profile slot 5.</value>
   </data>
   <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve">
     <value>Cached deck exists · still generating new…</value>
@@ -84,7 +84,7 @@
     <value>Cancel build</value>
   </data>
   <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve">
-    <value>Cancels a background deck build after this long. If the build is not finished by deck select, Saucy falls back to your best profile deck. Map navigation waits until a deck is ready.</value>
+    <value>Cancels a background deck build after this long. If the build is not finished by deck select, Saucy falls back to your best profile deck. Saucy waits for the deck before travelling.</value>
   </data>
   <data name="CardInfo" xml:space="preserve">
     <value>Card Info</value>
@@ -149,9 +149,6 @@
   <data name="GameRecommended" xml:space="preserve">
     <value>Game recommended</value>
   </data>
-  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve">
-    <value>Game recommended uses FFXIV's built-in deck suggestion for the current match (not Saucy sims).</value>
-  </data>
   <data name="GameStats" xml:space="preserve">
     <value>Game stats:</value>
   </data>
@@ -211,9 +208,6 @@
   </data>
   <data name="LogOutWhenRunCompletes" xml:space="preserve">
     <value>Log out when run completes</value>
-  </data>
-  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve">
-    <value>Logs out of the game when a run finishes: fixed match count reaches zero, card drop mode triggers, or card farm completes.</value>
   </data>
   <data name="MatchesLeftThisSessionX" xml:space="preserve">
     <value>Matches left this session: {0}</value>
@@ -336,19 +330,19 @@
     <value>Optional plugins for pathing to NPCs on the map, teleporting when needed, and starting unlock quests from Saucy.</value>
   </data>
   <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve">
-    <value>Parallel threads while building an optimized deck (0 = all cores).</value>
+    <value>Higher builds decks faster but uses more CPU. Lower it if the game stutters.</value>
   </data>
   <data name="PausedQuestionableIsRunning" xml:space="preserve">
     <value>Paused — Questionable is running</value>
   </data>
   <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve">
-    <value>Pauses background deck builds while Questionable (/qst) is questing. Match prep still builds if you challenge an NPC.</value>
+    <value>Only background deck builds pause. Saucy still builds a deck when you challenge an NPC.</value>
   </data>
   <data name="PauseWhileQuestionableIsRunning" xml:space="preserve">
     <value>Pause while Questionable is running</value>
   </data>
   <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve">
-    <value>Picks a deck at deck select. Default: highest opening win % among your profile decks. If none of those decks have 5 cards, Saucy uses the game's Recommended button.</value>
+    <value>At deck select, picks your profile deck with the best predicted win chance. If none has 5 cards, uses the game's Recommended deck.</value>
   </data>
   <data name="PlaySoundWhenRunCompletes" xml:space="preserve">
     <value>Play sound when run completes</value>
@@ -417,10 +411,10 @@
     <value>Show on map</value>
   </data>
   <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve">
-    <value>Shows a searchable card list beside the Gold Saucer card UI, including Edit Deck (TriadBuddy-style [No.1] ordering). Also shows NPC search on the main card collection screen.</value>
+    <value>Shows a searchable card list next to the game's card windows, including Edit Deck, and an NPC search on the card collection screen.</value>
   </data>
   <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve">
-    <value>Shows [Saucy] deck optimizer, deck selection, and profile-write messages in chat. Does not hide the game's own lines (e.g. "in play for the next match").</value>
+    <value>Shows Saucy's messages about building and picking decks in chat. The game's own messages are not affected.</value>
   </data>
   <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve">
     <value>Skip beaten or completed NPCs</value>
@@ -532,9 +526,18 @@ Saucy cannot path there.</value>
     <value>Open card packs and sell spare cards</value>
   </data>
   <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
-    <value>Opens Triple Triad card packs in your bags while triad automation is idle. Cards already in your collection are sold for MGP at the Triple Triad trader: whenever the card selling window is open, and during the GATE runner once 5 or more spare copies pile up (needs Mapping the Realm). Cards not in your collection yet are never sold, nothing is discarded, and selling stops at the MGP cap.</value>
+    <value>Opens card packs in your bags and adds new cards to your collection. Spare copies are sold for MGP at the Triple Triad trader: whenever its selling window is open, and during the GATE runner once you have 5 or more. New cards are never sold, nothing is thrown away, and selling stops at the MGP cap.</value>
   </data>
   <data name="SellSpareCardsNow" xml:space="preserve">
     <value>Sell spare cards now</value>
+  </data>
+  <data name="ProfileDecksOnly" xml:space="preserve">
+    <value>Profile decks only</value>
+  </data>
+  <data name="RegisterWonCardsAutomatically" xml:space="preserve">
+    <value>Register won cards automatically</value>
+  </data>
+  <data name="RegisterWonCardsAutomaticallyHelp" xml:space="preserve">
+    <value>Adds card items in your bags to your collection while Saucy isn't playing Triple Triad.</value>
   </data>
 </root>

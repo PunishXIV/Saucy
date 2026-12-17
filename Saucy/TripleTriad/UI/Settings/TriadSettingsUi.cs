@@ -191,14 +191,13 @@ internal static class TriadSettingsUi
             TriadStrings.ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd);
 
         var autoRegister = C.AutoRegisterTriadCards;
-        if (ImGui.Checkbox("Register won cards automatically", ref autoRegister))
+        if (ImGui.Checkbox(TriadStrings.RegisterWonCardsAutomatically, ref autoRegister))
         {
             C.AutoRegisterTriadCards = autoRegister;
             C.Save();
         }
         ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            "Uses Triple Triad card items in your inventory that aren't in your collection yet, once triad automation is idle.");
+        ImGuiComponents.HelpMarker(TriadStrings.RegisterWonCardsAutomaticallyHelp);
 
         if (!C.ShowDebugUi)
         {
@@ -223,6 +222,22 @@ internal static class TriadSettingsUi
                 TriadSpareCards.StartFromButton();
             }
         }
+    }
+
+    private static void SetDeckSource(int from, int to)
+    {
+        C.UseCachedOptimizedDeckIfAvailable = to == 1;
+        C.AlwaysBuildOptimizedDeck = to == 2;
+        if (to == 2 || (from == 1 && to == 0))
+        {
+            TriadRun.ResetDeckOptimizerState();
+        }
+        else if (!TriadCardFarmSession.IsModeActive())
+        {
+            TriadRun.CancelDeckOptimizerJob(userCancelled: true);
+        }
+
+        C.Save();
     }
 
     private static void DrawDeckOptimizerSettings()
@@ -362,56 +377,21 @@ internal static class TriadSettingsUi
                 C.Save();
             }
 
-            var useCachedDeck = C.UseCachedOptimizedDeckIfAvailable;
-            if (ImGui.Checkbox(TriadStrings.UseCachedDeckIfAvailable, ref useCachedDeck))
-            {
-                if (useCachedDeck)
-                {
-                    C.UseCachedOptimizedDeckIfAvailable = true;
-                    C.AlwaysBuildOptimizedDeck = false;
-                    if (!TriadCardFarmSession.IsModeActive())
-                    {
-                        TriadRun.CancelDeckOptimizerJob(userCancelled: true);
-                    }
-                }
-                else
-                {
-                    C.UseCachedOptimizedDeckIfAvailable = false;
-                    TriadRun.ResetDeckOptimizerState();
-                }
-
-                C.Save();
-            }
-
+            var deckSource = C.AlwaysBuildOptimizedDeck ? 2 : C.UseCachedOptimizedDeckIfAvailable ? 1 : 0;
+            var picked = deckSource;
+            ImGui.RadioButton($"{TriadStrings.ProfileDecksOnly}###SaucyDeckSource0", ref picked, 0);
+            ImGui.RadioButton($"{TriadStrings.UseCachedDeckIfAvailable}###SaucyDeckSource1", ref picked, 1);
             ImGui.SameLine();
-            ImGuiComponents.HelpMarker(
-                TriadStrings.AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx);
-
-            var alwaysBuild = C.AlwaysBuildOptimizedDeck;
-            if (ImGui.Checkbox(TriadStrings.BuildOptimizedDeck, ref alwaysBuild))
-            {
-                if (alwaysBuild)
-                {
-                    C.AlwaysBuildOptimizedDeck = true;
-                    C.UseCachedOptimizedDeckIfAvailable = false;
-                    TriadRun.ResetDeckOptimizerState();
-                }
-                else
-                {
-                    C.AlwaysBuildOptimizedDeck = false;
-                    if (!TriadCardFarmSession.IsModeActive())
-                    {
-                        TriadRun.CancelDeckOptimizerJob(userCancelled: true);
-                    }
-                }
-
-                C.Save();
-            }
-
+            ImGuiComponents.HelpMarker(TriadStrings.AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx);
+            ImGui.RadioButton($"{TriadStrings.BuildOptimizedDeck}###SaucyDeckSource2", ref picked, 2);
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
                 Loc.Format(TriadStrings.AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx,
                     TriadOptimizedDeckCacheStore.RebuildAfterNewCardCount));
+            if (picked != deckSource)
+            {
+                SetDeckSource(deckSource, picked);
+            }
 
             if (C.AlwaysBuildOptimizedDeck)
             {
@@ -457,9 +437,6 @@ internal static class TriadSettingsUi
         }
 
         ImGui.TextUnformatted(TriadStrings.SelectDeck);
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM);
         ImGui.SetNextItemWidth(300f * ImGuiHelpers.GlobalScale);
         using var deckCombo = ImRaii.Combo("##SaucyDeckSelect", previewName);
         if (deckCombo)
@@ -622,9 +599,6 @@ internal static class TriadSettingsUi
             C.LogOutAfterTriadRun = logOutAfterRun;
             C.Save();
         }
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa);
     }
 
     public static void CommitDraftMatchCount()

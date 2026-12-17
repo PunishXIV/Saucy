@@ -44,18 +44,18 @@
   <data name="_1CachedDeck" xml:space="preserve"><value>キャッシュ済みデッキ 1 個</value></data>
   <data name="AcceptsMatchInvitesSelectsADeckAndPlaysThroughRematchesTurnO" xml:space="preserve"><value>対戦の招待を受け、デッキを選択し、再戦を続けます。対戦準備の前または最中に有効にしてください。</value></data>
   <data name="All" xml:space="preserve"><value>すべて</value></data>
-  <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve"><value>対戦準備時、このNPCとルールに合うキャッシュ済みデッキや既存の「NPC (Saucy)」プロフィールデッキがない場合、所持カードからデッキを作成します。そのNPC向けに前回作成してから新しいカードを {0} 枚以上入手している場合は再作成します。プロフィールのスロット5に保存して選択します。「キャッシュ済みデッキを使用」と併用できません。</value></data>
-  <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve"><value>対戦準備時、このNPCとルールに合うキャッシュ済みデッキがあればプロフィールのスロット5に読み込みます。自動選択ではプロフィールのデッキをシミュレーションし、初手の勝率が最も高いものを選びます。「最適化デッキを作成」と併用できません。</value></data>
+  <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve"><value>対戦準備時、所持カードからこのNPCとルールに最適なデッキを作成して選びます。前回の作成以降に新しいカードを{0}枚以上入手していなければ、前回のデッキを使います。プロフィールのスロット5のデッキを置き換えます。</value></data>
+  <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve"><value>対戦準備時、このNPCとルール向けにSaucyが以前作成したデッキがあれば読み込み、その上で最適なデッキを選びます。プロフィールのスロット5のデッキを置き換えます。</value></data>
   <data name="AutoPickBestDeck" xml:space="preserve"><value>最適なデッキを自動選択</value></data>
   <data name="BuildDeck" xml:space="preserve"><value>デッキを作成</value></data>
   <data name="BuildingDeckForX" xml:space="preserve"><value>{0} 用のデッキを作成中…</value></data>
   <data name="BuildOptimizedDeck" xml:space="preserve"><value>最適化デッキを作成</value></data>
-  <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve"><value>所持カードからデッキを作成し、プロフィールのスロット5に保存します。移動前に実行すると対戦準備時に使用できます。</value></data>
+  <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve"><value>移動前に実行すると対戦準備時に使えます。プロフィールのスロット5のデッキを置き換えます。</value></data>
   <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve"><value>キャッシュ済みデッキあり · 新しいデッキを生成中…</value></data>
   <data name="CachedDeckOutdatedGeneratingNew" xml:space="preserve"><value>キャッシュ済みデッキが古いため新規生成中…</value></data>
   <data name="Calculating" xml:space="preserve"><value>計算中…</value></data>
   <data name="CancelBuild" xml:space="preserve"><value>作成をキャンセル</value></data>
-  <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve"><value>バックグラウンドでのデッキ作成をこの時間でキャンセルします。デッキ選択時に完了していない場合、Saucy はプロフィール内で最適なデッキを使用します。デッキの準備ができるまでマップ移動を待機します。</value></data>
+  <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve"><value>バックグラウンドでのデッキ作成をこの時間でキャンセルします。デッキ選択時に完了していない場合、Saucyはプロフィール内で最適なデッキを使用します。移動前にデッキの完成を待ちます。</value></data>
   <data name="CardInfo" xml:space="preserve"><value>カード情報</value></data>
   <data name="Cards" xml:space="preserve"><value>カード</value></data>
   <data name="CardSearch" xml:space="preserve"><value>カード検索</value></data>
@@ -77,7 +77,6 @@
   <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve"><value>MappingTheRealm が使用する徒歩経路を探します。</value></data>
   <data name="FixedMatchCount" xml:space="preserve"><value>対戦回数を指定</value></data>
   <data name="GameRecommended" xml:space="preserve"><value>ゲームのおすすめ</value></data>
-  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve"><value>「ゲームのおすすめ」は現在の対戦に対する FFXIV 標準のデッキ提案を使います（Saucy のシミュレーションではありません）。</value></data>
   <data name="GameStats" xml:space="preserve"><value>ゲーム統計：</value></data>
   <data name="GoldSaucerCardSearchPanels" xml:space="preserve"><value>ゴールドソーサーのカード検索パネル</value></data>
   <data name="HideBeatenNPCs" xml:space="preserve"><value>撃破済みNPCを非表示</value></data>
@@ -98,7 +97,6 @@
   <data name="LoadingNPCData" xml:space="preserve"><value>NPC データを読み込み中…</value></data>
   <data name="LogInToViewCachedDecks" xml:space="preserve"><value>ログインするとキャッシュ済みデッキを表示できます。</value></data>
   <data name="LogOutWhenRunCompletes" xml:space="preserve"><value>実行完了時にログアウト</value></data>
-  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve"><value>実行終了時にゲームからログアウトします：指定対戦回数がゼロになったとき、カードドロップモードが発動したとき、またはカード収集が完了したとき。</value></data>
   <data name="MatchesLeftThisSessionX" xml:space="preserve"><value>今回の残り対戦数：{0}</value></data>
   <data name="MatchesTrackedX" xml:space="preserve"><value>記録した対戦数：{0}</value></data>
   <data name="MatchRegistrationOpen" xml:space="preserve"><value>（対戦受付が開いています）</value></data>
@@ -139,11 +137,11 @@
   <data name="OptimizerTimeoutMin" xml:space="preserve"><value>最適化のタイムアウト（分）</value></data>
   <data name="OptionalIntegrations" xml:space="preserve"><value>任意の連携</value></data>
   <data name="OptionalPluginsForPathingToNPCsOnTheMapTeleportingWhenNeeded" xml:space="preserve"><value>マップ上の NPC への移動、必要に応じたテレポ、Saucy からの解放クエスト開始に使う任意プラグイン。</value></data>
-  <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve"><value>最適化デッキ作成時の並列スレッド数（0 = 全コア）。</value></data>
+  <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve"><value>高いほどデッキ作成が速くなりますが、CPUを多く使います。ゲームがカクつく場合は下げてください。</value></data>
   <data name="PausedQuestionableIsRunning" xml:space="preserve"><value>一時停止中 — Questionable が実行中</value></data>
-  <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve"><value>Questionable (/qst) でクエスト中はバックグラウンドでのデッキ作成を一時停止します。NPC に挑戦した場合、対戦準備時には作成します。</value></data>
+  <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve"><value>一時停止するのはバックグラウンドのデッキ作成だけです。NPCに挑戦したときは、デッキを作成します。</value></data>
   <data name="PauseWhileQuestionableIsRunning" xml:space="preserve"><value>Questionable 実行中は一時停止</value></data>
-  <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve"><value>デッキ選択時にデッキを選びます。初期設定ではプロフィールデッキから初手の勝率が最も高いものを選択します。5枚のデッキがない場合、Saucy はゲーム内の「おすすめ」ボタンを使います。</value></data>
+  <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve"><value>デッキ選択時に、予想勝率が最も高いプロフィールデッキを選びます。5枚のデッキがない場合は、ゲームの「おすすめ」を使います。</value></data>
   <data name="PlaySoundWhenRunCompletes" xml:space="preserve"><value>実行完了時にサウンドを再生</value></data>
   <data name="PossibleDecksX" xml:space="preserve"><value>デッキ候補：{0}</value></data>
   <data name="PrerequisitesNotMetYetCheckQuestionableQst" xml:space="preserve"><value>前提条件が未達です（Questionable /qst を確認してください）。</value></data>
@@ -166,8 +164,8 @@
   <data name="ShowDeckAutomationMessagesInChat" xml:space="preserve"><value>デッキ自動化メッセージをチャットに表示</value></data>
   <data name="ShowInNPCTab" xml:space="preserve"><value>NPC タブに表示</value></data>
   <data name="ShowOnMap" xml:space="preserve"><value>マップに表示</value></data>
-  <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve"><value>ゴールドソーサーのカード UI の横に検索可能なカード一覧を表示します。「デッキ編集」も含みます（TriadBuddy 風の [No.1] 順）。カードコレクションのメイン画面にも NPC 検索を表示します。</value></data>
-  <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve"><value>[Saucy] のデッキ最適化、デッキ選択、プロフィール書き込みメッセージをチャットに表示します。ゲーム本来のメッセージ（例：「次の対戦で使用」）は非表示にしません。</value></data>
+  <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve"><value>ゲームのカード画面の横に検索可能なカード一覧を表示します（「デッキ編集」を含む）。カードコレクション画面にはNPC検索も表示します。</value></data>
+  <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve"><value>デッキの作成と選択に関するSaucyのメッセージをチャットに表示します。ゲーム本来のメッセージには影響しません。</value></data>
   <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve"><value>撃破済みまたは収集完了のNPCをスキップ</value></data>
   <data name="SkippedNPCBeatenOrAllCardsOwned" xml:space="preserve"><value>スキップしました — NPC 撃破済み、またはカードをすべて所持</value></data>
   <data name="StartAMatchWithAnNPCToSeeWhichCardsAreStillMissing" xml:space="preserve"><value>NPC と対戦すると不足カードを確認できます。</value></data>
@@ -208,9 +206,18 @@ Saucy は移動できません。</value></data>
     <value>カードパックを開けて余ったカードを売る</value>
   </data>
   <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
-    <value>トリプルトライアドの自動化が止まっている間に、所持品のトリプルトライアドのカードパックを開けます。登録済みのカードはトリプルトライアド・トレーダーで MGP に換えます。カード売却ウィンドウが開いているときと、GATE ランナー中に余ったカードが 5 枚以上たまったときです（Mapping the Realm が必要）。未登録のカードは売らず、何も捨てず、MGP の上限で売却を止めます。</value>
+    <value>所持品のカードパックを開け、新しいカードをコレクションに登録します。余ったカードはトリプルトライアド・トレーダーでMGPに換えます。売却ウィンドウが開いているときと、GATEランナー中に5枚以上たまったときです。新しいカードは売らず、何も捨てず、MGPの上限で売却を止めます。</value>
   </data>
   <data name="SellSpareCardsNow" xml:space="preserve">
     <value>余ったカードを今すぐ売る</value>
+  </data>
+  <data name="ProfileDecksOnly" xml:space="preserve">
+    <value>プロフィールデッキのみ</value>
+  </data>
+  <data name="RegisterWonCardsAutomatically" xml:space="preserve">
+    <value>獲得したカードを自動で登録</value>
+  </data>
+  <data name="RegisterWonCardsAutomaticallyHelp" xml:space="preserve">
+    <value>Saucyがトリプルトライアドをプレイしていない間に、所持品のカードをコレクションに登録します。</value>
   </data>
 </root>

@@ -141,7 +141,7 @@
     <value>High</value>
   </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
-    <value>How wide the hit zone is assumed to be. A miss rules out half this much on each side. Lower it if rounds end without any hit.</value>
+    <value>How big a step Saucy searches with. Lower it if rounds end without a hit.</value>
   </data>
   <data name="InQueue" xml:space="preserve">
     <value>In queue</value>
@@ -217,9 +217,6 @@
   </data>
   <data name="OffensiveItems" xml:space="preserve">
     <value>Offensive items</value>
-  </data>
-  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
-    <value>Only wins count toward the number of races.</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>Open window when a match starts</value>
@@ -321,13 +318,10 @@
     <value>Runs automatically when enabled. Plays the Air Force One ride-shooting minigame for you.</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
-    <value>Saucy tries to stay in or between these lanes.</value>
+    <value>Saucy tries to stay in or between these lanes. Lane 1 is the far left.</value>
   </data>
   <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
     <value>Saucy uses the enabled items when they help, for example attack items only when you're not in first place.</value>
-  </data>
-  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
-    <value>Saucy won't try to keep any particular lane.</value>
   </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>Select at least one GATE above.</value>
@@ -342,7 +336,7 @@
     <value>Show {0} more</value>
   </data>
   <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
-    <value>Spacing of the first swings when searching for the sweet spot. After a close hit, Saucy narrows in on its own. The default works for most setups.</value>
+    <value>How far apart the first swings are. The default works for most players.</value>
   </data>
   <data name="SpecificNumbers" xml:space="preserve">
     <value>Specific numbers</value>
@@ -450,7 +444,7 @@
     <value>Visit a summoning bell between GATEs when retainers are ready</value>
   </data>
   <data name="BellTripHelp" xml:space="preserve">
-    <value>Needs AutoRetainer. Only when the next GATE is at least 10 minutes away: finishes the current round, MappingTheRealm walks you to the nearest city summoning bell, AutoRetainer handles your retainers, then you return to the Gold Saucer.</value>
+    <value>Only when the next GATE is at least 10 minutes away. Saucy finishes the current round, visits the nearest city summoning bell, then brings you back to the Gold Saucer.</value>
   </data>
   <data name="Pacing" xml:space="preserve">
     <value>Pacing</value>
@@ -618,13 +612,13 @@
     <value>Answer the retiring questions for me</value>
   </data>
   <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
-    <value>At rank 40, the button also retires your chocobo and praises Dressage if it learned it. This cannot be undone. When off, Saucy opens the questions and you answer them yourself.</value>
+    <value>For the single-step button: at rank 40, Saucy retires your chocobo and praises Dressage if it learned it. This cannot be undone. When off, Saucy opens the retiring talk and you answer yourself. Automatic breeding always answers.</value>
   </data>
   <data name="BreedToPedigree9Automatically" xml:space="preserve">
     <value>Breed to pedigree 9 automatically</value>
   </data>
   <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
-    <value>Saucy does every step by itself: it buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. Retiring cannot be undone. While a fledgling is not ready yet, it runs GATEs. It pauses during duties and stays off after you log back in. It only trains with feed if you tick stats under Options.</value>
+    <value>Saucy does every step by itself: it buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. Retiring cannot be undone. It pauses during duties and stays off after you log back in.</value>
   </data>
   <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
     <value>Expected costs: {0} MGP and {1} gil, plus teleports and up to {2} MGP for Dressage III manuals.</value>
@@ -636,7 +630,7 @@
     <value>Train with Grade 3 feed at pedigree 9:</value>
   </data>
   <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
-    <value>Saucy uses the training sessions of your pedigree 9 chocobo on the ticked stats, always the lowest one first, until they are full. Each session uses one Grade 3 feed. There are only enough sessions to fill about three stats. Nothing ticked means no training.</value>
+    <value>Training sessions go to the ticked stats, lowest first, until they are full. There are only enough sessions to fill about three stats. Nothing ticked means no training.</value>
   </data>
   <data name="FeedTrainingUpToXMGP" xml:space="preserve">
     <value>Feed training: up to {0} MGP.</value>
@@ -663,7 +657,7 @@
     <value>Join Triple Triad Open Tournaments</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Every two hours, as soon as sign-up opens: finishes the current round, signs up, picks the Draft cards, plays all three rounds and comes back. A GATE that is already open is played first when sign-up stays open long enough, then the tournament. You cannot sign up while in a party. One tournament per sign-up.</value>
+    <value>Every two hours, when sign-up opens, Saucy finishes its current round, signs up, drafts, plays all three rounds and comes back. If a GATE is open and there is time, it plays the GATE first. You cannot sign up while in a party.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>At the Open Tournament</value>
@@ -807,13 +801,13 @@
     <value>Stop after the current task</value>
   </data>
   <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
-    <value>Finishes what it is doing now (the GATE, the tournament, the bell visit or the current round of a game), then stops the runner.</value>
+    <value>Saucy finishes the current GATE, tournament, bell visit or game round, then stops.</value>
   </data>
   <data name="CoveringPermissionsToCompare" xml:space="preserve">
     <value>Covering permissions to compare per pedigree</value>
   </data>
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
-    <value>At each pedigree Saucy buys this many covering permissions and breeds with the one whose genetic stars help most. Each costs MGP (640 at grade 1 up to 2,950 at grade 9) and needs a free bag slot. Set 1 to buy one and use it.</value>
+    <value>Saucy buys this many per pedigree and breeds with the one whose genetic stars help most. Each costs MGP (640 at grade 1 up to 2,950 at grade 9) and needs a free bag slot.</value>
   </data>
   <data name="GatesWhileWaiting" xml:space="preserve">
     <value>Play GATEs while the fledgling grows</value>
@@ -825,7 +819,7 @@
     <value>Discard leftover covering permissions</value>
   </data>
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
-    <value>After each cover, Saucy throws away the extra permissions of that grade it bought to compare. Your next chocobo is a higher grade and cannot use them, and they cannot be sold or traded. Grade 9 permissions are kept.</value>
+    <value>Happens after each cover. Your next chocobo is a higher grade and cannot use them, and they cannot be sold or traded. Grade 9 permissions are kept.</value>
   </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>Selling spare Triple Triad cards</value>

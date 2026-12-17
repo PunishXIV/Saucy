@@ -60,7 +60,7 @@ internal static class BreedingRun
         var chocobos = 1;
         for (var pedigree = Math.Max(1, first); pedigree < ChocoboBreedingPlan.MaxPedigree; pedigree++)
         {
-            mgp += StableErrand.PriceOf(RaceChocobo.PermissionId(pedigree, false));
+            mgp += StableErrand.PriceOf(RaceChocobo.PermissionId(pedigree, false)) * Math.Max(1, C.ChocoboRacing.PermissionsPerPedigree);
             gil += RaceChocobo.FeeAt(pedigree);
             chocobos++;
         }

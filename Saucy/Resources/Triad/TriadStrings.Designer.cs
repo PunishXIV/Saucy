@@ -261,12 +261,6 @@ namespace Saucy.Resources.Triad {
             }
         }
 
-        internal static string GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM {
-            get {
-                return ResourceManager.GetString("GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM", resourceCulture);
-            }
-        }
-
         internal static string GameStats {
             get {
                 return ResourceManager.GetString("GameStats", resourceCulture);
@@ -384,12 +378,6 @@ namespace Saucy.Resources.Triad {
         internal static string LogOutWhenRunCompletes {
             get {
                 return ResourceManager.GetString("LogOutWhenRunCompletes", resourceCulture);
-            }
-        }
-
-        internal static string LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa {
-            get {
-                return ResourceManager.GetString("LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa", resourceCulture);
             }
         }
 
@@ -1032,6 +1020,24 @@ namespace Saucy.Resources.Triad {
         internal static string SellSpareCardsNow {
             get {
                 return ResourceManager.GetString("SellSpareCardsNow", resourceCulture);
+            }
+        }
+
+        internal static string ProfileDecksOnly {
+            get {
+                return ResourceManager.GetString("ProfileDecksOnly", resourceCulture);
+            }
+        }
+
+        internal static string RegisterWonCardsAutomatically {
+            get {
+                return ResourceManager.GetString("RegisterWonCardsAutomatically", resourceCulture);
+            }
+        }
+
+        internal static string RegisterWonCardsAutomaticallyHelp {
+            get {
+                return ResourceManager.GetString("RegisterWonCardsAutomaticallyHelp", resourceCulture);
             }
         }
     }

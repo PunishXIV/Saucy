@@ -103,8 +103,6 @@ public partial class PluginUI
             C.Save();
         }
 
-        ImGuiComponents.HelpMarker(GamesStrings.OnlyWinsCountTowardTheNumberOfRaces);
-
         if (!ChocoboRacingSession.IsEnabled)
         {
             return;
@@ -157,7 +155,6 @@ public partial class PluginUI
             C.Save();
         }
 
-        ImGuiComponents.HelpMarker(GamesStrings.SaucyWontTryToKeepAnyParticularLane);
         if (RaceCfg.FreeLane)
         {
             return;

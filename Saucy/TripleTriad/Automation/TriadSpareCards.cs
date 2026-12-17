@@ -29,7 +29,9 @@ internal static unsafe class TriadSpareCards
     private const int MaxTries = 3;
     private const int PackIntervalMs = 2000;
     private const int ClickMs = 1500;
+    private const int SellClickMs = 500;
     private const int LimitMinutes = 5;
+    private const int PrepLimitMinutes = 2;
     private const float WalkRange = 15f;
     private const string ThrottleKey = "Saucy.SpareCards";
     private const uint CardSquareTraderId = 1010478;
@@ -49,6 +51,7 @@ internal static unsafe class TriadSpareCards
 
     private static Task? route;
     private static DateTime deadlineUtc;
+    private static DateTime prepUntilUtc;
     private static DateTime retryAfterUtc;
     private static bool hasTalked;
     private static DateTime closeSentUtc;
@@ -116,6 +119,7 @@ internal static unsafe class TriadSpareCards
         soldMgp = 0;
         sellTries.Clear();
         deadlineUtc = DateTime.UtcNow.AddMinutes(LimitMinutes);
+        prepUntilUtc = DateTime.UtcNow.AddMinutes(PrepLimitMinutes);
         IsRunning = true;
         Svc.Chat.Print(ChatStrings.GoingToTheTripleTriadTraderToSellSpareCards);
     }
@@ -202,6 +206,19 @@ internal static unsafe class TriadSpareCards
             AgentInventoryContext.Instance()->UseItem(itemId);
             return;
         }
+
+        if (!TriadCardTour.IsRunning)
+        {
+            TriadCardAutoRegister.TryRegisterNext(all: true);
+        }
+    }
+
+    private static bool HasPrepWork()
+    {
+        var inventory = InventoryManager.Instance();
+        return inventory != null &&
+               (GetPackIds().Any(id => inventory->GetInventoryItemCount(id) > 0 && packPausedUntil.GetValueOrDefault(id) <= DateTime.UtcNow) ||
+                TriadCardAutoRegister.HasCardToRegister(all: true));
     }
 
     private static HashSet<uint> GetPackIds() =>
@@ -227,7 +244,7 @@ internal static unsafe class TriadSpareCards
             return false;
         }
 
-        if (!EzThrottler.Throttle($"{ThrottleKey}.Sell", ClickMs))
+        if (!EzThrottler.Throttle($"{ThrottleKey}.Sell", SellClickMs))
         {
             return true;
         }
@@ -274,7 +291,7 @@ internal static unsafe class TriadSpareCards
     // List rows may not match the reader order: check the dialog's own item id so an unregistered card is never sold.
     private static void TickQuantityDialog(AtkUnitBase* dialog)
     {
-        if (pendingQuantity <= 0 || DateTime.UtcNow > pendingUntilUtc || !EzThrottler.Throttle($"{ThrottleKey}.Dialog", 500))
+        if (pendingQuantity <= 0 || DateTime.UtcNow > pendingUntilUtc)
         {
             return;
         }
@@ -293,6 +310,7 @@ internal static unsafe class TriadSpareCards
         Svc.Log.Info($"[Saucy] Selling {quantity}x Triple Triad card {card.CardId} (item {itemId}) for {quantity * card.SaleValue} MGP.");
         soldMgp += quantity * card.SaleValue;
         Fire(dialog, (uint)quantity, unsigned: false);
+        EzThrottler.Throttle($"{ThrottleKey}.Sell", SellClickMs, true);
     }
 
     private static void TickTrip()
@@ -323,6 +341,12 @@ internal static unsafe class TriadSpareCards
 
             retryAfterUtc = DateTime.UtcNow + RetryDelay;
             Stop();
+            return;
+        }
+
+        if (route == null && DateTime.UtcNow < prepUntilUtc && HasPrepWork())
+        {
+            TickOpenPacks();
             return;
         }
 
@@ -367,6 +391,7 @@ internal static unsafe class TriadSpareCards
         else if (route == null && Player.Interactable && !MappingTheRealm.IsPathing())
         {
             var position = LayoutPositions.Get(GoldSaucerTerritoryId, CardSquareTraderId);
+            deadlineUtc = DateTime.UtcNow.AddMinutes(LimitMinutes);
             route = position == Vector3.Zero
                 ? Task.CompletedTask
                 : MappingTheRealm.PathToInteractable(GoldSaucerTerritoryId, position, CardSquareTraderId, 2f);

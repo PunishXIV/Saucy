@@ -141,7 +141,7 @@
     <value>Élevé</value>
   </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
-    <value>Largeur supposée de la zone de frappe. Un coup manqué élimine la moitié de cette valeur de chaque côté. Réduisez-la si les manches se terminent sans aucune frappe.</value>
+    <value>Taille des pas de recherche de Saucy. Réduisez-la si les manches se terminent sans frappe.</value>
   </data>
   <data name="InQueue" xml:space="preserve">
     <value>En file d'attente</value>
@@ -217,9 +217,6 @@
   </data>
   <data name="OffensiveItems" xml:space="preserve">
     <value>Objets offensifs</value>
-  </data>
-  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
-    <value>Seules les victoires comptent dans le nombre de courses.</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>Ouvrir la fenêtre au début d’un match</value>
@@ -321,13 +318,10 @@
     <value>S’exécute automatiquement une fois activé. Joue pour vous au mini-jeu de tir à bord As de l’air.</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
-    <value>Saucy essaie de rester sur ces voies ou entre elles.</value>
+    <value>Saucy essaie de rester sur ces voies ou entre elles. La voie 1 est tout à gauche.</value>
   </data>
   <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
     <value>Saucy utilise les objets activés quand ils sont utiles, par exemple les objets offensifs seulement si vous n'êtes pas en tête.</value>
-  </data>
-  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
-    <value>Saucy n'essaiera pas de garder une voie précise.</value>
   </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>Sélectionnez au moins un JACTA ci-dessus.</value>
@@ -342,7 +336,7 @@
     <value>Afficher {0} de plus</value>
   </data>
   <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
-    <value>Écart entre les premiers coups lors de la recherche du point idéal. Après un coup proche, Saucy affine la recherche automatiquement. La valeur par défaut convient à la plupart des configurations.</value>
+    <value>Écart entre les premiers coups. La valeur par défaut convient à la plupart des joueurs.</value>
   </data>
   <data name="SpecificNumbers" xml:space="preserve">
     <value>Numéros précis</value>
@@ -450,7 +444,7 @@
     <value>Aller à une sonnette entre les JACTA quand les servants sont prêts</value>
   </data>
   <data name="BellTripHelp" xml:space="preserve">
-    <value>Nécessite AutoRetainer. Seulement si la prochaine JACTA est dans au moins 10 minutes : la partie en cours se termine, MappingTheRealm vous mène à la sonnette de ville la plus proche, AutoRetainer gère vos servants, puis retour au Gold Saucer.</value>
+    <value>Seulement si la prochaine JACTA est dans au moins 10 minutes. Saucy termine la partie en cours, se rend à la sonnette de ville la plus proche, puis vous ramène au Gold Saucer.</value>
   </data>
   <data name="Pacing" xml:space="preserve">
     <value>Rythme</value>
@@ -618,13 +612,13 @@
     <value>Répondre à ma place aux questions de mise à la retraite</value>
   </data>
   <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
-    <value>Au rang 40, le bouton met aussi votre chocobo à la retraite et félicite son « Gain d’expérience accru » s’il l’a appris. Cette action est irréversible. Si l’option est désactivée, Saucy ouvre les questions et vous y répondez vous-même.</value>
+    <value>Pour le bouton d’étape unique : au rang 40, Saucy met votre chocobo à la retraite et félicite son « Gain d’expérience accru » s’il l’a appris. Cette action est irréversible. Si l’option est désactivée, Saucy ouvre la discussion et vous répondez vous-même. L’élevage automatique répond toujours.</value>
   </data>
   <data name="BreedToPedigree9Automatically" xml:space="preserve">
     <value>Élever automatiquement jusqu’au pedigree 9</value>
   </data>
   <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
-    <value>Saucy effectue chaque étape : achat, enregistrement, apprentissage, courses, mise à la retraite et saillies, jusqu’à obtenir un chocobo de pedigree 9 au rang 50. La mise à la retraite est irréversible. Tant qu’un jeune chocobo n’est pas prêt, Saucy participe aux GATE. Il se met en pause pendant les missions et reste arrêté après une reconnexion. L’entraînement au fourrage n’a lieu que si vous cochez des attributs dans les options.</value>
+    <value>Saucy effectue chaque étape : achat, enregistrement, apprentissage, courses, mise à la retraite et saillies, jusqu’à obtenir un chocobo de pedigree 9 au rang 50. La mise à la retraite est irréversible. Il se met en pause pendant les missions et reste arrêté après une reconnexion.</value>
   </data>
   <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
     <value>Coûts prévus : {0} MGP et {1} gils, plus les téléportations et jusqu’à {2} MGP de manuels « Gain d’expérience accru III ».</value>
@@ -636,7 +630,7 @@
     <value>Entraîner avec du fourrage EX-III au pedigree 9 :</value>
   </data>
   <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
-    <value>Saucy utilise les sessions d’entraînement de votre chocobo de pedigree 9 pour les attributs cochés, toujours le plus bas en premier, jusqu’à leur maximum. Chaque session consomme un fourrage EX-III. Les sessions ne suffisent que pour environ trois attributs. Sans sélection, aucun entraînement n’a lieu.</value>
+    <value>Les sessions vont aux attributs cochés, le plus bas d’abord, jusqu’à ce qu’ils soient au maximum. Il n’y a assez de sessions que pour environ trois attributs. Rien de coché, pas d’entraînement.</value>
   </data>
   <data name="FeedTrainingUpToXMGP" xml:space="preserve">
     <value>Entraînement au fourrage : jusqu’à {0} MGP.</value>
@@ -663,7 +657,7 @@
     <value>Participer aux tournois officiels de Triple Triade</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>Toutes les deux heures, dès l’ouverture des inscriptions : termine la partie en cours, vous inscrit, choisit les cartes, joue les trois manches puis revient. Un JACTA déjà ouvert est joué d’abord si les inscriptions restent ouvertes assez longtemps, puis le tournoi. L’inscription est impossible en équipe. Un tournoi par période d’inscription.</value>
+    <value>Toutes les deux heures, dès l’ouverture des inscriptions, Saucy termine la partie en cours, vous inscrit, choisit les cartes, joue les trois manches puis revient. Si une JACTA est ouverte et qu’il reste assez de temps, il la joue d’abord. L’inscription est impossible en équipe.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>Au tournoi officiel</value>
@@ -807,13 +801,13 @@
     <value>Arrêter après la tâche en cours</value>
   </data>
   <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
-    <value>Termine ce qui est en cours (JACTA, tournoi, passage à la sonnette ou manche en cours), puis s'arrête.</value>
+    <value>Saucy termine la JACTA, le tournoi, la visite à la sonnette ou la manche en cours, puis s’arrête.</value>
   </data>
   <data name="CoveringPermissionsToCompare" xml:space="preserve">
     <value>Permis de saillie à comparer par pedigree</value>
   </data>
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
-    <value>À chaque pedigree, Saucy achète ce nombre de permis de saillie et accouple avec celui dont les étoiles génétiques aident le plus. Chacun coûte des PGS (640 au grade 1 jusqu’à 2 950 au grade 9) et demande un emplacement libre. Avec 1, il en achète un et l’utilise.</value>
+    <value>Saucy en achète autant par pedigree et accouple avec celui dont les étoiles génétiques aident le plus. Chacun coûte des PGS (640 au grade 1 jusqu’à 2 950 au grade 9) et demande un emplacement libre.</value>
   </data>
   <data name="GatesWhileWaiting" xml:space="preserve">
     <value>Faire des JACTA pendant que le poussin grandit</value>
@@ -825,7 +819,7 @@
     <value>Jeter les permis de saillie restants</value>
   </data>
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
-    <value>Après chaque saillie, Saucy jette les permis de ce grade achetés en trop pour comparer. Votre prochain chocobo est d’un grade supérieur et ne peut pas les utiliser, et ils ne se vendent ni ne s’échangent. Les permis de grade 9 sont conservés.</value>
+    <value>Après chaque saillie. Votre prochain chocobo est d’un grade supérieur et ne peut pas les utiliser, et ils ne se vendent ni ne s’échangent. Les permis de grade 9 sont conservés.</value>
   </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>Vente des cartes de Triple Triade en trop</value>

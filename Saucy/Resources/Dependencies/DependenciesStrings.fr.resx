@@ -51,7 +51,7 @@
     <value>Ajouter {0} aux dépôts de plugins personnalisés.</value>
   </data>
   <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
-    <value>Après avoir joué un moment, suspendez les nouvelles parties pour faire une courte pause. Les parties en cours peuvent se terminer.</value>
+    <value>La partie en cours se termine avant la pause.</value>
   </data>
   <data name="BreakLengthMinutes" xml:space="preserve">
     <value>Durée de la pause (minutes)</value>
@@ -87,7 +87,7 @@
     <value>Ouvrir l'installateur</value>
   </data>
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
-    <value>Plugin facultatif pour automatiser les expéditions des servants.</value>
+    <value>Nécessaires pour les visites à la sonnette.</value>
   </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>Temps de jeu avant la pause (minutes)</value>
@@ -111,7 +111,7 @@
     <value>Aller à une sonnette quand les servants sont prêts</value>
   </data>
   <data name="BellTripArcadeHelp" xml:space="preserve">
-    <value>Nécessite AutoRetainer et MappingTheRealm. Entre deux parties, Saucy termine la partie en cours, utilise une sonnette à portée ou vous mène à la sonnette de ville la plus proche, laisse AutoRetainer gérer vos servants, puis vous ramène à cette machine.</value>
+    <value>Entre deux parties, Saucy utilise une sonnette proche ou vous mène à la sonnette de ville la plus proche, puis revient à cette machine et continue.</value>
   </data>
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>Vous mène à la sonnette la plus proche et vous ramène.</value>

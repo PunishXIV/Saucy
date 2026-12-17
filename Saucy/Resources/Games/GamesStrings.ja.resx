@@ -141,7 +141,7 @@
     <value>高</value>
   </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
-    <value>当たり判定の幅の想定値です。外れると左右それぞれこの半分の範囲を除外します。当たりがないままラウンドが終わる場合は値を下げてください。</value>
+    <value>Saucyが探すときの刻み幅です。当たりがないままラウンドが終わる場合は値を下げてください。</value>
   </data>
   <data name="InQueue" xml:space="preserve">
     <value>申請中</value>
@@ -217,9 +217,6 @@
   </data>
   <data name="OffensiveItems" xml:space="preserve">
     <value>攻撃アイテム</value>
-  </data>
-  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
-    <value>勝利したレースだけを回数に数えます。</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>対戦開始時にウィンドウを開く</value>
@@ -321,13 +318,10 @@
     <value>有効にすると自動でプレイし、出撃！ エアフォースパイロットのライドシューティングを代行します。</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
-    <value>Saucyはこのレーン上かその間にとどまろうとします。</value>
+    <value>Saucyはこのレーン上かその間にとどまろうとします。レーン1は一番左です。</value>
   </data>
   <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
     <value>Saucyは有効にしたアイテムを役立つときに使います。例えば攻撃アイテムは1位でないときだけ使います。</value>
-  </data>
-  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
-    <value>Saucyは特定のレーンを維持しようとしません。</value>
   </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>上からG.A.T.E.を1つ以上選択してください。</value>
@@ -342,7 +336,7 @@
     <value>さらに{0}件表示</value>
   </data>
   <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
-    <value>最適な位置を探すときの最初のスイング間隔です。惜しい結果の後はSaucyが自動で範囲を絞ります。通常はデフォルト値で問題ありません。</value>
+    <value>最初のスイングの間隔です。通常はデフォルト値で問題ありません。</value>
   </data>
   <data name="SpecificNumbers" xml:space="preserve">
     <value>番号を指定</value>
@@ -450,7 +444,7 @@
     <value>リテイナーの準備ができたら、G.A.T.E.の合間に呼び鈴へ立ち寄る</value>
   </data>
   <data name="BellTripHelp" xml:space="preserve">
-    <value>AutoRetainerが必要です。次のG.A.T.E.まで10分以上ある場合のみ：現在のラウンドを終えてから、MappingTheRealmで最寄りの街の呼び鈴へ移動し、AutoRetainerがリテイナーを処理した後、ゴールドソーサーへ戻ります。</value>
+    <value>次のG.A.T.E.まで10分以上ある場合のみ。現在のラウンドを終えてから最寄りの街の呼び鈴へ行き、ゴールドソーサーへ戻ります。</value>
   </data>
   <data name="Pacing" xml:space="preserve">
     <value>ペース配分</value>
@@ -618,13 +612,13 @@
     <value>引退時の質問に代わりに答える</value>
   </data>
   <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
-    <value>ランク40になると、ボタンでチョコボの引退まで行い、「経験値アップ」を覚えていれば褒めます。この操作は取り消せません。オフの場合は質問を開くところまで行い、答えるのは自分です。</value>
+    <value>1ステップずつ進めるボタン用：ランク40でチョコボを引退させ、「経験値アップ」を覚えていれば褒めます。この操作は取り消せません。オフの場合は会話を開くところまで行い、答えるのは自分です。自動交配では常に答えます。</value>
   </data>
   <data name="BreedToPedigree9Automatically" xml:space="preserve">
     <value>血統レベル9まで自動で育成</value>
   </data>
   <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
-    <value>購入、登録、アビリティの習得、レース、引退、交配まで、血統レベル9のチョコボがランク50になるまで全て自動で行います。引退は取り消せません。新羽チョコボを待つ間はG.A.T.E.に参加します。コンテンツ中は一時停止し、再ログイン後はオフのままです。フォダーでの調教は、オプションで能力を選んだ場合のみ行います。</value>
+    <value>購入、登録、アビリティの習得、レース、引退、交配まで、血統レベル9のチョコボがランク50になるまで全て自動で行います。引退は取り消せません。コンテンツ中は一時停止し、再ログイン後はオフのままです。</value>
   </data>
   <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
     <value>予想費用：{0} MGPと{1}ギル。別途テレポ代と、「経験値アップIII」の教本に最大{2} MGP。</value>
@@ -636,7 +630,7 @@
     <value>血統レベル9でG3フォダーを使って調教する能力：</value>
   </data>
   <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
-    <value>血統レベル9のチョコボの調教回数を、選んだ能力のうち最も低いものから順に、最大になるまで使います。1回につきG3フォダーを1個使います。回数は約3つの能力を最大にできる分しかありません。何も選ばなければ調教しません。</value>
+    <value>調教はチェックした能力の低いものから順に、最大になるまで行います。調教回数は3つほどの能力を最大にする分しかありません。何もチェックしなければ調教しません。</value>
   </data>
   <data name="FeedTrainingUpToXMGP" xml:space="preserve">
     <value>フォダーでの調教：最大{0} MGP。</value>
@@ -663,7 +657,7 @@
     <value>トリプルトライアドのオフィシャルトーナメントに参加する</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。受付時間に余裕があれば、開催中のG.A.T.E.を先にプレイしてからトーナメントに参加します。パーティを組んでいる間は参加登録できません。参加は受付ごとに1回です。</value>
+    <value>2時間ごとに、受付が始まり次第、現在のラウンドを終えて参加登録し、カードを選んで3回戦すべてをプレイし、戻ってきます。G.A.T.E.が開催中で時間に余裕があれば、先にG.A.T.E.をプレイします。パーティを組んでいる間は参加登録できません。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>オフィシャルトーナメントに参加中</value>
@@ -807,13 +801,13 @@
     <value>現在の作業が終わったら停止</value>
   </data>
   <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
-    <value>進行中の作業（G.A.T.E.、トーナメント、呼び鈴、ゲームの現在のラウンド）を終えてから停止します。</value>
+    <value>今のG.A.T.E.、トーナメント、呼び鈴、またはゲームのラウンドを終えてから止まります。</value>
   </data>
   <data name="CoveringPermissionsToCompare" xml:space="preserve">
     <value>血統ごとに比較する交配許可証の数</value>
   </data>
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
-    <value>各血統レベルでこの数だけ交配許可証を購入し、遺伝の星が最も良いものと交配します。1枚ごとにMGPがかかり（グレード1で640～グレード9で2,950）、空きの所持枠が必要です。1にすると1枚買ってそのまま使います。</value>
+    <value>血統レベルごとにこの数だけ購入し、遺伝の星が最も良いものと交配します。1枚ごとにMGPがかかり（グレード1で640～グレード9で2,950）、空きの所持枠が必要です。</value>
   </data>
   <data name="GatesWhileWaiting" xml:space="preserve">
     <value>雛が育つ間にG.A.T.E.に参加する</value>
@@ -825,7 +819,7 @@
     <value>余った交配許可証を捨てる</value>
   </data>
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
-    <value>交配のたびに、比較用に買ったその等級の余りの許可証を捨てます。次のチョコボは等級が上がるため使えず、売却も取引もできません。グレード9の許可証は残します。</value>
+    <value>交配のたびに行います。次のチョコボは等級が上がるため使えず、売却も取引もできません。グレード9の許可証は残します。</value>
   </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>余ったトリプルトライアドのカードを売却中</value>

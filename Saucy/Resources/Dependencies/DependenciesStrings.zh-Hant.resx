@@ -51,7 +51,7 @@
     <value>將 {0} 新增至自訂插件庫。</value>
   </data>
   <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
-    <value>遊玩一段時間後，暫停開始新對局以稍作休息。進行中的對局仍可完成。</value>
+    <value>休息前會先打完目前這一局。</value>
   </data>
   <data name="BreakLengthMinutes" xml:space="preserve">
     <value>休息時間（分鐘）</value>
@@ -87,7 +87,7 @@
     <value>開啟安裝器</value>
   </data>
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
-    <value>用於雇員探險自動化的選用插件。</value>
+    <value>前往傳喚鈴時需要。</value>
   </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>休息前遊玩時間（分鐘）</value>
@@ -111,7 +111,7 @@
     <value>雇員就緒時前往傳喚鈴</value>
   </data>
   <data name="BellTripArcadeHelp" xml:space="preserve">
-    <value>需要 AutoRetainer 和 MappingTheRealm。在兩局之間，Saucy 會先打完目前這一局，使用範圍內的傳喚鈴或帶你前往最近的城市傳喚鈴，由 AutoRetainer 處理雇員，然後帶你回到這台機器繼續。</value>
+    <value>在兩局之間，Saucy 會使用附近的傳喚鈴或帶你前往最近的城市傳喚鈴，然後回到這台機器繼續。</value>
   </data>
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>帶你前往最近的傳喚鈴並返回。</value>

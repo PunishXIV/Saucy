@@ -141,7 +141,7 @@
     <value>높음</value>
   </data>
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
-    <value>판정 구역의 예상 너비입니다. 빗나가면 양쪽에서 이 값의 절반만큼 범위를 제외합니다. 맞히지 못한 채 라운드가 끝나면 값을 낮추세요.</value>
+    <value>Saucy가 찾을 때 이동하는 간격입니다. 맞히지 못한 채 라운드가 끝나면 값을 낮추세요.</value>
   </data>
   <data name="InQueue" xml:space="preserve">
     <value>신청 중</value>
@@ -217,9 +217,6 @@
   </data>
   <data name="OffensiveItems" xml:space="preserve">
     <value>공격 아이템</value>
-  </data>
-  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
-    <value>승리한 레이스만 횟수에 포함합니다.</value>
   </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>대전 시작 시 창 열기</value>
@@ -321,13 +318,10 @@
     <value>활성화하면 자동으로 실행합니다. 에어포스 원 라이드 슈팅 미니게임을 대신 진행합니다.</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
-    <value>Saucy가 이 레인 안이나 사이에 머무르려고 합니다.</value>
+    <value>Saucy가 이 레인 안이나 사이에 머무르려고 합니다. 1번 레인이 가장 왼쪽입니다.</value>
   </data>
   <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
     <value>Saucy는 활성화한 아이템을 도움이 될 때 사용합니다. 예를 들어 공격 아이템은 1위가 아닐 때만 사용합니다.</value>
-  </data>
-  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
-    <value>Saucy가 특정 레인을 유지하려 하지 않습니다.</value>
   </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>위에서 GATE를 하나 이상 선택하세요.</value>
@@ -342,7 +336,7 @@
     <value>{0}개 더 보기</value>
   </data>
   <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
-    <value>최적 지점을 찾을 때 처음 휘두르는 간격입니다. 근접 판정 후에는 Saucy가 자동으로 범위를 좁힙니다. 기본값은 대부분의 환경에 적합합니다.</value>
+    <value>처음 휘두르는 간격입니다. 대부분은 기본값이면 충분합니다.</value>
   </data>
   <data name="SpecificNumbers" xml:space="preserve">
     <value>지정 번호</value>
@@ -450,7 +444,7 @@
     <value>집사가 준비되면 G.A.T.E. 사이에 호출벨 방문</value>
   </data>
   <data name="BellTripHelp" xml:space="preserve">
-    <value>AutoRetainer가 필요합니다. 다음 G.A.T.E.까지 10분 이상 남았을 때만: 현재 라운드를 마치고 MappingTheRealm으로 가장 가까운 도시 호출벨로 이동해 AutoRetainer가 집사를 처리한 뒤 골드 소서로 돌아옵니다.</value>
+    <value>다음 G.A.T.E.까지 10분 이상 남았을 때만 갑니다. 현재 라운드를 마치고 가장 가까운 도시 호출벨에 들른 뒤 골드 소서로 돌아옵니다.</value>
   </data>
   <data name="Pacing" xml:space="preserve">
     <value>페이스 조절</value>
@@ -618,13 +612,13 @@
     <value>은퇴 질문에 대신 대답하기</value>
   </data>
   <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
-    <value>랭크 40이 되면 버튼이 초코보 은퇴까지 진행하고, 경험치 증가 능력을 배웠다면 칭찬합니다. 되돌릴 수 없습니다. 끄면 Saucy가 질문까지만 열고 직접 대답합니다.</value>
+    <value>단계별 버튼용: 랭크 40이 되면 Saucy가 초코보를 은퇴시키고, 경험치 증가 능력을 배웠다면 칭찬합니다. 되돌릴 수 없습니다. 끄면 Saucy가 대화까지만 열고 직접 대답합니다. 자동 교배는 항상 대답합니다.</value>
   </data>
   <data name="BreedToPedigree9Automatically" xml:space="preserve">
     <value>혈통 레벨 9까지 자동 육성</value>
   </data>
   <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
-    <value>구입, 등록, 능력 습득, 레이스, 은퇴, 교배까지 혈통 레벨 9 초코보가 랭크 50이 될 때까지 모두 자동으로 진행합니다. 은퇴는 되돌릴 수 없습니다. 새끼 초코보를 기다리는 동안 GATE에 참가합니다. 임무 중에는 일시 중지되고, 다시 로그인하면 꺼진 상태로 있습니다. 사료 훈련은 옵션에서 능력치를 선택한 경우에만 합니다.</value>
+    <value>구입, 등록, 능력 습득, 레이스, 은퇴, 교배까지 혈통 레벨 9 초코보가 랭크 50이 될 때까지 모두 자동으로 진행합니다. 은퇴는 되돌릴 수 없습니다. 임무 중에는 일시 중지되고, 다시 로그인하면 꺼진 상태로 있습니다.</value>
   </data>
   <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
     <value>예상 비용: {0} MGP와 {1}길, 그리고 텔레포 비용과 능력 교본에 최대 {2} MGP.</value>
@@ -636,7 +630,7 @@
     <value>혈통 레벨 9에서 3등급 사료로 훈련할 능력치:</value>
   </data>
   <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
-    <value>혈통 레벨 9 초코보의 훈련 횟수를 선택한 능력치 중 가장 낮은 것부터 가득 찰 때까지 사용합니다. 훈련 1회마다 3등급 사료 1개를 씁니다. 횟수는 약 세 가지 능력치를 채울 만큼만 있습니다. 선택하지 않으면 훈련하지 않습니다.</value>
+    <value>훈련은 선택한 능력치 중 가장 낮은 것부터 가득 찰 때까지 합니다. 훈련 횟수는 능력치 3개 정도를 채울 만큼만 있습니다. 아무것도 선택하지 않으면 훈련하지 않습니다.</value>
   </data>
   <data name="FeedTrainingUpToXMGP" xml:space="preserve">
     <value>사료 훈련: 최대 {0} MGP.</value>
@@ -663,7 +657,7 @@
     <value>트리플 트라이어드 오픈 토너먼트 참가</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>2시간마다 접수가 시작되면 현재 라운드를 마치고 참가 신청을 한 뒤, 카드를 고르고 세 라운드를 모두 플레이하고 돌아옵니다. 접수 시간이 충분하면 이미 열린 G.A.T.E.를 먼저 플레이한 뒤 토너먼트에 참가합니다. 파티 중에는 참가 신청을 할 수 없습니다. 접수마다 한 번만 참가합니다.</value>
+    <value>2시간마다 접수가 시작되면 현재 라운드를 마치고 참가 신청을 한 뒤, 카드를 고르고 세 라운드를 모두 플레이하고 돌아옵니다. G.A.T.E.가 열려 있고 시간이 충분하면 G.A.T.E.를 먼저 플레이합니다. 파티 중에는 참가 신청을 할 수 없습니다.</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>오픈 토너먼트 참가 중</value>
@@ -807,13 +801,13 @@
     <value>현재 작업 후 중지</value>
   </data>
   <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
-    <value>진행 중인 작업(G.A.T.E., 토너먼트, 호출벨 방문, 게임의 현재 라운드)을 마친 뒤 중지합니다.</value>
+    <value>진행 중인 G.A.T.E., 토너먼트, 호출벨 방문 또는 게임 라운드를 마친 뒤 멈춥니다.</value>
   </data>
   <data name="CoveringPermissionsToCompare" xml:space="preserve">
     <value>혈통마다 비교할 교배 허가증 수</value>
   </data>
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
-    <value>혈통 레벨마다 이만큼 교배 허가증을 구입하고, 유전 별이 가장 좋은 것과 교배합니다. 한 장마다 MGP가 들고(1등급 640 ~ 9등급 2,950) 빈 소지품 칸이 필요합니다. 1이면 한 장을 사서 바로 사용합니다.</value>
+    <value>혈통 레벨마다 이만큼 구입하고, 유전 별이 가장 좋은 것과 교배합니다. 한 장마다 MGP가 들고(1등급 640 ~ 9등급 2,950) 빈 소지품 칸이 필요합니다.</value>
   </data>
   <data name="GatesWhileWaiting" xml:space="preserve">
     <value>새끼가 자라는 동안 GATE 참여</value>
@@ -825,7 +819,7 @@
     <value>남은 교배 허가증 버리기</value>
   </data>
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
-    <value>교배할 때마다 비교용으로 산 해당 등급의 남은 허가증을 버립니다. 다음 초코보는 등급이 높아 사용할 수 없고, 팔거나 거래할 수도 없습니다. 9등급 허가증은 남겨 둡니다.</value>
+    <value>교배할 때마다 합니다. 다음 초코보는 등급이 높아 사용할 수 없고, 팔거나 거래할 수도 없습니다. 9등급 허가증은 남겨 둡니다.</value>
   </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>남는 트리플 트라이어드 카드 판매 중</value>

@@ -51,7 +51,7 @@
     <value>{0}을(를) 사용자 지정 플러그인 저장소에 추가합니다.</value>
   </data>
   <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
-    <value>한동안 플레이한 뒤 새 게임 시작을 잠시 멈춥니다. 진행 중인 게임은 계속 완료할 수 있습니다.</value>
+    <value>휴식 전에 진행 중인 게임은 끝까지 합니다.</value>
   </data>
   <data name="BreakLengthMinutes" xml:space="preserve">
     <value>휴식 시간(분)</value>
@@ -87,7 +87,7 @@
     <value>설치 관리자 열기</value>
   </data>
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
-    <value>집사 수행 자동화를 위한 선택 플러그인입니다.</value>
+    <value>호출벨 방문에 필요합니다.</value>
   </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>휴식 전 플레이 시간(분)</value>
@@ -111,7 +111,7 @@
     <value>집사가 준비되면 호출벨 방문</value>
   </data>
   <data name="BellTripArcadeHelp" xml:space="preserve">
-    <value>AutoRetainer와 MappingTheRealm이 필요합니다. 게임 사이에 현재 라운드를 마치고, 범위 안의 호출벨이나 가장 가까운 도시 호출벨로 이동해 AutoRetainer가 집사를 처리한 뒤 이 기계로 돌아와 계속합니다.</value>
+    <value>라운드 사이에 근처 호출벨을 쓰거나 가장 가까운 도시 호출벨로 이동한 뒤, 이 기계로 돌아와 계속합니다.</value>
   </data>
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>가장 가까운 호출벨까지 이동했다가 돌아옵니다.</value>

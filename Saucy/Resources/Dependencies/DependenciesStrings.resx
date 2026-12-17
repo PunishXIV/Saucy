@@ -51,7 +51,7 @@
     <value>Add {0} to Custom Plugin Repositories.</value>
   </data>
   <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
-    <value>After playing for a while, pause starting new games for a short break. Current games can still finish.</value>
+    <value>The current game finishes before the break starts.</value>
   </data>
   <data name="BreakLengthMinutes" xml:space="preserve">
     <value>Break length (minutes)</value>
@@ -87,7 +87,7 @@
     <value>Open installer</value>
   </data>
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
-    <value>Optional plugin for retainer venture automation.</value>
+    <value>Needed for summoning bell visits.</value>
   </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>Play time before break (minutes)</value>
@@ -111,7 +111,7 @@
     <value>Visit a summoning bell when retainers are ready</value>
   </data>
   <data name="BellTripArcadeHelp" xml:space="preserve">
-    <value>Needs AutoRetainer and MappingTheRealm. Between games, Saucy finishes the current round, uses a bell in range or walks you to the nearest city summoning bell, lets AutoRetainer handle your retainers, then brings you back to this machine and carries on.</value>
+    <value>Between rounds, Saucy uses a nearby summoning bell or walks you to the nearest city one, then comes back to this machine and carries on.</value>
   </data>
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>Walks you to the nearest summoning bell and back.</value>

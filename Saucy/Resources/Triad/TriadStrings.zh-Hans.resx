@@ -51,10 +51,10 @@
     <value>全部</value>
   </data>
   <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve">
-    <value>对局准备时，如果没有适用于此 NPC 和规则的有效缓存或“NPC (Saucy)”配置卡组，则用你拥有的卡牌构建一套。若自上次为该 NPC 构建以来新获得 {0} 张或更多卡牌，则会重新构建。保存到配置槽位 5 并选中。不能与“优先使用缓存卡组”同时启用。</value>
+    <value>对局准备时，用你拥有的卡牌为此 NPC 和规则构建最佳卡组并选中。除非此后新获得 {0} 张或更多卡牌，否则沿用上次的卡组。会替换配置槽位 5 中的卡组。</value>
   </data>
   <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve">
-    <value>对局准备时，如果存在匹配此 NPC 和规则的缓存卡组，则将其载入配置槽位 5。自动选择仍会模拟你的配置卡组并挑选起手胜率最高的一套。不能与“构建优化卡组”同时启用。</value>
+    <value>对局准备时，如果有 Saucy 之前为此 NPC 和规则构建的卡组，就载入它，然后仍会挑选你最好的卡组。会替换配置槽位 5 中的卡组。</value>
   </data>
   <data name="AutoPickBestDeck" xml:space="preserve">
     <value>自动选择最佳卡组</value>
@@ -69,7 +69,7 @@
     <value>构建优化卡组</value>
   </data>
   <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve">
-    <value>用你拥有的卡牌构建一套卡组并保存到配置槽位 5。建议在出发前运行，以便对局准备时可直接使用。</value>
+    <value>建议在出发前运行，以便对局准备时可直接使用。会替换配置槽位 5 中的卡组。</value>
   </data>
   <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve">
     <value>已有缓存卡组 · 仍在生成新卡组…</value>
@@ -84,7 +84,7 @@
     <value>取消构建</value>
   </data>
   <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve">
-    <value>后台卡组构建超过该时长后自动取消。如果到选择卡组时仍未完成，Saucy 会回退到你最优的配置卡组。地图导航会等到卡组就绪后再出发。</value>
+    <value>后台卡组构建超过该时长后自动取消。如果到选择卡组时仍未完成，Saucy 会改用你最优的配置卡组。Saucy 会等卡组就绪后再出发。</value>
   </data>
   <data name="CardInfo" xml:space="preserve">
     <value>卡牌信息</value>
@@ -149,9 +149,6 @@
   <data name="GameRecommended" xml:space="preserve">
     <value>游戏推荐</value>
   </data>
-  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve">
-    <value>游戏推荐使用 FFXIV 内置的当前对局卡组建议（而非 Saucy 模拟）。</value>
-  </data>
   <data name="GameStats" xml:space="preserve">
     <value>对局统计：</value>
   </data>
@@ -211,9 +208,6 @@
   </data>
   <data name="LogOutWhenRunCompletes" xml:space="preserve">
     <value>运行完成后登出</value>
-  </data>
-  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve">
-    <value>运行结束时登出游戏：固定对局次数归零、卡牌掉落模式触发或收卡完成。</value>
   </data>
   <data name="MatchesLeftThisSessionX" xml:space="preserve">
     <value>本次运行剩余对局：{0}</value>
@@ -336,19 +330,19 @@
     <value>可选插件：用于在地图上寻路至 NPC、按需传送，以及从 Saucy 启动解锁任务。</value>
   </data>
   <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve">
-    <value>构建优化卡组时的并行线程数（0 = 全部核心）。</value>
+    <value>越高构建卡组越快，但占用更多 CPU。游戏卡顿时请调低。</value>
   </data>
   <data name="PausedQuestionableIsRunning" xml:space="preserve">
     <value>已暂停——Questionable 正在运行</value>
   </data>
   <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve">
-    <value>当 Questionable（/qst）执行任务时暂停后台卡组构建。挑战 NPC 时对局准备阶段仍会构建。</value>
+    <value>只暂停后台卡组构建。向 NPC 挑战时仍会构建卡组。</value>
   </data>
   <data name="PauseWhileQuestionableIsRunning" xml:space="preserve">
     <value>Questionable 运行时暂停</value>
   </data>
   <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve">
-    <value>在选择卡组时自动挑选。默认选择配置卡组中起手胜率最高的一套。如果这些卡组都不足 5 张卡牌，Saucy 会使用游戏自带的推荐按钮。</value>
+    <value>选择卡组时，挑选预计胜率最高的配置卡组。如果没有满 5 张的卡组，则使用游戏的推荐卡组。</value>
   </data>
   <data name="PlaySoundWhenRunCompletes" xml:space="preserve">
     <value>运行完成后播放提示音</value>
@@ -417,10 +411,10 @@
     <value>在地图上显示</value>
   </data>
   <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve">
-    <value>在金碟游乐场卡牌界面旁显示可搜索的卡牌列表，包括编辑卡组（TriadBuddy 风格的 [No.1] 排序）。同时在卡牌收藏主界面显示 NPC 搜索。</value>
+    <value>在游戏的卡牌窗口旁显示可搜索的卡牌列表（包括编辑卡组），并在卡牌收藏界面显示 NPC 搜索。</value>
   </data>
   <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve">
-    <value>在聊天栏显示 [Saucy] 的卡组优化、卡组选择和配置写入消息。不会隐藏游戏自身的提示（例如“将在下一场对局中使用”）。</value>
+    <value>在聊天栏显示 Saucy 关于构建和选择卡组的消息。不影响游戏自身的消息。</value>
   </data>
   <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve">
     <value>跳过已击败或已收集完成的 NPC</value>
@@ -532,9 +526,18 @@ Saucy 无法寻路前往。</value>
     <value>打开卡包并出售多余的卡牌</value>
   </data>
   <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
-    <value>在九宫幻卡自动化空闲时打开背包里的九宫幻卡卡包。已收录的卡牌会在九宫幻卡商人处换成 MGP：卡牌出售窗口打开时，以及机遇任务巡回中多余卡牌累积到 5 张或以上时（需要 Mapping the Realm）。尚未收录的卡牌绝不会出售，不会丢弃任何物品，达到 MGP 上限时停止出售。</value>
+    <value>打开背包里的卡包，并将新卡牌登记到收藏中。多余的卡牌会在九宫幻卡商人处换成 MGP：出售窗口打开时，以及机遇任务巡回中累积到 5 张或以上时。新卡牌绝不会出售，不会丢弃任何物品，达到 MGP 上限时停止出售。</value>
   </data>
   <data name="SellSpareCardsNow" xml:space="preserve">
     <value>立即出售多余的卡牌</value>
+  </data>
+  <data name="ProfileDecksOnly" xml:space="preserve">
+    <value>仅使用配置卡组</value>
+  </data>
+  <data name="RegisterWonCardsAutomatically" xml:space="preserve">
+    <value>自动登记获得的卡牌</value>
+  </data>
+  <data name="RegisterWonCardsAutomaticallyHelp" xml:space="preserve">
+    <value>在 Saucy 未进行九宫幻卡时，将背包中的卡牌登记到收藏中。</value>
   </data>
 </root>

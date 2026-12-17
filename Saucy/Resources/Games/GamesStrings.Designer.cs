@@ -849,12 +849,6 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string OnlyWinsCountTowardTheNumberOfRaces {
-            get {
-                return ResourceManager.GetString("OnlyWinsCountTowardTheNumberOfRaces", resourceCulture);
-            }
-        }
-
         internal static string OnTheWayToX {
             get {
                 return ResourceManager.GetString("OnTheWayToX", resourceCulture);
@@ -1200,12 +1194,6 @@ namespace Saucy.Resources.Games {
         internal static string SaucyUsesTheEnabledItemsWhenTheyHelp {
             get {
                 return ResourceManager.GetString("SaucyUsesTheEnabledItemsWhenTheyHelp", resourceCulture);
-            }
-        }
-
-        internal static string SaucyWontTryToKeepAnyParticularLane {
-            get {
-                return ResourceManager.GetString("SaucyWontTryToKeepAnyParticularLane", resourceCulture);
             }
         }
 

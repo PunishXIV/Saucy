@@ -51,10 +51,10 @@
     <value>Tous</value>
   </data>
   <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve">
-    <value>À la préparation, crée un deck avec vos cartes si aucun cache valide ou deck de profil « NPC (Saucy) » ne correspond à ce PNJ et à ces règles. Le recrée si vous avez obtenu {0} cartes ou plus depuis le dernier deck pour ce PNJ. L'enregistre dans l'emplacement 5 et le sélectionne. Incompatible avec l'utilisation du cache.</value>
+    <value>À la préparation, crée avec vos cartes le meilleur deck pour ce PNJ et ces règles et le choisit. Réutilise le dernier deck sauf si vous avez obtenu {0} cartes ou plus depuis. Remplace le deck de l’emplacement de profil 5.</value>
   </data>
   <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve">
-    <value>À la préparation, charge dans l'emplacement de profil 5 le cache correspondant à ce PNJ et à ces règles, s'il existe. La sélection automatique simule toujours vos decks de profil et choisit celui avec le meilleur taux de victoire à l'ouverture. Incompatible avec la création d'un deck optimisé.</value>
+    <value>À la préparation, charge le deck que Saucy a créé pour ce PNJ et ces règles, s’il existe, puis choisit toujours votre meilleur deck. Remplace le deck de l’emplacement de profil 5.</value>
   </data>
   <data name="AutoPickBestDeck" xml:space="preserve">
     <value>Choisir automatiquement le meilleur deck</value>
@@ -69,7 +69,7 @@
     <value>Créer un deck optimisé</value>
   </data>
   <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve">
-    <value>Crée un deck avec vos cartes et l'enregistre dans l'emplacement de profil 5. Lancez ceci avant le déplacement pour qu'il soit prêt à la préparation.</value>
+    <value>Lancez-le avant de vous déplacer pour que le deck soit prêt à la préparation. Remplace le deck de l’emplacement de profil 5.</value>
   </data>
   <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve">
     <value>Cache disponible · nouveau deck en cours…</value>
@@ -84,7 +84,7 @@
     <value>Annuler la création</value>
   </data>
   <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve">
-    <value>Annule la création en arrière-plan après ce délai. Si le deck n'est pas prêt à la sélection, Saucy utilise votre meilleur deck de profil. Le déplacement attend qu'un deck soit prêt.</value>
+    <value>Annule la création en arrière-plan après ce délai. Si le deck n’est pas prêt à la sélection, Saucy utilise votre meilleur deck de profil. Saucy attend le deck avant de se déplacer.</value>
   </data>
   <data name="CardInfo" xml:space="preserve">
     <value>Infos sur la carte</value>
@@ -149,9 +149,6 @@
   <data name="GameRecommended" xml:space="preserve">
     <value>Recommandation du jeu</value>
   </data>
-  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve">
-    <value>Utilise la suggestion de deck intégrée à FFXIV pour le match actuel (pas les simulations de Saucy).</value>
-  </data>
   <data name="GameStats" xml:space="preserve">
     <value>Stats du jeu :</value>
   </data>
@@ -211,9 +208,6 @@
   </data>
   <data name="LogOutWhenRunCompletes" xml:space="preserve">
     <value>Se déconnecter à la fin</value>
-  </data>
-  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve">
-    <value>Déconnecte du jeu à la fin d'une série : nombre de matchs atteint, première carte obtenue ou collecte des cartes terminée.</value>
   </data>
   <data name="MatchesLeftThisSessionX" xml:space="preserve">
     <value>Matchs restants cette session : {0}</value>
@@ -336,19 +330,19 @@
     <value>Plugins facultatifs pour rejoindre les PNJ sur la carte, se téléporter si besoin et lancer des quêtes de déblocage depuis Saucy.</value>
   </data>
   <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve">
-    <value>Threads parallèles pour créer un deck optimisé (0 = tous les cœurs).</value>
+    <value>Plus haut crée les decks plus vite mais utilise plus de processeur. Baissez-le si le jeu saccade.</value>
   </data>
   <data name="PausedQuestionableIsRunning" xml:space="preserve">
     <value>En pause — Questionable est actif</value>
   </data>
   <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve">
-    <value>Met en pause la création des decks en arrière-plan pendant les quêtes de Questionable (/qst). La préparation crée toujours un deck si vous défiez un PNJ.</value>
+    <value>Seules les créations de deck en arrière-plan sont mises en pause. Saucy crée quand même un deck quand vous défiez un PNJ.</value>
   </data>
   <data name="PauseWhileQuestionableIsRunning" xml:space="preserve">
     <value>Pause si Questionable est actif</value>
   </data>
   <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve">
-    <value>Choisit un deck à l'écran de sélection. Par défaut : meilleur taux de victoire à l'ouverture parmi vos decks de profil. Sans deck de 5 cartes, Saucy utilise le bouton Recommandé du jeu.</value>
+    <value>À la sélection, choisit le deck de profil avec la meilleure chance de victoire prévue. Si aucun n’a 5 cartes, Saucy utilise le deck Recommandé du jeu.</value>
   </data>
   <data name="PlaySoundWhenRunCompletes" xml:space="preserve">
     <value>Jouer un son à la fin</value>
@@ -417,10 +411,10 @@
     <value>Afficher sur la carte</value>
   </data>
   <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve">
-    <value>Affiche une liste de cartes consultable à côté de l'interface de cartes du Gold Saucer, y compris Modifier le deck (ordre [No.1] de TriadBuddy). Affiche aussi la recherche de PNJ dans la collection principale.</value>
+    <value>Affiche une liste de cartes consultable à côté des fenêtres de cartes du jeu, y compris Modifier le deck, et une recherche de PNJ dans la collection de cartes.</value>
   </data>
   <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve">
-    <value>Affiche dans le chat les messages de Saucy sur l'optimiseur, la sélection et l'enregistrement du deck. Ne masque pas les messages du jeu (ex. « pour le prochain match »).</value>
+    <value>Affiche dans le chat les messages de Saucy sur la création et le choix des decks. Les messages du jeu ne sont pas concernés.</value>
   </data>
   <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve">
     <value>Ignorer les PNJ vaincus ou terminés</value>
@@ -532,9 +526,18 @@ Saucy ne peut pas s'y déplacer.</value>
     <value>Ouvrir les paquets de cartes et vendre les cartes en trop</value>
   </data>
   <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
-    <value>Ouvre les paquets de cartes Triple Triade de vos sacs quand l'automatisation de Triple Triade est inactive. Les cartes déjà dans votre collection sont vendues contre des MGP au marchand de Triple Triade : dès que la fenêtre de vente de cartes est ouverte, et pendant le parcours des JACTA dès que 5 cartes en trop ou plus s'accumulent (nécessite Mapping the Realm). Les cartes pas encore dans votre collection ne sont jamais vendues, rien n'est jeté, et la vente s'arrête au plafond de MGP.</value>
+    <value>Ouvre les paquets de cartes de vos sacs et ajoute les nouvelles cartes à votre collection. Les cartes en trop sont vendues contre des MGP au marchand de Triple Triade : dès que sa fenêtre de vente est ouverte, et pendant le parcours des JACTA dès 5 cartes. Les nouvelles cartes ne sont jamais vendues, rien n’est jeté, et la vente s’arrête au plafond de MGP.</value>
   </data>
   <data name="SellSpareCardsNow" xml:space="preserve">
     <value>Vendre les cartes en trop maintenant</value>
+  </data>
+  <data name="ProfileDecksOnly" xml:space="preserve">
+    <value>Decks de profil uniquement</value>
+  </data>
+  <data name="RegisterWonCardsAutomatically" xml:space="preserve">
+    <value>Enregistrer automatiquement les cartes gagnées</value>
+  </data>
+  <data name="RegisterWonCardsAutomaticallyHelp" xml:space="preserve">
+    <value>Ajoute à votre collection les cartes de vos sacs quand Saucy ne joue pas à Triple Triade.</value>
   </data>
 </root>

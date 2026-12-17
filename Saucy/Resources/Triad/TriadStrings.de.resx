@@ -51,10 +51,10 @@
     <value>Alle</value>
   </data>
   <data name="AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx" xml:space="preserve">
-    <value>Erstellt bei der Spielvorbereitung ein Deck aus deinen Karten, wenn weder ein passender Cache noch ein bestehendes Profildeck „NPC (Saucy)“ für diesen NPC und die Regeln vorhanden ist. Erstellt es neu, wenn du seit dem letzten Deckbau für diesen NPC mindestens {0} neue Karten erhalten hast. Speichert es in Profilplatz 5 und wählt es aus. Nicht mit „Gespeichertes Deck verwenden“ kombinierbar.</value>
+    <value>Erstellt bei der Spielvorbereitung aus deinen Karten das beste Deck für diesen NPC und diese Regeln und wählt es aus. Nutzt den letzten Deckbau erneut, außer du hast seitdem {0} oder mehr Karten erhalten. Ersetzt das Deck in Profilplatz 5.</value>
   </data>
   <data name="AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx" xml:space="preserve">
-    <value>Lädt bei der Spielvorbereitung ein passendes gespeichertes Deck in Profilplatz 5, sofern eines für diesen NPC und die Regeln vorhanden ist. Automatische Auswahl simuliert weiterhin deine Profildecks und wählt die höchste Siegchance beim Start. Nicht mit „Optimiertes Deck erstellen“ kombinierbar.</value>
+    <value>Lädt bei der Spielvorbereitung das Deck, das Saucy früher für diesen NPC und diese Regeln erstellt hat, falls vorhanden, und wählt danach weiterhin dein bestes Deck. Ersetzt das Deck in Profilplatz 5.</value>
   </data>
   <data name="AutoPickBestDeck" xml:space="preserve">
     <value>Bestes Deck automatisch wählen</value>
@@ -69,7 +69,7 @@
     <value>Optimiertes Deck erstellen</value>
   </data>
   <data name="BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis" xml:space="preserve">
-    <value>Erstellt ein Deck aus deinen Karten und speichert es in Profilplatz 5. Vor der Reise ausführen, damit es bei der Spielvorbereitung bereit ist.</value>
+    <value>Vor dem Losreisen ausführen, damit das Deck bei der Spielvorbereitung bereit ist. Ersetzt das Deck in Profilplatz 5.</value>
   </data>
   <data name="CachedDeckExistsStillGeneratingNew" xml:space="preserve">
     <value>Gespeichertes Deck vorhanden · erstelle weiterhin ein neues…</value>
@@ -84,7 +84,7 @@
     <value>Erstellung abbrechen</value>
   </data>
   <data name="CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis" xml:space="preserve">
-    <value>Bricht einen Deckbau im Hintergrund nach dieser Zeit ab. Ist er bei der Deckauswahl nicht fertig, verwendet Saucy dein bestes Profildeck. Die Kartenreise wartet, bis ein Deck bereit ist.</value>
+    <value>Bricht einen Deckbau im Hintergrund nach dieser Zeit ab. Ist er bei der Deckauswahl nicht fertig, verwendet Saucy dein bestes Profildeck. Saucy wartet vor dem Losreisen auf das Deck.</value>
   </data>
   <data name="CardInfo" xml:space="preserve">
     <value>Karteninfo</value>
@@ -149,9 +149,6 @@
   <data name="GameRecommended" xml:space="preserve">
     <value>Spiel-Empfehlung</value>
   </data>
-  <data name="GameRecommendedUsesFFXIVSBuiltInDeckSuggestionForTheCurrentM" xml:space="preserve">
-    <value>„Spiel-Empfehlung“ nutzt den eingebauten Deckvorschlag von FFXIV für das aktuelle Spiel (keine Saucy-Simulation).</value>
-  </data>
   <data name="GameStats" xml:space="preserve">
     <value>Spielstatistik:</value>
   </data>
@@ -211,9 +208,6 @@
   </data>
   <data name="LogOutWhenRunCompletes" xml:space="preserve">
     <value>Nach Abschluss abmelden</value>
-  </data>
-  <data name="LogsOutOfTheGameWhenARunFinishesFixedMatchCountReachesZeroCa" xml:space="preserve">
-    <value>Meldet dich ab, wenn ein Durchlauf endet: feste Spielanzahl erreicht null, Kartenabwurf-Modus greift oder Kartensammlung ist abgeschlossen.</value>
   </data>
   <data name="MatchesLeftThisSessionX" xml:space="preserve">
     <value>Spiele in dieser Sitzung übrig: {0}</value>
@@ -336,19 +330,19 @@
     <value>Optionale Plugins für Wege zu NPCs auf der Karte, Teleports bei Bedarf und Queststarts über Saucy.</value>
   </data>
   <data name="ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores" xml:space="preserve">
-    <value>Parallele Threads beim Erstellen eines optimierten Decks (0 = alle Kerne).</value>
+    <value>Höher baut Decks schneller, braucht aber mehr CPU. Verringere den Wert, wenn das Spiel ruckelt.</value>
   </data>
   <data name="PausedQuestionableIsRunning" xml:space="preserve">
     <value>Pausiert — Questionable läuft</value>
   </data>
   <data name="PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc" xml:space="preserve">
-    <value>Pausiert Deckbauten im Hintergrund, während Questionable (/qst) Quests ausführt. Bei einer Herausforderung wird das Deck weiterhin bei der Spielvorbereitung erstellt.</value>
+    <value>Nur Deckbauten im Hintergrund pausieren. Forderst du einen NPC heraus, baut Saucy trotzdem ein Deck.</value>
   </data>
   <data name="PauseWhileQuestionableIsRunning" xml:space="preserve">
     <value>Pausieren, solange Questionable läuft</value>
   </data>
   <data name="PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi" xml:space="preserve">
-    <value>Wählt bei der Deckauswahl ein Deck. Standard: höchste Siegchance beim Start unter deinen Profildecks. Haben diese keine 5 Karten, verwendet Saucy die Schaltfläche „Empfohlen“ im Spiel.</value>
+    <value>Wählt bei der Deckauswahl das Profildeck mit der besten erwarteten Siegchance. Hat keines 5 Karten, nutzt Saucy die Empfehlung des Spiels.</value>
   </data>
   <data name="PlaySoundWhenRunCompletes" xml:space="preserve">
     <value>Ton bei Abschluss abspielen</value>
@@ -417,10 +411,10 @@
     <value>Auf Karte anzeigen</value>
   </data>
   <data name="ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd" xml:space="preserve">
-    <value>Zeigt neben der Kartenoberfläche im Gold Saucer eine durchsuchbare Kartenliste, auch beim Deck bearbeiten (Reihenfolge wie bei TriadBuddy: [No.1]). Zeigt außerdem die NPC-Suche auf der Hauptseite der Kartensammlung.</value>
+    <value>Zeigt neben den Kartenfenstern des Spiels eine durchsuchbare Kartenliste, auch beim Deck bearbeiten, und eine NPC-Suche in der Kartensammlung.</value>
   </data>
   <data name="ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI" xml:space="preserve">
-    <value>Zeigt Chatmeldungen von Saucy zu Deckoptimierung, Deckauswahl und Profiländerungen. Meldungen des Spiels selbst werden nicht ausgeblendet (z. B. „für das nächste Spiel ausgewählt“).</value>
+    <value>Zeigt Saucys Meldungen zum Erstellen und Auswählen von Decks im Chat. Meldungen des Spiels selbst bleiben unverändert.</value>
   </data>
   <data name="SkipBeatenOrCompletedNPCs" xml:space="preserve">
     <value>Besiegte oder abgeschlossene NPCs überspringen</value>
@@ -532,9 +526,18 @@ Saucy kann dort keinen Weg berechnen.</value>
     <value>Kartenpakete öffnen und überzählige Karten verkaufen</value>
   </data>
   <data name="OpenCardPacksAndSellSpareCardsHelp" xml:space="preserve">
-    <value>Öffnet Triple-Triad-Kartenpakete im Inventar, solange die Triad-Automatisierung ruht. Karten, die schon in deiner Sammlung sind, werden beim Triple-Triad-Händler für MGP verkauft: immer wenn das Kartenverkaufsfenster offen ist, und im GATE-Runner, sobald sich 5 oder mehr überzählige Karten angesammelt haben (benötigt Mapping the Realm). Karten, die noch nicht in deiner Sammlung sind, werden nie verkauft, nichts wird weggeworfen, und der Verkauf stoppt an der MGP-Obergrenze.</value>
+    <value>Öffnet Kartenpakete im Inventar und fügt neue Karten deiner Sammlung hinzu. Überzählige Karten werden beim Triple-Triad-Händler für MGP verkauft: immer wenn sein Verkaufsfenster offen ist, und im GATE-Runner ab 5 Stück. Neue Karten werden nie verkauft, nichts wird weggeworfen, und der Verkauf stoppt an der MGP-Obergrenze.</value>
   </data>
   <data name="SellSpareCardsNow" xml:space="preserve">
     <value>Überzählige Karten jetzt verkaufen</value>
+  </data>
+  <data name="ProfileDecksOnly" xml:space="preserve">
+    <value>Nur Profildecks</value>
+  </data>
+  <data name="RegisterWonCardsAutomatically" xml:space="preserve">
+    <value>Gewonnene Karten automatisch registrieren</value>
+  </data>
+  <data name="RegisterWonCardsAutomaticallyHelp" xml:space="preserve">
+    <value>Fügt Karten aus deinem Inventar deiner Sammlung hinzu, solange Saucy kein Triple Triad spielt.</value>
   </data>
 </root>

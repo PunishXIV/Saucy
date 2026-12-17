@@ -206,9 +206,6 @@
   <data name="OffensiveItems" xml:space="preserve">
     <value>攻击道具</value>
   </data>
-  <data name="OnlyWinsCountTowardTheNumberOfRaces" xml:space="preserve">
-    <value>只有胜场计入比赛次数。</value>
-  </data>
   <data name="OpenWindowWhenAMatchStarts" xml:space="preserve">
     <value>比赛开始时打开窗口</value>
   </data>
@@ -306,13 +303,10 @@
     <value>启用后自动运行，代你完成空军装甲驾驶员飞行射击小游戏。</value>
   </data>
   <data name="SaucyTriesToStayInOrBetweenTheseLanes" xml:space="preserve">
-    <value>Saucy 会尽量保持在这些赛道线上或其之间。</value>
+    <value>Saucy 会尽量保持在这些赛道线上或其之间。1 号赛道在最左侧。</value>
   </data>
   <data name="SaucyUsesTheEnabledItemsWhenTheyHelp" xml:space="preserve">
     <value>Saucy 会在有用时使用已启用的道具，例如攻击道具只在你不是第一名时使用。</value>
-  </data>
-  <data name="SaucyWontTryToKeepAnyParticularLane" xml:space="preserve">
-    <value>Saucy 不会尝试保持特定赛道线。</value>
   </data>
   <data name="SelectAtLeastOneGATEAbove" xml:space="preserve">
     <value>请在上方至少选择一个机遇任务。</value>
@@ -327,7 +321,7 @@
     <value>再显示 {0} 条</value>
   </data>
   <data name="SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo" xml:space="preserve">
-    <value>搜索最佳落点时最初几次挥击的间距。接近命中后，Saucy 会自动缩小范围。默认值适用于大多数情况。</value>
+    <value>最初几次挥击的间距。默认值适用于大多数玩家。</value>
   </data>
   <data name="SpecificNumbers" xml:space="preserve">
     <value>指定号码</value>
@@ -432,7 +426,7 @@
     <value>雇员就绪时在机遇任务之间前往传唤铃</value>
   </data>
   <data name="BellTripHelp" xml:space="preserve">
-    <value>需要 AutoRetainer。仅在下一场机遇任务至少还有 10 分钟时：先打完当前这一局，MappingTheRealm 带你前往最近的城市传唤铃，由 AutoRetainer 处理雇员，然后返回金碟游乐场。</value>
+    <value>仅在下一场机遇任务至少还有 10 分钟时进行。先打完当前这一局，前往最近的城市传唤铃，然后带你回到金碟游乐场。</value>
   </data>
   <data name="Pacing" xml:space="preserve">
     <value>节奏</value>
@@ -600,13 +594,13 @@
     <value>替我回答退役时的问题</value>
   </data>
   <data name="AnswerTheRetiringQuestionsForMeHelp" xml:space="preserve">
-    <value>达到等级 40 时，该按钮还会让陆行鸟退役，并在它学会经验值提升技能时称赞该技能。此操作无法撤销。关闭时，Saucy 只会打开问题，由你自己回答。</value>
+    <value>用于单步按钮：达到等级 40 时，Saucy 会让陆行鸟退役，并在它学会经验值提升技能时称赞该技能。此操作无法撤销。关闭时，Saucy 只会打开对话，由你自己回答。自动繁殖始终会自动回答。</value>
   </data>
   <data name="BreedToPedigree9Automatically" xml:space="preserve">
     <value>自动繁殖到血统等级 9</value>
   </data>
   <data name="BreedToPedigree9AutomaticallyHelp" xml:space="preserve">
-    <value>Saucy 会自动完成每一步：购买、登记、学习技能、比赛、退役和繁殖，直到你拥有一只等级 50 的血统等级 9 陆行鸟。退役无法撤销。等待雏鸟期间会参加 GATE。在任务中会暂停，重新登录后保持关闭。只有在选项中勾选属性时才会进行饲料训练。</value>
+    <value>Saucy 会自动完成每一步：购买、登记、学习技能、比赛、退役和繁殖，直到你拥有一只等级 50 的血统等级 9 陆行鸟。退役无法撤销。在任务中会暂停，重新登录后保持关闭。</value>
   </data>
   <data name="BreedingRunCostsXMGPYGilZForManuals" xml:space="preserve">
     <value>预计费用：{0} MGP 和 {1} 金币，另加传送费用，以及最多 {2} MGP 的技能教本费用。</value>
@@ -618,7 +612,7 @@
     <value>血统等级 9 时用 3 级饲料训练：</value>
   </data>
   <data name="FeedTrainingAtPedigree9Help" xml:space="preserve">
-    <value>Saucy 会把血统等级 9 陆行鸟的训练次数用在勾选的属性上，总是先训练最低的，直到练满。每次训练消耗一份 3 级饲料。次数大约只够练满三项属性。不勾选则不训练。</value>
+    <value>训练会用在勾选的属性上，先练最低的，直到练满。训练次数只够练满大约三项属性。不勾选则不训练。</value>
   </data>
   <data name="FeedTrainingUpToXMGP" xml:space="preserve">
     <value>饲料训练：最多 {0} MGP。</value>
@@ -645,7 +639,7 @@
     <value>参加九宫幻卡公开赛</value>
   </data>
   <data name="JoinOpenTournamentsHelp" xml:space="preserve">
-    <value>每两小时报名开始后：先打完当前这一局，然后报名、选择卡牌、打完三轮比赛并返回。若报名时间充足，会先完成已开始的机遇任务，再参加公开赛。组队时无法报名。每次报名只参加一场。</value>
+    <value>每两小时报名开始后，Saucy 会先打完当前这一局，然后报名、选择卡牌、打完三轮比赛并返回。如果有机遇任务正在进行且时间充足，会先完成机遇任务。组队时无法报名。</value>
   </data>
   <data name="AtTheOpenTournament" xml:space="preserve">
     <value>正在参加公开赛</value>
@@ -789,13 +783,13 @@
     <value>完成当前任务后停止</value>
   </data>
   <data name="StopAfterCurrentTaskHelp" xml:space="preserve">
-    <value>完成正在进行的事（机遇任务、锦标赛、传唤铃或游戏的当前回合）后停止。</value>
+    <value>Saucy 会先完成当前的机遇任务、锦标赛、传唤铃之行或这一局游戏，然后停止。</value>
   </data>
   <data name="CoveringPermissionsToCompare" xml:space="preserve">
     <value>每个血统等级比较的配种许可证数量</value>
   </data>
   <data name="CoveringPermissionsToCompareHelp" xml:space="preserve">
-    <value>每个血统等级购买这么多配种许可证，并与遗传星级最好的那张配种。每张花费金碟币（1级640到9级2,950），并需要一个空背包格。设为1则买一张直接使用。</value>
+    <value>每个血统等级购买这么多张，并与遗传星级最好的那张配种。每张花费金碟币（1级640到9级2,950），并需要一个空背包格。</value>
   </data>
   <data name="GatesWhileWaiting" xml:space="preserve">
     <value>幼鸟成长期间参加机遇任务</value>
@@ -807,9 +801,12 @@
     <value>丢弃剩余的配种许可证</value>
   </data>
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
-    <value>每次配种后，Saucy会丢弃为比较而多买的该等级许可证。下一只陆行鸟等级更高，无法使用它们，且无法出售或交易。9级许可证会保留。</value>
+    <value>每次配种后进行。下一只陆行鸟等级更高，无法使用它们，且无法出售或交易。9级许可证会保留。</value>
   </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>正在出售多余的九宫幻卡卡牌</value>
+  </data>
+  <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
+    <value>Saucy 搜索时每一步的大小。若回合结束时都没有命中，请调低此值。</value>
   </data>
 </root>

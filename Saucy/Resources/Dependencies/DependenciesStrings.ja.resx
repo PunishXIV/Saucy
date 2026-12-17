@@ -51,7 +51,7 @@
     <value>{0} をカスタムプラグインリポジトリに追加</value>
   </data>
   <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
-    <value>しばらくプレイしたら、新しいゲームの開始を一時停止して休憩します。進行中のゲームは最後までプレイできます。</value>
+    <value>休憩の前に、今のゲームは最後までプレイします。</value>
   </data>
   <data name="BreakLengthMinutes" xml:space="preserve">
     <value>休憩時間（分）</value>
@@ -87,7 +87,7 @@
     <value>インストーラーを開く</value>
   </data>
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
-    <value>リテイナーのベンチャーを自動化する任意のプラグインです。</value>
+    <value>呼び鈴へ行くのに必要です。</value>
   </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>休憩までのプレイ時間（分）</value>
@@ -111,7 +111,7 @@
     <value>リテイナーの準備ができたら呼び鈴へ立ち寄る</value>
   </data>
   <data name="BellTripArcadeHelp" xml:space="preserve">
-    <value>AutoRetainerとMappingTheRealmが必要です。ゲームの合間に、現在のラウンドを終えてから、範囲内の呼び鈴か最寄りの街の呼び鈴へ移動し、AutoRetainerがリテイナーを処理した後、この機械へ戻って続けます。</value>
+    <value>ラウンドの合間に、近くの呼び鈴を使うか最寄りの街の呼び鈴へ移動し、この機械へ戻って続けます。</value>
   </data>
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>最寄りの呼び鈴まで移動して戻ります。</value>

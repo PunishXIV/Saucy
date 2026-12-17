@@ -51,7 +51,7 @@
     <value>{0} zu den benutzerdefinierten Plugin-Repositories hinzufügen.</value>
   </data>
   <data name="AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr" xml:space="preserve">
-    <value>Nach einer Weile eine kurze Pause einlegen, bevor neue Spiele starten. Laufende Spiele können beendet werden.</value>
+    <value>Das laufende Spiel wird vor der Pause beendet.</value>
   </data>
   <data name="BreakLengthMinutes" xml:space="preserve">
     <value>Pausenlänge (Minuten)</value>
@@ -87,7 +87,7 @@
     <value>Installer öffnen</value>
   </data>
   <data name="OptionalPluginForRetainerVentureAutomation" xml:space="preserve">
-    <value>Optionales Plugin zur Automatisierung von Begleiter-Unternehmungen.</value>
+    <value>Für Besuche an der Krämerklingel nötig.</value>
   </data>
   <data name="PlayTimeBeforeBreakMinutes" xml:space="preserve">
     <value>Spielzeit bis zur Pause (Minuten)</value>
@@ -111,7 +111,7 @@
     <value>Krämerklingel besuchen, wenn Gehilfen bereit sind</value>
   </data>
   <data name="BellTripArcadeHelp" xml:space="preserve">
-    <value>Benötigt AutoRetainer und MappingTheRealm. Zwischen den Spielen beendet Saucy die aktuelle Runde, nutzt eine Krämerklingel in Reichweite oder bringt dich zur nächsten in der Stadt, lässt AutoRetainer deine Gehilfen erledigen und bringt dich dann zu diesem Automaten zurück.</value>
+    <value>Zwischen den Runden nutzt Saucy eine Krämerklingel in der Nähe oder bringt dich zur nächsten in der Stadt, kehrt dann zu diesem Automaten zurück und spielt weiter.</value>
   </data>
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>Bringt dich zur nächsten Krämerklingel und zurück.</value>
