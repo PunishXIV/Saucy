@@ -245,7 +245,7 @@ internal static unsafe class TriadSpareCards
             return false;
         }
 
-        if (!EzThrottler.Throttle($"{ThrottleKey}.Sell", SellClickMs))
+        if (!EzThrottler.Throttle($"{ThrottleKey}.Sell"))
         {
             return true;
         }
