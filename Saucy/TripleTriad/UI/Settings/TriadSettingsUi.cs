@@ -199,11 +199,6 @@ internal static class TriadSettingsUi
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(TriadStrings.RegisterWonCardsAutomaticallyHelp);
 
-        if (!C.ShowDebugUi)
-        {
-            return;
-        }
-
         var sellSpare = C.SellSpareTriadCards;
         if (ImGui.Checkbox(TriadStrings.OpenCardPacksAndSellSpareCards, ref sellSpare))
         {
