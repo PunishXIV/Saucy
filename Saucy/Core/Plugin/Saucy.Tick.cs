@@ -14,7 +14,13 @@ public sealed partial class Saucy
         try
         {
             SubscriptionManager.Subscribe();
-            YesAlready.SyncForGameActivity(GoldSaucerGameActivity.IsAnyGamePlaying());
+            var playing = GoldSaucerGameActivity.IsAnyGamePlaying();
+            YesAlready.SyncForGameActivity(playing);
+            if (playing || TriadRunSession.ModuleEnabled || GoldSaucerGateRunner.IsRunning)
+            {
+                ResetInactivityTimers();
+            }
+
             TriadOptimizedDeckCacheStore.TickCharacter();
             TriadMapNavigation.Tick();
 
@@ -132,6 +138,20 @@ public sealed partial class Saucy
         {
             Svc.Log.Error(ex, "bot update failed");
         }
+    }
+
+    // Saucy plays through game data, not input, so duties (Open Tournament) would expel the player as inactive.
+    private static unsafe void ResetInactivityTimers()
+    {
+        var module = FFXIVClientStructs.FFXIV.Client.UI.Misc.InputTimerModule.Instance();
+        if (module == null)
+        {
+            return;
+        }
+
+        module->AfkTimer = 0;
+        module->ContentInputTimer = 0;
+        module->InputTimer = 0;
     }
 
     private void OnTriadPrepUiChanged(bool isActive)

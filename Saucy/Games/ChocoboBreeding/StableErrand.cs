@@ -77,6 +77,7 @@ internal static unsafe class StableErrand
     private static int purchaseCount;
     private static bool refreshWhenFree;
     private static bool picking;
+    private static bool farewellWarned;
     private static StableAction lastAction;
     private static Task? route;
 
@@ -185,6 +186,7 @@ internal static unsafe class StableErrand
         purchaseAt = 0;
         refreshWhenFree = false;
         picking = false;
+        farewellWarned = false;
         CoveringWindow.Reset();
         NamingWindow.Reset();
         lastAction = StableAction.Done;
@@ -438,9 +440,10 @@ internal static unsafe class StableErrand
                 refreshWhenFree = true;
                 progressAt = Environment.TickCount64;
             }
-            else
+            else if (!farewellWarned)
             {
-                Svc.Log.Warning("[ChocoboBreeding] No matching farewell in the trainer's menu");
+                farewellWarned = true;
+                Svc.Log.Warning($"[ChocoboBreeding] No matching farewell in the trainer's menu: {string.Join(" | ", new AddonMaster.SelectString(menu).Entries.Select(entry => entry.Text))}");
             }
         }
 

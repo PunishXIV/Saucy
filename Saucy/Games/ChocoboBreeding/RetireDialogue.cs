@@ -2,7 +2,6 @@ using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using Lumina.Excel;
 using Saucy.Framework;
-using System;
 
 namespace Saucy.ChocoboBreeding;
 
@@ -17,21 +16,24 @@ internal static unsafe class RetireDialogue
 
     public static bool TrySayFarewell(AddonSelectString* menu)
     {
-        var praise = RaceChocobo.HasLearnedDressage;
-        var ability = RaceChocobo.AbilityName(RaceChocobo.LearnedAbility);
+        var plain = -1;
+        var praise = -1;
         var entries = new AddonMaster.SelectString(menu).Entries;
         for (var i = 0; i < entries.Length; i++)
         {
-            var text = entries[i].Text;
-            if (praise
-                    ? Matches(text, PraisingFarewell) && text.Contains(ability, StringComparison.OrdinalIgnoreCase)
-                    : Matches(text, PlainFarewell))
+            if (Matches(entries[i].Text, PraisingFarewell))
             {
-                return SelectStringHelper.TrySelectEntry(menu, i);
+                praise = i;
+            }
+            else if (Matches(entries[i].Text, PlainFarewell))
+            {
+                plain = i;
             }
         }
 
-        return false;
+        // Any learned ability replaces the plain farewell with the praising one, so it can be the only way to retire.
+        var pick = RaceChocobo.HasLearnedDressage || plain < 0 ? praise : plain;
+        return pick >= 0 && SelectStringHelper.TrySelectEntry(menu, pick);
     }
 
     private static bool Matches(string text, uint row) =>
