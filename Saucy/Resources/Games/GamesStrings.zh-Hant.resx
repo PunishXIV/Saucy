@@ -534,7 +534,7 @@
     <value>在陸行鳥廣場的競賽陸行鳥訓練師處登記{0}。</value>
   </data>
   <data name="YourFledglingIsReadyOnX" xml:space="preserve">
-    <value>雛鳥將於 {0} 準備好，屆時到 Bentbranch Meadows 找 Katering 領取。</value>
+    <value>雛鳥將在 {0}小時{1}分鐘後（{2} {3}）準備好，屆時到 Bentbranch Meadows 找 Katering 領取。</value>
   </data>
   <data name="CollectYourFledglingFromKatering" xml:space="preserve">
     <value>到 Bentbranch Meadows 找 Katering 領取雛鳥。</value>

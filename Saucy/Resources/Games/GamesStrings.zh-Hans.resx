@@ -516,7 +516,7 @@
     <value>在陆行鸟广场的竞赛陆行鸟训练师处登记{0}。</value>
   </data>
   <data name="YourFledglingIsReadyOnX" xml:space="preserve">
-    <value>雏鸟将于 {0} 准备好，届时到 Bentbranch Meadows 找 Katering 领取。</value>
+    <value>雏鸟将在 {0}小时{1}分钟后（{2} {3}）准备好，届时到 Bentbranch Meadows 找 Katering 领取。</value>
   </data>
   <data name="CollectYourFledglingFromKatering" xml:space="preserve">
     <value>到 Bentbranch Meadows 找 Katering 领取雏鸟。</value>

@@ -534,7 +534,7 @@
     <value>Remettez « {0} » à la dresseuse du Square des chocobos pour l’enregistrer.</value>
   </data>
   <data name="YourFledglingIsReadyOnX" xml:space="preserve">
-    <value>Votre jeune chocobo sera prêt le {0}. Récupérez-le alors auprès de Katering au Ranch de Brancharquée.</value>
+    <value>Votre jeune chocobo sera prêt dans {0} h {1} min (le {2} à {3}). Récupérez-le alors auprès de Katering au Ranch de Brancharquée.</value>
   </data>
   <data name="CollectYourFledglingFromKatering" xml:space="preserve">
     <value>Récupérez votre jeune chocobo auprès de Katering au Ranch de Brancharquée.</value>

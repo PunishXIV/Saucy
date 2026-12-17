@@ -534,7 +534,7 @@
     <value>Register {0} with the race chocobo trainer in Chocobo Square.</value>
   </data>
   <data name="YourFledglingIsReadyOnX" xml:space="preserve">
-    <value>Your fledgling is ready on {0}. Collect it from Katering at Bentbranch Meadows then.</value>
+    <value>Your fledgling is ready in {0}h {1}m ({2} at {3}). Collect it from Katering at Bentbranch Meadows then.</value>
   </data>
   <data name="CollectYourFledglingFromKatering" xml:space="preserve">
     <value>Collect your fledgling from Katering at Bentbranch Meadows.</value>

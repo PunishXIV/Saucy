@@ -534,7 +534,7 @@
     <value>Gib „{0}“ bei der Trainerin am Chocobo-Platz ab, um den Chocobo zu registrieren.</value>
   </data>
   <data name="YourFledglingIsReadyOnX" xml:space="preserve">
-    <value>Dein Jung-Chocobo ist ab {0} bereit. Hole ihn dann bei Kätering auf Gut Zwieselgrund ab.</value>
+    <value>Dein Jung-Chocobo ist in {0} Std. {1} Min. bereit (am {2} um {3}). Hole ihn dann bei Kätering auf Gut Zwieselgrund ab.</value>
   </data>
   <data name="CollectYourFledglingFromKatering" xml:space="preserve">
     <value>Hole deinen Jung-Chocobo bei Kätering auf Gut Zwieselgrund ab.</value>

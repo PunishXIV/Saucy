@@ -534,7 +534,7 @@
     <value>チョコボスクウェアのチョコボ調教師に「{0}」を渡して登録します。</value>
   </data>
   <data name="YourFledglingIsReadyOnX" xml:space="preserve">
-    <value>新羽チョコボは{0}に受け取れます。時間になったらベントブランチ牧場のケイトリングから受け取ります。</value>
+    <value>新羽チョコボは{0}時間{1}分後（{2} {3}）に受け取れます。時間になったらベントブランチ牧場のケイトリングから受け取ります。</value>
   </data>
   <data name="CollectYourFledglingFromKatering" xml:space="preserve">
     <value>ベントブランチ牧場のケイトリングから新羽チョコボを受け取ります。</value>

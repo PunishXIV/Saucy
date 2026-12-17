@@ -534,7 +534,7 @@
     <value>초코보 광장의 레이스 초코보 조련사에게 {0}을(를) 등록하세요.</value>
   </data>
   <data name="YourFledglingIsReadyOnX" xml:space="preserve">
-    <value>새끼 초코보는 {0}에 준비됩니다. 그때 벤트브랜치 목장의 Katering에게서 받으세요.</value>
+    <value>새끼 초코보는 {0}시간 {1}분 후({2} {3})에 준비됩니다. 그때 벤트브랜치 목장의 Katering에게서 받으세요.</value>
   </data>
   <data name="CollectYourFledglingFromKatering" xml:space="preserve">
     <value>벤트브랜치 목장의 Katering에게서 새끼 초코보를 받으세요.</value>
