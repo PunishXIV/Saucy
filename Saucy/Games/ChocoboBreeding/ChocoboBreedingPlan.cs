@@ -251,7 +251,7 @@ internal static class ChocoboBreedingPlan
                GetSteps(null, [Retired(2, false), Permission(2, true)], now, permissionsPerPedigree: 3)[0].Kind == BreedingStepKind.BuyPermission &&
                GetSteps(null, [Retired(2, false), Stars(10, [1, 1, 1, 1, 1], [2, 2, 2, 2, 2]), Stars(11, [4, 4, 4, 4, 4], [3, 3, 3, 3, 3]),
                    Stars(12, [2, 2, 2, 2, 2], [2, 2, 2, 2, 2])], now, permissionsPerPedigree: 3)[0] is { Kind: BreedingStepKind.Cover, MateSlot: 11 } &&
-               GetSteps(null, [Retired(2, false), Retired(3, true), Permission(2, true)], now, permissionsPerPedigree: 3)[0].Kind == BreedingStepKind.Cover &&
+               GetSteps(null, [Retired(2, false), Retired(2, true), Permission(2, true)], now, permissionsPerPedigree: 3)[0].Kind == BreedingStepKind.Cover &&
                Bags(Fledgling(1)) == "Register0" &&
                Bags(Fledgling(1), Retired(3, true)) == "BuyPermission3" &&
                Bags(Fledgling(4), Retired(3, true)) == "Register0" &&
