@@ -175,7 +175,9 @@ public unsafe partial class PluginUI
         if (GoldSaucerGateRunner.IsRunning)
         {
             ImGui.SameLine();
+            ImGui.PushTextWrapPos(0f);
             ImGui.TextDisabled(BetweenGatesList.Describe(entry));
+            ImGui.PopTextWrapPos();
         }
 
         if (BetweenGatesList.IsCactpot(entry) || entry.Game == BetweenGatesActivity.ChocoboBreeding)

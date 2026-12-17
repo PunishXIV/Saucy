@@ -214,13 +214,17 @@ internal static unsafe class TriadSpareCards
         }
     }
 
-    private static bool HasPrepWork()
+    public static bool HasPackToOpen
     {
-        var inventory = InventoryManager.Instance();
-        return inventory != null &&
-               (GetPackIds().Any(id => inventory->GetInventoryItemCount(id) > 0 && packPausedUntil.GetValueOrDefault(id) <= DateTime.UtcNow) ||
-                TriadCardAutoRegister.HasCardToRegister(all: true));
+        get
+        {
+            var inventory = InventoryManager.Instance();
+            return C.SellSpareTriadCards && inventory != null &&
+                   GetPackIds().Any(id => inventory->GetInventoryItemCount(id) > 0 && packPausedUntil.GetValueOrDefault(id) <= DateTime.UtcNow);
+        }
     }
+
+    private static bool HasPrepWork() => HasPackToOpen || TriadCardAutoRegister.HasCardToRegister(all: true);
 
     private static HashSet<uint> GetPackIds() =>
         packIds ??=

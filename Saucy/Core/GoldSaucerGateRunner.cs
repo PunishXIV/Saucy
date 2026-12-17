@@ -332,7 +332,8 @@ internal static unsafe partial class GoldSaucerGateRunner
                 return;
 
             case Phase.Resume:
-                if (now < deadlineUtc)
+                // Walking off first opened tournament packs at the GATE, then the spare-card trip ran back from there.
+                if (now < deadlineUtc || (TriadSpareCards.HasPackToOpen && now - deadlineUtc < TimeSpan.FromSeconds(30)))
                 {
                     return;
                 }
