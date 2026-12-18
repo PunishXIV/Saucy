@@ -602,5 +602,11 @@ namespace Saucy.Resources.Chat {
                 return ResourceManager.GetString("SoldSpareTripleTriadCardsForXMGP", resourceCulture);
             }
         }
+
+        internal static string CouldNotSetTheChosenChocoboName {
+            get {
+                return ResourceManager.GetString("CouldNotSetTheChosenChocoboName", resourceCulture);
+            }
+        }
     }
 }

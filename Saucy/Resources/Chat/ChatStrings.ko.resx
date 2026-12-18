@@ -321,4 +321,7 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
   <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
     <value>[Saucy] 남는 트리플 트라이어드 카드를 {0} MGP에 팔았습니다.</value>
   </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>선택한 이름을 초코보에게 붙이지 못해 게임이 제안한 이름을 사용합니다.</value>
+  </data>
 </root>

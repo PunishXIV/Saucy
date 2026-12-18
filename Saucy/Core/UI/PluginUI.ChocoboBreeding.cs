@@ -7,6 +7,7 @@ using Saucy.ChocoboBreeding;
 using Saucy.ChocoboRacing;
 using Saucy.IPC;
 using Saucy.Resources.Games;
+using Saucy.Resources.Triad;
 using System;
 using System.Linq;
 using System.Numerics;
@@ -16,13 +17,14 @@ namespace Saucy;
 public unsafe partial class PluginUI
 {
     private const uint NoRaceChocoboText = 9399;
+    private static string nameSearch = string.Empty;
 
     private static string ChocoboDataMissingText =>
         RaceChocobo.CanRequest ? GamesStrings.ReadingYourChocobo : GamesStrings.YourChocoboCannotBeReadDuringADuty;
 
     private static void DrawChocoboBreedingPanel()
     {
-        RaceChocobo.RequestOnce();
+        RaceChocobo.RequestIfMissing();
         SaucyTheme.DrawCard(GamesStrings.NextStep, null, DrawBreedingSteps);
         SaucyTheme.DrawCard(GamesStrings.Options, null, DrawBreedingOptions);
         SaucyTheme.DrawCard(GamesStrings.YourChocobo, null, DrawRaceChocobo);
@@ -165,6 +167,11 @@ public unsafe partial class PluginUI
         }
 
         ImGuiComponents.HelpMarker(GamesStrings.DiscardLeftoverPermissionsHelp);
+        if (C.ShowDebugUi)
+        {
+            DrawNewChocoboName();
+        }
+
         ImGui.TextUnformatted(GamesStrings.FeedTrainingAtPedigree9);
         ImGuiComponents.HelpMarker(GamesStrings.FeedTrainingAtPedigree9Help);
         var recommended = RaceCfg.TrainRecommendedStats;
@@ -189,6 +196,58 @@ public unsafe partial class PluginUI
                 C.Save();
             }
         }
+    }
+
+    private static void DrawNewChocoboName()
+    {
+        ImGui.TextUnformatted(GamesStrings.NewChocoboName);
+        ImGuiComponents.HelpMarker(GamesStrings.NewChocoboNameHelp);
+        if (DrawNameWord("First", RaceCfg.NameFirstWord, GamesStrings.Random) is { } first)
+        {
+            RaceCfg.NameFirstWord = first;
+            C.Save();
+        }
+
+        if (RaceCfg.NameFirstWord == 0)
+        {
+            return;
+        }
+
+        ImGui.SameLine();
+        if (DrawNameWord("Second", RaceCfg.NameSecondWord, TriadStrings.None) is { } second)
+        {
+            RaceCfg.NameSecondWord = second;
+            C.Save();
+        }
+    }
+
+    private static uint? DrawNameWord(string id, uint current, string emptyLabel)
+    {
+        ImGui.SetNextItemWidth(160 * ImGuiHelpers.GlobalScale);
+        using var combo = ImRaii.Combo($"###SaucyChocoboName{id}", current == 0 ? emptyLabel : NamingWindow.WordText(current));
+        if (!combo)
+        {
+            return null;
+        }
+
+        if (ImGui.IsWindowAppearing())
+        {
+            nameSearch = string.Empty;
+            ImGui.SetKeyboardFocusHere();
+        }
+
+        ImGui.SetNextItemWidth(-1);
+        ImGui.InputText($"###SaucyChocoboNameSearch{id}", ref nameSearch, 32);
+        uint? picked = ImGui.Selectable(emptyLabel, current == 0) ? 0 : null;
+        foreach (var (word, text) in NamingWindow.Words)
+        {
+            if (text.Contains(nameSearch, StringComparison.CurrentCultureIgnoreCase) && ImGui.Selectable($"{text}###{word}", word == current))
+            {
+                picked = word;
+            }
+        }
+
+        return picked;
     }
 
     private static void DrawRaceChocobo()

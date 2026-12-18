@@ -803,6 +803,12 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>每次配种后进行。下一只陆行鸟等级更高，无法使用它们，且无法出售或交易。9级许可证会保留。</value>
   </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>新陆行鸟的名字</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>只能使用游戏列表中的词。Saucy登记的每只陆行鸟都会使用这个名字。</value>
+  </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>正在出售多余的九宫幻卡卡牌</value>
   </data>

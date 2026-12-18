@@ -615,6 +615,18 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string NewChocoboName {
+            get {
+                return ResourceManager.GetString("NewChocoboName", resourceCulture);
+            }
+        }
+
+        internal static string NewChocoboNameHelp {
+            get {
+                return ResourceManager.GetString("NewChocoboNameHelp", resourceCulture);
+            }
+        }
+
         internal static string JoinOpenTournaments {
             get {
                 return ResourceManager.GetString("JoinOpenTournaments", resourceCulture);

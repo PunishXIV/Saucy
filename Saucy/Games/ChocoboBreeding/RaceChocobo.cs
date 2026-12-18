@@ -26,6 +26,8 @@ internal static unsafe class RaceChocobo
 
     private static List<BreedingForm> forms = [];
 
+    private const string RequestThrottle = "Saucy.ChocoboBreeding.Request";
+
     private static RaceChocoboManager* Manager => RaceChocoboManager.Instance();
 
     private static Dictionary<uint, RacingChocoboItem> FormRows =>
@@ -133,10 +135,10 @@ internal static unsafe class RaceChocobo
     public static int BestPedigree =>
         GetOwn()?.Pedigree ?? GetForms().Where(form => form.Kind is FormKind.Retired or FormKind.Fledgling).Select(form => form.Pedigree).DefaultIfEmpty().Max();
 
-    public static void RequestOnce()
+    // Asking only once left the GATE runner stuck for good when the game's reply never came.
+    public static void RequestIfMissing()
     {
-        if (Manager != null && Manager->State == RaceChocoboManager.RaceChocoboState.Invalid && CanRequest &&
-            EzThrottler.Throttle("Saucy.ChocoboBreeding.Request", 10000))
+        if (!IsLoaded && EzThrottler.Check(RequestThrottle))
         {
             Request();
         }
@@ -146,6 +148,7 @@ internal static unsafe class RaceChocobo
     {
         if (Manager != null && CanRequest)
         {
+            EzThrottler.Throttle(RequestThrottle, 10000, true);
             Manager->RequestParameters();
         }
     }

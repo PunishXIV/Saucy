@@ -321,4 +321,7 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
     <value>[Saucy] Cartes de Triple Triade en trop vendues pour {0} MGP.</value>
   </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>Impossible de donner à votre chocobo le nom choisi ; il garde celui proposé par le jeu.</value>
+  </data>
 </root>

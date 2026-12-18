@@ -821,6 +821,12 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>Happens after each cover. Your next chocobo is a higher grade and cannot use them, and they cannot be sold or traded. Grade 9 permissions are kept.</value>
   </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>Name for new chocobos</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>The game only allows words from its own list. Every chocobo Saucy registers gets this name.</value>
+  </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>Selling spare Triple Triad cards</value>
   </data>

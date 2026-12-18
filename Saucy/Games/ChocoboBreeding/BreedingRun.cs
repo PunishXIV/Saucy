@@ -285,6 +285,7 @@ internal static class BreedingRun
 
         if (!RaceChocobo.IsLoaded)
         {
+            RaceChocobo.RequestIfMissing();
             return false;
         }
 

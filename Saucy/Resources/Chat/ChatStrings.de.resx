@@ -222,4 +222,7 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
     <value>[Saucy] Überzählige Triple-Triad-Karten für {0} MGP verkauft.</value>
   </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>Dein Chocobo konnte den gewählten Namen nicht bekommen und behält den Namen, den das Spiel vorschlägt.</value>
+  </data>
 </root>

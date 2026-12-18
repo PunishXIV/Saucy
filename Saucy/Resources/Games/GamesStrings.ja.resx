@@ -821,6 +821,12 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>交配のたびに行います。次のチョコボは等級が上がるため使えず、売却も取引もできません。グレード9の許可証は残します。</value>
   </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>新しいチョコボの名前</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>ゲームのリストにある単語だけが使えます。Saucyが登録するすべてのチョコボにこの名前が付きます。</value>
+  </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>余ったトリプルトライアドのカードを売却中</value>
   </data>

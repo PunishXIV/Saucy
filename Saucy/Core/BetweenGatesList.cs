@@ -161,6 +161,10 @@ internal static class BetweenGatesList
             state.IsRankOutdated = false;
             RaceChocobo.Request();
         }
+        else if (entry.Game == BetweenGatesActivity.ChocoboRacing)
+        {
+            RaceChocobo.RequestIfMissing();
+        }
     }
 
     public static void Begin(BetweenGatesEntry entry) => GetState(entry).LastCount = GetCount(entry.Game);

@@ -88,7 +88,7 @@ internal static unsafe partial class GoldSaucerGateRunner
                 return;
 
             case BetweenGatesActivity.ChocoboRacing:
-                RaceChocobo.RequestOnce();
+                RaceChocobo.RequestIfMissing();
                 if (RaceChocobo.Progress.Rank > 0)
                 {
                     EnableActivity(entry);
@@ -101,7 +101,7 @@ internal static unsafe partial class GoldSaucerGateRunner
                 return;
 
             case BetweenGatesActivity.ChocoboBreeding:
-                RaceChocobo.RequestOnce();
+                RaceChocobo.RequestIfMissing();
                 if (BreedingRun.CanStart)
                 {
                     SetCurrent(entry);

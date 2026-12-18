@@ -320,4 +320,7 @@
   <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
     <value>[Saucy] 已出售多餘的九宮幻卡卡片，獲得 {0} MGP。</value>
   </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>無法給陸行鳥設定你選擇的名字，將使用遊戲建議的名字。</value>
+  </data>
 </root>

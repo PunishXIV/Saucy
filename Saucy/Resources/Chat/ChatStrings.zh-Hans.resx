@@ -321,4 +321,7 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
     <value>[Saucy] 已出售多余的九宫幻卡卡牌，获得 {0} MGP。</value>
   </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>无法给陆行鸟设置你选择的名字，将使用游戏建议的名字。</value>
+  </data>
 </root>

@@ -321,4 +321,7 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
     <value>[Saucy] Sold spare Triple Triad cards for {0} MGP.</value>
   </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>Could not give your chocobo the name you chose, so it keeps the name the game suggests.</value>
+  </data>
 </root>

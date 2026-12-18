@@ -321,4 +321,7 @@
   <data name="SoldSpareTripleTriadCardsForXMGP" xml:space="preserve">
     <value>[Saucy] 余ったトリプルトライアドのカードを {0} MGP で売りました。</value>
   </data>
+  <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
+    <value>選んだ名前をチョコボに付けられなかったため、ゲームが提案した名前になります。</value>
+  </data>
 </root>

@@ -821,6 +821,12 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>每次配種後進行。下一隻陸行鳥等級更高，無法使用它們，且無法出售或交易。9級許可證會保留。</value>
   </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>新陸行鳥的名字</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>只能使用遊戲列表中的詞。Saucy登記的每隻陸行鳥都會使用這個名字。</value>
+  </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>正在出售多餘的九宮幻卡卡片</value>
   </data>

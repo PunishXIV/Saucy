@@ -821,6 +821,12 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>Passiert nach jedem Decken. Dein nächster Chocobo hat eine höhere Stufe und kann sie nicht nutzen; verkaufen oder handeln kann man sie nicht. Erlaubnisse der Stufe 9 werden behalten.</value>
   </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>Name für neue Chocobos</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>Das Spiel erlaubt nur Wörter aus seiner eigenen Liste. Jeder Chocobo, den Saucy registriert, bekommt diesen Namen.</value>
+  </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>Verkaufe überzählige Triple-Triad-Karten</value>
   </data>

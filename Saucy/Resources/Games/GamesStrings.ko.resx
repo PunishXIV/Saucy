@@ -821,6 +821,12 @@
   <data name="DiscardLeftoverPermissionsHelp" xml:space="preserve">
     <value>교배할 때마다 합니다. 다음 초코보는 등급이 높아 사용할 수 없고, 팔거나 거래할 수도 없습니다. 9등급 허가증은 남겨 둡니다.</value>
   </data>
+  <data name="NewChocoboName" xml:space="preserve">
+    <value>새 초코보의 이름</value>
+  </data>
+  <data name="NewChocoboNameHelp" xml:space="preserve">
+    <value>게임 목록에 있는 단어만 쓸 수 있습니다. Saucy가 등록하는 모든 초코보에 이 이름이 붙습니다.</value>
+  </data>
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>남는 트리플 트라이어드 카드 판매 중</value>
   </data>

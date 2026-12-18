@@ -25,7 +25,7 @@ internal static unsafe class ChocoboRaceLog
     {
         if (C.ShowDebugUi)
         {
-            RaceChocobo.RequestOnce();
+            RaceChocobo.RequestIfMissing();
         }
     }
 

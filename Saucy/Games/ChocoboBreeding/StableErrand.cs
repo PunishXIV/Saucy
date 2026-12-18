@@ -253,6 +253,7 @@ internal static unsafe class StableErrand
 
         if (!RaceChocobo.IsLoaded)
         {
+            RaceChocobo.RequestIfMissing();
             return;
         }
 
