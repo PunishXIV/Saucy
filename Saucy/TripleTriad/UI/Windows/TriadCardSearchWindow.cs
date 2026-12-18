@@ -1,16 +1,15 @@
 ﻿using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using Saucy.Resources.Triad;
 using System;
-using System.Globalization;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Numerics;
 namespace Saucy.TripleTriad;
 
-public unsafe class TriadCardSearchWindow : Window, IDisposable
+public unsafe class TriadCardSearchWindow : ThemedWindow, IDisposable
 {
     private const float WindowContentWidth = 270.0f;
     private readonly List<int> listCardDisplayNos = [];
@@ -332,6 +331,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
     public override void PreDraw()
     {
+        base.PreDraw();
         if (!IsGameDataReady || !uiReaderCardList.IsVisible)
         {
             return;
@@ -349,7 +349,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
             uiReaderCardList.cachedState.screenPos.Y);
     }
 
-    public override void Draw()
+    protected override void DrawContent()
     {
         if (!IsGameDataReady)
         {
@@ -687,7 +687,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
 
                         if (isCardOwned)
                         {
-                            using var ownedColor = ImRaii.PushColor(ImGuiCol.Text, 0xffa8a8a8);
+                            using var ownedColor = ImRaii.PushColor(ImGuiCol.Text, SaucyTheme.TextMutedColor);
                             if (DrawCardListRow(cardOb.Id, itemDesc, isSelected))
                             {
                                 selectedCardIdx = cardListIdx;
@@ -828,7 +828,7 @@ public unsafe class TriadCardSearchWindow : Window, IDisposable
         ImGui.Spacing();
 
         ImGui.Text(TriadStrings.OptimizedDeck);
-        ImGuiComponents.HelpMarker(
+        Widgets.HelpMarker(
             TriadStrings.BuildsADeckFromYourOwnedCardsAndSavesItToProfileSlot5RunThis);
 
         var status = TriadRun.DescribePremadeDeckOptimizerStatus(npc);

@@ -404,5 +404,11 @@ namespace Saucy.Resources.Core {
                 return ResourceManager.GetString("XThisSession", resourceCulture);
             }
         }
+
+        internal static string UseDalamudTheme {
+            get {
+                return ResourceManager.GetString("UseDalamudTheme", resourceCulture);
+            }
+        }
     }
 }

@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.Automation.UIInput;
 using ECommons.ImGuiMethods;
@@ -37,7 +36,7 @@ public unsafe partial class MinerManager
 
         SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
-            ImGui.Checkbox(GamesStrings.StopAtNextDoubleDown, ref Exit);
+            Widgets.SwitchRow(GamesStrings.StopAtNextDoubleDown, ref Exit);
             SaucyTheme.TextDisabledWrapped(GamesStrings.CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew);
             SaucyTheme.TextDisabledWrapped(GamesStrings.DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled);
         });
@@ -58,8 +57,7 @@ public unsafe partial class MinerManager
                 save = true;
             }
 
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(
+            Widgets.HelpMarker(
                 GamesStrings.HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac);
 
             ImGui.SetNextItemWidth(120f);
@@ -70,8 +68,7 @@ public unsafe partial class MinerManager
                 save = true;
             }
 
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(
+            Widgets.HelpMarker(
                 GamesStrings.DoublesDownUntilThisManyRoundsHaveBeenWonInOneGameThenTakesT);
         });
 

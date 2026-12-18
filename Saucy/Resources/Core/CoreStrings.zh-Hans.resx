@@ -209,4 +209,7 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>陆行鸟繁殖</value>
   </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>使用 Dalamud 主题</value>
+  </data>
 </root>

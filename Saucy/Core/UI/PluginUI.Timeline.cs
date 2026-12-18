@@ -23,7 +23,7 @@ public partial class PluginUI
             for (var i = 0; i < GoldSaucerGateTimeline.Names.Length; i++)
             {
                 var selected = (C.GoldSaucerGates.TimelineGateFilter & (1 << i)) != 0;
-                if (ImGui.Checkbox($"{GoldSaucerGateTimeline.Names[i].Localized}###SaucyTimelineFilter{i}", ref selected))
+                if (Widgets.SwitchRow(GoldSaucerGateTimeline.Names[i].Localized, ref selected))
                 {
                     C.GoldSaucerGates.TimelineGateFilter ^= 1 << i;
                     _timelineRowsVisible = TimelineRowsPerPage;
@@ -32,7 +32,7 @@ public partial class PluginUI
             }
 
             var notify = C.GoldSaucerGates.TimelineNotifyOnEntry;
-            if (ImGui.Checkbox($"{GamesStrings.NotifyInChatWhenEntryOpens}###SaucyTimelineNotify", ref notify))
+            if (Widgets.SwitchRow(GamesStrings.NotifyInChatWhenEntryOpens, ref notify))
             {
                 C.GoldSaucerGates.TimelineNotifyOnEntry = notify;
                 C.Save();
@@ -42,7 +42,7 @@ public partial class PluginUI
             {
                 using var _ = ImRaii.PushIndent();
                 var sound = C.GoldSaucerGates.TimelineNotifySound;
-                if (ImGui.Checkbox($"{GamesStrings.AlsoPlayASound}###SaucyTimelineSound", ref sound))
+                if (Widgets.SwitchRow(GamesStrings.AlsoPlayASound, ref sound))
                 {
                     C.GoldSaucerGates.TimelineNotifySound = sound;
                     C.Save();
@@ -79,7 +79,7 @@ public partial class PluginUI
                 TimelineState.InProgress => pinned.Gate.InProgressSeconds,
                 _ => GoldSaucerGateTimeline.SlotSeconds
             };
-            SaucyWidgets.ProgressBar(1f - (float)remaining / total);
+            Widgets.Bar(1f - (float)remaining / total, Widgets.Available, Theme.Colors.Accent.Bright);
         });
     }
 

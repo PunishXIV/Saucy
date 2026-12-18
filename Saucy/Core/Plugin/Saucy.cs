@@ -104,6 +104,8 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
         }
 
         Resources.Localization.Init();
+        Theme.SetLook(SaucyLook.Look);
+        Theme.UseDalamudTheme = C.UseDalamudTheme;
         if (movedToRaceRewards)
         {
             if (Svc.ClientState.IsLoggedIn)

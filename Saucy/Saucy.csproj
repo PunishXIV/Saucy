@@ -30,6 +30,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="..\Genesis\*.cs" LinkBase="Genesis" />
+    </ItemGroup>
+
+    <ItemGroup>
         <None Update="Saucy.json">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>

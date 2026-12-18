@@ -38,45 +38,33 @@ public unsafe partial class PluginUI
         DrawBetweenGatesList();
 
         var bellTrips = C.GoldSaucerGates.RetainerBellTrips;
-        if (ImGui.Checkbox($"{GamesStrings.VisitASummoningBellBetweenGATEsWhenRetainersAreReady}###SaucyGateRunnerBell", ref bellTrips))
+        if (Widgets.SwitchRow(GamesStrings.VisitASummoningBellBetweenGATEsWhenRetainersAreReady, ref bellTrips, GamesStrings.BellTripHelp))
         {
             C.GoldSaucerGates.RetainerBellTrips = bellTrips;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(GamesStrings.BellTripHelp);
-
         var sellSpare = C.SellSpareTriadCards;
-        if (ImGui.Checkbox($"{TriadStrings.OpenCardPacksAndSellSpareCards}###SaucyGateRunnerSpareCards", ref sellSpare))
+        if (Widgets.SwitchRow(TriadStrings.OpenCardPacksAndSellSpareCards, ref sellSpare, TriadStrings.OpenCardPacksAndSellSpareCardsHelp))
         {
             C.SellSpareTriadCards = sellSpare;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(TriadStrings.OpenCardPacksAndSellSpareCardsHelp);
-
         var joinTournaments = C.GoldSaucerGates.JoinOpenTournaments;
-        if (ImGui.Checkbox($"{GamesStrings.JoinOpenTournaments}###SaucyGateRunnerTournaments", ref joinTournaments))
+        if (Widgets.SwitchRow(GamesStrings.JoinOpenTournaments, ref joinTournaments, GamesStrings.JoinOpenTournamentsHelp))
         {
             C.GoldSaucerGates.JoinOpenTournaments = joinTournaments;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(GamesStrings.JoinOpenTournamentsHelp);
-
         if (GoldSaucerGateRunner.IsRunning)
         {
             var stopAfter = GoldSaucerGateRunner.StopAfterCurrent;
-            if (ImGui.Checkbox($"{GamesStrings.StopAfterCurrentTask}###SaucyGateRunnerStopAfter", ref stopAfter))
+            if (Widgets.SwitchRow(GamesStrings.StopAfterCurrentTask, ref stopAfter, GamesStrings.StopAfterCurrentTaskHelp))
             {
                 GoldSaucerGateRunner.StopAfterCurrent = stopAfter;
             }
-
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(GamesStrings.StopAfterCurrentTaskHelp);
         }
 
         ImGui.TextDisabled(GoldSaucerGateRunner.Status);
@@ -86,8 +74,7 @@ public unsafe partial class PluginUI
     {
         ImGui.Spacing();
         ImGui.TextUnformatted(GamesStrings.GamesBetweenGATEs);
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(GamesStrings.GamesBetweenGATEsHelp);
+        Widgets.HelpMarker(GamesStrings.GamesBetweenGATEsHelp);
 
         var entries = C.GoldSaucerGates.BetweenGatesGames;
         if (entries.Count == 0)
@@ -168,8 +155,7 @@ public unsafe partial class PluginUI
         };
         if (help != null)
         {
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(help);
+            Widgets.HelpMarker(help);
         }
 
         if (GoldSaucerGateRunner.IsRunning)
@@ -230,7 +216,7 @@ public unsafe partial class PluginUI
         }
 
         var untilAllCards = entry.UntilAllCards;
-        if (ImGui.Checkbox(GamesStrings.UntilIOwnAllOfTheirCards, ref untilAllCards))
+        if (Widgets.SwitchRow(GamesStrings.UntilIOwnAllOfTheirCards, ref untilAllCards))
         {
             entry.UntilAllCards = untilAllCards;
             changed = true;

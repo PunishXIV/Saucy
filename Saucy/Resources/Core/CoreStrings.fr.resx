@@ -221,4 +221,7 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>Attrap'Mog</value>
   </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Utiliser le thème de Dalamud</value>
+  </data>
 </root>

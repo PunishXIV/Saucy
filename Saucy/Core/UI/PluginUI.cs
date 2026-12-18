@@ -1,13 +1,12 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
 using PunishLib.ImGuiMethods;
-using Saucy.ChocoboRacing;
 using Saucy.Arcade;
+using Saucy.ChocoboRacing;
 using Saucy.Framework;
 using Saucy.Resources.Core;
 using Saucy.Resources.Triad;
@@ -18,7 +17,7 @@ using System.Numerics;
 using static ECommons.GenericHelpers;
 namespace Saucy;
 
-public unsafe partial class PluginUI : Window
+public unsafe partial class PluginUI : ThemedWindow
 {
     private const long DeltaVisibleMs = 30_000;
 
@@ -98,7 +97,6 @@ public unsafe partial class PluginUI : Window
     private static long _lastMgpIncreaseMs;
     private BannerInfo _banner;
     private NavItem _selectedNav = NavItem.Home;
-    private SaucyTheme.ThemeScope? _themeScope;
 
     public PluginUI() : base("Saucy###SaucyWindow")
     {
@@ -158,8 +156,7 @@ public unsafe partial class PluginUI : Window
 
     public override void PreDraw()
     {
-        _themeScope?.Dispose();
-        _themeScope = SaucyTheme.PushScope();
+        base.PreDraw();
 
         var info = _banner = BuildBannerInfo();
 
@@ -175,20 +172,14 @@ public unsafe partial class PluginUI : Window
         WindowName = $"Saucy  \u2022  {FormatStatus(info)}  \u2022  MGP {info.Mgp:N0}{delta}###SaucyWindow";
     }
 
-    public override void PostDraw()
-    {
-        _themeScope?.Dispose();
-        _themeScope = null;
-    }
-
-    public override void Draw()
+    protected override void DrawContent()
     {
         var avail = ImGui.GetContentRegionAvail();
         var scale = ImGuiHelpers.GlobalScale;
         var narrow = avail.X < NarrowWidth * scale;
         var iconsOnly = narrow || C.MenuCollapsed;
 
-        using (ImRaii.PushColor(ImGuiCol.ChildBg, SaucyTheme.MenuBg))
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, ImGui.GetStyle().Colors[(int)ImGuiCol.TitleBg]))
         using (var menu = ImRaii.Child("##Menu", new((iconsOnly ? 46f : 168f) * scale, avail.Y), true, ImGuiWindowFlags.NoScrollbar))
         {
             if (menu)
@@ -276,7 +267,7 @@ public unsafe partial class PluginUI : Window
         {
             ImGui.SameLine();
             var on = gameSwitch.IsOn();
-            if (SaucyWidgets.Toggle($"##Switch{page.Item}", ref on))
+            if (Widgets.Switch($"##Switch{page.Item}", ref on))
             {
                 if (on)
                 {
@@ -288,8 +279,7 @@ public unsafe partial class PluginUI : Window
 
             if (gameSwitch.Help != null)
             {
-                ImGui.SameLine();
-                ImGuiComponents.HelpMarker(Loc.T(gameSwitch.Help));
+                Widgets.HelpMarker(Loc.T(gameSwitch.Help));
             }
         }
 

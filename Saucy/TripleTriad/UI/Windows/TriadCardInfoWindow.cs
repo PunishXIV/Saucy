@@ -2,13 +2,12 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
-using Dalamud.Interface.Windowing;
 using Saucy.Resources.Triad;
 using System;
 using System.Numerics;
 namespace Saucy.TripleTriad;
 
-public class TriadCardInfoWindow : Window, IDisposable
+public class TriadCardInfoWindow : ThemedWindow, IDisposable
 {
     private readonly TriadCardSearchWindow cardSearchWindow;
     private readonly UIReaderTriadCardList uiReaderCardList;
@@ -81,6 +80,7 @@ public class TriadCardInfoWindow : Window, IDisposable
 
     public override void PreDraw()
     {
+        base.PreDraw();
         // Re-resolve every frame so the title follows a language change without a reload.
         WindowName = TriadStrings.CardInfo + "###SaucyCardInfo";
         uiReaderCardList.RefreshLiveSelectionState();
@@ -118,7 +118,7 @@ public class TriadCardInfoWindow : Window, IDisposable
         UpdateRewardSource();
     }
 
-    public override void Draw()
+    protected override void DrawContent()
     {
         SyncSelectedCardFromReader();
 

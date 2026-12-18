@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.ImGuiMethods;
@@ -71,33 +70,27 @@ public partial class PluginUI
 
     private static void DrawChocoboRacingOptions()
     {
-        ImGui.SetNextItemWidth(250 * ImGuiHelpers.GlobalScale);
-        using (var combo = ImRaii.Combo($"{GamesStrings.Track}###SaucyRaceTrack", RouletteName(RaceCfg.Roulette)))
+        Widgets.ComboRow(GamesStrings.Track, RouletteName(RaceCfg.Roulette), static () =>
         {
-            if (combo)
+            foreach (var roulette in RaceRoulettes)
             {
-                foreach (var roulette in RaceRoulettes)
+                if (ImGui.Selectable(RouletteName(roulette), roulette == RaceCfg.Roulette))
                 {
-                    if (ImGui.Selectable(RouletteName(roulette), roulette == RaceCfg.Roulette))
-                    {
-                        RaceCfg.Roulette = roulette;
-                        C.Save();
-                    }
+                    RaceCfg.Roulette = roulette;
+                    C.Save();
                 }
             }
-        }
+        });
 
         var count = Math.Max(1, RaceCfg.RaceCount);
-        ImGui.SetNextItemWidth(120 * ImGuiHelpers.GlobalScale);
-        if (ImGui.InputInt($"{GamesStrings.RacesToRun}###SaucyRaceCount", ref count, 1, 10))
+        if (Widgets.NumberRow(GamesStrings.RacesToRun, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
         {
-            RaceCfg.RaceCount = Math.Max(1, count);
+            RaceCfg.RaceCount = count;
             C.Save();
         }
 
-        ImGui.SameLine();
         var winsOnly = RaceCfg.WinsOnly;
-        if (ImGui.Checkbox($"{GamesStrings.CountWinsOnly}###SaucyRaceWinsOnly", ref winsOnly))
+        if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly))
         {
             RaceCfg.WinsOnly = winsOnly;
             C.Save();
@@ -114,7 +107,7 @@ public partial class PluginUI
             : Loc.Format(RaceCfg.WinsOnly ? GamesStrings.WinsLeftThisSessionX : GamesStrings.RacesLeftThisSessionX, ChocoboRacingSession.RemainingRaces));
         if (ChocoboRaceDriver.IsPausedForManualInput)
         {
-            ImGui.TextColored(ImGuiColors.DalamudYellow, Loc.Format(GamesStrings.ManualInputDetectedControlPausedX, ChocoboRaceDriver.ManualPauseSecondsLeft));
+            SaucyTheme.TextWarning(Loc.Format(GamesStrings.ManualInputDetectedControlPausedX, ChocoboRaceDriver.ManualPauseSecondsLeft));
         }
     }
 
@@ -131,25 +124,21 @@ public partial class PluginUI
             5 => "Voyager 1",
             _ => ping.ToString()
         };
-        ImGui.SetNextItemWidth(150 * ImGuiHelpers.GlobalScale);
-        if (ImGui.SliderInt($"{GamesStrings.LatencyCompensation}###SaucyRacePing", ref ping, 0, 5, pingLabel))
+        if (Widgets.NumberRow(GamesStrings.LatencyCompensation, ref ping, 0, 5, format: pingLabel, help: GamesStrings.LatencyCompensationHelp))
         {
             RaceCfg.PingCorrection = ping;
             C.Save();
         }
 
-        ImGuiComponents.HelpMarker(GamesStrings.LatencyCompensationHelp);
-
         var cooldown = RaceCfg.CooldownSeconds;
-        ImGui.SetNextItemWidth(150 * ImGuiHelpers.GlobalScale);
-        if (ImGui.SliderInt($"{GamesStrings.CooldownBetweenRacesSeconds}###SaucyRaceCooldown", ref cooldown, 1, 60))
+        if (Widgets.NumberRow(GamesStrings.CooldownBetweenRacesSeconds, ref cooldown, 1, 60))
         {
             RaceCfg.CooldownSeconds = cooldown;
             C.Save();
         }
 
         var freeLane = RaceCfg.FreeLane;
-        if (ImGui.Checkbox($"{GamesStrings.NoPreferredLane}###SaucyRaceFreeLane", ref freeLane))
+        if (Widgets.SwitchRow(GamesStrings.NoPreferredLane, ref freeLane))
         {
             RaceCfg.FreeLane = freeLane;
             C.Save();
@@ -179,33 +168,29 @@ public partial class PluginUI
             C.Save();
         }
 
-        ImGuiComponents.HelpMarker(GamesStrings.SaucyTriesToStayInOrBetweenTheseLanes);
+        Widgets.HelpMarker(GamesStrings.SaucyTriesToStayInOrBetweenTheseLanes);
 
     }
 
     private static void DrawChocoboRacePacing()
     {
         var finalSprint = RaceCfg.FinalSprintPercent;
-        ImGui.SetNextItemWidth(150 * ImGuiHelpers.GlobalScale);
-        if (ImGui.SliderInt($"{GamesStrings.FinalSprintFrom}###SaucyRaceFinalSprint", ref finalSprint, 0, 100, "%d%%"))
+        if (Widgets.NumberRow(GamesStrings.FinalSprintFrom, ref finalSprint, 0, 100, format: "%d%%", help: GamesStrings.FinalSprintFromHelp))
         {
             RaceCfg.FinalSprintPercent = finalSprint;
             C.Save();
         }
-
-        ImGuiComponents.HelpMarker(GamesStrings.FinalSprintFromHelp);
     }
 
     private static void DrawChocoboRaceAbilities()
     {
         var useAbilities = RaceCfg.UseAbilities;
-        if (ImGui.Checkbox($"{GamesStrings.UseAbilities}###SaucyRaceUseAbilities", ref useAbilities))
+        if (Widgets.SwitchRow(GamesStrings.UseAbilities, ref useAbilities, GamesStrings.SaucyUsesTheEnabledAbilitiesWhenTheyHelp))
         {
             RaceCfg.UseAbilities = useAbilities;
             C.Save();
         }
 
-        ImGuiComponents.HelpMarker(GamesStrings.SaucyUsesTheEnabledAbilitiesWhenTheyHelp);
         if (!RaceCfg.UseAbilities)
         {
             return;

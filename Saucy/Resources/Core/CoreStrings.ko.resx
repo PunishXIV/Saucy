@@ -222,4 +222,7 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>모그리 캐처</value>
   </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Dalamud 테마 사용</value>
+  </data>
 </root>

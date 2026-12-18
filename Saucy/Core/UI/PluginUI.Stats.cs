@@ -101,7 +101,7 @@ public partial class PluginUI
     {
         if (life.GamesPlayedWithSaucy > 0)
         {
-            SaucyWidgets.ProgressBar(life.GamesWonWithSaucy / (float)life.GamesPlayedWithSaucy);
+            Widgets.Bar(life.GamesWonWithSaucy / (float)life.GamesPlayedWithSaucy, Widgets.Available, Theme.Colors.Accent.Bright);
         }
 
         using var table = ImRaii.Table("##stats_triad", 4, ImGuiTableFlags.NoBordersInBody | ImGuiTableFlags.SizingStretchProp);

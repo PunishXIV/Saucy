@@ -221,4 +221,7 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>Mogry-Greifer</value>
   </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Dalamud-Design verwenden</value>
+  </data>
 </root>

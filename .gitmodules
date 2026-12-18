@@ -1,3 +1,6 @@
 [submodule "PunishLib"]
 	path = PunishLib
 	url = https://github.com/PunishXIV/PunishLib
+[submodule "Genesis"]
+	path = Genesis
+	url = https://github.com/Kagekazu/Genesis

@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Components;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.Arcade;
@@ -63,7 +62,7 @@ public unsafe partial class PluginUI
         {
             ImGui.TextWrapped(GamesStrings.DrawsSliceAndAoEMarkersDuringTheGATE);
             var autoMove = C.GoldSaucerGates.SliceIsRightAutoMovement;
-            if (ImGui.Checkbox($"{GamesStrings.AutomaticMovementBossModVBMAI}###SaucySliceAuto", ref autoMove))
+            if (Widgets.SwitchRow(GamesStrings.AutomaticMovementBossModVBMAI, ref autoMove))
             {
                 C.GoldSaucerGates.SliceIsRightAutoMovement = autoMove;
                 C.Save();
@@ -84,7 +83,7 @@ public unsafe partial class PluginUI
         {
             ImGui.TextWrapped(GamesStrings.ShowsTheStatisticalSafeSpotDuringTheGATE);
             var autoMove = C.GoldSaucerGates.WindBlowsAutoMovement;
-            if (ImGui.Checkbox($"{GamesStrings.AutomaticMovementVnavmesh}###SaucyWindAuto", ref autoMove))
+            if (Widgets.SwitchRow(GamesStrings.AutomaticMovementVnavmesh, ref autoMove))
             {
                 C.GoldSaucerGates.WindBlowsAutoMovement = autoMove;
                 C.Save();
@@ -121,14 +120,14 @@ public unsafe partial class PluginUI
     private static void DrawKeyboundBrawlerPanelBody()
     {
         var openAutomatically = C.KeyboundBrawlerOpenAutomatically;
-        if (ImGui.Checkbox($"{GamesStrings.OpenWindowWhenAMatchStarts}###SaucyBrawlerAutoOpen", ref openAutomatically))
+        if (Widgets.SwitchRow(GamesStrings.OpenWindowWhenAMatchStarts, ref openAutomatically))
         {
             C.KeyboundBrawlerOpenAutomatically = openAutomatically;
             C.Save();
         }
 
         var autoQueue = KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue;
-        if (ImGui.Checkbox($"{GamesStrings.EnableAutoQueue}###SaucyBrawlerAutoQueue", ref autoQueue))
+        if (Widgets.SwitchRow(GamesStrings.EnableAutoQueue, ref autoQueue))
         {
             KeyboundBrawlerAutomation.KeyboundBrawlerAutoQueue = autoQueue;
         }
@@ -140,34 +139,25 @@ public unsafe partial class PluginUI
 
         DrawKeyboundBrawlerStopConditions();
 
-        var style = ImGui.GetStyle();
-        var inputWidth =
-            ImGui.CalcTextSize("000000").X +
-            style.FramePadding.X * 2 +
-            ImGui.GetFrameHeight() * 2;
-
         var requeueDelay = C.KeyboundBrawlerRequeueDelaySeconds;
-        ImGui.SetNextItemWidth(inputWidth);
-        if (ImGui.InputInt($"{GamesStrings.DelayBeforeNextQueueSeconds}###SaucyBrawlerRequeueDelay", ref requeueDelay))
+        if (Widgets.NumberRow(GamesStrings.DelayBeforeNextQueueSeconds, ref requeueDelay, 0, GoldSaucerRunSettingsUi.MaxCount))
         {
-            C.KeyboundBrawlerRequeueDelaySeconds = Math.Max(0, requeueDelay);
+            C.KeyboundBrawlerRequeueDelaySeconds = requeueDelay;
             C.Save();
         }
 
         var min = C.KeyboundBrawlerMinMsPerCharacter;
-        ImGui.SetNextItemWidth(inputWidth);
-        if (ImGui.InputInt($"{GamesStrings.MinimumTypingTimePerCharacterMs}###SaucyBrawlerMinDelay", ref min))
+        if (Widgets.NumberRow(GamesStrings.MinimumTypingTimePerCharacterMs, ref min, 100, 2000))
         {
-            C.KeyboundBrawlerMinMsPerCharacter = Math.Clamp(min, 100, 2000);
+            C.KeyboundBrawlerMinMsPerCharacter = min;
             C.KeyboundBrawlerMaxMsPerCharacter = Math.Clamp(C.KeyboundBrawlerMaxMsPerCharacter, C.KeyboundBrawlerMinMsPerCharacter, 2000);
             C.Save();
         }
 
         var max = C.KeyboundBrawlerMaxMsPerCharacter;
-        ImGui.SetNextItemWidth(inputWidth);
-        if (ImGui.InputInt($"{GamesStrings.MaximumTypingTimePerCharacterMs}###SaucyBrawlerMaxDelay", ref max))
+        if (Widgets.NumberRow(GamesStrings.MaximumTypingTimePerCharacterMs, ref max, C.KeyboundBrawlerMinMsPerCharacter, 2000))
         {
-            C.KeyboundBrawlerMaxMsPerCharacter = Math.Clamp(max, C.KeyboundBrawlerMinMsPerCharacter, 2000);
+            C.KeyboundBrawlerMaxMsPerCharacter = max;
             C.Save();
         }
 
@@ -186,21 +176,16 @@ public unsafe partial class PluginUI
     private static void DrawKeyboundBrawlerStopConditions()
     {
         var stopAtCap = C.KeyboundBrawlerStopAtMgcCap;
-        if (ImGui.Checkbox($"{Loc.Format(GamesStrings.StopAtTheMGCCapOfX, KeyboundBrawlerAutomation.MgcCap)}###SaucyBrawlerStopAtCap", ref stopAtCap))
+        var inventory = InventoryManager.Instance();
+        var owned = inventory == null ? null : $"({inventory->GetInventoryItemCount(KeyboundBrawlerAutomation.MgcItemId, false, false, false)})";
+        if (Widgets.SwitchRow(Loc.Format(GamesStrings.StopAtTheMGCCapOfX, KeyboundBrawlerAutomation.MgcCap), ref stopAtCap, warning: owned))
         {
             C.KeyboundBrawlerStopAtMgcCap = stopAtCap;
             C.Save();
         }
 
-        var inventory = InventoryManager.Instance();
-        if (inventory != null)
-        {
-            ImGui.SameLine();
-            ImGui.TextDisabled($"({inventory->GetInventoryItemCount(KeyboundBrawlerAutomation.MgcItemId, false, false, false)})");
-        }
-
         var playXTimes = C.KeyboundBrawlerPlayXTimes;
-        if (ImGui.Checkbox($"{TriadStrings.FixedMatchCount}###SaucyBrawlerFixedCount", ref playXTimes))
+        if (Widgets.SwitchRow(TriadStrings.FixedMatchCount, ref playXTimes))
         {
             C.KeyboundBrawlerPlayXTimes = playXTimes;
             C.Save();
@@ -211,13 +196,10 @@ public unsafe partial class PluginUI
             return;
         }
 
-        ImGui.Text(TriadStrings.HowManyTimes);
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(GoldSaucerRunSettingsUi.CompactCountInputWidth * ImGuiHelpers.GlobalScale);
         var count = Math.Max(1, C.KeyboundBrawlerMatchCount);
-        if (ImGui.InputInt("###SaucyBrawlerPlayCount", ref count))
+        if (Widgets.NumberRow(TriadStrings.HowManyTimes, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
         {
-            C.KeyboundBrawlerMatchCount = Math.Max(1, count);
+            C.KeyboundBrawlerMatchCount = count;
             C.Save();
         }
 

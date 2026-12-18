@@ -1,12 +1,11 @@
 ﻿using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Windowing;
 using Saucy.Resources.Triad;
 using System;
 using System.Globalization;
 namespace Saucy.TripleTriad;
 
-public class TriadNpcStatsWindow : Window, IDisposable
+public class TriadNpcStatsWindow : ThemedWindow, IDisposable
 {
     private readonly StatTracker statTracker;
 
@@ -52,11 +51,12 @@ public class TriadNpcStatsWindow : Window, IDisposable
 
     public override void PreDraw()
     {
+        base.PreDraw();
         // Re-resolve every frame so the title follows a language change without a reload.
         WindowName = TriadStrings.NPCStats + "###SaucyNpcStats";
     }
 
-    public override void Draw()
+    protected override void DrawContent()
     {
         var colorName = SaucyTheme.SectionTitle;
         var colorValue = SaucyTheme.BodyTextAccent;
@@ -120,8 +120,7 @@ public class TriadNpcStatsWindow : Window, IDisposable
             if (StatTracker.GetAverageRewardPerMatchDesc(C.TriadCollection, npcInfo, out var avgMgpPerMatch))
             {
                 ImGui.TextColored(colorValue, $"{avgMgpPerMatch:0.#}");
-                ImGui.SameLine();
-                ImGuiComponents.HelpMarker(TriadStrings.IncludesMGPFromSellingCards);
+                Widgets.HelpMarker(TriadStrings.IncludesMGPFromSellingCards);
             }
             else
             {

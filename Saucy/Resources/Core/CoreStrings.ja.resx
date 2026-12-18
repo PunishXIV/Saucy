@@ -221,4 +221,7 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>モーグリキャッチャー</value>
   </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Dalamudのテーマを使う</value>
+  </data>
 </root>

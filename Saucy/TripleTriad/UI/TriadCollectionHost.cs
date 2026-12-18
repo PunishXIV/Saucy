@@ -96,7 +96,6 @@ internal sealed class TriadCollectionHost : IDisposable
 
             _cardInfoWindow.SyncVisibility();
 
-            using var theme = SaucyTheme.PushScope();
             _windowSystem.Draw();
         }
 

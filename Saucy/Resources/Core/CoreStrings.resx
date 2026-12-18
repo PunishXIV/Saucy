@@ -221,4 +221,7 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>The Moogle's Paw</value>
   </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Use Dalamud theme</value>
+  </data>
 </root>

@@ -21,7 +21,7 @@ public partial class PluginUI
             ImGui.TextWrapped(FormatStatus(_banner));
             if (ImGui.Button($"{CoreStrings.StopAllAutomation}###SaucyStopAll"))
             {
-                Saucy.StopEverything();
+                StopEverything();
             }
         });
 
@@ -42,7 +42,7 @@ public partial class PluginUI
         {
             ImGui.TableNextColumn();
             var on = page.Switch!.IsOn();
-            if (SaucyWidgets.Toggle($"##SaucyHome{page.Item}", ref on))
+            if (Widgets.Switch($"##SaucyHome{page.Item}", ref on))
             {
                 page.Switch.Set(on);
             }
@@ -60,10 +60,19 @@ public partial class PluginUI
             ? Loc.T(ModuleDisplayNames.Idle)
             : Loc.Format(CoreStrings.EnabledX, Loc.T(info.ModuleStatus));
 
-    private static void DrawSettingsPanel() =>
-        SaucyTheme.DrawCard(CoreStrings.Language, null, () =>
+    private static void DrawSettingsPanel()
+    {
+        SaucyTheme.DrawCard(CoreStrings.Language, null, DrawLanguageSelector);
+        SaucyTheme.DrawCard(null, null, () =>
         {
-            DrawLanguageSelector();
+            var dalamudTheme = C.UseDalamudTheme;
+            if (Widgets.SwitchRow(CoreStrings.UseDalamudTheme, ref dalamudTheme))
+            {
+                Theme.UseDalamudTheme = C.UseDalamudTheme = dalamudTheme;
+                C.Save();
+            }
+
             ImGui.TextDisabled(CoreStrings.DesignedByWah);
         });
+    }
 }

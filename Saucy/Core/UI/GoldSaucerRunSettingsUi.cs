@@ -1,5 +1,5 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Components;
+using Dalamud.Interface.Utility.Raii;
 using Saucy.Resources.Dependencies;
 using Saucy.Resources.Games;
 using Saucy.Resources.Triad;
@@ -9,6 +9,7 @@ namespace Saucy;
 internal static class GoldSaucerRunSettingsUi
 {
     internal const float CompactCountInputWidth = 56f;
+    internal const int MaxCount = 99999;
 
     private static readonly int[] DraftMatchCounts = Array.ConvertAll(GoldSaucerArcadeMachineHelper.All, static _ => 1);
 
@@ -35,7 +36,7 @@ internal static class GoldSaucerRunSettingsUi
 
         var settings = GoldSaucerArcadeRunSession.GetSettings(machine);
         var playFixedCount = settings.PlayXTimes;
-        if (ImGui.Checkbox($"{TriadStrings.FixedMatchCount}###GoldSaucerFixedCount{(int)machine}", ref playFixedCount))
+        if (Widgets.SwitchRow(TriadStrings.FixedMatchCount, ref playFixedCount))
         {
             settings.PlayXTimes = playFixedCount;
             if (playFixedCount && settings.MatchCount <= 0)
@@ -57,17 +58,13 @@ internal static class GoldSaucerRunSettingsUi
         }
         else
         {
-            ImGui.Text(TriadStrings.HowManyTimes);
-            ImGui.SameLine();
-            ImGui.SetNextItemWidth(CompactCountInputWidth * ImGuiHelpers.GlobalScale);
             var count = Math.Max(1, settings.MatchCount);
-            if (ImGui.InputInt($"###GoldSaucerPlayCount{(int)machine}", ref count) ||
-                ImGui.IsItemDeactivatedAfterEdit())
+            if (Widgets.NumberRow(TriadStrings.HowManyTimes, ref count, 1, MaxCount))
             {
                 ApplyMatchCount(machine, settings, count);
             }
 
-            DraftMatchCounts[(int)machine] = Math.Max(1, count);
+            DraftMatchCounts[(int)machine] = count;
 
             var remaining = GoldSaucerArcadeMachineHelper.IsEnabled(machine)
                 ? GoldSaucerArcadeRunSession.GetRemaining(machine)
@@ -84,7 +81,7 @@ internal static class GoldSaucerRunSettingsUi
     public static void DrawMgpStop(MgpStopSettings settings, string id)
     {
         var enabled = settings.Enabled;
-        if (ImGui.Checkbox($"{DependenciesStrings.StopWhenMGPReaches}###{id}MgpStop", ref enabled))
+        if (Widgets.SwitchRow(DependenciesStrings.StopWhenMGPReaches, ref enabled))
         {
             settings.Enabled = enabled;
             C.Save();
@@ -95,7 +92,7 @@ internal static class GoldSaucerRunSettingsUi
             return;
         }
 
-        ImGui.SameLine();
+        using var indent = ImRaii.PushIndent();
         ImGui.SetNextItemWidth(CompactCountInputWidth * 2 * ImGuiHelpers.GlobalScale);
         var target = settings.Target;
         if (ImGui.InputInt($"###{id}MgpTarget", ref target))
@@ -109,14 +106,11 @@ internal static class GoldSaucerRunSettingsUi
     {
         var settings = GoldSaucerArcadeRunSession.GetSettings(machine);
         var bellTrips = settings.RetainerBellTrips;
-        if (ImGui.Checkbox($"{DependenciesStrings.VisitASummoningBellWhenRetainersAreReady}###SaucyBellTrips{machine}", ref bellTrips))
+        if (Widgets.SwitchRow(DependenciesStrings.VisitASummoningBellWhenRetainersAreReady, ref bellTrips, DependenciesStrings.BellTripArcadeHelp))
         {
             settings.RetainerBellTrips = bellTrips;
             C.Save();
         }
-
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(DependenciesStrings.BellTripArcadeHelp);
 
         if (AutoRetainerPause.IsHandling)
         {
@@ -154,7 +148,7 @@ internal static class GoldSaucerRunSettingsUi
     private static void DrawFakeBreakSettings(GoldSaucerArcadeMachine machine, GoldSaucerArcadeRunSettings settings)
     {
         var enableFakeBreak = settings.EnableFakeBreak;
-        if (ImGui.Checkbox($"{DependenciesStrings.TakeABreak}###GoldSaucerFakeBreak{(int)machine}", ref enableFakeBreak))
+        if (Widgets.SwitchRow(DependenciesStrings.TakeABreak, ref enableFakeBreak, DependenciesStrings.AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr))
         {
             settings.EnableFakeBreak = enableFakeBreak;
             if (enableFakeBreak)
@@ -169,9 +163,6 @@ internal static class GoldSaucerRunSettingsUi
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(DependenciesStrings.AfterPlayingForAWhilePauseStartingNewGamesForAShortBreakCurr);
-
         if (!settings.EnableFakeBreak)
         {
             return;
@@ -182,19 +173,15 @@ internal static class GoldSaucerRunSettingsUi
             SaucyTheme.TextDisabledWrapped(status);
         }
 
-        ImGui.SetNextItemWidth(120f);
         var playMinutes = settings.FakeBreakPlayMinutes;
-        if (ImGui.DragInt($"{DependenciesStrings.PlayTimeBeforeBreakMinutes}###GoldSaucerFakeBreakPlay{(int)machine}",
-                ref playMinutes, 1f, 1, 24 * 60))
+        if (Widgets.NumberRow(DependenciesStrings.PlayTimeBeforeBreakMinutes, ref playMinutes, 1, 24 * 60))
         {
             settings.FakeBreakPlayMinutes = playMinutes;
             C.Save();
         }
 
-        ImGui.SetNextItemWidth(120f);
         var breakMinutes = settings.FakeBreakMinutes;
-        if (ImGui.DragInt($"{DependenciesStrings.BreakLengthMinutes}###GoldSaucerFakeBreakLength{(int)machine}",
-                ref breakMinutes, 1f, 1, 120))
+        if (Widgets.NumberRow(DependenciesStrings.BreakLengthMinutes, ref breakMinutes, 1, 120))
         {
             settings.FakeBreakMinutes = breakMinutes;
             C.Save();

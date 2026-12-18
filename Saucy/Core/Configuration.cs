@@ -82,6 +82,8 @@ public class Configuration : IPluginConfiguration
 
     public bool MenuCollapsed { get; set; }
 
+    public bool UseDalamudTheme { get; set; }
+
     public string Language { get; set; } = string.Empty;
 
     // Only read to migrate configs saved before Language existed.

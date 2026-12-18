@@ -94,13 +94,10 @@ internal static class TriadSettingsUi
             ImGui.TextDisabled(TriadCardTour.Progress);
         }
 
-        ImGui.Text(GamesStrings.MatchesPerNPCWithoutANewCard);
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(GoldSaucerRunSettingsUi.CompactCountInputWidth * ImGuiHelpers.GlobalScale);
         var limit = C.TriadCardTourMatchLimit;
-        if (ImGui.InputInt("###CardTourMatchLimit", ref limit))
+        if (Widgets.NumberRow(GamesStrings.MatchesPerNPCWithoutANewCard, ref limit, TriadCardTour.MinMatchLimit, TriadCardTour.MaxMatchLimit))
         {
-            C.TriadCardTourMatchLimit = Math.Clamp(limit, TriadCardTour.MinMatchLimit, TriadCardTour.MaxMatchLimit);
+            C.TriadCardTourMatchLimit = limit;
             C.Save();
         }
 
@@ -130,14 +127,11 @@ internal static class TriadSettingsUi
         }
 
         var playNpcs = C.TriadCupPlayNpcs;
-        if (ImGui.Checkbox($"{GamesStrings.PlayNPCsWhileWaiting}###CupPlayNpcs", ref playNpcs))
+        if (Widgets.SwitchRow(GamesStrings.PlayNPCsWhileWaiting, ref playNpcs, GamesStrings.PlayNPCsWhileWaitingHelp))
         {
             C.TriadCupPlayNpcs = playNpcs;
             C.Save();
         }
-
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(GamesStrings.PlayNPCsWhileWaitingHelp);
 
         if (ImGui.Button($"{(isRunning ? GamesStrings.Stop : GamesStrings.PlayTheCup)}###BattlehallCup"))
         {
@@ -173,41 +167,33 @@ internal static class TriadSettingsUi
     private static void DrawOptionsBody()
     {
         var autoOpen = C.OpenAutomatically;
-        if (ImGui.Checkbox(TriadStrings.OpenWindowWhenChallengingAnNPC, ref autoOpen))
+        if (Widgets.SwitchRow(TriadStrings.OpenWindowWhenChallengingAnNPC, ref autoOpen))
         {
             C.OpenAutomatically = autoOpen;
             C.Save();
         }
 
         var collectionUi = C.CollectionUiEnabled;
-        if (ImGui.Checkbox(TriadStrings.GoldSaucerCardSearchPanels, ref collectionUi))
+        if (Widgets.SwitchRow(TriadStrings.GoldSaucerCardSearchPanels, ref collectionUi, TriadStrings.ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd))
         {
             C.CollectionUiEnabled = collectionUi;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd);
-
         var autoRegister = C.AutoRegisterTriadCards;
-        if (ImGui.Checkbox(TriadStrings.RegisterWonCardsAutomatically, ref autoRegister))
+        if (Widgets.SwitchRow(TriadStrings.RegisterWonCardsAutomatically, ref autoRegister, TriadStrings.RegisterWonCardsAutomaticallyHelp))
         {
             C.AutoRegisterTriadCards = autoRegister;
             C.Save();
         }
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(TriadStrings.RegisterWonCardsAutomaticallyHelp);
 
         var sellSpare = C.SellSpareTriadCards;
-        if (ImGui.Checkbox(TriadStrings.OpenCardPacksAndSellSpareCards, ref sellSpare))
+        if (Widgets.SwitchRow(TriadStrings.OpenCardPacksAndSellSpareCards, ref sellSpare, TriadStrings.OpenCardPacksAndSellSpareCardsHelp))
         {
             C.SellSpareTriadCards = sellSpare;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(TriadStrings.OpenCardPacksAndSellSpareCardsHelp);
         if (sellSpare)
         {
             using var indent = ImRaii.PushIndent();
@@ -239,82 +225,58 @@ internal static class TriadSettingsUi
     {
         using var indent = ImRaii.PushIndent();
         var showOptimizerChatSpam = C.ShowOptimizerChatSpam;
-        if (ImGui.Checkbox(TriadStrings.ShowDeckAutomationMessagesInChat, ref showOptimizerChatSpam))
+        if (Widgets.SwitchRow(TriadStrings.ShowDeckAutomationMessagesInChat, ref showOptimizerChatSpam, TriadStrings.ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI))
         {
             C.ShowOptimizerChatSpam = showOptimizerChatSpam;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI);
-
-        DrawDeckOptimizerMaxThreadsSlider();
-        DrawDeckOptimizerTimeoutSlider();
+        DrawDeckOptimizerMaxThreads();
+        DrawDeckOptimizerTimeout();
 
         var skipBeatenOrCompleted = C.SkipOptimizedDeckForBeatenOrCompletedNpcs;
-        if (ImGui.Checkbox(TriadStrings.SkipBeatenOrCompletedNPCs, ref skipBeatenOrCompleted))
+        if (Widgets.SwitchRow(TriadStrings.SkipBeatenOrCompletedNPCs, ref skipBeatenOrCompleted, TriadStrings.DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB))
         {
             C.SkipOptimizedDeckForBeatenOrCompletedNpcs = skipBeatenOrCompleted;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB);
-
         var pauseForQuestionable = C.PauseOptimizedDeckBuildWhileQuestionable;
-        if (ImGui.Checkbox(TriadStrings.PauseWhileQuestionableIsRunning, ref pauseForQuestionable))
+        if (Widgets.SwitchRow(TriadStrings.PauseWhileQuestionableIsRunning, ref pauseForQuestionable, TriadStrings.PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc))
         {
             C.PauseOptimizedDeckBuildWhileQuestionable = pauseForQuestionable;
             C.Save();
         }
 
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc);
-
         DrawDeckOptimizerStatus();
     }
 
-    private static void DrawDeckOptimizerMaxThreadsSlider()
+    private static void DrawDeckOptimizerMaxThreads()
     {
         var threads = Configuration.ClampDeckOptimizerMaxThreads(C.DeckOptimizerMaxThreads);
         var maxCores = Environment.ProcessorCount;
-        ImGui.SetNextItemWidth(220f * ImGuiHelpers.GlobalScale);
-        if (ImGui.SliderInt(TriadStrings.OptimizerThreads0All, ref threads, 0, maxCores, threads == 0 ? Loc.Printf(TriadStrings.All) : "%d"))
+        var help = TriadStrings.ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores + "\n\n" +
+                   Loc.Format(TriadStrings.UsesXOfXLogicalCoresForParallelDeckTests, SaucyParallelism.DeckOptimizerThreads, maxCores) +
+                   (SaucyParallelism.IsWineHost
+                       ? "\n\n" + TriadStrings.LinuxWineXLCoreSteamDeckDeckBuildsAreCappedToHalfYourLogical
+                       : "");
+        if (Widgets.NumberRow(TriadStrings.OptimizerThreads0All, ref threads, 0, maxCores,
+                format: threads == 0 ? Loc.Printf(TriadStrings.All) : "%d", help: help))
         {
             C.DeckOptimizerMaxThreads = Configuration.ClampDeckOptimizerMaxThreads(threads);
             C.Save();
         }
-
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.SetTooltip(
-                Loc.Format(TriadStrings.UsesXOfXLogicalCoresForParallelDeckTests, SaucyParallelism.DeckOptimizerThreads, maxCores));
-        }
-
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.ParallelThreadsWhileBuildingAnOptimizedDeck0AllCores +
-            (SaucyParallelism.IsWineHost
-                ? "\n\n" + TriadStrings.LinuxWineXLCoreSteamDeckDeckBuildsAreCappedToHalfYourLogical
-                : ""));
     }
 
-    private static void DrawDeckOptimizerTimeoutSlider()
+    private static void DrawDeckOptimizerTimeout()
     {
         var timeout = Math.Clamp(C.DeckOptimizerTimeoutMinutes, 1, 15);
-        ImGui.SetNextItemWidth(220f * ImGuiHelpers.GlobalScale);
-        if (ImGui.SliderInt(TriadStrings.OptimizerTimeoutMin, ref timeout, 1, 15, "%d " + Loc.Printf(TriadStrings.Min)))
+        if (Widgets.NumberRow(TriadStrings.OptimizerTimeoutMin, ref timeout, 1, 15,
+                help: TriadStrings.CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis))
         {
-            C.DeckOptimizerTimeoutMinutes = Math.Clamp(timeout, 1, 15);
+            C.DeckOptimizerTimeoutMinutes = timeout;
             C.Save();
         }
-
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.CancelsABackgroundDeckBuildAfterThisLongIfTheBuildIsNotFinis);
     }
 
     private static void DrawDeckBody()
@@ -326,7 +288,7 @@ internal static class TriadSettingsUi
         }
 
         var useAutoDeck = C.UseSimmedDeck;
-        if (ImGui.Checkbox(TriadStrings.AutoPickBestDeck, ref useAutoDeck))
+        if (Widgets.SwitchRow(TriadStrings.AutoPickBestDeck, ref useAutoDeck, TriadStrings.PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi))
         {
             C.UseSimmedDeck = useAutoDeck;
             C.Save();
@@ -343,14 +305,9 @@ internal static class TriadSettingsUi
             var autoPickSummary = TriadRun.GetAutoPickDeckSummary(autoPickNpc);
             if (!string.IsNullOrEmpty(autoPickSummary))
             {
-                ImGui.SameLine();
                 ImGui.TextDisabled(autoPickSummary);
             }
         }
-
-        ImGui.SameLine();
-        ImGuiComponents.HelpMarker(
-            TriadStrings.PicksADeckAtDeckSelectDefaultHighestOpeningWinAmongYourProfi);
 
         if (C.UseSimmedDeck)
         {
@@ -376,11 +333,9 @@ internal static class TriadSettingsUi
             var picked = deckSource;
             ImGui.RadioButton($"{TriadStrings.ProfileDecksOnly}###SaucyDeckSource0", ref picked, 0);
             ImGui.RadioButton($"{TriadStrings.UseCachedDeckIfAvailable}###SaucyDeckSource1", ref picked, 1);
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(TriadStrings.AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx);
+            Widgets.HelpMarker(TriadStrings.AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx);
             ImGui.RadioButton($"{TriadStrings.BuildOptimizedDeck}###SaucyDeckSource2", ref picked, 2);
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(
+            Widgets.HelpMarker(
                 Loc.Format(TriadStrings.AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx,
                     TriadOptimizedDeckCacheStore.RebuildAfterNewCardCount));
             if (picked != deckSource)
@@ -480,20 +435,16 @@ internal static class TriadSettingsUi
         if (TriadRunSession.PlayXTimes)
         {
             using var subIndent = ImRaii.PushIndent();
-            ImGui.Text(TriadStrings.HowManyTimes);
-            ImGui.SameLine();
-            ImGui.SetNextItemWidth(GoldSaucerRunSettingsUi.CompactCountInputWidth * ImGuiHelpers.GlobalScale);
             var count = Math.Max(1, C.TriadMatchCount);
-            if (ImGui.InputInt("###TriadMatchCount", ref count) ||
-                ImGui.IsItemDeactivatedAfterEdit())
+            if (Widgets.NumberRow(TriadStrings.HowManyTimes, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
             {
                 ApplyMatchCount(count);
             }
 
-            DraftMatchCount = Math.Max(1, count);
+            DraftMatchCount = count;
 
             var winsOnly = C.TriadWinsOnly;
-            if (ImGui.Checkbox($"{GamesStrings.CountWinsOnly}###TriadWinsOnly", ref winsOnly))
+            if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly))
             {
                 C.TriadWinsOnly = winsOnly;
                 C.Save();
@@ -551,7 +502,7 @@ internal static class TriadSettingsUi
             }
 
             var onlyUnobtained = C.OnlyUnobtainedCards;
-            if (ImGui.Checkbox(TriadStrings.MissingCardsOnly, ref onlyUnobtained))
+            if (Widgets.SwitchRow(TriadStrings.MissingCardsOnly, ref onlyUnobtained))
             {
                 C.OnlyUnobtainedCards = onlyUnobtained;
                 C.Save();
@@ -589,7 +540,7 @@ internal static class TriadSettingsUi
         ImGui.Dummy(new(0, 4));
         GoldSaucerRunSettingsUi.DrawMgpStop(C.TriadMgpStop, "SaucyTriad");
         var logOutAfterRun = C.LogOutAfterTriadRun;
-        if (ImGui.Checkbox(TriadStrings.LogOutWhenRunCompletes, ref logOutAfterRun))
+        if (Widgets.SwitchRow(TriadStrings.LogOutWhenRunCompletes, ref logOutAfterRun))
         {
             C.LogOutAfterTriadRun = logOutAfterRun;
             C.Save();
@@ -611,7 +562,7 @@ internal static class TriadSettingsUi
     private static void DrawNotificationsBody()
     {
         var playSound = C.PlaySound;
-        if (ImGui.Checkbox(TriadStrings.PlaySoundWhenRunCompletes, ref playSound))
+        if (Widgets.SwitchRow(TriadStrings.PlaySoundWhenRunCompletes, ref playSound))
         {
             C.PlaySound = playSound;
             C.Save();

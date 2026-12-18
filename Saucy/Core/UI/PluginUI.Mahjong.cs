@@ -1,13 +1,10 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Colors;
-using Dalamud.Interface.Components;
-using Dalamud.Interface.Utility.Raii;
 using Lumina.Excel.Sheets;
 using Saucy.Mahjong;
 using Saucy.Resources.Games;
 using System;
-using System.Globalization;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace Saucy;
@@ -40,39 +37,31 @@ public partial class PluginUI
     {
         var sources = mahjongSources ??= MahjongSourceList();
         var current = sources.FirstOrDefault(s => s.Id == MahjongCfg.Source).Name ?? MahjongCfg.Source.ToString();
-        ImGui.SetNextItemWidth(320 * ImGuiHelpers.GlobalScale);
-        using (var combo = ImRaii.Combo($"{GamesStrings.MahjongTableOrMatch}###SaucyMahjongSource", current))
+        Widgets.ComboRow(GamesStrings.MahjongTableOrMatch, current, () =>
         {
-            if (combo)
+            foreach (var (id, name) in sources)
             {
-                foreach (var (id, name) in sources)
+                if (ImGui.Selectable($"{name}###SaucyMahjongSource{id}", id == MahjongCfg.Source))
                 {
-                    if (ImGui.Selectable($"{name}###SaucyMahjongSource{id}", id == MahjongCfg.Source))
-                    {
-                        MahjongCfg.Source = id;
-                        C.Save();
-                    }
+                    MahjongCfg.Source = id;
+                    C.Save();
                 }
             }
-        }
+        });
 
         var count = Math.Max(1, MahjongCfg.MatchCount);
-        ImGui.SetNextItemWidth(120 * ImGuiHelpers.GlobalScale);
-        if (ImGui.InputInt($"{GamesStrings.MatchesToPlay}###SaucyMahjongCount", ref count, 1, 10))
+        if (Widgets.NumberRow(GamesStrings.MatchesToPlay, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
         {
-            MahjongCfg.MatchCount = Math.Max(1, count);
+            MahjongCfg.MatchCount = count;
             C.Save();
         }
 
-        ImGui.SameLine();
         var winsOnly = MahjongCfg.WinsOnly;
-        if (ImGui.Checkbox($"{GamesStrings.CountWinsOnly}###SaucyMahjongWinsOnly", ref winsOnly))
+        if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly, GamesStrings.OnlyFirstPlaceCountsTowardTheNumberOfMatches))
         {
             MahjongCfg.WinsOnly = winsOnly;
             C.Save();
         }
-
-        ImGuiComponents.HelpMarker(GamesStrings.OnlyFirstPlaceCountsTowardTheNumberOfMatches);
 
         if (!MahjongSession.IsEnabled)
         {
@@ -84,7 +73,7 @@ public partial class PluginUI
             MahjongSession.RemainingMatches));
         if (C.ShowDebugUi && MahjongAutoPlay.LastDecision.Length > 0)
         {
-            ImGui.TextColored(ImGuiColors.DalamudGrey, MahjongAutoPlay.LastDecision);
+            SaucyTheme.TextMuted(MahjongAutoPlay.LastDecision);
         }
     }
 }

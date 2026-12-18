@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.Automation.UIInput;
 using ECommons.ImGuiMethods;
@@ -35,7 +34,7 @@ public unsafe partial class LimbManager
 
         SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
-            ImGui.Checkbox(GamesStrings.StopAtNextDoubleDown, ref Exit);
+            Widgets.SwitchRow(GamesStrings.StopAtNextDoubleDown, ref Exit);
             SaucyTheme.TextDisabledWrapped(GamesStrings.CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew);
             SaucyTheme.TextDisabledWrapped(GamesStrings.DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled);
         });
@@ -54,14 +53,12 @@ public unsafe partial class LimbManager
                 save = true;
             }
 
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(
+            Widgets.HelpMarker(
                 GamesStrings.SpacingOfTheFirstSwingsWhenSearchingForTheSweetSpotAfterAClo);
 
             ImGui.SetNextItemWidth(120f);
             save |= ImGui.DragInt(GamesStrings.MinSecondsForAnotherRound, ref Cfg.MinSecondsForAnotherRound, 0.5f);
-            ImGui.SameLine();
-            ImGuiComponents.HelpMarker(
+            Widgets.HelpMarker(
                 GamesStrings.AlwaysDoubleDownWhileTheMinigameTimerIsAboveThisCashOutWhenT);
         });
 
