@@ -345,15 +345,15 @@ namespace Saucy.Resources.Core {
             }
         }
 
-        internal static string Status {
-            get {
-                return ResourceManager.GetString("Status", resourceCulture);
-            }
-        }
-
         internal static string StopAllAutomation {
             get {
                 return ResourceManager.GetString("StopAllAutomation", resourceCulture);
+            }
+        }
+
+        internal static string SwitchedOn {
+            get {
+                return ResourceManager.GetString("SwitchedOn", resourceCulture);
             }
         }
 

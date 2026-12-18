@@ -60,27 +60,63 @@ public partial class PluginUI
 
     private static void DrawGateCard()
     {
+        var gate = CurrentGate();
+        SaucyTheme.DrawCard(gate.Heading, null, () =>
+        {
+            ImGui.TextWrapped(gate.Name);
+            ImGui.TextDisabled($"{gate.Start} \u2022 {gate.Countdown}");
+            Widgets.Bar(gate.Done, Widgets.Available, Theme.Colors.Accent.Bright);
+        });
+    }
+
+    private static void DrawGateSummary()
+    {
+        var gate = CurrentGate();
+        var width = ImGui.GetContentRegionAvail().X;
+        var countdownWidth = ImGui.CalcTextSize(gate.Countdown).X;
+        var spacing = ImGui.GetStyle().ItemSpacing.X;
+        var left = ImGui.GetCursorPosX();
+        var sameLine = ImGui.CalcTextSize(gate.Heading).X + ImGui.CalcTextSize(gate.Name).X + countdownWidth + spacing * 3f <= width;
+        ImGui.TextColored(SaucyTheme.SectionTitle, gate.Heading);
+        if (sameLine)
+        {
+            ImGui.SameLine();
+        }
+
+        ImGui.TextWrapped(gate.Name);
+        if (sameLine)
+        {
+            ImGui.SameLine();
+            ImGui.SetCursorPosX(left + width - countdownWidth);
+        }
+
+        SaucyTheme.TextMuted(gate.Countdown);
+        Widgets.Bar(gate.Done, Widgets.Available, Theme.Colors.Accent.Bright);
+    }
+
+    private static (string Heading, string Name, string Start, string Countdown, float Done) CurrentGate()
+    {
         var now = GoldSaucerGateTimeline.Now;
         var pinned = GoldSaucerGateTimeline.Current(now);
-        SaucyTheme.DrawCard(pinned.State == TimelineState.Coming ? GamesStrings.ComingUp : GamesStrings.Now, null, () =>
+        var remaining = Math.Max(0, pinned.EndsAt - now);
+        var countdown = $"{remaining / 60}:{remaining % 60:D2}";
+        var total = pinned.State switch
         {
-            ImGui.TextWrapped($"{pinned.Gate.Name.Localized} \u2022 {pinned.Gate.Variant.Localized}");
-            var remaining = Math.Max(0, pinned.EndsAt - now);
-            var countdown = $"{remaining / 60}:{remaining % 60:D2}";
-            ImGui.TextDisabled($"{FormatTimelineStart(pinned.Gate.Slot, now)} \u2022 " + pinned.State switch
+            TimelineState.Entry => pinned.Gate.EntrySeconds,
+            TimelineState.InProgress => pinned.Gate.InProgressSeconds,
+            _ => GoldSaucerGateTimeline.SlotSeconds
+        };
+        return (
+            pinned.State == TimelineState.Coming ? GamesStrings.ComingUp : GamesStrings.Now,
+            $"{pinned.Gate.Name.Localized} \u2022 {pinned.Gate.Variant.Localized}",
+            FormatTimelineStart(pinned.Gate.Slot, now),
+            pinned.State switch
             {
                 TimelineState.Entry => Loc.Format(GamesStrings.EntryClosesInX, countdown),
                 TimelineState.InProgress => Loc.Format(GamesStrings.EndsInX, countdown),
                 _ => Loc.Format(GamesStrings.StartsInX, countdown)
-            });
-            var total = pinned.State switch
-            {
-                TimelineState.Entry => pinned.Gate.EntrySeconds,
-                TimelineState.InProgress => pinned.Gate.InProgressSeconds,
-                _ => GoldSaucerGateTimeline.SlotSeconds
-            };
-            Widgets.Bar(1f - (float)remaining / total, Widgets.Available, Theme.Colors.Accent.Bright);
-        });
+            },
+            1f - (float)remaining / total);
     }
 
     private void DrawUpcomingGates(TimelinePinned pinned, long now)

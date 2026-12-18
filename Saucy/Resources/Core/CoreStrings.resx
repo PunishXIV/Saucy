@@ -170,11 +170,11 @@
   <data name="Stats" xml:space="preserve">
     <value>Stats</value>
   </data>
-  <data name="Status" xml:space="preserve">
-    <value>Status</value>
-  </data>
   <data name="StopAllAutomation" xml:space="preserve">
     <value>Stop all automation</value>
+  </data>
+  <data name="SwitchedOn" xml:space="preserve">
+    <value>Switched on</value>
   </data>
   <data name="Timeline" xml:space="preserve">
     <value>Timeline</value>

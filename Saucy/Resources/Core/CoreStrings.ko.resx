@@ -171,11 +171,11 @@
   <data name="Stats" xml:space="preserve">
     <value>통계</value>
   </data>
-  <data name="Status" xml:space="preserve">
-    <value>상태</value>
-  </data>
   <data name="StopAllAutomation" xml:space="preserve">
     <value>모든 자동화 중지</value>
+  </data>
+  <data name="SwitchedOn" xml:space="preserve">
+    <value>켜짐</value>
   </data>
   <data name="Timeline" xml:space="preserve">
     <value>타임라인</value>

@@ -170,11 +170,11 @@
   <data name="Stats" xml:space="preserve">
     <value>统计</value>
   </data>
-  <data name="Status" xml:space="preserve">
-    <value>状态</value>
-  </data>
   <data name="StopAllAutomation" xml:space="preserve">
     <value>停止所有自动化</value>
+  </data>
+  <data name="SwitchedOn" xml:space="preserve">
+    <value>已开启</value>
   </data>
   <data name="Timeline" xml:space="preserve">
     <value>时间表</value>
