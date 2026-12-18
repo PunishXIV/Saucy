@@ -208,12 +208,8 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
-        if (RaceCfg.NameFirstWord == 0)
-        {
-            return;
-        }
-
         ImGui.SameLine();
+        using var disabled = ImRaii.Disabled(RaceCfg.NameFirstWord == 0);
         if (DrawNameWord("Second", RaceCfg.NameSecondWord, TriadStrings.None) is { } second)
         {
             RaceCfg.NameSecondWord = second;
