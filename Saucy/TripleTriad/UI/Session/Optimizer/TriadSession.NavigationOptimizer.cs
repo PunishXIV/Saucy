@@ -40,7 +40,7 @@ public partial class TriadSession
         }
 
         if (TriadMapNavigation.IsTravelingToNpcTerritory ||
-            Vnavmesh.ShouldDeferDeckOptimizerWork())
+            MappingTheRealm.ShouldDeferDeckOptimizerWork())
         {
             return;
         }

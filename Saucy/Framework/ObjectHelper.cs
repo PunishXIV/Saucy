@@ -218,6 +218,9 @@ public static unsafe class ObjectHelper
     public static float GetMachineDistance(IGameObject obj) =>
         IsInInteractRange(obj) ? 0f : GetHorizontalEdgeDistance(obj);
 
+    public static bool IsWithinHorizontalRange(Vector3 destination, float range) =>
+        Vector2.Distance(new(Player.Position.X, Player.Position.Z), new(destination.X, destination.Z)) <= range;
+
     public static bool IsInInteractRange(IGameObject obj)
     {
         var player = Svc.Objects.LocalPlayer;

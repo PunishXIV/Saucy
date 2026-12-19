@@ -8,7 +8,6 @@ internal static class IPCNames
 {
     public const string BossMod = "BossMod";
     public const string MappingTheRealm = "MappingTheRealm";
-    public const string Vnavmesh = "vnavmesh";
     public const string Questionable = "Questionable";
     public const string AutoRetainer = "AutoRetainer";
 }
@@ -21,7 +20,6 @@ internal static class SubscriptionManager
         new(typeof(BossMod), IPCNames.BossMod),
         new(typeof(MappingTheRealm), IPCNames.MappingTheRealm),
         new(typeof(Questionable), IPCNames.Questionable),
-        new(typeof(Vnavmesh), IPCNames.Vnavmesh),
     ];
 
     private static readonly Dictionary<string, EzIPCDisposalToken[]> InitializedIpcs = [];

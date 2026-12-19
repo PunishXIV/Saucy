@@ -673,11 +673,7 @@ internal static unsafe partial class GoldSaucerGateRunner
 
         if (!ObjectHelper.IsInInteractRange(npc))
         {
-            if (TravelTo(SaucerTerritoryId, npc.Position, npc.BaseId, PersonalSpace.WaitRange) && !Vnavmesh.IsMoving())
-            {
-                Vnavmesh.TryPathfindAndMoveCloseTo(npc.Position, false, 2f);
-            }
-
+            TravelTo(SaucerTerritoryId, npc.Position, npc.BaseId);
             return;
         }
 
@@ -714,7 +710,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     private static bool TravelToEventSquare() =>
         TravelTo(SaucerTerritoryId, EventSquareNpcPosition, EventSquareNpcBaseId, PersonalSpace.WaitRange);
 
-    private static bool TravelTo(uint territoryId, Vector3 position, uint baseId, float range)
+    private static bool TravelTo(uint territoryId, Vector3 position, uint baseId, float range = 0f)
     {
         var key = $"{territoryId}:{baseId}";
         if (route != null && routeKey == key)
@@ -738,7 +734,7 @@ internal static unsafe partial class GoldSaucerGateRunner
             failedRoutes = 0;
         }
 
-        if (Svc.ClientState.TerritoryType == territoryId && Vnavmesh.IsWithinHorizontalRange(position, range))
+        if (Svc.ClientState.TerritoryType == territoryId && ObjectHelper.IsWithinHorizontalRange(position, range))
         {
             return true;
         }

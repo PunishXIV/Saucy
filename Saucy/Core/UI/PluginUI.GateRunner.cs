@@ -19,12 +19,10 @@ public unsafe partial class PluginUI
 
     private static void DrawGateRunnerDependencies() =>
         PluginDependenciesUi.Draw(
-            GamesStrings.MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt,
+            GamesStrings.MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional,
             [
                 PluginDependenciesUi.MappingTheRealmPlugin(
                     GamesStrings.RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin),
-                PluginDependenciesUi.Vnavmesh(
-                    GamesStrings.RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe),
                 PluginDependenciesUi.BossModPlugin(
                     GamesStrings.OptionalDodgesTheHazardsInSliceIsRight),
                 PluginDependenciesUi.AutoRetainerPlugin(

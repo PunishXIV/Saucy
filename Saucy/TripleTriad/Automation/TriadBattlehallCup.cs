@@ -98,6 +98,12 @@ internal static unsafe partial class TriadBattlehallCup
             return;
         }
 
+        if (!MappingTheRealm.IsInstalled)
+        {
+            Svc.Chat.PrintError(ChatStrings.InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy);
+            return;
+        }
+
         GoldSaucerGateRunner.Stop();
         TriadCardTour.Stop();
         TriadCupPrize.Stop();
@@ -138,11 +144,7 @@ internal static unsafe partial class TriadBattlehallCup
         }
 
         IsRunning = false;
-        if (TriadBattlehallDoor.IsInside)
-        {
-            Vnavmesh.StopPath();
-        }
-
+        TriadBattlehallDoor.StopWalk();
         TriadRunSession.StopAllAutomation(announce: false);
         (C.TriadRunMode, C.OnlyUnobtainedCards) = savedSettings;
         Svc.Chat.Print(Loc.Format(ChatStrings.BattlehallCupStoppedXPlayedXWonXPoints, played, won, points));

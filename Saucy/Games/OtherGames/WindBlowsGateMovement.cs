@@ -1,58 +1,43 @@
 using ECommons.GameHelpers;
+using ECommons.Throttlers;
+using Saucy.Framework;
 using Saucy.IPC;
 using System;
 using System.Numerics;
+using System.Threading.Tasks;
 namespace Saucy.OtherGames;
 
 internal static class WindBlowsGateMovement
 {
     private const float StageHeightTolerance = 0.5f;
+    private const float CloseRange = 0.25f;
 
-    private static bool _ownsPath;
+    private static Task? route;
 
-    public static bool TryMoveTo(Vector3 destination, float closeRange = 0.25f)
+    public static void MoveTo(Vector3 destination)
     {
-        if (!Vnavmesh.IsInstalled)
-        {
-            return false;
-        }
-
-        if (Vnavmesh.IsWithinHorizontalRange(destination, closeRange))
-        {
-            ReleaseIfOwned();
-            return true;
-        }
-
         // Pathfinding to the spot routes over the stage edge, so walk straight and only while on the stage.
-        if (MathF.Abs(Player.Position.Y - destination.Y) > StageHeightTolerance)
+        if (ObjectHelper.IsWithinHorizontalRange(destination, CloseRange) ||
+            MathF.Abs(Player.Position.Y - destination.Y) > StageHeightTolerance)
         {
-            ReleaseIfOwned();
-            return false;
-        }
-
-        if (Vnavmesh.IsMoving())
-        {
-            return _ownsPath;
-        }
-
-        if (!Vnavmesh.TryMoveStraightTo(destination))
-        {
-            return false;
-        }
-
-        _ownsPath = true;
-        return true;
-    }
-
-    public static void ReleaseIfOwned()
-    {
-        if (!_ownsPath || !Vnavmesh.IsInstalled)
-        {
-            _ownsPath = false;
+            Stop();
             return;
         }
 
-        _ownsPath = false;
-        Vnavmesh.StopPath();
+        if (route is not { IsCompleted: false } && MappingTheRealm.IsInstalled &&
+            EzThrottler.Throttle("Saucy.WindBlows.Walk", route is { IsFaulted: true } ? 3000 : 500))
+        {
+            route = MappingTheRealm.MoveStraightTo(destination);
+        }
+    }
+
+    public static void Stop()
+    {
+        if (route is { IsCompleted: false })
+        {
+            MappingTheRealm.Stop();
+        }
+
+        route = null;
     }
 }

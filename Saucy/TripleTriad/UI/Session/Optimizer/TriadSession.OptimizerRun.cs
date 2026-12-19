@@ -134,10 +134,10 @@ public partial class TriadSession
             return;
         }
 
-        if (Vnavmesh.ShouldDeferDeckOptimizerWork())
+        if (MappingTheRealm.ShouldDeferDeckOptimizerWork())
         {
-            AnnounceOptimizerSkipOnce($"{optimizerKey}:vnav",
-                LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.WaitingForVnavmeshBeforeBuildingDeck)));
+            AnnounceOptimizerSkipOnce($"{optimizerKey}:mtr",
+                LocText.Of(OptimizerStrings.ResourceManager, nameof(OptimizerStrings.WaitingForMappingTheRealmBeforeBuildingDeck)));
             return;
         }
 

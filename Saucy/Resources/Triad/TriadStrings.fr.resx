@@ -140,9 +140,6 @@
   <data name="FarmAllNPCCardsOnce" xml:space="preserve">
     <value>Obtenir toutes les cartes des PNJ une fois</value>
   </data>
-  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve">
-    <value>Détecte les itinéraires à pied utilisés par MappingTheRealm.</value>
-  </data>
   <data name="FixedMatchCount" xml:space="preserve">
     <value>Nombre de matchs défini</value>
   </data>
@@ -457,7 +454,7 @@ Saucy ne peut pas s'y déplacer.</value>
     <value>Temps restant : {0}</value>
   </data>
   <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve">
-    <value>Rejoint les PNJ de Triple Triade depuis les liens de carte de Saucy, téléportations comprises. Nécessite vnavmesh.</value>
+    <value>Rejoint les PNJ de Triple Triade depuis les liens de carte de Saucy, téléportations comprises.</value>
   </data>
   <data name="UnknownTime" xml:space="preserve">
     <value>durée inconnue</value>
@@ -477,8 +474,8 @@ Saucy ne peut pas s'y déplacer.</value>
   <data name="WaitingForOptimizedDeck" xml:space="preserve">
     <value>En attente du deck optimisé…</value>
   </data>
-  <data name="WaitingForVnavmesh" xml:space="preserve">
-    <value>En attente de vnavmesh…</value>
+  <data name="WaitingForMappingTheRealm" xml:space="preserve">
+    <value>En attente de MappingTheRealm…</value>
   </data>
   <data name="WinRateX" xml:space="preserve">
     <value>Taux de victoire : {0}</value>

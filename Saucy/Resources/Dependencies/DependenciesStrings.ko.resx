@@ -116,4 +116,7 @@
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>가장 가까운 호출벨까지 이동했다가 돌아옵니다.</value>
   </data>
+  <data name="UpdateNeeded" xml:space="preserve">
+    <value>업데이트 필요</value>
+  </data>
 </root>

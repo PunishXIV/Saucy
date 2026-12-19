@@ -5,7 +5,6 @@ using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using Saucy.Framework;
-using Saucy.IPC;
 using Saucy.Resources.Chat;
 using System;
 using System.Linq;
@@ -19,44 +18,13 @@ internal static unsafe partial class TriadMapNavigation
     private const int NpcInteractionAttemptsAbortLimit = 6;
     private static readonly TimeSpan NpcInteractionPhaseTimeout = TimeSpan.FromSeconds(10);
 
-    private static bool IsPlayerWithinNpcInteractionRange(PendingNavigation pending)
-    {
-        if (!Player.Available)
-        {
-            return false;
-        }
-
-        if (FindTriadNpcObject(pending.Npc) is { } npc)
-        {
-            return HorizontalDistance(Player.Position, npc.Position) <= NpcInteractionRange;
-        }
-
-        return Svc.ClientState.TerritoryType == pending.TargetTerritoryId &&
-               HorizontalDistance(Player.Position, pending.Destination) <= NpcInteractionRange;
-    }
-
-    private static Vector3 ResolveNpcPosition(PendingNavigation pending) =>
-        FindTriadNpcObject(pending.Npc)?.Position ?? pending.Destination;
+    private static bool IsPlayerWithinNpcInteractionRange(PendingNavigation pending) =>
+        Player.Available && FindTriadNpcObject(pending.Npc) is { } npc && ObjectHelper.IsInInteractRange(npc);
 
     private static void TickAtNpc(PendingNavigation pending)
     {
-        var npcPos = ResolveNpcPosition(pending);
-        var horizDistToNpc = HorizontalDistance(Player.Position, npcPos);
-
-        if (horizDistToNpc < NpcMinStandoffDistance)
+        if (IsPlayerWithinNpcInteractionRange(pending))
         {
-            if (IsReadyForNpcInteraction())
-            {
-                TryBackoffFromNpc(npcPos);
-            }
-
-            return;
-        }
-
-        if (horizDistToNpc <= NpcInteractionRange)
-        {
-            StopVnavIfRunning();
-
             if (SelectStringHelper.IsNpcListMenuVisible() && SelectStringHelper.TrySelectTriadEntry())
             {
                 TriadNpcGate.MarkDialogueFlow();
@@ -146,19 +114,6 @@ internal static unsafe partial class TriadMapNavigation
             return;
         }
 
-        var npcPos = ResolveNpcPosition(pending);
-        var horizDistToNpc = HorizontalDistance(Player.Position, npcPos);
-        if (horizDistToNpc is <= NpcInteractionRange and >= NpcMinStandoffDistance)
-        {
-            StopVnavIfRunning();
-        }
-
-        if (horizDistToNpc < NpcMinStandoffDistance)
-        {
-            TryBackoffFromNpc(npcPos);
-            return;
-        }
-
         if (TryInteractWithTriadNpc(pending.Npc))
         {
             pending.NpcInteractionAttempts++;
@@ -179,16 +134,6 @@ internal static unsafe partial class TriadMapNavigation
         }
     }
 
-    private static void TryBackoffFromNpc(Vector3 npcPos)
-    {
-        if (Vnavmesh.IsMoving() || !EzThrottler.Throttle("SaucyNavNpcBackoff", 2000))
-        {
-            return;
-        }
-
-        Vnavmesh.TryPathfindAndMoveTo(SnapDestinationNearPlayerFloor(GetNpcBackoffPoint(npcPos)));
-    }
-
     private static bool EnsureDismountedForNpcInteraction()
     {
         if (Svc.Condition[ConditionFlag.Jumping] || Svc.Condition[ConditionFlag.MountOrOrnamentTransition])
@@ -201,46 +146,7 @@ internal static unsafe partial class TriadMapNavigation
             return true;
         }
 
-        StopVnavIfRunning();
         return TravelMountHelper.TryDismount();
-    }
-
-    private static Vector3 GetNpcBackoffPoint(Vector3 npcPos, Vector3? fromPos = null)
-    {
-        var reference = fromPos ?? Player.Position;
-        var awayFromNpc = reference - npcPos;
-        awayFromNpc.Y = 0f;
-
-        if (awayFromNpc.LengthSquared() < 0.25f)
-        {
-            var facing = Player.Rotation;
-            awayFromNpc = new(MathF.Sin(facing), 0f, MathF.Cos(facing));
-        }
-
-        awayFromNpc = Vector3.Normalize(awayFromNpc);
-        return npcPos + awayFromNpc * NpcStopDistance;
-    }
-
-    private static Vector3 SnapDestinationNearPlayerFloor(Vector3 position)
-    {
-        var indoor = !TravelMountHelper.CanMountInCurrentTerritory();
-        var playerFloor = Vnavmesh.TryGetPointOnFloor(Player.Position, indoor) ?? Player.Position;
-        var candidate = new Vector3(position.X, playerFloor.Y, position.Z);
-        var snapped = Vnavmesh.TryGetPointOnFloor(candidate, indoor, 2f);
-        if (snapped != null && MathF.Abs(snapped.Value.Y - playerFloor.Y) <= 1.5f)
-        {
-            return snapped.Value;
-        }
-
-        return candidate;
-    }
-
-    private static void StopVnavIfRunning()
-    {
-        if (Vnavmesh.IsMoving())
-        {
-            Vnavmesh.StopPath();
-        }
     }
 
     private static float HorizontalDistance(Vector3 a, Vector3 b) =>
@@ -264,13 +170,7 @@ internal static unsafe partial class TriadMapNavigation
         }
 
         var target = FindTriadNpcObject(npc);
-        if (target == null)
-        {
-            return false;
-        }
-
-        var distToTarget = HorizontalDistance(Player.Position, target.Position);
-        if (distToTarget is > NpcInteractionRange or < NpcMinStandoffDistance)
+        if (target == null || !ObjectHelper.IsInInteractRange(target))
         {
             return false;
         }

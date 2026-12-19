@@ -22,30 +22,30 @@ public class AnyWayTheWindBlows : Module
     {
         Svc.Framework.Update -= OnUpdate;
         Svc.PluginInterface.UiBuilder.Draw -= Draw;
-        WindBlowsGateMovement.ReleaseIfOwned();
+        WindBlowsGateMovement.Stop();
     }
 
     private void OnUpdate(IFramework _)
     {
         if (!IsInGate(GateType.AnyWayTheWindBlows))
         {
-            WindBlowsGateMovement.ReleaseIfOwned();
+            WindBlowsGateMovement.Stop();
             return;
         }
 
         if (Stage.SafeSpot.On)
         {
-            WindBlowsGateMovement.ReleaseIfOwned();
+            WindBlowsGateMovement.Stop();
             return;
         }
 
         if (!C.GoldSaucerGates.WindBlowsAutoMovement)
         {
-            WindBlowsGateMovement.ReleaseIfOwned();
+            WindBlowsGateMovement.Stop();
             return;
         }
 
-        WindBlowsGateMovement.TryMoveTo(Stage.SafeSpot.Position);
+        WindBlowsGateMovement.MoveTo(Stage.SafeSpot.Position);
     }
 
     public void Draw()

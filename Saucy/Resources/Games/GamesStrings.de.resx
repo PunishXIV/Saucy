@@ -53,8 +53,8 @@
   <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
     <value>Automatische Bewegung (Boss Mod VBM AI)</value>
   </data>
-  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
-    <value>Automatische Bewegung (vnavmesh)</value>
+  <data name="AutomaticMovement" xml:space="preserve">
+    <value>Automatische Bewegung</value>
   </data>
   <data name="BetweenGATEs" xml:space="preserve">
     <value>Zwischen GATEs</value>
@@ -167,8 +167,8 @@
   <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
     <value>Eigene Eingabe erkannt, Steuerung pausiert ({0:F1} s)</value>
   </data>
-  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
-    <value>MappingTheRealm und vnavmesh sind erforderlich. Boss Mod ist optional und hilft beim Ausweichen in Der große Yojinbo. AutoRetainer ist optional, für Besuche an der Krämerklingel.</value>
+  <data name="MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional" xml:space="preserve">
+    <value>MappingTheRealm ist erforderlich. Boss Mod ist optional und hilft beim Ausweichen in Der große Yojinbo. AutoRetainer ist optional, für Besuche an der Krämerklingel.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Max. Tippzeit pro Zeichen (ms)</value>
@@ -287,11 +287,8 @@
   <data name="RareItems" xml:space="preserve">
     <value>Seltene Gegenstände</value>
   </data>
-  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
-    <value>Erforderlich. Ermittelt die Laufwege von MappingTheRealm und geht in Hungaaa, Hungaaa! zum sicheren Punkt.</value>
-  </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
-    <value>Erforderlich. Reist zu GATEs und zu den Automaten für Hau den Gilli und Axt-im-Wald.</value>
+    <value>Erforderlich. Reist zu GATEs und zu den Automaten für Hau den Gilli und Axt-im-Wald und geht in Hungaaa, Hungaaa! zum sicheren Punkt.</value>
   </data>
   <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
     <value>Zurück zur Aktivität zwischen GATEs</value>

@@ -131,8 +131,8 @@
   <data name="UsingExistingOptimizedDeckForXInProfileSlotX" xml:space="preserve">
     <value>[Saucy] Vorhandenes optimiertes Deck für {0} in Profil-Slot {1} wird verwendet.</value>
   </data>
-  <data name="WaitingForVnavmeshBeforeBuildingDeck" xml:space="preserve">
-    <value>[Saucy] Warte vor dem Deckaufbau auf vnavmesh…</value>
+  <data name="WaitingForMappingTheRealmBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] Warte vor dem Deckaufbau auf MappingTheRealm…</value>
   </data>
   <data name="WaitingForZoneRouteBeforeBuildingDeck" xml:space="preserve">
     <value>[Saucy] Warte vor dem Deckaufbau auf die Zonenroute…</value>

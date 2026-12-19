@@ -53,8 +53,8 @@
   <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
     <value>Automatic movement (Boss Mod VBM AI)</value>
   </data>
-  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
-    <value>Automatic movement (vnavmesh)</value>
+  <data name="AutomaticMovement" xml:space="preserve">
+    <value>Automatic movement</value>
   </data>
   <data name="BetweenGATEs" xml:space="preserve">
     <value>Between GATEs</value>
@@ -167,8 +167,8 @@
   <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
     <value>Manual input detected, control paused ({0:F1}s)</value>
   </data>
-  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
-    <value>MappingTheRealm and vnavmesh are required. Boss Mod is optional, for dodging in Slice is Right. AutoRetainer is optional, for summoning bell visits.</value>
+  <data name="MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional" xml:space="preserve">
+    <value>MappingTheRealm is required. Boss Mod is optional, for dodging in Slice is Right. AutoRetainer is optional, for summoning bell visits.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Maximum typing time per character (ms)</value>
@@ -287,11 +287,8 @@
   <data name="RareItems" xml:space="preserve">
     <value>Rare items</value>
   </data>
-  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
-    <value>Required. Finds the walking paths MappingTheRealm uses, and walks to the safe spot in Any Way the Wind Blows.</value>
-  </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
-    <value>Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines.</value>
+    <value>Required. Travels to the GATEs and to the Cuff-a-Cur and Out on a Limb machines, and walks to the safe spot in Any Way the Wind Blows.</value>
   </data>
   <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
     <value>Returning to between-GATE activity</value>

@@ -42,7 +42,6 @@ public sealed class MahjongModule : Module
 
 internal static unsafe class MahjongSession
 {
-    private const float TableRange = 3f;
     private const long CooldownMs = 3000;
 
     private static int matchesDone;
@@ -230,7 +229,7 @@ internal static unsafe class MahjongSession
             return;
         }
 
-        if (ObjectHelper.GetHorizontalEdgeDistance(table) > TableRange)
+        if (!ObjectHelper.IsInInteractRange(table))
         {
             WalkToTable(table.Position);
             return;
@@ -277,13 +276,13 @@ internal static unsafe class MahjongSession
 
         TableFlowActive = true;
         Status = "Moving to the table";
-        if (tablePath is { IsCompleted: false } || Environment.TickCount64 < tableMoveAt)
+        if (tablePath is { IsCompleted: false } || MappingTheRealm.IsPathing() || Environment.TickCount64 < tableMoveAt)
         {
             return;
         }
 
         tableMoveAt = Environment.TickCount64 + 4000;
-        tablePath = MappingTheRealm.PathToInteractable(MahjongSources.GoldSaucerTerritory, position, Cfg.Source, TableRange);
+        tablePath = MappingTheRealm.PathToInteractable(MahjongSources.GoldSaucerTerritory, position, Cfg.Source);
     }
 
     private static void TickDutyFinder()

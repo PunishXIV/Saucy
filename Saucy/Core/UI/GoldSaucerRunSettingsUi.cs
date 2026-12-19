@@ -126,8 +126,7 @@ internal static class GoldSaucerRunSettingsUi
             DependenciesStrings.OptionalPluginForRetainerVentureAutomation,
             [
                 PluginDependenciesUi.AutoRetainerPlugin(DependenciesStrings.CollectsAndReassignsRetainerVenturesSaucyEnablesItAtTheBellA),
-                PluginDependenciesUi.MappingTheRealmPlugin(DependenciesStrings.WalksToTheNearestSummoningBellAndBack),
-                PluginDependenciesUi.Vnavmesh(TriadStrings.FindsTheWalkingPathsMappingTheRealmUses)
+                PluginDependenciesUi.MappingTheRealmPlugin(DependenciesStrings.WalksToTheNearestSummoningBellAndBack)
             ]);
     }
 

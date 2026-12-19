@@ -164,7 +164,7 @@ public partial class TriadSession
 
         var deferHeavyWork =
             TriadMapNavigation.IsTravelingToNpcTerritory ||
-            Vnavmesh.ShouldDeferDeckOptimizerWork();
+            MappingTheRealm.ShouldDeferDeckOptimizerWork();
 
         if (shouldManageDeck &&
             startOptimizer &&

@@ -111,9 +111,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string AutomaticMovementVnavmesh {
+        internal static string AutomaticMovement {
             get {
-                return ResourceManager.GetString("AutomaticMovementVnavmesh", resourceCulture);
+                return ResourceManager.GetString("AutomaticMovement", resourceCulture);
             }
         }
 
@@ -699,9 +699,9 @@ namespace Saucy.Resources.Games {
             }
         }
 
-        internal static string MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt {
+        internal static string MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional {
             get {
-                return ResourceManager.GetString("MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt", resourceCulture);
+                return ResourceManager.GetString("MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional", resourceCulture);
             }
         }
 
@@ -1122,12 +1122,6 @@ namespace Saucy.Resources.Games {
         internal static string RegisterXWithTheRaceChocoboTrainer {
             get {
                 return ResourceManager.GetString("RegisterXWithTheRaceChocoboTrainer", resourceCulture);
-            }
-        }
-
-        internal static string RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe {
-            get {
-                return ResourceManager.GetString("RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe", resourceCulture);
             }
         }
 

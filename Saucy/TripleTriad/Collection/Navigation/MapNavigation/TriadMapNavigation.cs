@@ -12,9 +12,6 @@ namespace Saucy.TripleTriad;
 internal static unsafe partial class TriadMapNavigation
 {
     private const float NpcInteractionRange = 6f;
-
-    private const float NpcMinStandoffDistance = 2.75f;
-    private const float NpcStopDistance = 4.5f;
     private static readonly TimeSpan DefaultNavigationTimeout = TimeSpan.FromSeconds(90);
     private static readonly TimeSpan RouteStartTimeout = TimeSpan.FromSeconds(10);
 
@@ -198,7 +195,7 @@ internal static unsafe partial class TriadMapNavigation
             }
 
             pending.Route = MappingTheRealm.PathToInteractable(
-                pending.TargetTerritoryId, pending.Destination, pending.TargetBaseId, NpcStopDistance);
+                pending.TargetTerritoryId, pending.Destination, pending.TargetBaseId);
             Svc.Chat.Print(Loc.Format(ChatStrings.MovingToX, pending.Npc.Name));
             return;
         }
@@ -284,10 +281,6 @@ internal static unsafe partial class TriadMapNavigation
         if (_pending?.Route is { IsCompleted: false })
         {
             MappingTheRealm.Stop();
-        }
-        else if (_pending is { Phase: not NavigationPhase.Traveling })
-        {
-            StopVnavIfRunning();
         }
 
         _pending = null;

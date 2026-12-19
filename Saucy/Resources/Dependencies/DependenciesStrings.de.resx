@@ -116,5 +116,8 @@
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>Bringt dich zur nächsten Krämerklingel und zurück.</value>
   </data>
+  <data name="UpdateNeeded" xml:space="preserve">
+    <value>Update erforderlich</value>
+  </data>
 </root>
 

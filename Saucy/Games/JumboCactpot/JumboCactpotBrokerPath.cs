@@ -1,5 +1,4 @@
 using Dalamud.Game.ClientState.Conditions;
-using Dalamud.Game.ClientState.Objects.Types;
 using ECommons;
 using ECommons.GameHelpers;
 using ECommons.Throttlers;
@@ -14,9 +13,6 @@ internal static class JumboCactpotBrokerPath
 {
     private const string BrokerInteractKey = "Saucy.JumboCactpot.BrokerInteract";
     private const string CashierInteractKey = "Saucy.JumboCactpot.CashierInteract";
-
-    // The broker stands behind a counter: at 2 there is no reachable spot and every route fails.
-    private const float BrokerInteractRange = 3f;
 
     private static bool requested;
     private static System.Threading.Tasks.Task? path;
@@ -50,7 +46,7 @@ internal static class JumboCactpotBrokerPath
             return;
         }
 
-        if (!Vnavmesh.IsInstalled)
+        if (!MappingTheRealm.IsInstalled)
         {
             Reset();
             return;
@@ -84,7 +80,7 @@ internal static class JumboCactpotBrokerPath
             return;
         }
 
-        if (CanInteract(npc))
+        if (ObjectHelper.IsInInteractRange(npc))
         {
             ReleasePath();
 
@@ -97,17 +93,13 @@ internal static class JumboCactpotBrokerPath
             return;
         }
 
-        if (path is { IsCompleted: false } || !MappingTheRealm.IsInstalled || !EzThrottler.Throttle(BrokerPathThrottleKey, 4000))
+        if (path is { IsCompleted: false } || !EzThrottler.Throttle(BrokerPathThrottleKey, 4000))
         {
             return;
         }
 
-        path = MappingTheRealm.PathToInteractable(Svc.ClientState.TerritoryType, npc.Position, npc.BaseId, BrokerInteractRange);
+        path = MappingTheRealm.PathToInteractable(Svc.ClientState.TerritoryType, npc.Position, npc.BaseId);
     }
-
-    private static bool CanInteract(IGameObject npc) =>
-        Vnavmesh.IsWithinHorizontalRange(npc.Position, BrokerInteractRange) ||
-        ObjectHelper.GetHorizontalEdgeDistance(npc) <= 2.25f;
 
     private static void Finish()
     {
@@ -132,7 +124,7 @@ internal static class JumboCactpotBrokerPath
     internal static System.Threading.Tasks.Task TravelToCashier()
     {
         cashierTalkDeadlineUtc = null;
-        cashierRoute = MappingTheRealm.PathToInteractable(144, LayoutPositions.Get(144, CactpotNpcs.CashierBaseId), CactpotNpcs.CashierBaseId, BrokerInteractRange);
+        cashierRoute = MappingTheRealm.PathToInteractable(144, LayoutPositions.Get(144, CactpotNpcs.CashierBaseId), CactpotNpcs.CashierBaseId);
         return cashierRoute;
     }
 
@@ -181,7 +173,7 @@ internal static class JumboCactpotBrokerPath
         }
 
         var npc = ObjectHelper.FindNearestByBaseId(CactpotNpcs.CashierBaseId);
-        if (npc != null && CanInteract(npc))
+        if (npc != null && ObjectHelper.IsInInteractRange(npc))
         {
             ObjectHelper.TryInteractWithObject(npc, CashierInteractKey);
         }

@@ -14,6 +14,7 @@ public sealed partial class Saucy
         try
         {
             SubscriptionManager.Subscribe();
+            PersonalSpace.TrackMovement();
             var playing = GoldSaucerGameActivity.IsAnyGamePlaying();
             YesAlready.SyncForGameActivity(playing);
             if (playing || TriadRunSession.ModuleEnabled || GoldSaucerGateRunner.IsRunning)
@@ -57,7 +58,7 @@ public sealed partial class Saucy
             {
                 TriadRun.SyncDeckOptimizerBackgroundPause();
                 TriadDeckOptimizerJobs.Tick();
-                if (!Vnavmesh.ShouldDeferDeckOptimizerWork())
+                if (!MappingTheRealm.ShouldDeferDeckOptimizerWork())
                 {
                     TriadRun.TickWorldTargetDeckOptimizer();
                 }

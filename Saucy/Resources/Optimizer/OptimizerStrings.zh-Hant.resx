@@ -131,8 +131,8 @@
   <data name="UsingExistingOptimizedDeckForXInProfileSlotX" xml:space="preserve">
     <value>[Saucy] 正在使用設定檔欄位 {1} 中 {0} 的現有最佳化卡組。</value>
   </data>
-  <data name="WaitingForVnavmeshBeforeBuildingDeck" xml:space="preserve">
-    <value>[Saucy] 正在等待 vnavmesh，之後再建立卡組…</value>
+  <data name="WaitingForMappingTheRealmBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] 正在等待 MappingTheRealm，之後再建立卡組…</value>
   </data>
   <data name="WaitingForZoneRouteBeforeBuildingDeck" xml:space="preserve">
     <value>[Saucy] 正在等待區域路線，之後再建立卡組…</value>

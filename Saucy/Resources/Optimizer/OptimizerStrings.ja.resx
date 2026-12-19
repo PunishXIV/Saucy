@@ -131,8 +131,8 @@
   <data name="UsingExistingOptimizedDeckForXInProfileSlotX" xml:space="preserve">
     <value>[Saucy] {0}用にプロファイルスロット {1} の既存の最適化デッキを使用中です。</value>
   </data>
-  <data name="WaitingForVnavmeshBeforeBuildingDeck" xml:space="preserve">
-    <value>[Saucy] デッキ構築前に vnavmesh を待機中…</value>
+  <data name="WaitingForMappingTheRealmBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] デッキ構築前に MappingTheRealm を待機中…</value>
   </data>
   <data name="WaitingForZoneRouteBeforeBuildingDeck" xml:space="preserve">
     <value>[Saucy] デッキ構築前にゾーンルートを待機中…</value>

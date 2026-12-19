@@ -37,7 +37,7 @@ internal static unsafe class TriadCupPrize
             return;
         }
 
-        if (!TriadBattlehallDoor.IsInside && !MappingTheRealm.IsInstalled)
+        if (!MappingTheRealm.IsInstalled)
         {
             Svc.Chat.PrintError(ChatStrings.InstallOrUpdateMappingTheRealmToTravelToNPCsFromSaucy);
             return;
@@ -74,6 +74,7 @@ internal static unsafe class TriadCupPrize
         }
 
         route = null;
+        TriadBattlehallDoor.StopWalk();
     }
 
     public static void Tick()
@@ -166,7 +167,7 @@ internal static unsafe class TriadCupPrize
         }
         else if (route == null && Player.Interactable && !MappingTheRealm.IsPathing())
         {
-            route = MappingTheRealm.PathToInteractable(CardSquareTerritoryId, CardSquarePosition, TriadBattlehallCup.RecordkeeperBaseId, 2f);
+            route = MappingTheRealm.PathToInteractable(CardSquareTerritoryId, CardSquarePosition, TriadBattlehallCup.RecordkeeperBaseId);
         }
         else if (route is { IsCompleted: true })
         {

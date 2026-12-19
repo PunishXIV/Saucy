@@ -116,4 +116,7 @@
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>带你前往最近的传唤铃并返回。</value>
   </data>
+  <data name="UpdateNeeded" xml:space="preserve">
+    <value>需要更新</value>
+  </data>
 </root>

@@ -43,7 +43,6 @@
   <data name="DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB" xml:space="preserve"><value>이미 이겼거나 카드를 모두 보유한 NPC를 대상으로 할 때는 백그라운드 덱을 만들지 않습니다. 해당 NPC에게 도전하면 대전 준비 중에는 생성합니다.</value></data>
   <data name="EnablesTripleTriadAutomationOnArrival" xml:space="preserve"><value>도착 시 트리플 트라이어드 자동화를 켭니다.</value></data>
   <data name="FarmAllNPCCardsOnce" xml:space="preserve"><value>NPC 카드 모두 한 장씩 획득</value></data>
-  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve"><value>MappingTheRealm이 사용할 이동 경로를 찾습니다.</value></data>
   <data name="FixedMatchCount" xml:space="preserve"><value>대전 횟수 지정</value></data>
   <data name="GameRecommended" xml:space="preserve"><value>게임 추천 덱</value></data>
   <data name="GameStats" xml:space="preserve"><value>대전 통계:</value></data>
@@ -149,14 +148,14 @@
   <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThere" xml:space="preserve"><value>대전 홀은 임무 찾기 인스턴스 지역입니다.
 Saucy가 경로를 찾을 수 없습니다.</value></data>
   <data name="TimeLeftX" xml:space="preserve"><value>남은 시간: {0}</value></data>
-  <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve"><value>Saucy 지도 링크에서 순간이동을 포함해 트리플 트라이어드 NPC에게 이동합니다. vnavmesh가 필요합니다.</value></data>
+  <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve"><value>Saucy 지도 링크에서 순간이동을 포함해 트리플 트라이어드 NPC에게 이동합니다.</value></data>
   <data name="UnknownTime" xml:space="preserve"><value>알 수 없는 시간</value></data>
   <data name="UnownedOnly" xml:space="preserve"><value>미보유만</value></data>
   <data name="UnownedRewardsX" xml:space="preserve"><value>미보유 보상: {0}</value></data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve"><value>가능하면 캐시 덱 사용</value></data>
   <data name="UsesXOfXLogicalCoresForParallelDeckTests" xml:space="preserve"><value>논리 코어 {1}개 중 {0}개를 병렬 덱 테스트에 사용합니다.</value></data>
   <data name="WaitingForOptimizedDeck" xml:space="preserve"><value>최적화 덱 대기 중…</value></data>
-  <data name="WaitingForVnavmesh" xml:space="preserve"><value>vnavmesh 대기 중…</value></data>
+  <data name="WaitingForMappingTheRealm" xml:space="preserve"><value>MappingTheRealm 대기 중…</value></data>
   <data name="WinRateX" xml:space="preserve"><value>승률: {0}</value></data>
   <data name="XCachedDeckExists" xml:space="preserve"><value>{0} · 캐시 덱 있음</value></data>
   <data name="XCachedDecks" xml:space="preserve"><value>캐시 덱 {0}개</value></data>

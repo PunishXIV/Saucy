@@ -10,9 +10,6 @@ internal static class MiniCactpotErrand
 {
     public static Vector3 BrokerPosition => LayoutPositions.Get(144, CactpotNpcs.MiniBrokerBaseId);
 
-    // The broker stands behind a counter: the nearest reachable spot is 3.5 away and every closer route fails.
-    public const float BrokerRange = 4.5f;
-
     private const int TicketsPerDay = 3;
     private const int MaxRefusals = 2;
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(2);

@@ -53,8 +53,8 @@
   <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
     <value>Déplacement automatique (IA VBM de Boss Mod)</value>
   </data>
-  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
-    <value>Déplacement automatique (vnavmesh)</value>
+  <data name="AutomaticMovement" xml:space="preserve">
+    <value>Déplacement automatique</value>
   </data>
   <data name="BetweenGATEs" xml:space="preserve">
     <value>Entre les JACTA</value>
@@ -167,8 +167,8 @@
   <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
     <value>Saisie manuelle détectée, contrôle en pause ({0:F1} s)</value>
   </data>
-  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
-    <value>MappingTheRealm et vnavmesh sont requis. Boss Mod est facultatif, pour éviter les obstacles de La coupe est pleine. AutoRetainer est facultatif, pour les passages à la sonnette.</value>
+  <data name="MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional" xml:space="preserve">
+    <value>MappingTheRealm est requis. Boss Mod est facultatif, pour éviter les obstacles de La coupe est pleine. AutoRetainer est facultatif, pour les passages à la sonnette.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>Temps de saisie maximal par caractère (ms)</value>
@@ -287,11 +287,8 @@
   <data name="RareItems" xml:space="preserve">
     <value>Objets rares</value>
   </data>
-  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
-    <value>Requis. Détecte les itinéraires à pied utilisés par MappingTheRealm et rejoint la zone sûre dans Un sacré courant d’air.</value>
-  </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
-    <value>Requis. Se rend aux JACTA ainsi qu’aux machines Gilg-a-Moche et Oh, la hache !.</value>
+    <value>Requis. Se rend aux JACTA ainsi qu’aux machines Gilg-a-Moche et Oh, la hache !, et rejoint la zone sûre dans Un sacré courant d’air.</value>
   </data>
   <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
     <value>Reprise des activités entre les JACTA</value>

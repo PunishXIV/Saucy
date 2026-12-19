@@ -171,6 +171,12 @@ namespace Saucy.Resources.Dependencies {
             }
         }
 
+        internal static string UpdateNeeded {
+            get {
+                return ResourceManager.GetString("UpdateNeeded", resourceCulture);
+            }
+        }
+
         internal static string VisitASummoningBellWhenRetainersAreReady {
             get {
                 return ResourceManager.GetString("VisitASummoningBellWhenRetainersAreReady", resourceCulture);

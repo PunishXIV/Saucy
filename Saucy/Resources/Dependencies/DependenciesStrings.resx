@@ -116,4 +116,7 @@
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>Walks you to the nearest summoning bell and back.</value>
   </data>
+  <data name="UpdateNeeded" xml:space="preserve">
+    <value>Update needed</value>
+  </data>
 </root>

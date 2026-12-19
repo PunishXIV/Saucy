@@ -1,18 +1,35 @@
 using ECommons.EzIpcManager;
 using System;
+using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 namespace Saucy.IPC;
 
 internal static class MappingTheRealm
 {
-    private const int MinApiVersion = 6;
-
-    [EzIPC("ApiVersion")]
-    private static Func<int> ApiVersionRpc = null!;
+    // ApiVersion started over at 1 with this release, so it can't tell the older ones apart.
+    private static readonly Version MinVersion = new(1, 2, 3, 4);
 
     [EzIPC("IsPathing")]
     private static Func<bool> IsPathingRpc = null!;
+
+    [EzIPC("IsMoving")]
+    private static Func<bool> IsMovingRpc = null!;
+
+    [EzIPC("IsPathfinding")]
+    private static Func<bool> IsPathfindingRpc = null!;
+
+    [EzIPC("GetMeshStatus")]
+    private static Func<(uint TerritoryId, bool GroundReady, bool FlightReady, bool JumpsReady, bool IsBuilding, float Progress)> GetMeshStatusRpc = null!;
+
+    [EzIPC("GetFloor")]
+    private static Func<Vector3, bool, float, Vector3?> GetFloorRpc = null!;
+
+    [EzIPC("MoveTo")]
+    private static Func<Vector3, bool, Task> MoveToRpc = null!;
+
+    [EzIPC("MoveAlongPath")]
+    private static Func<Vector3[], bool, Task> MoveAlongPathRpc = null!;
 
     [EzIPC("PathToInteractable")]
     private static Func<uint, Vector3, uint, float, object?, Task> PathToInteractableRpc = null!;
@@ -24,34 +41,59 @@ internal static class MappingTheRealm
     private static Action StopRpc = null!;
 
     public static bool IsInstalled =>
-        SubscriptionManager.IsInitialized(IPCNames.MappingTheRealm) &&
-        ApiVersionRpc.TryInvoke(out var version) &&
-        version >= MinApiVersion;
+        SubscriptionManager.IsInitialized(IPCNames.MappingTheRealm) && !IsOutdated;
+
+    public static bool IsOutdated =>
+        Svc.PluginInterface.InstalledPlugins.Any(static x => x.InternalName == IPCNames.MappingTheRealm && x.IsLoaded && x.Version < MinVersion);
 
     public static bool IsPathing() =>
         SubscriptionManager.IsInitialized(IPCNames.MappingTheRealm) &&
         IsPathingRpc.TryInvoke(out var pathing) &&
         pathing;
 
-    public static Task PathToInteractable(uint territoryId, Vector3 position, uint baseId, float range = 0f)
-    {
-        try
-        {
-            var route = PathToInteractableRpc(territoryId, position, baseId, range, null);
-            route.ContinueWith(static t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
-            return route;
-        }
-        catch (Exception ex)
-        {
-            return Task.FromException(ex);
-        }
-    }
+    public static bool ShouldDeferHeavyWork() =>
+        IsInstalled && (IsMeshBuilding() || IsPathfinding());
 
-    public static Task PathToNearestEobj(uint[] objectIds)
+    public static bool ShouldDeferDeckOptimizerWork() =>
+        IsInstalled && (IsMeshBuilding() || IsPathfinding() || (IsMovingRpc.TryInvoke(out var moving) && moving));
+
+    private static bool IsPathfinding() => IsPathfindingRpc.TryInvoke(out var pathfinding) && pathfinding;
+
+    private static bool IsMeshBuilding() =>
+        GetMeshStatusRpc.TryInvoke(out var status) && status is { IsBuilding: true, GroundReady: false };
+
+    public static Vector3? GetReachableFloor(Vector3 position, float radius) =>
+        IsInstalled && GetFloorRpc.TryInvoke(position, false, radius, out var floor) ? floor : null;
+
+    public static Task MoveTo(Vector3 destination) =>
+        StartRoute(() => MoveToRpc(destination, false));
+
+    public static Task MoveStraightTo(Vector3 destination) =>
+        StartRoute(() => MoveAlongPathRpc([destination], false));
+
+    // Range 0 is the game's own talk range; a fixed one fails for anyone behind a counter.
+    public static Task PathToInteractable(uint territoryId, Vector3 position, uint baseId, float range = 0f) =>
+        StartRoute(() => PathToInteractableRpc(territoryId, position, baseId, range, null));
+
+    public static Task PathToNearestEobj(uint[] objectIds) =>
+        StartRoute(() => PathToNearestEobjRpc(objectIds, null));
+
+    private static Task StartRoute(Func<Task> start)
     {
+        if (!IsInstalled)
+        {
+            return Task.FromException(new InvalidOperationException("MappingTheRealm is missing or too old."));
+        }
+
+        // MTR runs one route at a time and writes a failure report for every refused one.
+        if (IsPathing())
+        {
+            return Task.FromException(new InvalidOperationException("MappingTheRealm is already on a route."));
+        }
+
         try
         {
-            var route = PathToNearestEobjRpc(objectIds, null);
+            var route = start();
             route.ContinueWith(static t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
             return route;
         }

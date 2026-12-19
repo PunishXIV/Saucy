@@ -225,9 +225,9 @@ namespace Saucy.Resources.Optimizer {
             }
         }
 
-        internal static string WaitingForVnavmeshBeforeBuildingDeck {
+        internal static string WaitingForMappingTheRealmBeforeBuildingDeck {
             get {
-                return ResourceManager.GetString("WaitingForVnavmeshBeforeBuildingDeck", resourceCulture);
+                return ResourceManager.GetString("WaitingForMappingTheRealmBeforeBuildingDeck", resourceCulture);
             }
         }
 

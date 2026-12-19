@@ -140,9 +140,6 @@
   <data name="FarmAllNPCCardsOnce" xml:space="preserve">
     <value>Alle NPC-Karten einmal sammeln</value>
   </data>
-  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve">
-    <value>Ermittelt die Laufwege von MappingTheRealm.</value>
-  </data>
   <data name="FixedMatchCount" xml:space="preserve">
     <value>Feste Spielanzahl</value>
   </data>
@@ -457,7 +454,7 @@ Saucy kann dort keinen Weg berechnen.</value>
     <value>Verbleibende Zeit: {0}</value>
   </data>
   <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve">
-    <value>Reist über Kartenmarkierungen von Saucy zu Triple-Triad-NPCs, einschließlich Teleports. Benötigt vnavmesh.</value>
+    <value>Reist über Kartenmarkierungen von Saucy zu Triple-Triad-NPCs, einschließlich Teleports.</value>
   </data>
   <data name="UnknownTime" xml:space="preserve">
     <value>unbekannte Zeit</value>
@@ -477,8 +474,8 @@ Saucy kann dort keinen Weg berechnen.</value>
   <data name="WaitingForOptimizedDeck" xml:space="preserve">
     <value>Warte auf optimiertes Deck…</value>
   </data>
-  <data name="WaitingForVnavmesh" xml:space="preserve">
-    <value>Warte auf vnavmesh…</value>
+  <data name="WaitingForMappingTheRealm" xml:space="preserve">
+    <value>Warte auf MappingTheRealm…</value>
   </data>
   <data name="WinRateX" xml:space="preserve">
     <value>Siegquote: {0}</value>

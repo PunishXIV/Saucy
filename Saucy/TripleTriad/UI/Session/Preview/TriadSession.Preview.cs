@@ -155,7 +155,7 @@ public partial class TriadSession
             return;
         }
 
-        if (Vnavmesh.ShouldDeferHeavyWork())
+        if (MappingTheRealm.ShouldDeferHeavyWork())
         {
             return;
         }
@@ -279,7 +279,7 @@ public partial class TriadSession
             return;
         }
 
-        if (TriadMapNavigation.IsNavigationActive || Vnavmesh.ShouldDeferHeavyWork())
+        if (TriadMapNavigation.IsNavigationActive || MappingTheRealm.ShouldDeferHeavyWork())
         {
             return;
         }
@@ -393,7 +393,7 @@ public partial class TriadSession
 
     private static void EnsureCardOwnershipCache()
     {
-        if (TriadMapNavigation.IsNavigationActive || Vnavmesh.ShouldDeferHeavyWork())
+        if (TriadMapNavigation.IsNavigationActive || MappingTheRealm.ShouldDeferHeavyWork())
         {
             return;
         }

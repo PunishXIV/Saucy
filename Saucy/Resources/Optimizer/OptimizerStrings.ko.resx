@@ -131,8 +131,8 @@
   <data name="UsingExistingOptimizedDeckForXInProfileSlotX" xml:space="preserve">
     <value>[Saucy] 프로필 슬롯 {1}의 {0}용 기존 최적화 덱을 사용합니다.</value>
   </data>
-  <data name="WaitingForVnavmeshBeforeBuildingDeck" xml:space="preserve">
-    <value>[Saucy] 덱 구성 전 vnavmesh를 기다리는 중…</value>
+  <data name="WaitingForMappingTheRealmBeforeBuildingDeck" xml:space="preserve">
+    <value>[Saucy] 덱 구성 전 MappingTheRealm을 기다리는 중…</value>
   </data>
   <data name="WaitingForZoneRouteBeforeBuildingDeck" xml:space="preserve">
     <value>[Saucy] 덱 구성 전 구역 경로를 기다리는 중…</value>

@@ -128,11 +128,7 @@ internal static class TriadCardTour
         }
 
         IsRunning = false;
-        if (TriadBattlehallDoor.IsInside)
-        {
-            Vnavmesh.StopPath();
-        }
-
+        TriadBattlehallDoor.StopWalk();
         TriadRunSession.StopAllAutomation(announce: false);
         (C.TriadRunMode, C.OnlyUnobtainedCards, C.UseSimmedDeck) = savedSettings;
         C.Save();

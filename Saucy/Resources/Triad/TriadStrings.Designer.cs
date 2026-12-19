@@ -243,12 +243,6 @@ namespace Saucy.Resources.Triad {
             }
         }
 
-        internal static string FindsTheWalkingPathsMappingTheRealmUses {
-            get {
-                return ResourceManager.GetString("FindsTheWalkingPathsMappingTheRealmUses", resourceCulture);
-            }
-        }
-
         internal static string FixedMatchCount {
             get {
                 return ResourceManager.GetString("FixedMatchCount", resourceCulture);
@@ -915,9 +909,9 @@ namespace Saucy.Resources.Triad {
             }
         }
 
-        internal static string WaitingForVnavmesh {
+        internal static string WaitingForMappingTheRealm {
             get {
-                return ResourceManager.GetString("WaitingForVnavmesh", resourceCulture);
+                return ResourceManager.GetString("WaitingForMappingTheRealm", resourceCulture);
             }
         }
 

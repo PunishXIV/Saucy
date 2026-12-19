@@ -53,8 +53,8 @@
   <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
     <value>자동 이동 (Boss Mod VBM AI)</value>
   </data>
-  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
-    <value>자동 이동 (vnavmesh)</value>
+  <data name="AutomaticMovement" xml:space="preserve">
+    <value>자동 이동</value>
   </data>
   <data name="BetweenGATEs" xml:space="preserve">
     <value>GATE 사이</value>
@@ -167,8 +167,8 @@
   <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
     <value>수동 입력 감지, 조종 일시 정지 ({0:F1}초)</value>
   </data>
-  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
-    <value>MappingTheRealm과 vnavmesh가 필요합니다. Boss Mod는 선택 사항이며 Slice is Right에서 회피할 때 사용합니다. AutoRetainer는 선택 사항이며 호출벨 방문에 사용합니다.</value>
+  <data name="MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional" xml:space="preserve">
+    <value>MappingTheRealm이 필요합니다. Boss Mod는 선택 사항이며 Slice is Right에서 회피할 때 사용합니다. AutoRetainer는 선택 사항이며 호출벨 방문에 사용합니다.</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>글자당 최대 입력 시간 (ms)</value>
@@ -287,11 +287,8 @@
   <data name="RareItems" xml:space="preserve">
     <value>희귀 아이템</value>
   </data>
-  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
-    <value>필수. MappingTheRealm이 사용할 이동 경로를 찾고, Any Way the Wind Blows에서 안전 지점으로 이동합니다.</value>
-  </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
-    <value>필수. GATE와 커프 어 커 및 아슬아슬한 나무타기 기계까지 이동합니다.</value>
+    <value>필수. GATE와 커프 어 커 및 아슬아슬한 나무타기 기계까지 이동하고, Any Way the Wind Blows에서 안전 지점으로 이동합니다.</value>
   </data>
   <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
     <value>GATE 사이 활동으로 돌아가는 중</value>

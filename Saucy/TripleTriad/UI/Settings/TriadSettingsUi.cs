@@ -627,8 +627,6 @@ internal static class TriadSettingsUi
             [
                 PluginDependenciesUi.MappingTheRealmPlugin(
                     TriadStrings.TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN),
-                PluginDependenciesUi.Vnavmesh(
-                    TriadStrings.FindsTheWalkingPathsMappingTheRealmUses),
                 PluginDependenciesUi.QuestionablePlugin(
                     TriadStrings.StartTripleTriadUnlockQuestsFromSaucyCardAndNPCSearch)
             ]);

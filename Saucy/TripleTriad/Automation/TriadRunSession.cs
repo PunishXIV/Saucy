@@ -302,7 +302,7 @@ internal static class TriadRunSession
     public static void StopAllAutomation(bool announce = true)
     {
         BossMod.TryDisableGateAi();
-        WindBlowsGateMovement.ReleaseIfOwned();
+        WindBlowsGateMovement.Stop();
         TriadMapNavigation.CancelActiveNavigation();
         ModuleEnabled = false;
         ClearDutyFinderDefer();

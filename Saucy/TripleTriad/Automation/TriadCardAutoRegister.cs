@@ -79,7 +79,7 @@ internal static unsafe class TriadCardAutoRegister
             return false;
         }
 
-        return !MappingTheRealm.IsPathing() && !Vnavmesh.IsMoving();
+        return !MappingTheRealm.IsPathing();
     }
 
     private static GameCardInfo? FindUnregisteredCardItem(bool all)

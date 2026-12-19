@@ -140,9 +140,6 @@
   <data name="FarmAllNPCCardsOnce" xml:space="preserve">
     <value>向所有 NPC 各刷取一次卡片</value>
   </data>
-  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve">
-    <value>找出 MappingTheRealm 使用的行走路徑。</value>
-  </data>
   <data name="FixedMatchCount" xml:space="preserve">
     <value>固定對戰場次</value>
   </data>
@@ -456,7 +453,7 @@
     <value>剩餘時間：{0}</value>
   </data>
   <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve">
-    <value>從 Saucy 地圖連結前往九宮幻卡 NPC，包含傳送。需要 vnavmesh。</value>
+    <value>從 Saucy 地圖連結前往九宮幻卡 NPC，包含傳送。</value>
   </data>
   <data name="UnknownTime" xml:space="preserve">
     <value>未知時間</value>
@@ -476,8 +473,8 @@
   <data name="WaitingForOptimizedDeck" xml:space="preserve">
     <value>等待最佳化牌組…</value>
   </data>
-  <data name="WaitingForVnavmesh" xml:space="preserve">
-    <value>等待 vnavmesh…</value>
+  <data name="WaitingForMappingTheRealm" xml:space="preserve">
+    <value>等待 MappingTheRealm…</value>
   </data>
   <data name="WinRateX" xml:space="preserve">
     <value>勝率：{0}</value>

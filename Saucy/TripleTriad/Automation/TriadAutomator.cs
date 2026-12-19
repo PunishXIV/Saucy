@@ -145,6 +145,6 @@ internal static class TriadAutomator
             return true;
         }
 
-        return MappingTheRealm.IsPathing() || Vnavmesh.IsMoving() || TriadMapNavigation.IsNavigationActive;
+        return MappingTheRealm.IsPathing() || TriadMapNavigation.IsNavigationActive;
     }
 }

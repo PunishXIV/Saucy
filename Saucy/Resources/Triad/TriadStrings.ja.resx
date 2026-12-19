@@ -74,7 +74,6 @@
   <data name="DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB" xml:space="preserve"><value>すでに倒したNPCやカードをすべて所持しているNPCをターゲットしたとき、バックグラウンドでデッキを作成しません。挑戦した場合は対戦準備時に作成します。</value></data>
   <data name="EnablesTripleTriadAutomationOnArrival" xml:space="preserve"><value>到着時にトリプルトライアドの自動化を有効にします。</value></data>
   <data name="FarmAllNPCCardsOnce" xml:space="preserve"><value>すべてのNPCカードを一度収集</value></data>
-  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve"><value>MappingTheRealm が使用する徒歩経路を探します。</value></data>
   <data name="FixedMatchCount" xml:space="preserve"><value>対戦回数を指定</value></data>
   <data name="GameRecommended" xml:space="preserve"><value>ゲームのおすすめ</value></data>
   <data name="GameStats" xml:space="preserve"><value>ゲーム統計：</value></data>
@@ -180,14 +179,14 @@
   <data name="TheBattlehallIsADutyFinderInstanceSaucyCannotPathThere" xml:space="preserve"><value>カードバトルルームはコンテンツファインダーのインスタンスです。
 Saucy は移動できません。</value></data>
   <data name="TimeLeftX" xml:space="preserve"><value>残り時間：{0}</value></data>
-  <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve"><value>Saucy のマップリンクからトリプルトライアドの NPC へ移動します。テレポにも対応。vnavmesh が必要です。</value></data>
+  <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve"><value>Saucy のマップリンクからトリプルトライアドの NPC へ移動します。テレポにも対応。</value></data>
   <data name="UnknownTime" xml:space="preserve"><value>時間不明</value></data>
   <data name="UnownedOnly" xml:space="preserve"><value>未所持のみ</value></data>
   <data name="UnownedRewardsX" xml:space="preserve"><value>未所持の報酬：{0}</value></data>
   <data name="UseCachedDeckIfAvailable" xml:space="preserve"><value>利用可能ならキャッシュ済みデッキを使用</value></data>
   <data name="UsesXOfXLogicalCoresForParallelDeckTests" xml:space="preserve"><value>デッキの並列テストに論理コア {1} 個中 {0} 個を使用します。</value></data>
   <data name="WaitingForOptimizedDeck" xml:space="preserve"><value>最適化デッキを待機中…</value></data>
-  <data name="WaitingForVnavmesh" xml:space="preserve"><value>vnavmesh を待機中…</value></data>
+  <data name="WaitingForMappingTheRealm" xml:space="preserve"><value>MappingTheRealm を待機中…</value></data>
   <data name="WinRateX" xml:space="preserve"><value>勝率 {0}</value></data>
   <data name="XCachedDeckExists" xml:space="preserve"><value>{0} · キャッシュ済みデッキあり</value></data>
   <data name="XCachedDecks" xml:space="preserve"><value>キャッシュ済みデッキ {0} 個</value></data>

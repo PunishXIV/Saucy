@@ -4,6 +4,8 @@ using ECommons.GameHelpers;
 using ECommons.Throttlers;
 using Saucy.Framework;
 using Saucy.IPC;
+using System.Numerics;
+using System.Threading.Tasks;
 namespace Saucy.TripleTriad;
 
 internal static unsafe class TriadBattlehallDoor
@@ -12,7 +14,9 @@ internal static unsafe class TriadBattlehallDoor
     private const uint ExitBaseId = 2007526;
     private const string ThrottleKey = "Saucy.BattlehallDoor";
     private const int ClickMs = 1000;
-    private const float NpcTalkRange = 5f;
+    private const int RetryMs = 5000;
+
+    private static Task? route;
 
     public static bool IsInside => TriadBattleHall.IsBattleHallTerritory(Svc.ClientState.TerritoryType);
 
@@ -54,36 +58,53 @@ internal static unsafe class TriadBattlehallDoor
 
     public static bool WalkToNpc(GameNpcInfo npcInfo)
     {
-        var position = ObjectHelper.FindNearestByBaseId(npcInfo.ENpcBaseId)?.Position ?? npcInfo.WorldPosition!.Value;
-        if (Vnavmesh.IsWithinHorizontalRange(position, NpcTalkRange))
+        if (route is { IsCompleted: false })
         {
-            Vnavmesh.StopPath();
+            return false;
+        }
+
+        var npc = ObjectHelper.FindNearestByBaseId(npcInfo.ENpcBaseId);
+        if (npc != null && ObjectHelper.IsInInteractRange(npc))
+        {
             return true;
         }
 
-        if (!Vnavmesh.IsMoving() && EzThrottler.Throttle($"{ThrottleKey}.Walk", 1000))
-        {
-            Vnavmesh.TryPathfindAndMoveCloseTo(position, false, NpcTalkRange - 1f);
-        }
-
+        Walk(npc?.Position ?? npcInfo.WorldPosition!.Value, npcInfo.ENpcBaseId);
         return false;
     }
 
     public static void WalkAndTalk(IGameObject? target)
     {
-        if (target == null || !Player.Interactable || Svc.Condition[ConditionFlag.OccupiedInQuestEvent])
+        if (target == null || !Player.Interactable || Svc.Condition[ConditionFlag.OccupiedInQuestEvent] || route is { IsCompleted: false })
         {
             return;
         }
 
         if (ObjectHelper.IsInInteractRange(target))
         {
-            Vnavmesh.StopPath();
             ObjectHelper.TryInteractWithObject(target, $"{ThrottleKey}.Interact");
         }
-        else if (!Vnavmesh.IsMoving() && EzThrottler.Throttle($"{ThrottleKey}.Walk", ClickMs))
+        else
         {
-            Vnavmesh.TryPathfindAndMoveCloseTo(target.Position, false, 2f);
+            Walk(target.Position, target.BaseId);
+        }
+    }
+
+    public static void StopWalk()
+    {
+        if (route is { IsCompleted: false })
+        {
+            MappingTheRealm.Stop();
+        }
+
+        route = null;
+    }
+
+    private static void Walk(Vector3 position, uint baseId)
+    {
+        if (!MappingTheRealm.IsPathing() && EzThrottler.Throttle($"{ThrottleKey}.Walk", RetryMs))
+        {
+            route = MappingTheRealm.PathToInteractable(Svc.ClientState.TerritoryType, position, baseId);
         }
     }
 }

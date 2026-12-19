@@ -53,8 +53,8 @@
   <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
     <value>自動移動（Boss Mod VBM AI）</value>
   </data>
-  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
-    <value>自動移動（vnavmesh）</value>
+  <data name="AutomaticMovement" xml:space="preserve">
+    <value>自動移動</value>
   </data>
   <data name="BetweenGATEs" xml:space="preserve">
     <value>G.A.T.E.の合間</value>
@@ -167,8 +167,8 @@
   <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
     <value>手動入力を検出、操作を一時停止中（{0:F1}秒）</value>
   </data>
-  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
-    <value>MappingTheRealmとvnavmeshが必要です。Boss Modは任意で、一閃！ 斬魔・デ・三昧での回避に使います。AutoRetainerは任意で、呼び鈴へ立ち寄るときに使います。</value>
+  <data name="MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional" xml:space="preserve">
+    <value>MappingTheRealmが必要です。Boss Modは任意で、一閃！ 斬魔・デ・三昧での回避に使います。AutoRetainerは任意で、呼び鈴へ立ち寄るときに使います。</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>1文字あたりの最大入力時間（ms）</value>
@@ -287,11 +287,8 @@
   <data name="RareItems" xml:space="preserve">
     <value>レアアイテム</value>
   </data>
-  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
-    <value>必須。MappingTheRealm が使用する徒歩経路を探し、暴風！ はないきフンガーで安全地帯まで移動します。</value>
-  </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
-    <value>必須。G.A.T.E.会場、カフ ア カーとアウト・オン・ア・リムの筐体へ移動します。</value>
+    <value>必須。G.A.T.E.会場、カフ ア カーとアウト・オン・ア・リムの筐体へ移動し、暴風！ はないきフンガーで安全地帯まで移動します。</value>
   </data>
   <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
     <value>G.A.T.E.の合間の動作に戻っています</value>

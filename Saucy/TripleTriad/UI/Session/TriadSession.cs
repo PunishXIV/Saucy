@@ -294,9 +294,9 @@ public partial class TriadSession
             return progress;
         }
 
-        if (Vnavmesh.ShouldDeferDeckOptimizerWork())
+        if (MappingTheRealm.ShouldDeferDeckOptimizerWork())
         {
-            return WithFallbackNote(TriadStrings.WaitingForVnavmesh);
+            return WithFallbackNote(TriadStrings.WaitingForMappingTheRealm);
         }
 
         if (!_optimizerTimedOut && !OptimizerInProgress && !HasOptimizedDeckApplied)

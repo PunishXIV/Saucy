@@ -7,7 +7,6 @@ namespace Saucy;
 
 internal static class RetainerBellTrip
 {
-    private const float ReturnRange = 3f;
     private static readonly TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
 
     private static Step step;
@@ -87,13 +86,17 @@ internal static class RetainerBellTrip
                     return;
                 }
 
-                if (route == null)
+                if (route == null && now < deadlineUtc)
                 {
-                    route = MappingTheRealm.PathToNearestEobj(AutoRetainerPause.CityBellBaseIds);
+                    if (!MappingTheRealm.IsPathing())
+                    {
+                        route = MappingTheRealm.PathToNearestEobj(AutoRetainerPause.CityBellBaseIds);
+                    }
+
                     return;
                 }
 
-                if (route.IsCompleted && !AutoRetainerPause.HasBellInRange() || now >= deadlineUtc)
+                if (route is { IsCompleted: true } && !AutoRetainerPause.HasBellInRange() || now >= deadlineUtc)
                 {
                     Svc.Chat.Print(ChatStrings.CouldNotReachASummoningBellHeadingBack);
                     BeginReturn(now);
@@ -118,8 +121,12 @@ internal static class RetainerBellTrip
                     return;
                 }
 
-                route ??= MappingTheRealm.PathToInteractable(target.Territory, target.Position, target.BaseId, ReturnRange);
-                if (route.IsCompleted || now >= deadlineUtc)
+                if (route == null && !MappingTheRealm.IsPathing())
+                {
+                    route = MappingTheRealm.PathToInteractable(target.Territory, target.Position, target.BaseId);
+                }
+
+                if (route is { IsCompleted: true } || now >= deadlineUtc)
                 {
                     Finish();
                 }

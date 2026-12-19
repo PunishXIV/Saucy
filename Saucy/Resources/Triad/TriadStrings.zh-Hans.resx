@@ -140,9 +140,6 @@
   <data name="FarmAllNPCCardsOnce" xml:space="preserve">
     <value>将 NPC 全部卡牌各刷一张</value>
   </data>
-  <data name="FindsTheWalkingPathsMappingTheRealmUses" xml:space="preserve">
-    <value>为 MappingTheRealm 计算步行路线。</value>
-  </data>
   <data name="FixedMatchCount" xml:space="preserve">
     <value>固定对局次数</value>
   </data>
@@ -457,7 +454,7 @@ Saucy 无法寻路前往。</value>
     <value>剩余时间：{0}</value>
   </data>
   <data name="TravelsToTripleTriadNPCsFromSaucyMapLinksIncludingTeleportsN" xml:space="preserve">
-    <value>通过 Saucy 的地图链接前往九宫幻卡 NPC，包括传送。需要 vnavmesh。</value>
+    <value>通过 Saucy 的地图链接前往九宫幻卡 NPC，包括传送。</value>
   </data>
   <data name="UnknownTime" xml:space="preserve">
     <value>未知时间</value>
@@ -477,8 +474,8 @@ Saucy 无法寻路前往。</value>
   <data name="WaitingForOptimizedDeck" xml:space="preserve">
     <value>正在等待优化卡组…</value>
   </data>
-  <data name="WaitingForVnavmesh" xml:space="preserve">
-    <value>正在等待 vnavmesh…</value>
+  <data name="WaitingForMappingTheRealm" xml:space="preserve">
+    <value>正在等待 MappingTheRealm…</value>
   </data>
   <data name="WinRateX" xml:space="preserve">
     <value>胜率 {0}</value>

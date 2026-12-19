@@ -53,8 +53,8 @@
   <data name="AutomaticMovementBossModVBMAI" xml:space="preserve">
     <value>自动移动（Boss Mod VBM AI）</value>
   </data>
-  <data name="AutomaticMovementVnavmesh" xml:space="preserve">
-    <value>自动移动（vnavmesh）</value>
+  <data name="AutomaticMovement" xml:space="preserve">
+    <value>自动移动</value>
   </data>
   <data name="BetweenGATEs" xml:space="preserve">
     <value>机遇任务间隙</value>
@@ -158,8 +158,8 @@
   <data name="ManualInputDetectedControlPausedX" xml:space="preserve">
     <value>检测到手动输入，控制已暂停（{0:F1} 秒）</value>
   </data>
-  <data name="MappingTheRealmAndVnavmeshAreRequiredBossModAndAutoRetainerAreOpt" xml:space="preserve">
-    <value>必须安装 MappingTheRealm 和 vnavmesh。Boss Mod 为可选，用于在快刀斩魔中躲避。AutoRetainer 为可选，用于前往传唤铃。</value>
+  <data name="MappingTheRealmIsRequiredBossModAndAutoRetainerAreOptional" xml:space="preserve">
+    <value>必须安装 MappingTheRealm。Boss Mod 为可选，用于在快刀斩魔中躲避。AutoRetainer 为可选，用于前往传唤铃。</value>
   </data>
   <data name="MaximumTypingTimePerCharacterMs" xml:space="preserve">
     <value>每字符最长输入时间（毫秒）</value>
@@ -275,11 +275,8 @@
   <data name="RareItems" xml:space="preserve">
     <value>稀有道具</value>
   </data>
-  <data name="RequiredFindsTheWalkingPathsMappingTheRealmUsesAndWalksToTheSafe" xml:space="preserve">
-    <value>必需。为 MappingTheRealm 计算步行路线，并在喷风中的幸存者中走到安全点。</value>
-  </data>
   <data name="RequiredTravelsToTheGATEsAndToTheCuffACurAndOutOnALimbMachin" xml:space="preserve">
-    <value>必需。前往机遇任务地点，以及重击伽美什与孤树无援的机台。</value>
+    <value>必需。前往机遇任务地点，以及重击伽美什与孤树无援的机台，并在喷风中的幸存者中走到安全点。</value>
   </data>
   <data name="ReturningToBetweenGATEActivity" xml:space="preserve">
     <value>正在返回机遇任务间隙活动</value>

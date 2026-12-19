@@ -139,6 +139,7 @@ internal static unsafe class TriadSpareCards
         }
 
         route = null;
+        TriadBattlehallDoor.StopWalk();
     }
 
     public static void Tick()
@@ -399,7 +400,7 @@ internal static unsafe class TriadSpareCards
             deadlineUtc = DateTime.UtcNow.AddMinutes(LimitMinutes);
             route = position == Vector3.Zero
                 ? Task.CompletedTask
-                : MappingTheRealm.PathToInteractable(GoldSaucerTerritoryId, position, CardSquareTraderId, 2f);
+                : MappingTheRealm.PathToInteractable(GoldSaucerTerritoryId, position, CardSquareTraderId);
         }
         else if (route is { IsCompleted: true })
         {

@@ -116,4 +116,7 @@
   <data name="WalksToTheNearestSummoningBellAndBack" xml:space="preserve">
     <value>Vous mène à la sonnette la plus proche et vous ramène.</value>
   </data>
+  <data name="UpdateNeeded" xml:space="preserve">
+    <value>Mise à jour requise</value>
+  </data>
 </root>

@@ -291,7 +291,7 @@ public partial class TriadSession
 
     public void SyncDeckOptimizerBackgroundPause()
     {
-        var pauseForNavmesh = Vnavmesh.ShouldDeferDeckOptimizerWork();
+        var pauseForNavmesh = MappingTheRealm.ShouldDeferDeckOptimizerWork();
         var pauseForQuestionable = C.PauseOptimizedDeckBuildWhileQuestionable && Questionable.IsQuestingNow();
         lock (_preGameLock)
         {
@@ -313,7 +313,7 @@ public partial class TriadSession
     private bool IsDeckOptimizerBlockedByNavmesh() =>
         ShouldBuildOptimizedDeck() &&
         !HasOptimizedDeckApplied &&
-        Vnavmesh.ShouldDeferDeckOptimizerWork();
+        MappingTheRealm.ShouldDeferDeckOptimizerWork();
 
     private static void PrintOptimizerChat(LocText message, bool force = false)
     {

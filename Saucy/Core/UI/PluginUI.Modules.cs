@@ -83,7 +83,7 @@ public unsafe partial class PluginUI
         {
             ImGui.TextWrapped(GamesStrings.ShowsTheStatisticalSafeSpotDuringTheGATE);
             var autoMove = C.GoldSaucerGates.WindBlowsAutoMovement;
-            if (Widgets.SwitchRow(GamesStrings.AutomaticMovementVnavmesh, ref autoMove))
+            if (Widgets.SwitchRow(GamesStrings.AutomaticMovement, ref autoMove))
             {
                 C.GoldSaucerGates.WindBlowsAutoMovement = autoMove;
                 C.Save();
@@ -113,8 +113,7 @@ public unsafe partial class PluginUI
         PluginDependenciesUi.Draw(
             intro,
             [
-                PluginDependenciesUi.MappingTheRealmPlugin(destination),
-                PluginDependenciesUi.Vnavmesh(TriadStrings.FindsTheWalkingPathsMappingTheRealmUses)
+                PluginDependenciesUi.MappingTheRealmPlugin(destination)
             ]);
 
     private static void DrawKeyboundBrawlerPanelBody()
@@ -387,7 +386,7 @@ public unsafe partial class PluginUI
         PluginDependenciesUi.Draw(
             GamesStrings.OptionalPluginForAutomaticMovementToTheSafeSpotOverlaysStill,
             [
-                PluginDependenciesUi.Vnavmesh(
+                PluginDependenciesUi.MappingTheRealmPlugin(
                     GamesStrings.PathfindsYouOntoTheStatisticalSafeSpotDuringTheGATE)
             ]);
 }

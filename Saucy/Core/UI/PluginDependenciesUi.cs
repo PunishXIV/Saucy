@@ -15,15 +15,6 @@ internal static class PluginDependenciesUi
 {
     public const string VeynRepositoryUrl = "https://puni.sh/api/repository/veyn";
 
-    public static DependencyEntry Vnavmesh(string description) =>
-        new(
-            "vnavmesh",
-            "vnavmesh",
-            description,
-            VeynRepositoryUrl,
-            [],
-            () => IPC.Vnavmesh.IsInstalled);
-
     public static DependencyEntry BossModPlugin(string description) =>
         new(
             "Boss Mod",
@@ -188,7 +179,9 @@ internal static class PluginDependenciesUi
                 DrawStatusLine(FontAwesomeIcon.Check, ImGuiColors.HealerGreen, DependenciesStrings.Installed);
                 break;
             case DependencyState.InstalledNotLoaded:
-                DrawStatusLine(FontAwesomeIcon.ExclamationTriangle, ImGuiColors.DalamudYellow, DependenciesStrings.InstalledButNotLoaded);
+            case DependencyState.Outdated:
+                DrawStatusLine(FontAwesomeIcon.ExclamationTriangle, ImGuiColors.DalamudYellow,
+                    state == DependencyState.Outdated ? DependenciesStrings.UpdateNeeded : DependenciesStrings.InstalledButNotLoaded);
                 ImGui.SameLine();
                 if (ImGui.Button(DependenciesStrings.OpenInstaller))
                 {
@@ -211,6 +204,11 @@ internal static class PluginDependenciesUi
             return DependencyState.Ready;
         }
 
+        if (internalName == IPCNames.MappingTheRealm && MappingTheRealm.IsOutdated)
+        {
+            return DependencyState.Outdated;
+        }
+
         var plugin = Svc.PluginInterface.InstalledPlugins.FirstOrDefault(x => x.InternalName == internalName);
         if (plugin != null)
         {
@@ -224,6 +222,7 @@ internal static class PluginDependenciesUi
     {
         NotInstalled,
         InstalledNotLoaded,
+        Outdated,
         Ready
     }
 
