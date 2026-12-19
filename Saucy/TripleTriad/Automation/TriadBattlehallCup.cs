@@ -453,7 +453,7 @@ internal static unsafe partial class TriadBattlehallCup
             : null;
 
     private static IGameObject? FindNearestAssistant() =>
-        AssistantBaseIds.Select(id => ObjectHelper.FindNearestByBaseId(id)).OfType<IGameObject>().MinBy(assistant => Player.DistanceTo(assistant));
+        AssistantBaseIds.Select(id => ObjectHelper.FindNearestByBaseId(id)).OfType<IGameObject>().MinBy(Player.DistanceTo);
 
     public static bool IsCupQuestion(AddonSelectYesno* yesno, uint row) => IsQuestion(yesno, CupSheet, row);
 
