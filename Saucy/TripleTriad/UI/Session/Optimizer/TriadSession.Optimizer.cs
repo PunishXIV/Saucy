@@ -286,22 +286,22 @@ public partial class TriadSession
         TriadDeckOptimizerJobs.UpdatePause(
             moveCalc is { IsCompleted: false } ||
             _pauseOptimizerForActiveTriad ||
-            _pauseOptimizerForNavmesh ||
+            _pauseOptimizerForNavigation ||
             _pauseOptimizerForQuestionable);
 
     public void SyncDeckOptimizerBackgroundPause()
     {
-        var pauseForNavmesh = MappingTheRealm.ShouldDeferDeckOptimizerWork();
+        var pauseForNavigation = MappingTheRealm.ShouldDeferDeckOptimizerWork();
         var pauseForQuestionable = C.PauseOptimizedDeckBuildWhileQuestionable && Questionable.IsQuestingNow();
         lock (_preGameLock)
         {
-            if (_pauseOptimizerForNavmesh == pauseForNavmesh &&
+            if (_pauseOptimizerForNavigation == pauseForNavigation &&
                 _pauseOptimizerForQuestionable == pauseForQuestionable)
             {
                 return;
             }
 
-            _pauseOptimizerForNavmesh = pauseForNavmesh;
+            _pauseOptimizerForNavigation = pauseForNavigation;
             _pauseOptimizerForQuestionable = pauseForQuestionable;
             UpdateDeckOptimizerPause();
         }
@@ -310,7 +310,7 @@ public partial class TriadSession
     private bool IsDeckOptimizerBlockingLocked() =>
         OptimizerInProgress && !HasOptimizedDeckApplied && !_optimizerTimedOut;
 
-    private bool IsDeckOptimizerBlockedByNavmesh() =>
+    private bool IsDeckOptimizerBlockedByNavigation() =>
         ShouldBuildOptimizedDeck() &&
         !HasOptimizedDeckApplied &&
         MappingTheRealm.ShouldDeferDeckOptimizerWork();

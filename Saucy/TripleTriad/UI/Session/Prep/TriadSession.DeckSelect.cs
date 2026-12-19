@@ -205,7 +205,7 @@ public partial class TriadSession
                 return false;
             }
 
-            if (IsDeckOptimizerBlockedByNavmesh())
+            if (IsDeckOptimizerBlockedByNavigation())
             {
                 return true;
             }

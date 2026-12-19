@@ -329,6 +329,12 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
                 return;
             }
 
+            if (MappingTheRealm.IsPathing())
+            {
+                Svc.Chat.PrintError(ChatStrings.MappingTheRealmIsBusyTryAgainInAMoment);
+                return;
+            }
+
             var jumbo = args[0].Equals("jumbo", StringComparison.OrdinalIgnoreCase);
             travelCommandRoute = jumbo ? JumboCactpot.JumboCactpotBrokerPath.TravelToCashier() : KeyboundBrawlerAutomation.TravelToEntryNpc();
             Svc.Chat.Print(jumbo ? ChatStrings.TravellingToTheCactpotCashier : ChatStrings.TravellingToTheKeyboundBrawlerEntryNPC);

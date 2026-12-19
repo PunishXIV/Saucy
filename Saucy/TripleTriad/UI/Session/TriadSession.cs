@@ -57,7 +57,7 @@ public partial class TriadSession
     private int _optimizerTargetDeckId = -1;
     private bool _optimizerTimedOut;
     private bool _pauseOptimizerForActiveTriad;
-    private bool _pauseOptimizerForNavmesh;
+    private bool _pauseOptimizerForNavigation;
     private bool _pauseOptimizerForQuestionable;
 
     public int preGameBestId = -1;

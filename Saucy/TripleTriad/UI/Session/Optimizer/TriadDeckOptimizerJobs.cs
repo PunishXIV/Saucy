@@ -237,7 +237,7 @@ internal static class TriadDeckOptimizerJobs
             }
 
             Svc.Log.Warning(
-                "[Saucy] Cancelling deck optimizer after {Minutes} min paused (solver/navmesh busy).",
+                "[Saucy] Cancelling deck optimizer after {Minutes} min paused (solver/navigation busy).",
                 StalePausedCancelAfter.TotalMinutes);
             CancelActive(markTimedOut: true);
         }
