@@ -4,6 +4,7 @@ using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
 using Saucy.Framework;
 using Saucy.Resources.Games;
+using System;
 using System.Numerics;
 namespace Saucy.OtherGames;
 
@@ -30,6 +31,7 @@ public class AnyWayTheWindBlows : Module
         if (!IsInGate(GateType.AnyWayTheWindBlows))
         {
             WindBlowsGateMovement.Stop();
+            Stage.ForgetSpot();
             return;
         }
 
@@ -96,12 +98,27 @@ public class AnyWayTheWindBlows : Module
 
     public class Stage
     {
-        public static SafeSpotWrapper SafeSpot => new(66.96f, -4.48f, -24.69f);
+        private const float SpotRadius = 0.5f;
+        private static readonly Vector3 Center = new(66.96f, -4.48f, -24.69f);
+
+        public static SafeSpotWrapper SafeSpot
+        {
+            get => field ??= new(PickSpot());
+            private set;
+        }
+
+        public static void ForgetSpot() => SafeSpot = null!;
+
+        private static Vector3 PickSpot()
+        {
+            var distance = SpotRadius * MathF.Sqrt(Random.Shared.NextSingle());
+            var (sin, cos) = MathF.SinCos(MathF.Tau * Random.Shared.NextSingle());
+            return Center + new Vector3(distance * cos, 0f, distance * sin);
+        }
 
         public class SafeSpotWrapper
         {
             public SafeSpotWrapper(Vector3 position) => Position = position;
-            public SafeSpotWrapper(float x, float y, float z) => Position = new(x, y, z);
             public Vector3 Position { get; }
             public bool On => Player.DistanceTo(Position) < 0.00025;
             public bool Near => Player.DistanceTo(Position) < 0.05;
