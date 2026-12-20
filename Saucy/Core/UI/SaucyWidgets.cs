@@ -6,10 +6,10 @@ namespace Saucy;
 
 internal static class SaucyWidgets
 {
-    public static bool MenuRow(string id, FontAwesomeIcon icon, string label, bool selected, bool iconsOnly, bool running = false)
+    public static bool MenuRow(string id, FontAwesomeIcon icon, string label, bool selected, bool iconsOnly, float height, bool running = false)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        var height = 26f * scale;
+        var iconBox = new Vector2(26f * scale, height);
         var size = new Vector2(ImGui.GetContentRegionAvail().X, height);
         var pos = ImGui.GetCursorScreenPos();
         var clicked = ImGui.InvisibleButton(id, size);
@@ -33,7 +33,7 @@ internal static class SaucyWidgets
         if (running)
         {
             var inset = new Vector2(2f * scale);
-            drawList.AddRectFilled(pos + inset, pos + new Vector2(height) - inset,
+            drawList.AddRectFilled(pos + inset, pos + iconBox - inset,
                 ImGui.GetColorU32(SaucyTheme.MenuRunning), 5f * scale);
         }
 
@@ -41,13 +41,13 @@ internal static class SaucyWidgets
         using (ImRaii.PushFont(UiBuilder.IconFont))
         {
             var glyph = icon.ToIconString();
-            drawList.AddText(pos + (new Vector2(height) - ImGui.CalcTextSize(glyph)) / 2f,
+            drawList.AddText(pos + (iconBox - ImGui.CalcTextSize(glyph)) / 2f,
                 selected || running ? ImGui.GetColorU32(SaucyTheme.SectionTitle) : textColor, glyph);
         }
 
         if (!iconsOnly)
         {
-            drawList.AddText(new(pos.X + height + 4f * scale, pos.Y + (height - ImGui.GetTextLineHeight()) / 2f), textColor, label);
+            drawList.AddText(new(pos.X + iconBox.X + 4f * scale, pos.Y + (height - ImGui.GetTextLineHeight()) / 2f), textColor, label);
         }
         else if (hovered)
         {

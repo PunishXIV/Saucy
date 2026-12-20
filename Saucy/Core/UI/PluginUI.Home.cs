@@ -149,7 +149,15 @@ public partial class PluginUI
         var columns = Math.Clamp((int)((Widgets.Available + gap) / (tileWidth + gap)), 1, games.Length);
         tileWidth = (Widgets.Available - gap * (columns - 1)) / columns;
         var labels = words.Select(label => WrapLabel(label, tileWidth - padding * 2f)).ToArray();
-        var size = new Vector2(tileWidth, padding * 2f + iconSize + 5f * scale + labels.Max(static lines => lines.Count) * lineHeight);
+        var labelGap = 5f * scale;
+        var labelHeight = labels.Max(static lines => lines.Count) * lineHeight;
+        var rows = (games.Length + columns - 1) / columns;
+        var rowHeight = (ImGui.GetContentRegionAvail().Y - gap * (rows - 1)) / rows;
+        var shrink = Math.Clamp((rowHeight - labelHeight) / (padding * 2f + iconSize + labelGap), 0.6f, 1f);
+        padding *= shrink;
+        iconSize *= shrink;
+        labelGap *= shrink;
+        var size = new Vector2(tileWidth, padding * 2f + iconSize + labelGap + labelHeight);
 
         var start = ImGui.GetCursorPos();
         var rounding = 8f * scale;
@@ -165,7 +173,7 @@ public partial class PluginUI
             drawList.AddRectFilled(min, min + size, ImGui.GetColorU32(hovered ? Theme.Colors.Control : Theme.Colors.Panel), rounding);
             drawList.AddRect(min, min + size, ImGui.GetColorU32(on ? Theme.Colors.Accent.Bright : Theme.Colors.PanelBorder), rounding);
             Widgets.DrawIconTile(page.Icon, min + new Vector2((size.X - iconSize) / 2f, padding), iconSize, on ? 1f : 0f);
-            var top = min.Y + padding + iconSize + 5f * scale;
+            var top = min.Y + padding + iconSize + labelGap;
             foreach (var line in labels[index])
             {
                 drawList.AddText(new Vector2(min.X + (size.X - ImGui.CalcTextSize(line).X) / 2f, top), ImGui.GetColorU32(SaucyTheme.BodyText), line);

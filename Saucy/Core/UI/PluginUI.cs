@@ -196,7 +196,8 @@ public unsafe partial class PluginUI : ThemedWindow
             {
                 var page = Pages.First(x => x.Item == _selectedNav);
                 DrawPageHeader(page);
-                using var body = ImRaii.Child($"##Page{page.Item}", Vector2.Zero, false);
+                using var body = ImRaii.Child($"##Page{page.Item}", Vector2.Zero, false,
+                    page.Item == NavItem.Home ? ImGuiWindowFlags.NoScrollbar : ImGuiWindowFlags.None);
                 if (body)
                 {
                     DrawPanel();
@@ -213,14 +214,11 @@ public unsafe partial class PluginUI : ThemedWindow
     private void DrawMenu(bool iconsOnly, bool narrow)
     {
         using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(4f, 2f) * ImGuiHelpers.GlobalScale);
+        var pages = Pages.Where(IsVisible).ToArray();
+        var rowHeight = MenuRowHeight(pages, iconsOnly, narrow);
         var group = "";
-        foreach (var page in Pages)
+        foreach (var page in pages)
         {
-            if (!IsVisible(page))
-            {
-                continue;
-            }
-
             if (page.Group != group)
             {
                 group = page.Group;
@@ -235,7 +233,7 @@ public unsafe partial class PluginUI : ThemedWindow
                 }
             }
 
-            if (SaucyWidgets.MenuRow($"##Menu{page.Item}", page.Icon, Loc.T(page.Label), _selectedNav == page.Item, iconsOnly,
+            if (SaucyWidgets.MenuRow($"##Menu{page.Item}", page.Icon, Loc.T(page.Label), _selectedNav == page.Item, iconsOnly, rowHeight,
                     page.Switch?.IsOn() == true))
             {
                 _selectedNav = page.Item;
@@ -250,11 +248,28 @@ public unsafe partial class PluginUI : ThemedWindow
         ImGui.Separator();
         if (SaucyWidgets.MenuRow("##MenuCollapse",
                 C.MenuCollapsed ? FontAwesomeIcon.AngleDoubleRight : FontAwesomeIcon.AngleDoubleLeft,
-                Loc.T(C.MenuCollapsed ? "Expand menu" : "Collapse menu"), false, iconsOnly))
+                Loc.T(C.MenuCollapsed ? "Expand menu" : "Collapse menu"), false, iconsOnly, rowHeight))
         {
             C.MenuCollapsed = !C.MenuCollapsed;
             C.Save();
         }
+    }
+
+    private static float MenuRowHeight(Page[] pages, bool iconsOnly, bool narrow)
+    {
+        var lineHeight = ImGui.GetTextLineHeight();
+        var spacing = ImGui.GetStyle().ItemSpacing.Y;
+        var groups = pages.Select(static page => page.Group).Where(static group => group.Length > 0).Distinct().Count();
+        var headers = groups * (4f + (iconsOnly ? 1f : lineHeight) + spacing * 2f);
+        var rows = pages.Length;
+        if (!narrow)
+        {
+            headers += 1f + spacing;
+            rows++;
+        }
+
+        var fit = (ImGui.GetContentRegionAvail().Y + spacing - headers) / rows - spacing;
+        return Math.Clamp(MathF.Floor(fit), lineHeight, 26f * ImGuiHelpers.GlobalScale);
     }
 
     private static void DrawPageHeader(Page page)
