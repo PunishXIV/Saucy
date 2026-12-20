@@ -508,6 +508,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     public static bool MayQueue(string moduleName) =>
         !Owns(moduleName) ||
         (phase == Phase.Waiting &&
+         !StopAfterCurrent &&
          !AutoRetainerPause.IsBlocking &&
          !ShouldVisitBell() &&
          !BetweenGatesList.IsWaitingForRank(current!) &&
