@@ -11,7 +11,6 @@ public partial class GameDataLoader
     private static readonly uint[] ruleLogicToLuminaMap = [0, 1, 2, 3, 5, 10, 11, 4, 6, 12, 13, 8, 9, 14, 7, 15];
     private readonly Dictionary<uint, ENpcCachedData> mapENpcCache = [];
     private readonly Dictionary<uint, int> mapNpcAchievementId = [];
-    private readonly Dictionary<uint, uint> mapNpcUnlockQuestId = [];
     public bool IsDataReady { get; private set; }
 
     public static TriadGameModifier? FindRuleByRowId(uint rowId)
@@ -62,7 +61,6 @@ public partial class GameDataLoader
         result = result && ParseCardTypes();
         result = result && ParseCards();
         result = result && ParseNpcs();
-        result = result && ParseNpcUnlockQuests();
         result = result && ParseNpcAchievements();
         result = result && ParseNpcLocations();
         result = result && ParseCardRewards();

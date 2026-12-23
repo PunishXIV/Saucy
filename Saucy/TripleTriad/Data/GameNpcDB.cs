@@ -21,10 +21,6 @@ public class GameNpcInfo
     public uint TerritoryId;
     public int triadId;
 
-    public uint UnlockQuestId;
-
-    public string? UnlockQuestName;
-
     public Vector3? WorldPosition;
 
     public bool IsExcludedFromAchievementTracker => (achievementId == 0xffff);

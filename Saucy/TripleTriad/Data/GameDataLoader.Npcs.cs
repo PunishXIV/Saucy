@@ -192,36 +192,6 @@ public partial class GameDataLoader
         return true;
     }
 
-    private bool ParseNpcUnlockQuests()
-    {
-        var npcSheet = Svc.Data.GetExcelSheet<TriadNpcSheet>();
-        if (npcSheet == null)
-        {
-            return true;
-        }
-
-        foreach (var row in npcSheet)
-        {
-            if (row.RowId == 0)
-            {
-                continue;
-            }
-
-            foreach (var questRef in row.PreviousQuest)
-            {
-                if (questRef.RowId == 0)
-                {
-                    continue;
-                }
-
-                mapNpcUnlockQuestId[row.RowId] = questRef.RowId;
-                break;
-            }
-        }
-
-        return true;
-    }
-
     private bool ParseNpcAchievements()
     {
         var npcDataSheet = Svc.Data.GetExcelSheet<TripleTriadResident>();
@@ -390,11 +360,6 @@ public partial class GameDataLoader
                 triadId = (int)kvp.Value.triadId,
                 ENpcBaseId = kvp.Key
             };
-            if (mapNpcUnlockQuestId.TryGetValue(kvp.Value.triadId, out var unlockQuestId))
-            {
-                gameNpcOb.UnlockQuestId = unlockQuestId;
-                gameNpcOb.UnlockQuestName = Svc.Data.GetExcelSheet<Quest>()?.GetRowOrDefault(unlockQuestId)?.Name.ToString();
-            }
             if (!mapNpcAchievementId.TryGetValue(kvp.Value.triadId, out gameNpcOb.achievementId))
             {
                 Svc.Log.Info($"Failed to find achievId for triadId:{kvp.Value.triadId}");
