@@ -827,4 +827,16 @@
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>Selling spare Triple Triad cards</value>
   </data>
+  <data name="RunsUntilX" xml:space="preserve">
+    <value>Runs until {0}</value>
+  </data>
+  <data name="StartX" xml:space="preserve">
+    <value>Next start: {0}</value>
+  </data>
+  <data name="UseVipCards" xml:space="preserve">
+    <value>Use Gold Saucer VIP Cards</value>
+  </data>
+  <data name="UseVipCardsHelp" xml:space="preserve">
+    <value>+15% MGP for two hours. Saucy uses the next card from your bags between two rounds once the bonus has run out. While your free company’s Jackpot bonus is active it waits, because a card would replace it.</value>
+  </data>
 </root>

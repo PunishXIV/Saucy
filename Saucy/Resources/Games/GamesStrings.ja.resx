@@ -827,4 +827,16 @@
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>余ったトリプルトライアドのカードを売却中</value>
   </data>
+  <data name="RunsUntilX" xml:space="preserve">
+    <value>開催中（終了：{0}）</value>
+  </data>
+  <data name="StartX" xml:space="preserve">
+    <value>次回の開始：{0}</value>
+  </data>
+  <data name="UseVipCards" xml:space="preserve">
+    <value>ゴールドソーサー優待券を使う</value>
+  </data>
+  <data name="UseVipCardsHelp" xml:space="preserve">
+    <value>2時間、MGP獲得量が15%増加します。効果が切れると、ゲームの合間に所持品の優待券を使います。カンパニーアクションのMGPアップが有効な間は、上書きしてしまうため使いません。</value>
+  </data>
 </root>

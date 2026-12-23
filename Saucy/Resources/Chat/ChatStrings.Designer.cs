@@ -608,5 +608,11 @@ namespace Saucy.Resources.Chat {
                 return ResourceManager.GetString("CouldNotSetTheChosenChocoboName", resourceCulture);
             }
         }
+
+        internal static string CouldNotUseAVipCard {
+            get {
+                return ResourceManager.GetString("CouldNotUseAVipCard", resourceCulture);
+            }
+        }
     }
 }

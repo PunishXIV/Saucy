@@ -56,6 +56,16 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
+        if (C.ShowDebugUi)
+        {
+            var useVipCards = C.GoldSaucerGates.UseVipCards;
+            if (Widgets.SwitchRow(GamesStrings.UseVipCards, ref useVipCards, GamesStrings.UseVipCardsHelp))
+            {
+                C.GoldSaucerGates.UseVipCards = useVipCards;
+                C.Save();
+            }
+        }
+
         if (GoldSaucerGateRunner.IsRunning)
         {
             var stopAfter = GoldSaucerGateRunner.StopAfterCurrent;

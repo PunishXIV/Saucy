@@ -323,4 +323,7 @@
   <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
     <value>無法給陸行鳥設定你選擇的名字，將使用遊戲建議的名字。</value>
   </data>
+  <data name="CouldNotUseAVipCard" xml:space="preserve">
+    <value>[Saucy] 無法使用金碟遊樂場 VIP 卡。兩小時後重試。</value>
+  </data>
 </root>

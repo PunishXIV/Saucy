@@ -40,6 +40,10 @@ internal static unsafe partial class TriadBattlehallCup
     private const int ResultPointsValueIndex = 8;
     private const int ResultMatchesValueIndex = 14;
 
+    // shortcut: from the one cup seen (2026-12-08 to 12-15), a cup the game moves needs a new start here.
+    private const long KnownStartSeconds = 1796716800;
+    private const long WeekSeconds = 604800;
+
     private const string ThrottleKey = "Saucy.BattlehallCup";
     private const int ClickMs = 1000;
     private const int EnterMinutes = 5;
@@ -82,6 +86,12 @@ internal static unsafe partial class TriadBattlehallCup
     public static string Progress => matchesLeft is { } left
         ? Loc.Format(GamesStrings.CupProgressXPlayedXWonXPointsXLeft, played, won, points, left)
         : string.Empty;
+
+    public static (bool IsHeld, long ChangesAt) GetSchedule(long now)
+    {
+        var week = (now - KnownStartSeconds) / WeekSeconds;
+        return (week % 2 == 0, KnownStartSeconds + (week + 1) * WeekSeconds);
+    }
 
     private static bool IsOnMatchingList => Svc.Condition[ConditionFlag.RegisteringForTripleTriadMatch];
 

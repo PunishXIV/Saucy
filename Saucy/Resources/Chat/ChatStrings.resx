@@ -324,4 +324,7 @@ Saucy cannot path there — enter via Duty Finder.</value>
   <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
     <value>Could not give your chocobo the name you chose, so it keeps the name the game suggests.</value>
   </data>
+  <data name="CouldNotUseAVipCard" xml:space="preserve">
+    <value>[Saucy] Could not use a Gold Saucer VIP Card. Trying again in two hours.</value>
+  </data>
 </root>

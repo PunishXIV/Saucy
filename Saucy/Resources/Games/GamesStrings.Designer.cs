@@ -1616,5 +1616,29 @@ namespace Saucy.Resources.Games {
                 return ResourceManager.GetString("SellingSpareTripleTriadCards", resourceCulture);
             }
         }
+
+        internal static string RunsUntilX {
+            get {
+                return ResourceManager.GetString("RunsUntilX", resourceCulture);
+            }
+        }
+
+        internal static string StartX {
+            get {
+                return ResourceManager.GetString("StartX", resourceCulture);
+            }
+        }
+
+        internal static string UseVipCards {
+            get {
+                return ResourceManager.GetString("UseVipCards", resourceCulture);
+            }
+        }
+
+        internal static string UseVipCardsHelp {
+            get {
+                return ResourceManager.GetString("UseVipCardsHelp", resourceCulture);
+            }
+        }
     }
 }

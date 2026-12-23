@@ -324,4 +324,7 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
   <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
     <value>无法给陆行鸟设置你选择的名字，将使用游戏建议的名字。</value>
   </data>
+  <data name="CouldNotUseAVipCard" xml:space="preserve">
+    <value>[Saucy] 无法使用金碟游乐场 VIP 卡。两小时后重试。</value>
+  </data>
 </root>

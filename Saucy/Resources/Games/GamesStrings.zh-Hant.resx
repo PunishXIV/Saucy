@@ -827,4 +827,16 @@
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>正在出售多餘的九宮幻卡卡片</value>
   </data>
+  <data name="RunsUntilX" xml:space="preserve">
+    <value>進行中（結束：{0}）</value>
+  </data>
+  <data name="StartX" xml:space="preserve">
+    <value>下次開始：{0}</value>
+  </data>
+  <data name="UseVipCards" xml:space="preserve">
+    <value>使用金碟遊樂場 VIP 卡</value>
+  </data>
+  <data name="UseVipCardsHelp" xml:space="preserve">
+    <value>兩小時內 MGP 獲得量提高 15%。效果結束後，Saucy 會在兩局之間使用背包裡的下一張卡。部隊的 MGP 加成生效期間不會使用，因為卡會覆蓋該加成。</value>
+  </data>
 </root>

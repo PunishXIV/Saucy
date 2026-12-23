@@ -324,4 +324,7 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
   <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
     <value>Impossible de donner à votre chocobo le nom choisi ; il garde celui proposé par le jeu.</value>
   </data>
+  <data name="CouldNotUseAVipCard" xml:space="preserve">
+    <value>[Saucy] Impossible d’utiliser un coupon bonus du Gold Saucer. Nouvel essai dans deux heures.</value>
+  </data>
 </root>

@@ -827,4 +827,16 @@
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>Verkaufe überzählige Triple-Triad-Karten</value>
   </data>
+  <data name="RunsUntilX" xml:space="preserve">
+    <value>Läuft bis {0}</value>
+  </data>
+  <data name="StartX" xml:space="preserve">
+    <value>Nächster Beginn: {0}</value>
+  </data>
+  <data name="UseVipCards" xml:space="preserve">
+    <value>Gesellschaftskonzessionen „Gold Saucer“ benutzen</value>
+  </data>
+  <data name="UseVipCardsHelp" xml:space="preserve">
+    <value>+15 % MGP für zwei Stunden. Ist der Bonus abgelaufen, benutzt Saucy zwischen zwei Runden die nächste Konzession aus deinem Inventar. Solange der MGP-Bonus deiner Freien Gesellschaft aktiv ist, wartet Saucy, weil die Konzession ihn ersetzen würde.</value>
+  </data>
 </root>

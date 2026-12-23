@@ -137,6 +137,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         handledTournamentSlot = -1;
         isTournamentNext = false;
         skipNoticeSlot = -1;
+        vipCardPausedUntilUtc = default;
         BetweenGatesList.Reset();
         characterId = Svc.PlayerState.ContentId;
         awaySinceUtc = DateTime.UtcNow - AwayDelay;
@@ -258,6 +259,10 @@ internal static unsafe partial class GoldSaucerGateRunner
                 phase = Phase.Waiting;
                 return;
 
+            case Phase.VipCard:
+                TickVipCard(now);
+                return;
+
             case Phase.Preparing:
                 if (!TryEndActivity())
                 {
@@ -357,6 +362,10 @@ internal static unsafe partial class GoldSaucerGateRunner
                 phase = Phase.Waiting;
                 return;
 
+            case Phase.VipCard:
+                GiveUpVipCard(now);
+                return;
+
             case Phase.Tournament:
                 GiveUpTournament();
                 return;
@@ -431,6 +440,21 @@ internal static unsafe partial class GoldSaucerGateRunner
         {
             skipNoticeSlot = slot;
             Svc.Chat.Print(Loc.Format(ChatStrings.SkippingTheXGATEX, open.Name.Localized, reason));
+        }
+
+        if (ShouldUseVipCard())
+        {
+            if (!TryEndActivity())
+            {
+                return;
+            }
+
+            StopRoute();
+            phase = Phase.VipCard;
+            vipCardSinceUtc = now;
+            vipCardsBefore = CountVipCards();
+            deadlineUtc = now.AddSeconds(VipCardSeconds);
+            return;
         }
 
         if (SecondsToNextSlot() >= CardTripMinSeconds && TriadSpareCards.ShouldVisitTrader)
@@ -511,6 +535,7 @@ internal static unsafe partial class GoldSaucerGateRunner
          !StopAfterCurrent &&
          !AutoRetainerPause.IsBlocking &&
          !ShouldVisitBell() &&
+         !ShouldUseVipCard() &&
          !BetweenGatesList.IsWaitingForRank(current!) &&
          BetweenGatesList.Choose(SecondsToNextEvent(), current) == current);
 
@@ -781,6 +806,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         Waiting,
         Bell,
         Cards,
+        VipCard,
         Preparing,
         Travel,
         Joining,

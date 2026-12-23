@@ -1,6 +1,7 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Saucy.Resources.Games;
+using Saucy.Resources.Stats;
 using System;
 using System.Globalization;
 namespace Saucy;
@@ -17,6 +18,7 @@ public partial class PluginUI
         var pinned = GoldSaucerGateTimeline.Current(now);
 
         DrawGateCard();
+        SaucyTheme.DrawCard(StatsStrings.Tournaments, null, () => DrawTournamentTimes(now));
 
         SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
         {
@@ -67,6 +69,15 @@ public partial class PluginUI
             ImGui.TextDisabled($"{gate.Start} \u2022 {gate.Countdown}");
             Widgets.Bar(gate.Done, Widgets.Available, Theme.Colors.Accent.Bright);
         });
+    }
+
+    private static void DrawTournamentTimes(long now)
+    {
+        var (isCupHeld, cupChangesAt) = TriadBattlehallCup.GetSchedule(now);
+        ImGui.TextWrapped(GamesStrings.OpenTournament);
+        ImGui.TextDisabled(TriadOpenTournament.SignUpStatus);
+        ImGui.TextWrapped(GamesStrings.BattlehallCup);
+        ImGui.TextDisabled(Loc.Format(isCupHeld ? GamesStrings.RunsUntilX : GamesStrings.StartX, FormatTimelineStart(cupChangesAt, now)));
     }
 
     private static void DrawGateSummary()

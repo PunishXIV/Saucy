@@ -812,4 +812,16 @@
   <data name="HowWideTheHitZoneIsAssumedToBeAMissRulesOutHalfThisMuchOnEac" xml:space="preserve">
     <value>Saucy 搜索时每一步的大小。若回合结束时都没有命中，请调低此值。</value>
   </data>
+  <data name="RunsUntilX" xml:space="preserve">
+    <value>进行中（结束：{0}）</value>
+  </data>
+  <data name="StartX" xml:space="preserve">
+    <value>下次开始：{0}</value>
+  </data>
+  <data name="UseVipCards" xml:space="preserve">
+    <value>使用金碟游乐场 VIP 卡</value>
+  </data>
+  <data name="UseVipCardsHelp" xml:space="preserve">
+    <value>两小时内 MGP 获得量提高 15%。效果结束后，Saucy 会在两局之间使用背包里的下一张卡。部队的 MGP 加成生效期间不会使用，因为卡会覆盖该加成。</value>
+  </data>
 </root>

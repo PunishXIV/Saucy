@@ -225,4 +225,7 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
   <data name="CouldNotSetTheChosenChocoboName" xml:space="preserve">
     <value>Dein Chocobo konnte den gewählten Namen nicht bekommen und behält den Namen, den das Spiel vorschlägt.</value>
   </data>
+  <data name="CouldNotUseAVipCard" xml:space="preserve">
+    <value>[Saucy] Die Gesellschaftskonzession „Gold Saucer“ konnte nicht benutzt werden. Nächster Versuch in zwei Stunden.</value>
+  </data>
 </root>

@@ -827,4 +827,16 @@
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>Vente des cartes de Triple Triade en trop</value>
   </data>
+  <data name="RunsUntilX" xml:space="preserve">
+    <value>En cours jusqu’à : {0}</value>
+  </data>
+  <data name="StartX" xml:space="preserve">
+    <value>Prochain début : {0}</value>
+  </data>
+  <data name="UseVipCards" xml:space="preserve">
+    <value>Utiliser les coupons bonus du Gold Saucer</value>
+  </data>
+  <data name="UseVipCardsHelp" xml:space="preserve">
+    <value>+15 % de PGS pendant deux heures. Quand le bonus est terminé, Saucy utilise le prochain coupon de votre inventaire entre deux parties. Tant que le bonus Gros lot de votre compagnie libre est actif, Saucy attend, car le coupon le remplacerait.</value>
+  </data>
 </root>

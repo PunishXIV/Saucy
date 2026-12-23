@@ -305,5 +305,7 @@ public class GoldSaucerGateSettings
 
     public bool JoinOpenTournaments { get; set; }
 
+    public bool UseVipCards { get; set; }
+
     public Dictionary<ulong, long> LastOpenTournamentSlot { get; set; } = [];
 }

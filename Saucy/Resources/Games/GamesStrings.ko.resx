@@ -827,4 +827,16 @@
   <data name="SellingSpareTripleTriadCards" xml:space="preserve">
     <value>남는 트리플 트라이어드 카드 판매 중</value>
   </data>
+  <data name="RunsUntilX" xml:space="preserve">
+    <value>진행 중 (종료: {0})</value>
+  </data>
+  <data name="StartX" xml:space="preserve">
+    <value>다음 시작: {0}</value>
+  </data>
+  <data name="UseVipCards" xml:space="preserve">
+    <value>골드 소서 VIP 카드 사용</value>
+  </data>
+  <data name="UseVipCardsHelp" xml:space="preserve">
+    <value>2시간 동안 MGP 획득량이 15% 증가합니다. 효과가 끝나면 게임 사이에 소지품의 다음 카드를 사용합니다. 자유부대의 MGP 보너스가 활성화되어 있는 동안에는 카드가 이를 덮어쓰므로 사용하지 않습니다.</value>
+  </data>
 </root>
