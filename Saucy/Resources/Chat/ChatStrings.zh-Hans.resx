@@ -292,7 +292,7 @@ Saucy 无法自动前往——请通过任务搜索器进入。</value>
     <value>[Saucy] 集卡之旅：无法进入幻卡对战室，暂时跳过那里的NPC。</value>
   </data>
   <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
-    <value>[Saucy] 集卡之旅：目前无法与仍有缺少卡片的NPC对局。</value>
+    <value>[Saucy] 集卡之旅：目前无法与仍有缺少卡片的NPC对局，或无法战胜他们。</value>
   </data>
   <data name="CardTourOutOfMGP" xml:space="preserve">
     <value>[Saucy] 集卡之旅：MGP不足，无法进行下一场对局。</value>

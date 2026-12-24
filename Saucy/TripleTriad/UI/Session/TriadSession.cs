@@ -34,8 +34,7 @@ public partial class TriadSession
     public TriadNpc? currentNpc;
 
     private int _deckSelectPostWriteCooldownFrames;
-    private float? _deferredPostMatchEstWinChance;
-    private TriadDeck? _deferredPostMatchOptimizedDeck;
+    private TriadDeckOptimizerResult? _deferredPostMatchResult;
     public bool hasMove;
 
     private int _lastAppliedRunTargetNpcId = -1;

@@ -747,7 +747,7 @@
     <value>Kartentour</value>
   </data>
   <data name="CardTourHelp" xml:space="preserve">
-    <value>Reist zu jedem NPC, von dem dir noch Karten fehlen, baut ein Deck und spielt, bis diese Karten gefallen sind. Beginnt mit den schwächsten Decks. NPCs, gegen die du ständig verlierst oder die nichts Neues hergeben, kommen in der nächsten Runde noch einmal dran.</value>
+    <value>Reist zu jedem NPC, von dem dir noch Karten fehlen, baut ein Deck und spielt, bis diese Karten gefallen sind. Beginnt mit den schwächsten Decks. NPCs, gegen die du ständig verlierst oder die nichts Neues hergeben, kommen in der nächsten Runde noch einmal dran. Nach drei verlorenen Besuchen in Folge gibt die Tour diesen NPC auf.</value>
   </data>
   <data name="StartTheTour" xml:space="preserve">
     <value>Tour starten</value>

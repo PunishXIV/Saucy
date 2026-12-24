@@ -193,7 +193,7 @@ Saucy kann dort keinen Weg finden – betrete ihn über die Inhaltssuche.</value
     <value>[Saucy] Kartentour: Der Weltensalon konnte nicht betreten werden, seine NPCs werden vorerst übersprungen.</value>
   </data>
   <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
-    <value>[Saucy] Kartentour: Gegen die NPCs mit den restlichen fehlenden Karten kann gerade nicht gespielt werden.</value>
+    <value>[Saucy] Kartentour: Gegen die NPCs mit den restlichen fehlenden Karten kann gerade nicht gespielt oder gewonnen werden.</value>
   </data>
   <data name="CardTourOutOfMGP" xml:space="preserve">
     <value>[Saucy] Kartentour: Nicht genug MGP für die nächste Partie.</value>

@@ -747,7 +747,7 @@
     <value>Card tour</value>
   </data>
   <data name="CardTourHelp" xml:space="preserve">
-    <value>Travels to every NPC that still has a card you are missing, builds a deck and plays until those cards have dropped. Starts with the weakest decks. NPCs you keep losing to, or that drop nothing new, get another try in the next round.</value>
+    <value>Travels to every NPC that still has a card you are missing, builds a deck and plays until those cards have dropped. Starts with the weakest decks. NPCs you keep losing to, or that drop nothing new, get another try in the next round. After three losing visits in a row, the tour gives up on that NPC.</value>
   </data>
   <data name="StartTheTour" xml:space="preserve">
     <value>Start the tour</value>

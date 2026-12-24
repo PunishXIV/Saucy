@@ -8,7 +8,7 @@ namespace Saucy.TripleTriad.GameLogic;
 
 internal static class TriadOptimizedDeckCacheStore
 {
-    public const int SchemaVersion = 2;
+    public const int SchemaVersion = 3;
     public const int RebuildAfterNewCardCount = 5;
 
     private const string CacheFileName = "OptimizedDeckCache.json";
@@ -411,8 +411,10 @@ internal static class TriadOptimizedDeckCacheStore
                              new TriadOptimizedDeckCacheFile();
                 if (activeFile.Version != SchemaVersion)
                 {
-                    if (activeFile.Version == 1)
+                    if (activeFile.Version is 1 or 2)
                     {
+                        // Older versions could save a deck under rules it was not built for.
+                        activeFile.Entries.Clear();
                         activeFile.Version = SchemaVersion;
                         activeFile.RegionalRuleSignaturesByNpcId ??= [];
                     }
@@ -533,7 +535,7 @@ internal static class TriadOptimizedDeckCacheStore
         {
             var json = File.ReadAllText(path);
             file = JsonConvert.DeserializeObject<TriadOptimizedDeckCacheFile>(json);
-            if (file == null || file.Version is not (1 or 2))
+            if (file == null || file.Version is not (1 or 2 or SchemaVersion))
             {
                 return false;
             }

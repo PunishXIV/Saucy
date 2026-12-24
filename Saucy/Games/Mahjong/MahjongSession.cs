@@ -56,7 +56,7 @@ internal static unsafe class MahjongSession
 
     public static bool IsInMatch => MahjongGame.GetAgent() != null;
 
-    public static bool IsActive => IsEnabled && (IsInMatch || TableFlowActive || Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder]);
+    public static bool IsActive => IsEnabled && (IsInMatch || Svc.ClientState.TerritoryType == MahjongSources.DutyTerritory || TableFlowActive || Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder]);
 
     private static bool TableFlowActive { get; set; }
     private static bool finishWhenOut;

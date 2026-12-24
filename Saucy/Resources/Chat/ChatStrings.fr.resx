@@ -292,7 +292,7 @@ Saucy ne peut pas s’y rendre — entrez via l’Outil de mission.</value>
     <value>[Saucy] Tournée des cartes : impossible d’entrer dans l’Arène Triple Triade, ses PNJ sont laissés de côté pour l’instant.</value>
   </data>
   <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
-    <value>[Saucy] Tournée des cartes : impossible de jouer pour l’instant contre les PNJ qui ont les cartes restantes.</value>
+    <value>[Saucy] Tournée des cartes : impossible pour l’instant de jouer contre les PNJ qui ont les cartes restantes, ou de les battre.</value>
   </data>
   <data name="CardTourOutOfMGP" xml:space="preserve">
     <value>[Saucy] Tournée des cartes : pas assez de MGP pour le prochain match.</value>

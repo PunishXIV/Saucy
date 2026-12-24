@@ -747,7 +747,7 @@
     <value>카드 수집 투어</value>
   </data>
   <data name="CardTourHelp" xml:space="preserve">
-    <value>아직 없는 카드를 가진 NPC를 모두 찾아가 덱을 만들고, 그 카드가 나올 때까지 대전합니다. 덱이 약한 NPC부터 시작합니다. 계속 지거나 새 카드가 나오지 않는 NPC는 다음 바퀴에서 다시 도전합니다.</value>
+    <value>아직 없는 카드를 가진 NPC를 모두 찾아가 덱을 만들고, 그 카드가 나올 때까지 대전합니다. 덱이 약한 NPC부터 시작합니다. 계속 지거나 새 카드가 나오지 않는 NPC는 다음 바퀴에서 다시 도전합니다. 세 번 연속으로 방문해도 계속 지는 NPC는 포기합니다.</value>
   </data>
   <data name="StartTheTour" xml:space="preserve">
     <value>투어 시작</value>

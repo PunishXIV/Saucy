@@ -291,7 +291,7 @@
     <value>[Saucy] 集卡之旅：無法進入九宮幻卡對戰室，暫時跳過那裡的NPC。</value>
   </data>
   <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
-    <value>[Saucy] 集卡之旅：目前無法與仍有缺少卡片的NPC對局。</value>
+    <value>[Saucy] 集卡之旅：目前無法與仍有缺少卡片的NPC對局，或無法戰勝他們。</value>
   </data>
   <data name="CardTourOutOfMGP" xml:space="preserve">
     <value>[Saucy] 集卡之旅：MGP不足，無法進行下一場對局。</value>

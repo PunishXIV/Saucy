@@ -729,7 +729,7 @@
     <value>集卡之旅</value>
   </data>
   <data name="CardTourHelp" xml:space="preserve">
-    <value>依次前往仍有你缺少卡片的NPC，组建卡组并对局，直到这些卡片掉落。从卡组最弱的NPC开始。总是输或没有掉落新卡的NPC会在下一轮再次挑战。</value>
+    <value>依次前往仍有你缺少卡片的NPC，组建卡组并对局，直到这些卡片掉落。从卡组最弱的NPC开始。总是输或没有掉落新卡的NPC会在下一轮再次挑战。连续三次前往都输的NPC会被放弃。</value>
   </data>
   <data name="StartTheTour" xml:space="preserve">
     <value>开始旅程</value>

@@ -292,7 +292,7 @@ Saucy가 경로를 찾을 수 없습니다. 임무 찾기로 입장하세요.</v
     <value>[Saucy] 카드 수집 투어: 대전실에 들어갈 수 없어 그곳의 NPC는 일단 넘어갑니다.</value>
   </data>
   <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
-    <value>[Saucy] 카드 수집 투어: 남은 카드를 가진 NPC와 지금은 대전할 수 없습니다.</value>
+    <value>[Saucy] 카드 수집 투어: 남은 카드를 가진 NPC와 지금은 대전할 수 없거나 이길 수 없습니다.</value>
   </data>
   <data name="CardTourOutOfMGP" xml:space="preserve">
     <value>[Saucy] 카드 수집 투어: 다음 경기에 필요한 MGP가 부족합니다.</value>

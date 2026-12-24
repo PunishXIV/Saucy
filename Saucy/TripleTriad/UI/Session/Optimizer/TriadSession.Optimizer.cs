@@ -261,24 +261,13 @@ public partial class TriadSession
 
     private void FlushDeferredOptimizerProfileWrite()
     {
-        TriadDeck? deck;
-        float? estWinChance;
         lock (_preGameLock)
         {
-            deck = _deferredPostMatchOptimizedDeck;
-            estWinChance = _deferredPostMatchEstWinChance;
-            _deferredPostMatchOptimizedDeck = null;
-            _deferredPostMatchEstWinChance = null;
-        }
-
-        if (deck == null)
-        {
-            return;
-        }
-
-        lock (_preGameLock)
-        {
-            ApplyOptimizedDeckToProfileLocked(deck, estWinChance);
+            if (_deferredPostMatchResult is { Deck: { } deck } result)
+            {
+                _deferredPostMatchResult = null;
+                ApplyOptimizedDeckToProfileLocked(deck, result);
+            }
         }
     }
 

@@ -747,7 +747,7 @@
     <value>カード集めツアー</value>
   </data>
   <data name="CardTourHelp" xml:space="preserve">
-    <value>まだ持っていないカードを落とすNPCを順に訪れ、デッキを組んで、そのカードが手に入るまで対戦します。デッキが弱いNPCから始めます。負け続けるNPCや新しいカードが出ないNPCには、次の周回で再挑戦します。</value>
+    <value>まだ持っていないカードを落とすNPCを順に訪れ、デッキを組んで、そのカードが手に入るまで対戦します。デッキが弱いNPCから始めます。負け続けるNPCや新しいカードが出ないNPCには、次の周回で再挑戦します。3回続けて負け越したNPCは、あきらめて対象から外します。</value>
   </data>
   <data name="StartTheTour" xml:space="preserve">
     <value>ツアーを開始</value>

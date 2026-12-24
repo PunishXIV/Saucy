@@ -93,7 +93,6 @@ public partial class TriadSession
                 {
                     var mods = regionMods as List<TriadGameModifier> ?? preGameMods;
                     var deckId = capturedDeck.id;
-                    var solverDeck = capturedDeck.solverDeck;
                     var winChance = chance.winChance;
                     var capturedGeneration = evalGeneration;
                     Svc.Framework.Run(() =>
@@ -110,7 +109,6 @@ public partial class TriadSession
                             npc,
                             mods,
                             deckId,
-                            solverDeck,
                             winChance);
                     });
                 }

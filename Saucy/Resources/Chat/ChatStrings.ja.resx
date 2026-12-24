@@ -292,7 +292,7 @@
     <value>[Saucy] カード集めツアー：カードバトルルームに入れなかったため、そこのNPCはいったん後回しにします。</value>
   </data>
   <data name="CardTourCannotPlayTheRemainingNPCs" xml:space="preserve">
-    <value>[Saucy] カード集めツアー：残りの未所持カードを持つNPCとは、今は対戦できません。</value>
+    <value>[Saucy] カード集めツアー：残りの未所持カードを持つNPCとは、今は対戦できないか、勝てません。</value>
   </data>
   <data name="CardTourOutOfMGP" xml:space="preserve">
     <value>[Saucy] カード集めツアー：次の対戦に必要なMGPが足りません。</value>

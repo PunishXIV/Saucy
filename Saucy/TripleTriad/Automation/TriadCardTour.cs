@@ -314,7 +314,7 @@ internal static class TriadCardTour
             Svc.Chat.Print(Loc.Format(ChatStrings.CardTourLeavesXForNowAfterXMatches, GetName(npcInfo), visitMatches));
         }
 
-        plan.Leave(npcInfo.npcId, visitMatches);
+        plan.Leave(npcInfo.npcId, visitMatches, visitWins);
         target = null;
     }
 
@@ -324,14 +324,14 @@ internal static class TriadCardTour
         if (!isHallNpc)
         {
             Svc.Chat.PrintError(Loc.Format(ChatStrings.CardTourLeavesXForNowAfterXMatches, GetName(npcInfo), visitMatches));
-            plan.Leave(npcInfo.npcId, visitMatches);
+            plan.Leave(npcInfo.npcId, visitMatches, visitWins);
             return;
         }
 
         Svc.Chat.PrintError(ChatStrings.CardTourSkipsTheBattlehallForNow);
         foreach (var hallNpc in GameNpcDB.Get().mapNpcs.Values.Where(TriadBattleHall.IsBattleHallNpc))
         {
-            plan.Leave(hallNpc.npcId, 0);
+            plan.Leave(hallNpc.npcId, 0, 0);
         }
     }
 

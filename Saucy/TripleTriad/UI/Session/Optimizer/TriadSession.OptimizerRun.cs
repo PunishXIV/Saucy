@@ -212,12 +212,11 @@ public partial class TriadSession
 
                 if (TriadUiState.IsBoardVisible() && !result.NavigationRequest)
                 {
-                    _deferredPostMatchOptimizedDeck = result.Deck;
-                    _deferredPostMatchEstWinChance = result.BestEstWinChance;
+                    _deferredPostMatchResult = result;
                     return;
                 }
 
-                ApplyOptimizedDeckToProfileLocked(result.Deck, result.BestEstWinChance);
+                ApplyOptimizedDeckToProfileLocked(result.Deck, result);
                 return;
             }
 
@@ -422,15 +421,7 @@ public partial class TriadSession
     private void MarkOptimizerPassFailedLocked(TriadDeckOptimizerResult result)
     {
         _optimizerTimedOut = true;
-        var npc = result.Npc ?? preGameNpc;
-        if (npc is null)
-        {
-            return;
-        }
-
-        BlockOptimizerStartForSessionLocked(
-            BuildOptimizerSessionKey(npc, preGameMods),
-            OptimizerStartFailureCooldown);
+        BlockOptimizerStartForSessionLocked(result.SessionKey, OptimizerStartFailureCooldown);
     }
 
     private void RecordOptimizedDeckBuiltUtc(TriadNpc npc)
@@ -468,8 +459,9 @@ public partial class TriadSession
 
     private bool TryAdoptExistingSaucyDeckLocked(TriadNpc npc, List<TriadGameModifier> regionMods)
     {
-        // A saved deck for an unknown opponent can be from an earlier match with other rules.
-        if (profileGS == null || profileGS.HasErrors || TriadGenericOpponent.HasUnknownDeck(npc))
+        // The deck name only holds the NPC, so without a cache entry the saved deck can be from a match with other rules.
+        if (profileGS == null || profileGS.HasErrors || TriadGenericOpponent.HasUnknownDeck(npc) ||
+            !TriadOptimizedDeckCacheStore.TryGetEntry(BuildOptimizerSessionKey(npc, regionMods), out _))
         {
             return false;
         }
@@ -554,7 +546,7 @@ public partial class TriadSession
         !string.IsNullOrWhiteSpace(deck.name) &&
         deck.name.Equals(expectedName, StringComparison.OrdinalIgnoreCase);
 
-    private void ApplyOptimizedDeckToProfileLocked(TriadDeck optimizedDeck, float? estWinChance = null)
+    private void ApplyOptimizedDeckToProfileLocked(TriadDeck optimizedDeck, TriadDeckOptimizerResult result)
     {
         if (preGameNpc is not { } npc)
         {
@@ -566,13 +558,14 @@ public partial class TriadSession
             return;
         }
 
+        var builtForMods = TriadOptimizerSessionKey.RegionModsFromSignatures(result.SessionKey.Split(':').Skip(1));
         if (!TryApplyOptimizedDeckFromCardsLocked(
             npc,
-            preGameMods,
+            builtForMods,
             cardIds,
             out var appliedDeck,
             out var targetDeckId,
-            estWinChance: estWinChance) ||
+            estWinChance: result.BestEstWinChance) ||
             appliedDeck is null)
         {
             PrintOptimizerChat(
@@ -584,7 +577,7 @@ public partial class TriadSession
         _optimizerTargetDeckId = targetDeckId;
         HasOptimizedDeckApplied = true;
         preGameBestId = targetDeckId;
-        _optimizerSessionKey = BuildOptimizerSessionKey(npc, preGameMods);
+        _optimizerSessionKey = result.SessionKey;
         _optimizerTimedOut = false;
         ClearOptimizerStartBlockLocked();
         _navigationOptimizerRetryCount = 0;
@@ -603,7 +596,7 @@ public partial class TriadSession
             targetDeckId + 1,
             npc.Name));
 
-        ScheduleOptimizedDeckPreviewEval(targetDeckId, appliedDeck, npc, preGameMods);
+        ScheduleOptimizedDeckPreviewEval(targetDeckId, appliedDeck, npc, builtForMods);
         BeginDeckSelectPostWriteCooldown();
         Svc.Framework.Run(TriadDeckSelectAutomation.PrepareRetryWithOptimizedDeck);
     }
@@ -726,10 +719,9 @@ public partial class TriadSession
         TriadNpc npc,
         List<TriadGameModifier> regionMods,
         int deckId,
-        TriadDeck deck,
         float winChance)
     {
-        if (npc is null || deck is null || winChance <= 0f)
+        if (npc is null || winChance <= 0f)
         {
             return;
         }
@@ -744,18 +736,7 @@ public partial class TriadSession
             }
         }
 
-        var sessionKey = BuildOptimizerSessionKey(npc, regionMods);
-        if (TriadOptimizedDeckCacheStore.TryUpdateEstWinChance(sessionKey, winChance))
-        {
-            return;
-        }
-
-        if (!TryExtractOptimizedCardIds(deck, out var cardIds))
-        {
-            return;
-        }
-
-        PersistGeneratedDeckCache(npc, regionMods, cardIds, winChance);
+        TriadOptimizedDeckCacheStore.TryUpdateEstWinChance(BuildOptimizerSessionKey(npc, regionMods), winChance);
     }
 
     private static void PersistGeneratedDeckCache(
