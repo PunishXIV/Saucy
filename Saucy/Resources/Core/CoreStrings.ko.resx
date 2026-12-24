@@ -246,7 +246,28 @@
   <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
     <value>클릭하면 이 GATE에 매번 참가할지 건너뛸지 전환합니다.</value>
   </data>
-  <data name="AllSettings" xml:space="preserve">
-    <value>모든 설정</value>
+  <data name="Minigames" xml:space="preserve">
+    <value>미니게임</value>
+  </data>
+  <data name="ClickToTurnOn" xml:space="preserve">
+    <value>클릭하면 켜집니다</value>
+  </data>
+  <data name="ClickToTurnOff" xml:space="preserve">
+    <value>클릭하면 꺼집니다</value>
+  </data>
+  <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
+    <value>클릭하면 비용을 확인하고 시작할 수 있습니다</value>
+  </data>
+  <data name="WinYourMissingCardsFromNPCsEverywhere" xml:space="preserve">
+    <value>각지의 NPC에게서 없는 카드를 얻기</value>
+  </data>
+  <data name="PlayTournamentsWhileSignUpIsOpen" xml:space="preserve">
+    <value>접수 중에 토너먼트를 계속 플레이</value>
+  </data>
+  <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
+    <value>신청하고 대회의 모든 경기를 플레이</value>
+  </data>
+  <data name="RightClickToOpenItsPage" xml:space="preserve">
+    <value>오른쪽 클릭하면 페이지가 열립니다</value>
   </data>
 </root>

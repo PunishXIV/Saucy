@@ -32,10 +32,12 @@ public partial class PluginUI
 
     private static ChocoboRacingSettings RaceCfg => C.ChocoboRacing;
 
+    private static string BreedingTab => $"{GamesStrings.Breeding}###SaucyChocoboBreeding";
+
     private static void DrawChocoboPanel() =>
         SaucyWidgets.Tabs("###Chocobo",
             ($"{GamesStrings.Racing}###SaucyChocoboRacing", DrawChocoboRacingPanel),
-            ($"{GamesStrings.Breeding}###SaucyChocoboBreeding", DrawChocoboBreedingPanel));
+            (BreedingTab, DrawChocoboBreedingPanel));
 
     private static void DrawChocoboRacingPanel()
     {

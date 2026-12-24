@@ -58,6 +58,8 @@ internal static class SaucyWidgets
         return clicked;
     }
 
+    public static string? TabToOpen { get; set; }
+
     public static void Tabs(string id, params (string Label, Action Draw)[] tabs)
     {
         using var bar = ImRaii.TabBar(id);
@@ -68,9 +70,16 @@ internal static class SaucyWidgets
 
         foreach (var (label, draw) in tabs)
         {
-            using var tab = Widgets.Tab(label);
+            var open = label == TabToOpen;
+            using var tab = ImRaii.TabItem(label, open ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None);
+            if (open)
+            {
+                TabToOpen = null;
+            }
+
             if (tab)
             {
+                Widgets.TabUnderline();
                 draw();
             }
         }

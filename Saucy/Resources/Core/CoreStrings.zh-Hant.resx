@@ -236,7 +236,28 @@
   <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
     <value>點擊切換每次都參加或跳過此 GATE。</value>
   </data>
-  <data name="AllSettings" xml:space="preserve">
-    <value>全部設定</value>
+  <data name="Minigames" xml:space="preserve">
+    <value>小遊戲</value>
+  </data>
+  <data name="ClickToTurnOn" xml:space="preserve">
+    <value>點擊開啟</value>
+  </data>
+  <data name="ClickToTurnOff" xml:space="preserve">
+    <value>點擊關閉</value>
+  </data>
+  <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
+    <value>點擊查看費用並開始</value>
+  </data>
+  <data name="WinYourMissingCardsFromNPCsEverywhere" xml:space="preserve">
+    <value>從各地NPC處贏取缺少的卡片</value>
+  </data>
+  <data name="PlayTournamentsWhileSignUpIsOpen" xml:space="preserve">
+    <value>在報名期間持續參加公開賽</value>
+  </data>
+  <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
+    <value>報名並打完所有大賽對局</value>
+  </data>
+  <data name="RightClickToOpenItsPage" xml:space="preserve">
+    <value>右鍵點擊開啟其頁面</value>
   </data>
 </root>

@@ -57,12 +57,6 @@ namespace Saucy.Resources.Core {
             }
         }
 
-        internal static string AllSettings {
-            get {
-                return ResourceManager.GetString("AllSettings", resourceCulture);
-            }
-        }
-
         internal static string AnyWayTheWindBlows {
             get {
                 return ResourceManager.GetString("AnyWayTheWindBlows", resourceCulture);
@@ -102,6 +96,24 @@ namespace Saucy.Resources.Core {
         internal static string ClickToPlayOrSkipThisGATE {
             get {
                 return ResourceManager.GetString("ClickToPlayOrSkipThisGATE", resourceCulture);
+            }
+        }
+
+        internal static string ClickToSeeTheCostsAndStart {
+            get {
+                return ResourceManager.GetString("ClickToSeeTheCostsAndStart", resourceCulture);
+            }
+        }
+
+        internal static string ClickToTurnOff {
+            get {
+                return ResourceManager.GetString("ClickToTurnOff", resourceCulture);
+            }
+        }
+
+        internal static string ClickToTurnOn {
+            get {
+                return ResourceManager.GetString("ClickToTurnOn", resourceCulture);
             }
         }
 
@@ -237,6 +249,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string Minigames {
+            get {
+                return ResourceManager.GetString("Minigames", resourceCulture);
+            }
+        }
+
         internal static string MonsterToss {
             get {
                 return ResourceManager.GetString("MonsterToss", resourceCulture);
@@ -303,9 +321,21 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string PlayTournamentsWhileSignUpIsOpen {
+            get {
+                return ResourceManager.GetString("PlayTournamentsWhileSignUpIsOpen", resourceCulture);
+            }
+        }
+
         internal static string RaceAgainstNPCsOrFriends {
             get {
                 return ResourceManager.GetString("RaceAgainstNPCsOrFriends", resourceCulture);
+            }
+        }
+
+        internal static string RightClickToOpenItsPage {
+            get {
+                return ResourceManager.GetString("RightClickToOpenItsPage", resourceCulture);
             }
         }
 
@@ -366,6 +396,12 @@ namespace Saucy.Resources.Core {
         internal static string Settings {
             get {
                 return ResourceManager.GetString("Settings", resourceCulture);
+            }
+        }
+
+        internal static string SignUpAndPlayAllYourCupMatches {
+            get {
+                return ResourceManager.GetString("SignUpAndPlayAllYourCupMatches", resourceCulture);
             }
         }
 
@@ -450,6 +486,12 @@ namespace Saucy.Resources.Core {
         internal static string WindBlows {
             get {
                 return ResourceManager.GetString("WindBlows", resourceCulture);
+            }
+        }
+
+        internal static string WinYourMissingCardsFromNPCsEverywhere {
+            get {
+                return ResourceManager.GetString("WinYourMissingCardsFromNPCsEverywhere", resourceCulture);
             }
         }
 

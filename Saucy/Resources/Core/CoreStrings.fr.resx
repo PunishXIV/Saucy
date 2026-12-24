@@ -245,7 +245,28 @@
   <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
     <value>Cliquez pour jouer ou ignorer ce JACTA à chaque fois.</value>
   </data>
-  <data name="AllSettings" xml:space="preserve">
-    <value>Tous les réglages</value>
+  <data name="Minigames" xml:space="preserve">
+    <value>Mini-jeux</value>
+  </data>
+  <data name="ClickToTurnOn" xml:space="preserve">
+    <value>Cliquez pour activer</value>
+  </data>
+  <data name="ClickToTurnOff" xml:space="preserve">
+    <value>Cliquez pour désactiver</value>
+  </data>
+  <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
+    <value>Cliquez pour voir les coûts et lancer</value>
+  </data>
+  <data name="WinYourMissingCardsFromNPCsEverywhere" xml:space="preserve">
+    <value>gagner vos cartes manquantes auprès des PNJ partout</value>
+  </data>
+  <data name="PlayTournamentsWhileSignUpIsOpen" xml:space="preserve">
+    <value>jouer les tournois tant que les inscriptions sont ouvertes</value>
+  </data>
+  <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
+    <value>s'inscrire et jouer tous vos matchs du tournoi</value>
+  </data>
+  <data name="RightClickToOpenItsPage" xml:space="preserve">
+    <value>Clic droit pour ouvrir sa page</value>
   </data>
 </root>

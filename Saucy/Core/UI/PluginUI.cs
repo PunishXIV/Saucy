@@ -449,10 +449,12 @@ public unsafe partial class PluginUI : ThemedWindow
         }
     }
 
+    private static string TriadPlayTab => $"{CoreStrings.Play}###SaucyTriadPlay";
+
     private static void DrawTriadPanel()
     {
         SaucyWidgets.Tabs("###Triad",
-            ($"{CoreStrings.Play}###SaucyTriadPlay", TriadSettingsUi.DrawPlay),
+            (TriadPlayTab, TriadSettingsUi.DrawPlay),
             ($"{TriadStrings.Deck}###SaucyTriadDeck", TriadSettingsUi.DrawDeck));
     }
 
@@ -588,8 +590,12 @@ public unsafe partial class PluginUI : ThemedWindow
         Home,
         Settings,
         TripleTriad,
+        CardTour,
+        OpenTournament,
+        BattlehallCup,
         KeyboundBrawler,
         ChocoboRacing,
+        ChocoboBreeding,
         Mahjong,
         CuffACur,
         CrystalTowerStriker,

@@ -1,4 +1,5 @@
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
 using Saucy.Arcade;
 using Saucy.ChocoboRacing;
@@ -12,13 +13,30 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using System.Text.RegularExpressions;
 namespace Saucy;
 
 public partial class PluginUI
 {
+    private static readonly Regex WordPattern = new(@"\s*(?:[\u3000-\u9FFF][ー・！]*|[^\s\-\u3000-\u9FFF]+-?|-)", RegexOptions.Compiled);
+
     private const int ScheduleRows = 5;
 
-    private NavItem _pickedGame = NavItem.TripleTriad;
+    private static readonly Page BreedingTile = new(NavItem.ChocoboBreeding, "", ModuleDisplayNames.ChocoboBreeding, FontAwesomeIcon.Egg,
+        "Breed to pedigree 9 automatically", new(static () => ChocoboBreeding.BreedingRun.IsRunning, static _ => ChocoboBreeding.BreedingRun.Stop()));
+
+    private static readonly Page[] TriadTiles =
+    [
+        new(NavItem.CardTour, "", "Card tour", FontAwesomeIcon.MapMarkedAlt, "win your missing cards from NPCs everywhere",
+            RunSwitch(static () => TriadCardTour.IsRunning, TriadCardTour.Start, TriadCardTour.Stop)),
+        new(NavItem.OpenTournament, "", "Open Tournament", FontAwesomeIcon.Users, "play tournaments while sign-up is open",
+            RunSwitch(static () => GoldSaucerGateRunner.PlaysTournamentsOnly, static () => GoldSaucerGateRunner.Start(onlyTournaments: true), GoldSaucerGateRunner.Stop)),
+        new(NavItem.BattlehallCup, "", "Battlehall cup", FontAwesomeIcon.Trophy, "sign up and play all your cup matches",
+            RunSwitch(static () => TriadBattlehallCup.IsRunning, TriadBattlehallCup.Start, TriadBattlehallCup.Stop))
+    ];
+
+    private static GameSwitch RunSwitch(Func<bool> isRunning, Action start, Action stop) =>
+        new(isRunning, on => (on ? start : stop)());
 
     private void DrawHomeHeader()
     {
@@ -58,14 +76,15 @@ public partial class PluginUI
         DrawScheduleHeader();
         DrawSchedule();
         ImGui.Spacing();
-        foreach (var group in Pages.Where(static page => page.Switch != null && page.Group != "GATES" && IsVisible(page)).GroupBy(static page => page.Group))
-        {
-            SaucyTheme.TextMuted(Loc.T(group.Key));
-            DrawGameButtons(group.Key, [.. group]);
-        }
-
-        ImGui.Spacing();
-        DrawPickedGame(Pages.First(page => page.Item == _pickedGame));
+        ImGui.TextColored(SaucyTheme.SectionTitle, CoreStrings.Minigames);
+        DrawGameGrid([.. Pages.Where(static page => page.Switch != null && page.Group is not ("GATES" or "CACTPOT"))
+            .SelectMany(static page => page.Item switch
+            {
+                NavItem.TripleTriad => [page, .. TriadTiles],
+                NavItem.ChocoboRacing => [page, BreedingTile],
+                _ => new[] { page }
+            })
+            .Select(static page => (page, page.Switch!.IsOn()))]);
     }
 
     private static float ButtonWidth(string label) => ImGui.CalcTextSize(label).X + (ImGui.GetStyle().FramePadding.X * 2f);
@@ -121,6 +140,7 @@ public partial class PluginUI
         var size = new Vector2(Widgets.Available, (padding.Y * 2f) + line + (isCurrent ? line + (4f * scale) + barHeight : 0f));
         var min = ImGui.GetCursorScreenPos();
         var clicked = ImGui.InvisibleButton($"##SaucyGate{row.Gate.Slot}", size);
+        var rightClicked = ImGui.IsItemClicked(ImGuiMouseButton.Right);
         var hovered = ImGui.IsItemHovered();
         var canPlay = GoldSaucerGateRunner.CanEverPlay(row.Gate.Type);
 
@@ -170,6 +190,7 @@ public partial class PluginUI
             if (canPlay)
             {
                 hints.Add(CoreStrings.ClickToPlayOrSkipThisGATE);
+                hints.Add(CoreStrings.RightClickToOpenItsPage);
             }
 
             if (hints.Count > 0)
@@ -181,6 +202,15 @@ public partial class PluginUI
         if (clicked && canPlay)
         {
             TogglePlan(row.Gate.Type);
+        }
+        else if (rightClicked && canPlay)
+        {
+            OpenPage(row.Gate.Type switch
+            {
+                Module.GateType.AirForceOne => NavItem.AirForceOne,
+                Module.GateType.SliceIsRight => NavItem.SliceIsRight,
+                _ => NavItem.AnyWayTheWindBlows
+            });
         }
     }
 
@@ -220,90 +250,106 @@ public partial class PluginUI
         C.Save();
     }
 
-    private void DrawGameButtons(string group, Page[] games)
+    private void OpenPage(NavItem item)
+    {
+        (_selectedNav, SaucyWidgets.TabToOpen) = item switch
+        {
+            NavItem.ChocoboBreeding => (NavItem.ChocoboRacing, BreedingTab),
+            NavItem.CardTour or NavItem.OpenTournament or NavItem.BattlehallCup => (NavItem.TripleTriad, TriadPlayTab),
+            _ => (item, null)
+        };
+    }
+
+    private void DrawGameGrid((Page Page, bool On)[] games)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        var widest = games.Max(static page => ImGui.CalcTextSize(Loc.T(page.Label)).X) + (16f * scale);
-        var columns = Math.Clamp((int)(Widgets.Available / widest), 2, 3);
-        using var padding = ImRaii.PushStyle(ImGuiStyleVar.CellPadding, new Vector2(2f * scale));
-        using var table = ImRaii.Table($"##SaucyHome{group}", columns, ImGuiTableFlags.SizingStretchSame, new Vector2(Widgets.Available, 0f));
-        if (!table)
-        {
-            return;
-        }
+        var gap = Widgets.CardGap;
+        var padding = 8f * scale;
+        var iconSize = 34f * scale;
+        var lineHeight = ImGui.GetTextLineHeight();
+        var words = games.Select(static game => WordPattern.Matches(Loc.T(game.Page.Label)).Select(static match => match.Value).ToArray()).ToArray();
+        var tileWidth = Math.Max(92f * scale, words.Max(static label => label.Max(static word => ImGui.CalcTextSize(word.Trim()).X)) + padding * 2f);
+        var columns = Math.Clamp((int)((Widgets.Available + gap) / (tileWidth + gap)), 1, games.Length);
+        tileWidth = (Widgets.Available - gap * (columns - 1)) / columns;
+        var labels = words.Select(label => WrapLabel(label, tileWidth - padding * 2f)).ToArray();
+        var labelGap = 5f * scale;
+        var labelHeight = labels.Max(static lines => lines.Count) * lineHeight;
+        var rows = (games.Length + columns - 1) / columns;
+        var rowHeight = (ImGui.GetContentRegionAvail().Y - gap * (rows - 1)) / rows;
+        var shrink = Math.Clamp((rowHeight - labelHeight) / (padding * 2f + iconSize + labelGap), 0.6f, 1f);
+        padding *= shrink;
+        iconSize *= shrink;
+        labelGap *= shrink;
+        var size = new Vector2(tileWidth, padding * 2f + iconSize + labelGap + labelHeight);
 
-        foreach (var page in games)
+        var start = ImGui.GetCursorPos();
+        var rounding = 8f * scale;
+        for (var index = 0; index < games.Length; index++)
         {
-            ImGui.TableNextColumn();
-            var isOn = page.Switch!.IsOn();
-            var done = isOn ? RunProgress(page.Item)?.Done ?? 0f : 0f;
-            if (Widgets.Block($"##SaucyHome{page.Item}", string.Empty, 28f * scale, isOn ? Theme.Colors.Accent.Bright : null, done, _pickedGame == page.Item))
+            var (page, on) = games[index];
+            ImGui.SetCursorPos(start + new Vector2(index % columns * (size.X + gap), index / columns * (size.Y + gap)));
+            var min = ImGui.GetCursorScreenPos();
+            var clicked = ImGui.InvisibleButton($"##SaucyHome{page.Item}", size);
+            var rightClicked = ImGui.IsItemClicked(ImGuiMouseButton.Right);
+            var hovered = ImGui.IsItemHovered();
+
+            var drawList = ImGui.GetWindowDrawList();
+            drawList.AddRectFilled(min, min + size, ImGui.GetColorU32(hovered ? Theme.Colors.Control : Theme.Colors.Panel), rounding);
+            drawList.AddRect(min, min + size, ImGui.GetColorU32(on ? Theme.Colors.Accent.Bright : Theme.Colors.PanelBorder), rounding);
+            Widgets.DrawIconTile(page.Icon, min + new Vector2((size.X - iconSize) / 2f, padding), iconSize, on ? 1f : 0f);
+            var top = min.Y + padding + iconSize + labelGap;
+            foreach (var line in labels[index])
             {
-                _pickedGame = page.Item;
-                page.Switch.Set(!isOn);
+                drawList.AddText(new Vector2(min.X + (size.X - ImGui.CalcTextSize(line).X) / 2f, top), ImGui.GetColorU32(SaucyTheme.BodyText), line);
+                top += lineHeight;
             }
 
-            var min = ImGui.GetItemRectMin();
-            var size = ImGui.GetItemRectSize();
-            var label = Loc.T(page.Label);
-            var shown = Shorten(label, size.X - (8f * scale));
-            var pos = min + ((size - ImGui.CalcTextSize(shown)) / 2f);
-            ImGui.GetWindowDrawList().AddText(done > 0f ? pos with { Y = pos.Y - (2f * scale) } : pos,
-                ImGui.GetColorU32(isOn ? Theme.Colors.Accent.Bright : Theme.Colors.Text), shown);
-            if (ImGui.IsItemHovered())
+            if (on && RunProgress(page.Item) is { } progress)
+            {
+                var barMin = new Vector2(min.X + rounding, min.Y + size.Y - (5f * scale));
+                var barMax = new Vector2(min.X + size.X - rounding, barMin.Y + (3f * scale));
+                drawList.AddRectFilled(barMin, barMax, ImGui.GetColorU32(Theme.Colors.Track), 1.5f * scale);
+                drawList.AddRectFilled(barMin, barMax with { X = barMin.X + ((barMax.X - barMin.X) * progress.Done) },
+                    ImGui.GetColorU32(Theme.Colors.Accent.Bright), 1.5f * scale);
+            }
+
+            if (hovered)
             {
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-                if (shown != label)
-                {
-                    ImGui.SetTooltip(label);
-                }
+                var click = on ? CoreStrings.ClickToTurnOff : page == BreedingTile ? CoreStrings.ClickToSeeTheCostsAndStart : CoreStrings.ClickToTurnOn;
+                string?[] hints = [Loc.T(page.Subtitle), on ? RunProgress(page.Item)?.Text : null, click,
+                    page == BreedingTile && !on ? null : CoreStrings.RightClickToOpenItsPage];
+                ImGui.SetTooltip(string.Join('\n', hints.Where(static hint => !string.IsNullOrEmpty(hint))));
+            }
+
+            if (rightClicked || (clicked && page == BreedingTile && !on))
+            {
+                OpenPage(page.Item);
+            }
+            else if (clicked)
+            {
+                page.Switch!.Set(!on);
             }
         }
     }
 
-    private void DrawPickedGame(Page page) =>
-        SaucyTheme.DrawCard(null, null, () =>
-        {
-            var label = Loc.T(page.Label);
-            var progress = page.Switch!.IsOn() ? RunProgress(page.Item)?.Text : null;
-            var state = progress ?? Loc.T(page.Subtitle);
-            var start = ImGui.GetCursorPosX();
-            var width = Widgets.Available;
-            ImGui.TextColored(SaucyTheme.SectionTitle, label);
-            if (state.Length > 0)
-            {
-                var stateWidth = ImGui.CalcTextSize(state).X;
-                if (ImGui.CalcTextSize(label).X + ImGui.GetStyle().ItemSpacing.X + stateWidth <= width)
-                {
-                    ImGui.SameLine();
-                    ImGui.SetCursorPosX(start + width - stateWidth);
-                }
-
-                ImGui.TextColored(progress != null ? SaucyTheme.BodyTextAccent : SaucyTheme.TextMutedColor, state);
-            }
-
-            DrawPickedGameCount(page.Item);
-            if (ImGui.Button($"{CoreStrings.AllSettings}###SaucyHomeSettings"))
-            {
-                _selectedNav = page.Item;
-            }
-        });
-
-    private static void DrawPickedGameCount(NavItem item)
+    private static List<string> WrapLabel(string[] words, float width)
     {
-        switch (item)
+        var lines = new List<string> { "" };
+        foreach (var word in words)
         {
-            case NavItem.OutOnALimb: GoldSaucerRunSettingsUi.DrawMatchCount(GoldSaucerArcadeMachine.Limb); break;
-            case NavItem.FinerMiner: GoldSaucerRunSettingsUi.DrawMatchCount(GoldSaucerArcadeMachine.Miner); break;
-            case NavItem.CuffACur: GoldSaucerRunSettingsUi.DrawMatchCount(GoldSaucerArcadeMachine.Cuff); break;
-            case NavItem.CrystalTowerStriker: GoldSaucerRunSettingsUi.DrawMatchCount(GoldSaucerArcadeMachine.Striker); break;
-            case NavItem.MonsterToss: GoldSaucerRunSettingsUi.DrawMatchCount(GoldSaucerArcadeMachine.Toss); break;
-            case NavItem.MooglesPaw: GoldSaucerRunSettingsUi.DrawMatchCount(GoldSaucerArcadeMachine.Paw); break;
-            case NavItem.TripleTriad when TriadRunSession.PlayXTimes: TriadSettingsUi.DrawMatchCount(); break;
-            case NavItem.KeyboundBrawler: DrawBrawlerMatchCount(); break;
-            case NavItem.ChocoboRacing when C.ChocoboRacing.RankGoal == 0: DrawRaceCount(); break;
-            case NavItem.Mahjong: DrawMahjongAmount(); break;
+            var longer = (lines[^1] + word).Trim();
+            if (lines[^1].Length == 0 || ImGui.CalcTextSize(longer).X <= width)
+            {
+                lines[^1] = longer;
+            }
+            else
+            {
+                lines.Add(word.Trim());
+            }
         }
+
+        return lines;
     }
 
     private static string Shorten(string text, float room)

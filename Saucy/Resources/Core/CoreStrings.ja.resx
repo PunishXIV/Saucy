@@ -245,7 +245,28 @@
   <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
     <value>クリックすると、このGATEに毎回参加するかスキップするかを切り替えます。</value>
   </data>
-  <data name="AllSettings" xml:space="preserve">
-    <value>すべての設定</value>
+  <data name="Minigames" xml:space="preserve">
+    <value>ミニゲーム</value>
+  </data>
+  <data name="ClickToTurnOn" xml:space="preserve">
+    <value>クリックでオンにする</value>
+  </data>
+  <data name="ClickToTurnOff" xml:space="preserve">
+    <value>クリックでオフにする</value>
+  </data>
+  <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
+    <value>クリックで費用を確認して開始</value>
+  </data>
+  <data name="WinYourMissingCardsFromNPCsEverywhere" xml:space="preserve">
+    <value>各地のNPCから未所持カードを集める</value>
+  </data>
+  <data name="PlayTournamentsWhileSignUpIsOpen" xml:space="preserve">
+    <value>受付中にトーナメントへ参加し続ける</value>
+  </data>
+  <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
+    <value>エントリーして大会の全試合をプレイ</value>
+  </data>
+  <data name="RightClickToOpenItsPage" xml:space="preserve">
+    <value>右クリックでページを開く</value>
   </data>
 </root>

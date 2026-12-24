@@ -245,7 +245,28 @@
   <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
     <value>Click to play or skip this GATE every time it comes up.</value>
   </data>
-  <data name="AllSettings" xml:space="preserve">
-    <value>All settings</value>
+  <data name="Minigames" xml:space="preserve">
+    <value>Minigames</value>
+  </data>
+  <data name="ClickToTurnOn" xml:space="preserve">
+    <value>Click to turn on</value>
+  </data>
+  <data name="ClickToTurnOff" xml:space="preserve">
+    <value>Click to turn off</value>
+  </data>
+  <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
+    <value>Click to see the costs and start</value>
+  </data>
+  <data name="WinYourMissingCardsFromNPCsEverywhere" xml:space="preserve">
+    <value>win your missing cards from NPCs everywhere</value>
+  </data>
+  <data name="PlayTournamentsWhileSignUpIsOpen" xml:space="preserve">
+    <value>play tournaments while sign-up is open</value>
+  </data>
+  <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
+    <value>sign up and play all your cup matches</value>
+  </data>
+  <data name="RightClickToOpenItsPage" xml:space="preserve">
+    <value>Right-click to open its page</value>
   </data>
 </root>
