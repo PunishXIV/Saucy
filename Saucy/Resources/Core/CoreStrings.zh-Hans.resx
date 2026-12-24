@@ -230,17 +230,8 @@
   <data name="NeedsBossMod" xml:space="preserve">
     <value>需要Boss Mod</value>
   </data>
-  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
-    <value>点击切换每次都参加或跳过此机遇任务。</value>
-  </data>
   <data name="Minigames" xml:space="preserve">
     <value>小游戏</value>
-  </data>
-  <data name="ClickToTurnOn" xml:space="preserve">
-    <value>点击开启</value>
-  </data>
-  <data name="ClickToTurnOff" xml:space="preserve">
-    <value>点击关闭</value>
   </data>
   <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
     <value>点击查看费用并开始</value>
@@ -254,7 +245,10 @@
   <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
     <value>报名并打完所有大赛对局</value>
   </data>
-  <data name="RightClickToOpenItsPage" xml:space="preserve">
-    <value>右键点击打开其页面</value>
+  <data name="GATEScheduleHelp" xml:space="preserve">
+    <value>左键点击机遇任务可切换每次参加或跳过。右键点击打开其页面。</value>
+  </data>
+  <data name="MinigamesHelp" xml:space="preserve">
+    <value>左键点击开启或关闭游戏。右键点击打开其页面。</value>
   </data>
 </root>

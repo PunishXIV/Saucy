@@ -242,17 +242,8 @@
   <data name="NeedsBossMod" xml:space="preserve">
     <value>Needs Boss Mod</value>
   </data>
-  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
-    <value>Click to play or skip this GATE every time it comes up.</value>
-  </data>
   <data name="Minigames" xml:space="preserve">
     <value>Minigames</value>
-  </data>
-  <data name="ClickToTurnOn" xml:space="preserve">
-    <value>Click to turn on</value>
-  </data>
-  <data name="ClickToTurnOff" xml:space="preserve">
-    <value>Click to turn off</value>
   </data>
   <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
     <value>Click to see the costs and start</value>
@@ -266,7 +257,10 @@
   <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
     <value>sign up and play all your cup matches</value>
   </data>
-  <data name="RightClickToOpenItsPage" xml:space="preserve">
-    <value>Right-click to open its page</value>
+  <data name="GATEScheduleHelp" xml:space="preserve">
+    <value>Left-click a GATE to play or skip it every time it comes up. Right-click opens its page.</value>
+  </data>
+  <data name="MinigamesHelp" xml:space="preserve">
+    <value>Left-click turns a game on or off. Right-click opens its page.</value>
   </data>
 </root>

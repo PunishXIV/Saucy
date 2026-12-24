@@ -717,7 +717,7 @@
     <value>Buys, registers, teaches, races, retires and breeds until you have a pedigree level 9 chocobo at rank 50. This costs MGP and gil, and retiring cannot be undone. While a fledgling is not ready yet, Saucy plays the next game. It only starts if the next GATE is at least 5 minutes away.</value>
   </data>
   <data name="BattlehallCup" xml:space="preserve">
-    <value>Battlehall cup</value>
+    <value>Battlehall Cup</value>
   </data>
   <data name="BattlehallCupHelp" xml:space="preserve">
     <value>Goes to the Battlehall, signs up for the current cup and plays until your matches are used up, then leaves. You need to be on your home world. Other players are needed for this, so finding an opponent can take a while.</value>
@@ -744,7 +744,7 @@
     <value>{0} played, {1} won, {2} points this time, {3} matches left</value>
   </data>
   <data name="CardTour" xml:space="preserve">
-    <value>Card tour</value>
+    <value>Card Tour</value>
   </data>
   <data name="CardTourHelp" xml:space="preserve">
     <value>Travels to every NPC that still has a card you are missing, builds a deck and plays until those cards have dropped. Starts with the weakest decks. NPCs you keep losing to, or that drop nothing new, get another try in the next round. After three losing visits in a row, the tour gives up on that NPC.</value>

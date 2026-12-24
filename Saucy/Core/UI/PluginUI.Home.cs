@@ -27,11 +27,11 @@ public partial class PluginUI
 
     private static readonly Page[] TriadTiles =
     [
-        new(NavItem.CardTour, "", "Card tour", FontAwesomeIcon.MapMarkedAlt, "win your missing cards from NPCs everywhere",
+        new(NavItem.CardTour, "", "Card Tour", FontAwesomeIcon.MapMarkedAlt, "win your missing cards from NPCs everywhere",
             RunSwitch(static () => TriadCardTour.IsRunning, TriadCardTour.Start, TriadCardTour.Stop)),
         new(NavItem.OpenTournament, "", "Open Tournament", FontAwesomeIcon.Users, "play tournaments while sign-up is open",
             RunSwitch(static () => GoldSaucerGateRunner.PlaysTournamentsOnly, static () => GoldSaucerGateRunner.Start(onlyTournaments: true), GoldSaucerGateRunner.Stop)),
-        new(NavItem.BattlehallCup, "", "Battlehall cup", FontAwesomeIcon.Trophy, "sign up and play all your cup matches",
+        new(NavItem.BattlehallCup, "", "Battlehall Cup", FontAwesomeIcon.Trophy, "sign up and play all your cup matches",
             RunSwitch(static () => TriadBattlehallCup.IsRunning, TriadBattlehallCup.Start, TriadBattlehallCup.Stop))
     ];
 
@@ -77,6 +77,7 @@ public partial class PluginUI
         DrawSchedule();
         ImGui.Spacing();
         ImGui.TextColored(SaucyTheme.SectionTitle, CoreStrings.Minigames);
+        Widgets.HelpMarker(CoreStrings.MinigamesHelp);
         DrawGameGrid([.. Pages.Where(static page => page.Switch != null && page.Group is not ("GATES" or "CACTPOT"))
             .SelectMany(static page => page.Item switch
             {
@@ -98,7 +99,8 @@ public partial class PluginUI
         var width = Widgets.Available;
         ImGui.AlignTextToFramePadding();
         ImGui.TextColored(SaucyTheme.SectionTitle, CoreStrings.GATESchedule);
-        if (ImGui.CalcTextSize(CoreStrings.GATESchedule).X + ImGui.GetStyle().ItemSpacing.X + ButtonWidth(label) <= width)
+        Widgets.HelpMarker(CoreStrings.GATEScheduleHelp);
+        if (ImGui.GetItemRectMax().X - ImGui.GetWindowPos().X + ImGui.GetScrollX() - start + ImGui.GetStyle().ItemSpacing.X + ButtonWidth(label) <= width)
         {
             ImGui.SameLine();
             ImGui.SetCursorPosX(start + width - ButtonWidth(label));
@@ -179,24 +181,9 @@ public partial class PluginUI
                 ImGui.GetColorU32(colors.Accent.Bright), barHeight / 2f);
         }
 
-        if (hovered)
+        if (hovered && place != row.Gate.Variant.Localized)
         {
-            var hints = new List<string>();
-            if (place != row.Gate.Variant.Localized)
-            {
-                hints.Add($"{row.Name} \u2022 {row.Gate.Variant.Localized}");
-            }
-
-            if (canPlay)
-            {
-                hints.Add(CoreStrings.ClickToPlayOrSkipThisGATE);
-                hints.Add(CoreStrings.RightClickToOpenItsPage);
-            }
-
-            if (hints.Count > 0)
-            {
-                ImGui.SetTooltip(string.Join('\n', hints));
-            }
+            ImGui.SetTooltip($"{row.Name} \u2022 {row.Gate.Variant.Localized}");
         }
 
         if (clicked && canPlay)
@@ -316,10 +303,12 @@ public partial class PluginUI
             if (hovered)
             {
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-                var click = on ? CoreStrings.ClickToTurnOff : page == BreedingTile ? CoreStrings.ClickToSeeTheCostsAndStart : CoreStrings.ClickToTurnOn;
-                string?[] hints = [Loc.T(page.Subtitle), on ? RunProgress(page.Item)?.Text : null, click,
-                    page == BreedingTile && !on ? null : CoreStrings.RightClickToOpenItsPage];
-                ImGui.SetTooltip(string.Join('\n', hints.Where(static hint => !string.IsNullOrEmpty(hint))));
+                var extra = on ? RunProgress(page.Item)?.Text : page == BreedingTile ? CoreStrings.ClickToSeeTheCostsAndStart : null;
+                var hint = string.Join('\n', new[] { Loc.T(page.Subtitle), extra }.Where(static line => !string.IsNullOrEmpty(line)));
+                if (hint.Length > 0)
+                {
+                    ImGui.SetTooltip(hint);
+                }
             }
 
             if (rightClicked || (clicked && page == BreedingTile && !on))

@@ -242,17 +242,8 @@
   <data name="NeedsBossMod" xml:space="preserve">
     <value>Boss Modが必要</value>
   </data>
-  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
-    <value>クリックすると、このGATEに毎回参加するかスキップするかを切り替えます。</value>
-  </data>
   <data name="Minigames" xml:space="preserve">
     <value>ミニゲーム</value>
-  </data>
-  <data name="ClickToTurnOn" xml:space="preserve">
-    <value>クリックでオンにする</value>
-  </data>
-  <data name="ClickToTurnOff" xml:space="preserve">
-    <value>クリックでオフにする</value>
   </data>
   <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
     <value>クリックで費用を確認して開始</value>
@@ -266,7 +257,10 @@
   <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
     <value>エントリーして大会の全試合をプレイ</value>
   </data>
-  <data name="RightClickToOpenItsPage" xml:space="preserve">
-    <value>右クリックでページを開く</value>
+  <data name="GATEScheduleHelp" xml:space="preserve">
+    <value>GATEを左クリックすると、毎回参加するかスキップするかを切り替えます。右クリックでページを開きます。</value>
+  </data>
+  <data name="MinigamesHelp" xml:space="preserve">
+    <value>左クリックでゲームをオン/オフにします。右クリックでページを開きます。</value>
   </data>
 </root>

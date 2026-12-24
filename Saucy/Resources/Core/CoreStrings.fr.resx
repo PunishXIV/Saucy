@@ -242,17 +242,8 @@
   <data name="NeedsBossMod" xml:space="preserve">
     <value>Nécessite Boss Mod</value>
   </data>
-  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
-    <value>Cliquez pour jouer ou ignorer ce JACTA à chaque fois.</value>
-  </data>
   <data name="Minigames" xml:space="preserve">
     <value>Mini-jeux</value>
-  </data>
-  <data name="ClickToTurnOn" xml:space="preserve">
-    <value>Cliquez pour activer</value>
-  </data>
-  <data name="ClickToTurnOff" xml:space="preserve">
-    <value>Cliquez pour désactiver</value>
   </data>
   <data name="ClickToSeeTheCostsAndStart" xml:space="preserve">
     <value>Cliquez pour voir les coûts et lancer</value>
@@ -266,7 +257,10 @@
   <data name="SignUpAndPlayAllYourCupMatches" xml:space="preserve">
     <value>s'inscrire et jouer tous vos matchs du tournoi</value>
   </data>
-  <data name="RightClickToOpenItsPage" xml:space="preserve">
-    <value>Clic droit pour ouvrir sa page</value>
+  <data name="GATEScheduleHelp" xml:space="preserve">
+    <value>Clic gauche sur un JACTA pour le jouer ou l'ignorer à chaque fois. Clic droit pour ouvrir sa page.</value>
+  </data>
+  <data name="MinigamesHelp" xml:space="preserve">
+    <value>Clic gauche pour activer ou désactiver un jeu. Clic droit pour ouvrir sa page.</value>
   </data>
 </root>

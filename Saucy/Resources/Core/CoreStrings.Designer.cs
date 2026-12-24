@@ -93,27 +93,9 @@ namespace Saucy.Resources.Core {
             }
         }
 
-        internal static string ClickToPlayOrSkipThisGATE {
-            get {
-                return ResourceManager.GetString("ClickToPlayOrSkipThisGATE", resourceCulture);
-            }
-        }
-
         internal static string ClickToSeeTheCostsAndStart {
             get {
                 return ResourceManager.GetString("ClickToSeeTheCostsAndStart", resourceCulture);
-            }
-        }
-
-        internal static string ClickToTurnOff {
-            get {
-                return ResourceManager.GetString("ClickToTurnOff", resourceCulture);
-            }
-        }
-
-        internal static string ClickToTurnOn {
-            get {
-                return ResourceManager.GetString("ClickToTurnOn", resourceCulture);
             }
         }
 
@@ -189,6 +171,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string GATEScheduleHelp {
+            get {
+                return ResourceManager.GetString("GATEScheduleHelp", resourceCulture);
+            }
+        }
+
         internal static string GoldSaucerGate {
             get {
                 return ResourceManager.GetString("GoldSaucerGate", resourceCulture);
@@ -252,6 +240,12 @@ namespace Saucy.Resources.Core {
         internal static string Minigames {
             get {
                 return ResourceManager.GetString("Minigames", resourceCulture);
+            }
+        }
+
+        internal static string MinigamesHelp {
+            get {
+                return ResourceManager.GetString("MinigamesHelp", resourceCulture);
             }
         }
 
@@ -330,12 +324,6 @@ namespace Saucy.Resources.Core {
         internal static string RaceAgainstNPCsOrFriends {
             get {
                 return ResourceManager.GetString("RaceAgainstNPCsOrFriends", resourceCulture);
-            }
-        }
-
-        internal static string RightClickToOpenItsPage {
-            get {
-                return ResourceManager.GetString("RightClickToOpenItsPage", resourceCulture);
             }
         }
 
