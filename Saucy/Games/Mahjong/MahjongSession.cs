@@ -45,6 +45,7 @@ internal static unsafe class MahjongSession
     private const long CooldownMs = 3000;
 
     private static int matchesDone;
+    private static long startedAt;
     private static long nextStartAt;
     private static long tableMoveAt;
     private static Task? tablePath;
@@ -63,6 +64,12 @@ internal static unsafe class MahjongSession
 
     public static int RemainingMatches => Math.Max(0, Math.Max(1, Cfg.MatchCount) - matchesDone);
 
+    public static int MinutesLeft =>
+        (int)Math.Ceiling(Math.Max(0, (Math.Max(1, Cfg.MinutesToPlay) * 60000L) - (Environment.TickCount64 - startedAt)) / 60000.0);
+
+    private static bool IsDone =>
+        !GoldSaucerGateRunner.Owns(ModuleNames.Mahjong) && (Cfg.StopByTime ? MinutesLeft == 0 : RemainingMatches == 0);
+
     private static MahjongSettings Cfg => C.Mahjong;
 
     public static void SetEnabled(bool on)
@@ -77,10 +84,12 @@ internal static unsafe class MahjongSession
         {
             DisableConflictingModules();
             matchesDone = 0;
+            startedAt = Environment.TickCount64;
             nextStartAt = 0;
             StopTablePath();
             tableMoveAt = 0;
             tripPending = true;
+            MahjongRankReset.Request();
         }
 
         C.SetModuleEnabled(ModuleNames.Mahjong, on);
@@ -110,6 +119,7 @@ internal static unsafe class MahjongSession
         TableFlowActive = false;
         finishWhenOut = false;
         tripPending = false;
+        MahjongRankReset.Cancel();
         Status = "Waiting";
     }
 
@@ -135,6 +145,12 @@ internal static unsafe class MahjongSession
             return;
         }
 
+        if (!TryGetAddonByName<AtkUnitBase>("EmjRankResult", out _) && MahjongRankReset.Tick())
+        {
+            Status = "Checking your rating";
+            return;
+        }
+
         if (finishWhenOut)
         {
             if (!TryGetAddonByName<AtkUnitBase>("EmjRankResult", out _))
@@ -144,6 +160,21 @@ internal static unsafe class MahjongSession
             }
 
             return;
+        }
+
+        if (Cfg.StopByTime && IsDone && Svc.ClientState.TerritoryType != MahjongSources.DutyTerritory && !DutyConfirmHelper.IsVisible())
+        {
+            if (DutyFinderJoin.TryLeaveQueue(Cfg.Source))
+            {
+                nextStartAt = Environment.TickCount64 + CooldownMs;
+                return;
+            }
+
+            if (!DutyConfirmHelper.IsQueued())
+            {
+                finishWhenOut = true;
+                return;
+            }
         }
 
         if (!DutyConfirmHelper.IsVisible() && !Svc.Condition[ConditionFlag.InDutyQueue] && !Svc.Condition[ConditionFlag.WaitingForDutyFinder] &&
@@ -182,7 +213,8 @@ internal static unsafe class MahjongSession
         }
 
         C.Save();
-        finishWhenOut = RemainingMatches == 0 && !GoldSaucerGateRunner.Owns(ModuleNames.Mahjong);
+        MahjongRankReset.Request();
+        finishWhenOut = IsDone;
     }
 
     private static void TickTable()

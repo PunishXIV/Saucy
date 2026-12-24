@@ -839,4 +839,37 @@
   <data name="UseVipCardsHelp" xml:space="preserve">
     <value>+15% MGP for two hours. Saucy uses the next card from your bags between two rounds once the bonus has run out. While your free company’s Jackpot bonus is active it waits, because a card would replace it.</value>
   </data>
+  <data name="NotWhileInADuty" xml:space="preserve">
+    <value>Not while in a duty</value>
+  </data>
+  <data name="DiscardOldFormsWhenDone" xml:space="preserve">
+    <value>Discard old forms when breeding is done</value>
+  </data>
+  <data name="DiscardOldFormsWhenDoneHelp" xml:space="preserve">
+    <value>Once your pedigree 9 chocobo is fully raised, throws away retired registrations and covering permissions of grade 8 and lower. This cannot be undone.</value>
+  </data>
+  <data name="PlayForASetTime" xml:space="preserve">
+    <value>Play for a set time</value>
+  </data>
+  <data name="PlayForASetTimeHelp" xml:space="preserve">
+    <value>Replaces the number of matches. A match that is already running is finished first.</value>
+  </data>
+  <data name="MinutesToPlay" xml:space="preserve">
+    <value>Minutes to play</value>
+  </data>
+  <data name="MinutesLeftThisSessionX" xml:space="preserve">
+    <value>Minutes left this session: {0}</value>
+  </data>
+  <data name="DiscardOldFormsNow" xml:space="preserve">
+    <value>Discard old forms</value>
+  </data>
+  <data name="DiscardOldFormsNowHelp" xml:space="preserve">
+    <value>Hold Ctrl to click. Throws away every retired registration and covering permission of grade 8 and lower. This cannot be undone.</value>
+  </data>
+  <data name="ResetLowRating" xml:space="preserve">
+    <value>Reset rank and rating below 1500</value>
+  </data>
+  <data name="ResetLowRatingHelp" xml:space="preserve">
+    <value>Checked before the first match and after each one, for all match types. Your rank starts over too; your highest rating is kept.</value>
+  </data>
 </root>

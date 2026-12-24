@@ -207,9 +207,27 @@ namespace Saucy.Resources.Chat {
             }
         }
 
+        internal static string CouldNotReachTheTripleTriadTrader {
+            get {
+                return ResourceManager.GetString("CouldNotReachTheTripleTriadTrader", resourceCulture);
+            }
+        }
+
+        internal static string CouldNotSetTheChosenChocoboName {
+            get {
+                return ResourceManager.GetString("CouldNotSetTheChosenChocoboName", resourceCulture);
+            }
+        }
+
         internal static string CouldNotTravelToXX {
             get {
                 return ResourceManager.GetString("CouldNotTravelToXX", resourceCulture);
+            }
+        }
+
+        internal static string CouldNotUseAVipCard {
+            get {
+                return ResourceManager.GetString("CouldNotUseAVipCard", resourceCulture);
             }
         }
 
@@ -282,6 +300,12 @@ namespace Saucy.Resources.Chat {
         internal static string GateSkipBossModNotLoaded {
             get {
                 return ResourceManager.GetString("GateSkipBossModNotLoaded", resourceCulture);
+            }
+        }
+
+        internal static string GoingToTheTripleTriadTraderToSellSpareCards {
+            get {
+                return ResourceManager.GetString("GoingToTheTripleTriadTraderToSellSpareCards", resourceCulture);
             }
         }
 
@@ -390,6 +414,12 @@ namespace Saucy.Resources.Chat {
         internal static string SkippingTheXGATEX {
             get {
                 return ResourceManager.GetString("SkippingTheXGATEX", resourceCulture);
+            }
+        }
+
+        internal static string SoldSpareTripleTriadCardsForXMGP {
+            get {
+                return ResourceManager.GetString("SoldSpareTripleTriadCardsForXMGP", resourceCulture);
             }
         }
 
@@ -582,36 +612,6 @@ namespace Saucy.Resources.Chat {
         internal static string YourChocoboReachedRankXChocoboRacingIsOffNextY {
             get {
                 return ResourceManager.GetString("YourChocoboReachedRankXChocoboRacingIsOffNextY", resourceCulture);
-            }
-        }
-
-        internal static string GoingToTheTripleTriadTraderToSellSpareCards {
-            get {
-                return ResourceManager.GetString("GoingToTheTripleTriadTraderToSellSpareCards", resourceCulture);
-            }
-        }
-
-        internal static string CouldNotReachTheTripleTriadTrader {
-            get {
-                return ResourceManager.GetString("CouldNotReachTheTripleTriadTrader", resourceCulture);
-            }
-        }
-
-        internal static string SoldSpareTripleTriadCardsForXMGP {
-            get {
-                return ResourceManager.GetString("SoldSpareTripleTriadCardsForXMGP", resourceCulture);
-            }
-        }
-
-        internal static string CouldNotSetTheChosenChocoboName {
-            get {
-                return ResourceManager.GetString("CouldNotSetTheChosenChocoboName", resourceCulture);
-            }
-        }
-
-        internal static string CouldNotUseAVipCard {
-            get {
-                return ResourceManager.GetString("CouldNotUseAVipCard", resourceCulture);
             }
         }
     }

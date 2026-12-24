@@ -839,4 +839,37 @@
   <data name="UseVipCardsHelp" xml:space="preserve">
     <value>2時間、MGP獲得量が15%増加します。効果が切れると、ゲームの合間に所持品の優待券を使います。カンパニーアクションのMGPアップが有効な間は、上書きしてしまうため使いません。</value>
   </data>
+  <data name="NotWhileInADuty" xml:space="preserve">
+    <value>コンテンツ参加中は通知しない</value>
+  </data>
+  <data name="DiscardOldFormsWhenDone" xml:space="preserve">
+    <value>繁殖が終わったら古い書類を捨てる</value>
+  </data>
+  <data name="DiscardOldFormsWhenDoneHelp" xml:space="preserve">
+    <value>グレード9のチョコボを育て終えたら、グレード8以下の引退チョコボの書類と交配許可証を捨てます。元には戻せません。</value>
+  </data>
+  <data name="PlayForASetTime" xml:space="preserve">
+    <value>時間を決めて遊ぶ</value>
+  </data>
+  <data name="PlayForASetTimeHelp" xml:space="preserve">
+    <value>対局数の代わりに使います。進行中の対局は最後まで打ちます。</value>
+  </data>
+  <data name="MinutesToPlay" xml:space="preserve">
+    <value>遊ぶ時間（分）</value>
+  </data>
+  <data name="MinutesLeftThisSessionX" xml:space="preserve">
+    <value>このセッションの残り時間（分）: {0}</value>
+  </data>
+  <data name="DiscardOldFormsNow" xml:space="preserve">
+    <value>古い書類を捨てる</value>
+  </data>
+  <data name="DiscardOldFormsNowHelp" xml:space="preserve">
+    <value>Ctrlを押しながらクリックします。グレード8以下の引退チョコボの書類と交配許可証をすべて捨てます。元には戻せません。</value>
+  </data>
+  <data name="ResetLowRating" xml:space="preserve">
+    <value>レートが1500未満なら段位とレートをリセット</value>
+  </data>
+  <data name="ResetLowRatingHelp" xml:space="preserve">
+    <value>最初の対局前と各対局後に確認し、すべての対局種別が対象です。段位も最初からになりますが、最高レートは残ります。</value>
+  </data>
 </root>

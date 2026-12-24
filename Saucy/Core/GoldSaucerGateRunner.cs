@@ -298,6 +298,7 @@ internal static unsafe partial class GoldSaucerGateRunner
             case Phase.Joining:
                 if (GateDirector.IsPlayerOnStage() || Svc.Condition[ConditionFlag.BoundByDuty95])
                 {
+                    StopRoute();
                     phase = Phase.Playing;
                     enteredGateUtc = now;
                     deadlineUtc = now.AddMinutes(13);
@@ -637,7 +638,12 @@ internal static unsafe partial class GoldSaucerGateRunner
             ? !Svc.Condition[ConditionFlag.BoundByDuty95]
             : !GateDirector.IsPlayerOnStage();
 
-    private static bool IsSupported(Module.GateType type) => !tournamentsOnly && type switch
+    public static bool CanEverPlay(Module.GateType type) =>
+        type is Module.GateType.AirForceOne or Module.GateType.SliceIsRight or Module.GateType.AnyWayTheWindBlows;
+
+    private static bool IsSupported(Module.GateType type) => !tournamentsOnly && IsChosen(type);
+
+    public static bool IsChosen(Module.GateType type) => type switch
     {
         Module.GateType.AirForceOne => C.IsModuleEnabled(ModuleNames.AirForceOne),
         Module.GateType.SliceIsRight => C.IsModuleEnabled(ModuleNames.SliceIsRight) && BossMod.IsInstalled &&
@@ -771,7 +777,10 @@ internal static unsafe partial class GoldSaucerGateRunner
         }
 
         routeKey = key;
-        route = MappingTheRealm.PathToInteractable(territoryId, position, baseId, range);
+        // GATE NPCs aren't loaded between GATEs, and a route to a missing NPC fails on arrival.
+        route = range > 0f
+            ? MappingTheRealm.PathToArea(territoryId, position, range)
+            : MappingTheRealm.PathToInteractable(territoryId, position, baseId);
         return false;
     }
 

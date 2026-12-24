@@ -35,6 +35,33 @@ internal static class GoldSaucerRunSettingsUi
         ImGui.Dummy(new(0, 4));
 
         var settings = GoldSaucerArcadeRunSession.GetSettings(machine);
+        DrawMatchCount(machine);
+        if (!settings.PlayXTimes)
+        {
+            if (!settings.MgpStop.Enabled)
+            {
+                SaucyTheme.TextDisabledWrapped(TriadStrings.NoStopConditionRunsUntilAutomationIsDisabled);
+            }
+
+            SaucyTheme.TextDisabledWrapped(DependenciesStrings.StopsQueuingNewGamesWhileDutyFinderIsReady);
+        }
+        else
+        {
+            var remaining = GoldSaucerArcadeMachineHelper.IsEnabled(machine)
+                ? GoldSaucerArcadeRunSession.GetRemaining(machine)
+                : Math.Max(1, settings.MatchCount);
+            SaucyTheme.TextDisabledWrapped(Loc.Format(TriadStrings.MatchesLeftThisSessionX, remaining));
+        }
+
+        DrawMgpStop(settings.MgpStop, $"GoldSaucer{(int)machine}");
+
+        ImGui.Dummy(new(0, 4));
+        DrawFakeBreakSettings(machine, settings);
+    }
+
+    public static void DrawMatchCount(GoldSaucerArcadeMachine machine)
+    {
+        var settings = GoldSaucerArcadeRunSession.GetSettings(machine);
         var playFixedCount = settings.PlayXTimes;
         if (Widgets.SwitchRow(TriadStrings.FixedMatchCount, ref playFixedCount))
         {
@@ -49,33 +76,16 @@ internal static class GoldSaucerRunSettingsUi
 
         if (!settings.PlayXTimes)
         {
-            if (!settings.MgpStop.Enabled)
-            {
-                SaucyTheme.TextDisabledWrapped(TriadStrings.NoStopConditionRunsUntilAutomationIsDisabled);
-            }
-
-            SaucyTheme.TextDisabledWrapped(DependenciesStrings.StopsQueuingNewGamesWhileDutyFinderIsReady);
+            return;
         }
-        else
+
+        var count = Math.Max(1, settings.MatchCount);
+        if (Widgets.NumberRow(TriadStrings.HowManyTimes, ref count, 1, MaxCount))
         {
-            var count = Math.Max(1, settings.MatchCount);
-            if (Widgets.NumberRow(TriadStrings.HowManyTimes, ref count, 1, MaxCount))
-            {
-                ApplyMatchCount(machine, settings, count);
-            }
-
-            DraftMatchCounts[(int)machine] = count;
-
-            var remaining = GoldSaucerArcadeMachineHelper.IsEnabled(machine)
-                ? GoldSaucerArcadeRunSession.GetRemaining(machine)
-                : Math.Max(1, settings.MatchCount);
-            SaucyTheme.TextDisabledWrapped(Loc.Format(TriadStrings.MatchesLeftThisSessionX, remaining));
+            ApplyMatchCount(machine, settings, count);
         }
 
-        DrawMgpStop(settings.MgpStop, $"GoldSaucer{(int)machine}");
-
-        ImGui.Dummy(new(0, 4));
-        DrawFakeBreakSettings(machine, settings);
+        DraftMatchCounts[(int)machine] = count;
     }
 
     public static void DrawMgpStop(MgpStopSettings settings, string id)

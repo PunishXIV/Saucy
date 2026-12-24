@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Conditions;
 using Saucy.Framework;
 using Saucy.Resources.Chat;
 using Saucy.Resources.Core;
@@ -161,7 +162,8 @@ internal static class GoldSaucerGateTimeline
 
     public static void Tick()
     {
-        if (!C.GoldSaucerGates.TimelineNotifyOnEntry)
+        if (!C.GoldSaucerGates.TimelineNotifyOnEntry ||
+            (C.GoldSaucerGates.TimelineQuietInDuty && (Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56])))
         {
             return;
         }

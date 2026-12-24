@@ -2,7 +2,6 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
-using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game.GoldSaucer;
 using PunishLib.ImGuiMethods;
 using Saucy.Arcade;
@@ -195,9 +194,17 @@ public unsafe partial class PluginUI : ThemedWindow
             if (panel)
             {
                 var page = Pages.First(x => x.Item == _selectedNav);
-                DrawPageHeader(page);
-                using var body = ImRaii.Child($"##Page{page.Item}", Vector2.Zero, false,
-                    page.Item == NavItem.Home ? ImGuiWindowFlags.NoScrollbar : ImGuiWindowFlags.None);
+                if (page.Item == NavItem.Home)
+                {
+                    DrawHomeHeader();
+                }
+                else
+                {
+                    DrawThemeDots(PageTitleWidth(page));
+                    DrawPageHeader(page);
+                }
+
+                using var body = ImRaii.Child($"##Page{page.Item}", Vector2.Zero, false);
                 if (body)
                 {
                     DrawPanel();
@@ -229,7 +236,7 @@ public unsafe partial class PluginUI : ThemedWindow
                 }
                 else
                 {
-                    ImGui.TextColored(SaucyTheme.ColumnHeader, Loc.T(group));
+                    ImGui.TextColored(SaucyTheme.TextMutedColor, Loc.T(group));
                 }
             }
 
@@ -270,6 +277,34 @@ public unsafe partial class PluginUI : ThemedWindow
 
         var fit = (ImGui.GetContentRegionAvail().Y + spacing - headers) / rows - spacing;
         return Math.Clamp(MathF.Floor(fit), lineHeight, 26f * ImGuiHelpers.GlobalScale);
+    }
+
+    private static float PageTitleWidth(Page page)
+    {
+        var titleWidth = ImGui.CalcTextSize(Loc.T(page.Label)).X * 1.25f;
+        if (page.Switch != null)
+        {
+            titleWidth += (34f * ImGuiHelpers.GlobalScale) + ImGui.GetFontSize() + (ImGui.GetStyle().ItemSpacing.X * 2f);
+        }
+
+        return titleWidth;
+    }
+
+    private static void DrawThemeDots(float titleWidth)
+    {
+        var sameLine = titleWidth <= Widgets.Available - Widgets.ThemeDotsWidth;
+        var start = ImGui.GetCursorPos();
+        ImGui.SetCursorPos(new(start.X + Widgets.Available - Widgets.ThemeDotsWidth, start.Y + (3f * ImGuiHelpers.GlobalScale)));
+        if (Widgets.ThemeDots(static choice => choice == ThemeChoice.Dalamud ? CoreStrings.DalamudThemeTooltip : Loc.Format(CoreStrings.ThemeTooltip, choice)))
+        {
+            C.SelectedTheme = Theme.Choice;
+            C.Save();
+        }
+
+        if (sameLine)
+        {
+            ImGui.SetCursorPos(start);
+        }
     }
 
     private static void DrawPageHeader(Page page)
@@ -416,9 +451,9 @@ public unsafe partial class PluginUI : ThemedWindow
 
     private static void DrawTriadPanel()
     {
-        ImGuiEx.EzTabBar("###Triad",
-            ($"{CoreStrings.Play}###SaucyTriadPlay", TriadSettingsUi.DrawPlay, null, false),
-            ($"{TriadStrings.Deck}###SaucyTriadDeck", TriadSettingsUi.DrawDeck, null, false));
+        SaucyWidgets.Tabs("###Triad",
+            ($"{CoreStrings.Play}###SaucyTriadPlay", TriadSettingsUi.DrawPlay),
+            ($"{TriadStrings.Deck}###SaucyTriadDeck", TriadSettingsUi.DrawDeck));
     }
 
     private static int _benchmarkGames = 50;

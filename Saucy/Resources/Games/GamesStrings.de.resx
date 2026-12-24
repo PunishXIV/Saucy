@@ -839,4 +839,37 @@
   <data name="UseVipCardsHelp" xml:space="preserve">
     <value>+15 % MGP für zwei Stunden. Ist der Bonus abgelaufen, benutzt Saucy zwischen zwei Runden die nächste Konzession aus deinem Inventar. Solange der MGP-Bonus deiner Freien Gesellschaft aktiv ist, wartet Saucy, weil die Konzession ihn ersetzen würde.</value>
   </data>
+  <data name="NotWhileInADuty" xml:space="preserve">
+    <value>Nicht während eines Inhalts</value>
+  </data>
+  <data name="DiscardOldFormsWhenDone" xml:space="preserve">
+    <value>Alte Papiere nach der Zucht wegwerfen</value>
+  </data>
+  <data name="DiscardOldFormsWhenDoneHelp" xml:space="preserve">
+    <value>Sobald dein Chocobo der Stufe 9 voll trainiert ist, werden Papiere von Chocobos im Ruhestand und Deckerlaubnisse bis Stufe 8 weggeworfen. Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="PlayForASetTime" xml:space="preserve">
+    <value>Für eine bestimmte Zeit spielen</value>
+  </data>
+  <data name="PlayForASetTimeHelp" xml:space="preserve">
+    <value>Ersetzt die Anzahl der Partien. Eine laufende Partie wird noch zu Ende gespielt.</value>
+  </data>
+  <data name="MinutesToPlay" xml:space="preserve">
+    <value>Spielzeit in Minuten</value>
+  </data>
+  <data name="MinutesLeftThisSessionX" xml:space="preserve">
+    <value>Verbleibende Minuten in dieser Sitzung: {0}</value>
+  </data>
+  <data name="DiscardOldFormsNow" xml:space="preserve">
+    <value>Alte Papiere wegwerfen</value>
+  </data>
+  <data name="DiscardOldFormsNowHelp" xml:space="preserve">
+    <value>Zum Klicken Strg halten. Wirft alle Papiere von Chocobos im Ruhestand und Deckerlaubnisse bis Stufe 8 weg. Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="ResetLowRating" xml:space="preserve">
+    <value>Rang und Wertung unter 1500 zurücksetzen</value>
+  </data>
+  <data name="ResetLowRatingHelp" xml:space="preserve">
+    <value>Wird vor der ersten und nach jeder Partie geprüft und gilt für alle Partiearten. Auch dein Rang beginnt von vorn; deine höchste Wertung bleibt erhalten.</value>
+  </data>
 </root>

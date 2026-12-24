@@ -34,6 +34,9 @@ internal static class MappingTheRealm
     [EzIPC("PathToInteractable")]
     private static Func<uint, Vector3, uint, float, object?, Task> PathToInteractableRpc = null!;
 
+    [EzIPC("PathToArea")]
+    private static Func<uint, Vector3, float, bool, object?, Task> PathToAreaRpc = null!;
+
     [EzIPC("PathToNearestEobj")]
     private static Func<uint[], object?, Task> PathToNearestEobjRpc = null!;
 
@@ -48,14 +51,16 @@ internal static class MappingTheRealm
 
     public static bool IsPathing() =>
         SubscriptionManager.IsInitialized(IPCNames.MappingTheRealm) &&
-        IsPathingRpc.TryInvoke(out var pathing) &&
-        pathing;
+        ((IsPathingRpc.TryInvoke(out var pathing) && pathing) || IsMoving());
 
     public static bool ShouldDeferHeavyWork() =>
         IsInstalled && (IsMeshBuilding() || IsPathfinding());
 
     public static bool ShouldDeferDeckOptimizerWork() =>
-        IsInstalled && (IsMeshBuilding() || IsPathfinding() || (IsMovingRpc.TryInvoke(out var moving) && moving));
+        IsInstalled && (IsMeshBuilding() || IsPathfinding() || IsMoving());
+
+    // Walks other plugins start through MTR's old vnavmesh calls only show up here, and MTR refuses a route during one.
+    private static bool IsMoving() => IsMovingRpc.TryInvoke(out var moving) && moving;
 
     private static bool IsPathfinding() => IsPathfindingRpc.TryInvoke(out var pathfinding) && pathfinding;
 
@@ -72,8 +77,11 @@ internal static class MappingTheRealm
         StartRoute(() => MoveAlongPathRpc([destination], false));
 
     // Range 0 is the game's own talk range; a fixed one fails for anyone behind a counter.
-    public static Task PathToInteractable(uint territoryId, Vector3 position, uint baseId, float range = 0f) =>
-        StartRoute(() => PathToInteractableRpc(territoryId, position, baseId, range, null));
+    public static Task PathToInteractable(uint territoryId, Vector3 position, uint baseId) =>
+        StartRoute(() => PathToInteractableRpc(territoryId, position, baseId, 0f, null));
+
+    public static Task PathToArea(uint territoryId, Vector3 center, float radius) =>
+        StartRoute(() => PathToAreaRpc(territoryId, center, radius, true, null));
 
     public static Task PathToNearestEobj(uint[] objectIds) =>
         StartRoute(() => PathToNearestEobjRpc(objectIds, null));

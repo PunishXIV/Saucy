@@ -561,6 +561,18 @@ namespace Saucy.Resources.Triad {
             }
         }
 
+        internal static string OpenCardPacksAndSellSpareCards {
+            get {
+                return ResourceManager.GetString("OpenCardPacksAndSellSpareCards", resourceCulture);
+            }
+        }
+
+        internal static string OpenCardPacksAndSellSpareCardsHelp {
+            get {
+                return ResourceManager.GetString("OpenCardPacksAndSellSpareCardsHelp", resourceCulture);
+            }
+        }
+
         internal static string OpeningWinChanceX {
             get {
                 return ResourceManager.GetString("OpeningWinChanceX", resourceCulture);
@@ -675,6 +687,12 @@ namespace Saucy.Resources.Triad {
             }
         }
 
+        internal static string ProfileDecksOnly {
+            get {
+                return ResourceManager.GetString("ProfileDecksOnly", resourceCulture);
+            }
+        }
+
         internal static string ProgressX {
             get {
                 return ResourceManager.GetString("ProgressX", resourceCulture);
@@ -708,6 +726,18 @@ namespace Saucy.Resources.Triad {
         internal static string RebuildDeck {
             get {
                 return ResourceManager.GetString("RebuildDeck", resourceCulture);
+            }
+        }
+
+        internal static string RegisterWonCardsAutomatically {
+            get {
+                return ResourceManager.GetString("RegisterWonCardsAutomatically", resourceCulture);
+            }
+        }
+
+        internal static string RegisterWonCardsAutomaticallyHelp {
+            get {
+                return ResourceManager.GetString("RegisterWonCardsAutomaticallyHelp", resourceCulture);
             }
         }
 
@@ -750,6 +780,12 @@ namespace Saucy.Resources.Triad {
         internal static string SelectDeck {
             get {
                 return ResourceManager.GetString("SelectDeck", resourceCulture);
+            }
+        }
+
+        internal static string SellSpareCardsNow {
+            get {
+                return ResourceManager.GetString("SellSpareCardsNow", resourceCulture);
             }
         }
 
@@ -903,15 +939,15 @@ namespace Saucy.Resources.Triad {
             }
         }
 
-        internal static string WaitingForOptimizedDeck {
-            get {
-                return ResourceManager.GetString("WaitingForOptimizedDeck", resourceCulture);
-            }
-        }
-
         internal static string WaitingForMappingTheRealm {
             get {
                 return ResourceManager.GetString("WaitingForMappingTheRealm", resourceCulture);
+            }
+        }
+
+        internal static string WaitingForOptimizedDeck {
+            get {
+                return ResourceManager.GetString("WaitingForOptimizedDeck", resourceCulture);
             }
         }
 
@@ -996,42 +1032,6 @@ namespace Saucy.Resources.Triad {
         internal static string YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC {
             get {
                 return ResourceManager.GetString("YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC", resourceCulture);
-            }
-        }
-
-        internal static string OpenCardPacksAndSellSpareCards {
-            get {
-                return ResourceManager.GetString("OpenCardPacksAndSellSpareCards", resourceCulture);
-            }
-        }
-
-        internal static string OpenCardPacksAndSellSpareCardsHelp {
-            get {
-                return ResourceManager.GetString("OpenCardPacksAndSellSpareCardsHelp", resourceCulture);
-            }
-        }
-
-        internal static string SellSpareCardsNow {
-            get {
-                return ResourceManager.GetString("SellSpareCardsNow", resourceCulture);
-            }
-        }
-
-        internal static string ProfileDecksOnly {
-            get {
-                return ResourceManager.GetString("ProfileDecksOnly", resourceCulture);
-            }
-        }
-
-        internal static string RegisterWonCardsAutomatically {
-            get {
-                return ResourceManager.GetString("RegisterWonCardsAutomatically", resourceCulture);
-            }
-        }
-
-        internal static string RegisterWonCardsAutomaticallyHelp {
-            get {
-                return ResourceManager.GetString("RegisterWonCardsAutomaticallyHelp", resourceCulture);
             }
         }
     }

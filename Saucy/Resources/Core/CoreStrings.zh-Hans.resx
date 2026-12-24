@@ -113,9 +113,6 @@
   <data name="MiniCactpot" xml:space="preserve">
     <value>仙人微彩</value>
   </data>
-  <data name="Minigames" xml:space="preserve">
-    <value>小游戏</value>
-  </data>
   <data name="NoActiveGateDirector" xml:space="preserve">
     <value>没有进行中的机遇任务。</value>
   </data>
@@ -173,9 +170,6 @@
   <data name="StopAllAutomation" xml:space="preserve">
     <value>停止所有自动化</value>
   </data>
-  <data name="SwitchedOn" xml:space="preserve">
-    <value>已开启</value>
-  </data>
   <data name="Timeline" xml:space="preserve">
     <value>时间表</value>
   </data>
@@ -209,7 +203,37 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>陆行鸟繁殖</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>使用 Dalamud 主题</value>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0} 主题</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud 主题：使用你在 Dalamud 中设置的颜色</value>
+  </data>
+  <data name="GATESchedule" xml:space="preserve">
+    <value>机遇任务时间表</value>
+  </data>
+  <data name="StartGATERunner" xml:space="preserve">
+    <value>启动自动机遇任务</value>
+  </data>
+  <data name="StopGATERunner" xml:space="preserve">
+    <value>停止自动机遇任务</value>
+  </data>
+  <data name="PlaysIt" xml:space="preserve">
+    <value>参加</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="NotSupported" xml:space="preserve">
+    <value>不支持</value>
+  </data>
+  <data name="NeedsBossMod" xml:space="preserve">
+    <value>需要Boss Mod</value>
+  </data>
+  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
+    <value>点击切换每次都参加或跳过此机遇任务。</value>
+  </data>
+  <data name="AllSettings" xml:space="preserve">
+    <value>全部设置</value>
   </data>
 </root>

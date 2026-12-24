@@ -59,7 +59,7 @@ public class TriadNpcStatsWindow : ThemedWindow, IDisposable
     protected override void DrawContent()
     {
         var colorName = SaucyTheme.SectionTitle;
-        var colorValue = SaucyTheme.BodyTextAccent;
+        var colorValue = SaucyTheme.BodyText;
         var colorGray = SaucyTheme.TextMutedColor;
 
         if (npcInfo != null)

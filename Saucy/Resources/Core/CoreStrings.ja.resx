@@ -113,9 +113,6 @@
   <data name="MiniCactpot" xml:space="preserve">
     <value>ミニくじテンダー</value>
   </data>
-  <data name="Minigames" xml:space="preserve">
-    <value>ミニゲーム</value>
-  </data>
   <data name="NoActiveGateDirector" xml:space="preserve">
     <value>参加中のGATEはありません。</value>
   </data>
@@ -173,9 +170,6 @@
   <data name="StopAllAutomation" xml:space="preserve">
     <value>自動化をすべて停止</value>
   </data>
-  <data name="SwitchedOn" xml:space="preserve">
-    <value>オン</value>
-  </data>
   <data name="Timeline" xml:space="preserve">
     <value>タイムライン</value>
   </data>
@@ -221,7 +215,37 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>モーグリキャッチャー</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Dalamudのテーマを使う</value>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0}テーマ</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamudテーマ：Dalamudで設定した色</value>
+  </data>
+  <data name="GATESchedule" xml:space="preserve">
+    <value>GATEスケジュール</value>
+  </data>
+  <data name="StartGATERunner" xml:space="preserve">
+    <value>GATE自動参加を開始</value>
+  </data>
+  <data name="StopGATERunner" xml:space="preserve">
+    <value>GATE自動参加を停止</value>
+  </data>
+  <data name="PlaysIt" xml:space="preserve">
+    <value>参加する</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="NotSupported" xml:space="preserve">
+    <value>非対応</value>
+  </data>
+  <data name="NeedsBossMod" xml:space="preserve">
+    <value>Boss Modが必要</value>
+  </data>
+  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
+    <value>クリックすると、このGATEに毎回参加するかスキップするかを切り替えます。</value>
+  </data>
+  <data name="AllSettings" xml:space="preserve">
+    <value>すべての設定</value>
   </data>
 </root>

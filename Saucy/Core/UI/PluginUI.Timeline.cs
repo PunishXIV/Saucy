@@ -43,6 +43,13 @@ public partial class PluginUI
             if (notify)
             {
                 using var _ = ImRaii.PushIndent();
+                var quietInDuty = C.GoldSaucerGates.TimelineQuietInDuty;
+                if (Widgets.SwitchRow(GamesStrings.NotWhileInADuty, ref quietInDuty))
+                {
+                    C.GoldSaucerGates.TimelineQuietInDuty = quietInDuty;
+                    C.Save();
+                }
+
                 var sound = C.GoldSaucerGates.TimelineNotifySound;
                 if (Widgets.SwitchRow(GamesStrings.AlsoPlayASound, ref sound))
                 {
@@ -78,31 +85,6 @@ public partial class PluginUI
         ImGui.TextDisabled(TriadOpenTournament.SignUpStatus);
         ImGui.TextWrapped(GamesStrings.BattlehallCup);
         ImGui.TextDisabled(Loc.Format(isCupHeld ? GamesStrings.RunsUntilX : GamesStrings.StartX, FormatTimelineStart(cupChangesAt, now)));
-    }
-
-    private static void DrawGateSummary()
-    {
-        var gate = CurrentGate();
-        var width = ImGui.GetContentRegionAvail().X;
-        var countdownWidth = ImGui.CalcTextSize(gate.Countdown).X;
-        var spacing = ImGui.GetStyle().ItemSpacing.X;
-        var left = ImGui.GetCursorPosX();
-        var sameLine = ImGui.CalcTextSize(gate.Heading).X + ImGui.CalcTextSize(gate.Name).X + countdownWidth + spacing * 3f <= width;
-        ImGui.TextColored(SaucyTheme.SectionTitle, gate.Heading);
-        if (sameLine)
-        {
-            ImGui.SameLine();
-        }
-
-        ImGui.TextWrapped(gate.Name);
-        if (sameLine)
-        {
-            ImGui.SameLine();
-            ImGui.SetCursorPosX(left + width - countdownWidth);
-        }
-
-        SaucyTheme.TextMuted(gate.Countdown);
-        Widgets.Bar(gate.Done, Widgets.Available, Theme.Colors.Accent.Bright);
     }
 
     private static (string Heading, string Name, string Start, string Countdown, float Done) CurrentGate()

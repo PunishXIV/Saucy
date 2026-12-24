@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Saucy.Arcade;
 using Saucy.JumboCactpot;
@@ -18,9 +17,9 @@ public unsafe partial class PluginUI
         var player = ArcadePlayer.Find(machine)!;
         if (C.ShowDebugUi)
         {
-            ImGuiEx.EzTabBar($"###Arcade{machine}",
-                ($"{CoreStrings.Main}###SaucyArcadeMain{machine}", player.DrawSettings, null, false),
-                ($"{CoreStrings.Debug}###SaucyArcadeDebug{machine}", player.DrawDebug, null, false));
+            SaucyWidgets.Tabs($"###Arcade{machine}",
+                ($"{CoreStrings.Main}###SaucyArcadeMain{machine}", player.DrawSettings),
+                ($"{CoreStrings.Debug}###SaucyArcadeDebug{machine}", player.DrawDebug));
         }
         else
         {
@@ -32,9 +31,9 @@ public unsafe partial class PluginUI
     {
         if (C.ShowDebugUi)
         {
-            ImGuiEx.EzTabBar("###Limb",
-                ($"{CoreStrings.Main}###SaucyLimbMain", P.LimbManager.DrawSettings, null, false),
-                ($"{CoreStrings.Debug}###SaucyLimbDebug", P.LimbManager.DrawDebug, null, false));
+            SaucyWidgets.Tabs("###Limb",
+                ($"{CoreStrings.Main}###SaucyLimbMain", P.LimbManager.DrawSettings),
+                ($"{CoreStrings.Debug}###SaucyLimbDebug", P.LimbManager.DrawDebug));
         }
         else
         {
@@ -46,9 +45,9 @@ public unsafe partial class PluginUI
     {
         if (C.ShowDebugUi)
         {
-            ImGuiEx.EzTabBar("###Miner",
-                ($"{CoreStrings.Main}###SaucyMinerMain", P.MinerManager.DrawSettings, null, false),
-                ($"{CoreStrings.Debug}###SaucyMinerDebug", P.MinerManager.DrawDebug, null, false));
+            SaucyWidgets.Tabs("###Miner",
+                ($"{CoreStrings.Main}###SaucyMinerMain", P.MinerManager.DrawSettings),
+                ($"{CoreStrings.Debug}###SaucyMinerDebug", P.MinerManager.DrawDebug));
         }
         else
         {
@@ -183,6 +182,15 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
+        DrawBrawlerMatchCount();
+        if (C.KeyboundBrawlerPlayXTimes)
+        {
+            ImGui.TextDisabled(Loc.Format(TriadStrings.MatchesLeftThisSessionX, KeyboundBrawlerAutomation.RemainingMatches));
+        }
+    }
+
+    private static void DrawBrawlerMatchCount()
+    {
         var playXTimes = C.KeyboundBrawlerPlayXTimes;
         if (Widgets.SwitchRow(TriadStrings.FixedMatchCount, ref playXTimes))
         {
@@ -201,8 +209,6 @@ public unsafe partial class PluginUI
             C.KeyboundBrawlerMatchCount = count;
             C.Save();
         }
-
-        ImGui.TextDisabled(Loc.Format(TriadStrings.MatchesLeftThisSessionX, KeyboundBrawlerAutomation.RemainingMatches));
     }
 
     private static void DrawMiniCactpotPanel() =>

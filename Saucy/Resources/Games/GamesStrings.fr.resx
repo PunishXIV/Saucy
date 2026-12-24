@@ -839,4 +839,37 @@
   <data name="UseVipCardsHelp" xml:space="preserve">
     <value>+15 % de PGS pendant deux heures. Quand le bonus est terminé, Saucy utilise le prochain coupon de votre inventaire entre deux parties. Tant que le bonus Gros lot de votre compagnie libre est actif, Saucy attend, car le coupon le remplacerait.</value>
   </data>
+  <data name="NotWhileInADuty" xml:space="preserve">
+    <value>Pas pendant une mission</value>
+  </data>
+  <data name="DiscardOldFormsWhenDone" xml:space="preserve">
+    <value>Jeter les anciens papiers une fois l’élevage terminé</value>
+  </data>
+  <data name="DiscardOldFormsWhenDoneHelp" xml:space="preserve">
+    <value>Une fois votre chocobo de grade 9 entièrement élevé, jette les papiers de chocobos retraités et les permis de saillie de grade 8 et moins. C’est irréversible.</value>
+  </data>
+  <data name="PlayForASetTime" xml:space="preserve">
+    <value>Jouer pendant une durée définie</value>
+  </data>
+  <data name="PlayForASetTimeHelp" xml:space="preserve">
+    <value>Remplace le nombre de parties. Une partie en cours est d’abord terminée.</value>
+  </data>
+  <data name="MinutesToPlay" xml:space="preserve">
+    <value>Minutes de jeu</value>
+  </data>
+  <data name="MinutesLeftThisSessionX" xml:space="preserve">
+    <value>Minutes restantes pour cette session : {0}</value>
+  </data>
+  <data name="DiscardOldFormsNow" xml:space="preserve">
+    <value>Jeter les anciens papiers</value>
+  </data>
+  <data name="DiscardOldFormsNowHelp" xml:space="preserve">
+    <value>Maintenez Ctrl pour cliquer. Jette tous les papiers de chocobos retraités et les permis de saillie de grade 8 et moins. C’est irréversible.</value>
+  </data>
+  <data name="ResetLowRating" xml:space="preserve">
+    <value>Réinitialiser le rang et la cote sous 1500</value>
+  </data>
+  <data name="ResetLowRatingHelp" xml:space="preserve">
+    <value>Vérifié avant la première partie et après chacune, pour tous les types de parties. Votre rang repart aussi de zéro ; votre meilleure cote est conservée.</value>
+  </data>
 </root>

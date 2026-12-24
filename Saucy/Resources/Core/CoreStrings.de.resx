@@ -113,9 +113,6 @@
   <data name="MiniCactpot" xml:space="preserve">
     <value>Mini-Glückskaktor</value>
   </data>
-  <data name="Minigames" xml:space="preserve">
-    <value>Minispiele</value>
-  </data>
   <data name="NoActiveGateDirector" xml:space="preserve">
     <value>Kein aktives GATE.</value>
   </data>
@@ -173,9 +170,6 @@
   <data name="StopAllAutomation" xml:space="preserve">
     <value>Alle Automatisierung stoppen</value>
   </data>
-  <data name="SwitchedOn" xml:space="preserve">
-    <value>Eingeschaltet</value>
-  </data>
   <data name="Timeline" xml:space="preserve">
     <value>Zeitplan</value>
   </data>
@@ -221,7 +215,37 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>Mogry-Greifer</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Dalamud-Design verwenden</value>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0}-Design</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud-Design: deine Farben aus Dalamud</value>
+  </data>
+  <data name="GATESchedule" xml:space="preserve">
+    <value>GATE-Zeitplan</value>
+  </data>
+  <data name="StartGATERunner" xml:space="preserve">
+    <value>GATE-Automatik starten</value>
+  </data>
+  <data name="StopGATERunner" xml:space="preserve">
+    <value>GATE-Automatik stoppen</value>
+  </data>
+  <data name="PlaysIt" xml:space="preserve">
+    <value>Wird gespielt</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="NotSupported" xml:space="preserve">
+    <value>Nicht unterstützt</value>
+  </data>
+  <data name="NeedsBossMod" xml:space="preserve">
+    <value>Braucht Boss Mod</value>
+  </data>
+  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
+    <value>Klicken, um dieses GATE jedes Mal zu spielen oder zu überspringen.</value>
+  </data>
+  <data name="AllSettings" xml:space="preserve">
+    <value>Alle Einstellungen</value>
   </data>
 </root>

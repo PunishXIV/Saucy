@@ -129,7 +129,7 @@ internal static unsafe class VerminionRun
         IsRunning = false;
         Status = "Stopped";
         StopRoute();
-        LeaveQueue();
+        DutyFinderJoin.TryLeaveQueue(dutyId);
         LogProgress("Stop");
     }
 
@@ -357,24 +357,6 @@ internal static unsafe class VerminionRun
         }
 
         route = null;
-    }
-
-    private static void LeaveQueue()
-    {
-        var queue = ContentsFinder.Instance()->GetQueueInfo();
-        if (queue->QueueState is not (ContentsFinderQueueState.Pending or ContentsFinderQueueState.Queued))
-        {
-            return;
-        }
-
-        foreach (var entry in queue->QueuedEntries)
-        {
-            if (entry.ContentType == ContentsType.Regular && entry.Id == dutyId)
-            {
-                queue->CancelQueue();
-                return;
-            }
-        }
     }
 
     private static void TickResult(AtkUnitBase* window)

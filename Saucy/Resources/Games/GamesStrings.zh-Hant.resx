@@ -839,4 +839,37 @@
   <data name="UseVipCardsHelp" xml:space="preserve">
     <value>兩小時內 MGP 獲得量提高 15%。效果結束後，Saucy 會在兩局之間使用背包裡的下一張卡。部隊的 MGP 加成生效期間不會使用，因為卡會覆蓋該加成。</value>
   </data>
+  <data name="NotWhileInADuty" xml:space="preserve">
+    <value>副本中不提醒</value>
+  </data>
+  <data name="DiscardOldFormsWhenDone" xml:space="preserve">
+    <value>繁殖完成後丟棄舊的登記文件</value>
+  </data>
+  <data name="DiscardOldFormsWhenDoneHelp" xml:space="preserve">
+    <value>9級陸行鳥培養完成後，丟棄8級及以下的退役登記文件和配種許可證。此操作無法復原。</value>
+  </data>
+  <data name="PlayForASetTime" xml:space="preserve">
+    <value>按時間進行</value>
+  </data>
+  <data name="PlayForASetTimeHelp" xml:space="preserve">
+    <value>取代對局次數。進行中的對局會先打完。</value>
+  </data>
+  <data name="MinutesToPlay" xml:space="preserve">
+    <value>進行時間（分鐘）</value>
+  </data>
+  <data name="MinutesLeftThisSessionX" xml:space="preserve">
+    <value>本次剩餘分鐘：{0}</value>
+  </data>
+  <data name="DiscardOldFormsNow" xml:space="preserve">
+    <value>丟棄舊的登記文件</value>
+  </data>
+  <data name="DiscardOldFormsNowHelp" xml:space="preserve">
+    <value>按住Ctrl點擊。丟棄所有8級及以下的退役登記文件和配種許可證。此操作無法復原。</value>
+  </data>
+  <data name="ResetLowRating" xml:space="preserve">
+    <value>評分低於1500時重置段位和評分</value>
+  </data>
+  <data name="ResetLowRatingHelp" xml:space="preserve">
+    <value>在第一場對局前和每場對局後檢查，適用於所有對局類型。段位也會重新開始，最高評分會保留。</value>
+  </data>
 </root>

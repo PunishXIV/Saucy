@@ -69,7 +69,7 @@ internal static class TriadSettingsUi
         ImGui.TextWrapped(GamesStrings.TournamentsNonstopHelp);
         var isRunning = GoldSaucerGateRunner.PlaysTournamentsOnly;
         ImGui.TextDisabled(isRunning ? GoldSaucerGateRunner.Status : TriadOpenTournament.SignUpStatus);
-        if (!ImGui.Button(isRunning ? GamesStrings.Stop : GamesStrings.PlayTournaments))
+        if (!SaucyWidgets.RunButton(isRunning ? GamesStrings.Stop : GamesStrings.PlayTournaments, isRunning))
         {
             return;
         }
@@ -101,7 +101,7 @@ internal static class TriadSettingsUi
             C.Save();
         }
 
-        if (!ImGui.Button($"{(isRunning ? GamesStrings.Stop : GamesStrings.StartTheTour)}###CardTour"))
+        if (!SaucyWidgets.RunButton($"{(isRunning ? GamesStrings.Stop : GamesStrings.StartTheTour)}###CardTour", isRunning))
         {
             return;
         }
@@ -133,7 +133,7 @@ internal static class TriadSettingsUi
             C.Save();
         }
 
-        if (ImGui.Button($"{(isRunning ? GamesStrings.Stop : GamesStrings.PlayTheCup)}###BattlehallCup"))
+        if (SaucyWidgets.RunButton($"{(isRunning ? GamesStrings.Stop : GamesStrings.PlayTheCup)}###BattlehallCup", isRunning))
         {
             if (isRunning)
             {
@@ -151,7 +151,7 @@ internal static class TriadSettingsUi
         }
 
         ImGui.SameLine();
-        if (ImGui.Button($"{(TriadCupPrize.IsRunning ? GamesStrings.Stop : GamesStrings.CollectThePrize)}###CupPrize"))
+        if (SaucyWidgets.RunButton($"{(TriadCupPrize.IsRunning ? GamesStrings.Stop : GamesStrings.CollectThePrize)}###CupPrize", TriadCupPrize.IsRunning))
         {
             if (TriadCupPrize.IsRunning)
             {
@@ -435,13 +435,7 @@ internal static class TriadSettingsUi
         if (TriadRunSession.PlayXTimes)
         {
             using var subIndent = ImRaii.PushIndent();
-            var count = Math.Max(1, C.TriadMatchCount);
-            if (Widgets.NumberRow(TriadStrings.HowManyTimes, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
-            {
-                ApplyMatchCount(count);
-            }
-
-            DraftMatchCount = count;
+            DrawMatchCount();
 
             var winsOnly = C.TriadWinsOnly;
             if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly))
@@ -529,11 +523,11 @@ internal static class TriadSettingsUi
             if (onlyUnobtained && runTargetNpc != null &&
                 !TriadCardFarmSession.HasUnobtainedNpcRewards(runTargetNpc))
             {
-                SaucyTheme.TextErrorWrapped(TriadStrings.YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC);
+                SaucyTheme.TextWarningWrapped(TriadStrings.YouAlreadyHaveEveryCardFromThisNPCUncheckMissingCardsOnlyOrC);
             }
             else if (onlyUnobtained && TriadCardFarmSession.TempCardsWonList.Count == 0)
             {
-                SaucyTheme.TextErrorWrapped(TriadStrings.StartAMatchWithAnNPCToSeeWhichCardsAreStillMissing);
+                SaucyTheme.TextDisabledWrapped(TriadStrings.StartAMatchWithAnNPCToSeeWhichCardsAreStillMissing);
             }
         }
 
@@ -545,6 +539,17 @@ internal static class TriadSettingsUi
             C.LogOutAfterTriadRun = logOutAfterRun;
             C.Save();
         }
+    }
+
+    public static void DrawMatchCount()
+    {
+        var count = Math.Max(1, C.TriadMatchCount);
+        if (Widgets.NumberRow(TriadStrings.HowManyTimes, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
+        {
+            ApplyMatchCount(count);
+        }
+
+        DraftMatchCount = count;
     }
 
     public static void CommitDraftMatchCount()
@@ -640,7 +645,7 @@ internal static class TriadSettingsUi
         }
 
         ImGui.Spacing();
-        SaucyTheme.TextWarning(Loc.Format(TriadStrings.BuildingDeckForX, job.NpcName));
+        ImGui.TextColored(SaucyTheme.BodyTextAccent, Loc.Format(TriadStrings.BuildingDeckForX, job.NpcName));
 
         var openingLabel = job.FormatBestWinChance();
         if (!string.IsNullOrEmpty(openingLabel))
@@ -649,7 +654,7 @@ internal static class TriadSettingsUi
         }
 
         var progress = Math.Clamp(job.ProgressPercent, 0, 100) / 100f;
-        ImGui.ProgressBar(progress, new Vector2(-1, 0));
+        Widgets.Bar(progress, Widgets.Available, Theme.Colors.Accent.Bright);
 
         ImGui.TextDisabled(Loc.Format(TriadStrings.CardsOwnedX, job.NumOwnedCards.ToString("N0")));
         ImGui.TextDisabled(Loc.Format(TriadStrings.PossibleDecksX, job.NumPossibleDecksDesc));

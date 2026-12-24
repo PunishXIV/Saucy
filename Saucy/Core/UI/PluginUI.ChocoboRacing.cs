@@ -1,7 +1,6 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
-using ECommons.ImGuiMethods;
 using Lumina.Excel.Sheets;
 using Saucy.ChocoboRacing;
 using Saucy.Resources.Games;
@@ -34,9 +33,9 @@ public partial class PluginUI
     private static ChocoboRacingSettings RaceCfg => C.ChocoboRacing;
 
     private static void DrawChocoboPanel() =>
-        ImGuiEx.EzTabBar("###Chocobo",
-            ($"{GamesStrings.Racing}###SaucyChocoboRacing", DrawChocoboRacingPanel, null, false),
-            ($"{GamesStrings.Breeding}###SaucyChocoboBreeding", DrawChocoboBreedingPanel, null, false));
+        SaucyWidgets.Tabs("###Chocobo",
+            ($"{GamesStrings.Racing}###SaucyChocoboRacing", DrawChocoboRacingPanel),
+            ($"{GamesStrings.Breeding}###SaucyChocoboBreeding", DrawChocoboBreedingPanel));
 
     private static void DrawChocoboRacingPanel()
     {
@@ -82,13 +81,7 @@ public partial class PluginUI
             }
         });
 
-        var count = Math.Max(1, RaceCfg.RaceCount);
-        if (Widgets.NumberRow(GamesStrings.RacesToRun, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
-        {
-            RaceCfg.RaceCount = count;
-            C.Save();
-        }
-
+        DrawRaceCount();
         var winsOnly = RaceCfg.WinsOnly;
         if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly))
         {
@@ -108,6 +101,16 @@ public partial class PluginUI
         if (ChocoboRaceDriver.IsPausedForManualInput)
         {
             SaucyTheme.TextWarning(Loc.Format(GamesStrings.ManualInputDetectedControlPausedX, ChocoboRaceDriver.ManualPauseSecondsLeft));
+        }
+    }
+
+    private static void DrawRaceCount()
+    {
+        var count = Math.Max(1, RaceCfg.RaceCount);
+        if (Widgets.NumberRow(GamesStrings.RacesToRun, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
+        {
+            RaceCfg.RaceCount = count;
+            C.Save();
         }
     }
 
@@ -205,8 +208,9 @@ public partial class PluginUI
         foreach (var (name, ids, description) in abilityFamilies ??= BuildAbilityFamilies())
         {
             ImGui.TableNextColumn();
+            using var id = ImRaii.PushId((int)ids[0]);
             var enabled = !ids.Exists(RaceCfg.ExcludedAbilities.Contains);
-            if (ImGui.Checkbox($"{name}###SaucyRaceAbility{ids[0]}", ref enabled))
+            if (Widgets.Check(name, ref enabled))
             {
                 RaceCfg.ExcludedAbilities.RemoveAll(ids.Contains);
                 if (!enabled)
@@ -280,8 +284,9 @@ public partial class PluginUI
             ImGui.TableNextColumn();
             var row = sheet.GetRowOrDefault(id);
             var name = row?.Name.ToString() is { Length: > 0 } n ? n : id.ToString();
+            using var itemId = ImRaii.PushId((int)id);
             var enabled = !RaceCfg.ExcludedItems.Contains(id);
-            if (ImGui.Checkbox($"{name}###SaucyRaceItem{id}", ref enabled))
+            if (Widgets.Check(name, ref enabled))
             {
                 if (enabled)
                 {

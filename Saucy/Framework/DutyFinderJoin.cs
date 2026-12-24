@@ -1,6 +1,7 @@
 using ECommons.Automation;
 using ECommons.Automation.UIInput;
 using ECommons.Throttlers;
+using FFXIVClientStructs.FFXIV.Client.Enums;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -11,8 +12,42 @@ internal static unsafe class DutyFinderJoin
 {
     private const uint JoinButtonNodeId = 74;
 
+    // The game sends these with every queue request, so ones left on for another duty would apply here too.
+    public static void ResetOptions()
+    {
+        var finder = ContentsFinder.Instance();
+        finder->LootRules = ContentsFinder.LootRule.Normal;
+        finder->IsUnrestrictedParty = false;
+        finder->IsMinimalIL = false;
+        finder->IsSilenceEcho = false;
+        finder->IsExplorerMode = false;
+        finder->IsLevelSync = false;
+        finder->IsLimitedLevelingRoulette = false;
+    }
+
+    public static bool TryLeaveQueue(uint dutyId)
+    {
+        var queue = ContentsFinder.Instance()->GetQueueInfo();
+        if (queue->QueueState is not (ContentsFinderQueueState.Pending or ContentsFinderQueueState.Queued))
+        {
+            return false;
+        }
+
+        foreach (var entry in queue->QueuedEntries)
+        {
+            if (IsDuty(entry, dutyId))
+            {
+                queue->CancelQueue();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static void Tick(uint dutyId)
     {
+        ResetOptions();
         var agent = AgentContentsFinder.Instance();
         if (!TryGetAddonByName<AtkUnitBase>("ContentsFinder", out var finder) || !finder->IsReady() || !IsDuty(agent->SelectedDuty, dutyId))
         {

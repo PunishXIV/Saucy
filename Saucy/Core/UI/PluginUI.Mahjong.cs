@@ -49,17 +49,25 @@ public partial class PluginUI
             }
         });
 
-        var count = Math.Max(1, MahjongCfg.MatchCount);
-        if (Widgets.NumberRow(GamesStrings.MatchesToPlay, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
+        var byTime = MahjongCfg.StopByTime;
+        if (Widgets.SwitchRow(GamesStrings.PlayForASetTime, ref byTime, GamesStrings.PlayForASetTimeHelp))
         {
-            MahjongCfg.MatchCount = count;
+            MahjongCfg.StopByTime = byTime;
             C.Save();
         }
 
+        DrawMahjongAmount();
         var winsOnly = MahjongCfg.WinsOnly;
-        if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly, GamesStrings.OnlyFirstPlaceCountsTowardTheNumberOfMatches))
+        if (!byTime && Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly, GamesStrings.OnlyFirstPlaceCountsTowardTheNumberOfMatches))
         {
             MahjongCfg.WinsOnly = winsOnly;
+            C.Save();
+        }
+
+        var resetLow = MahjongCfg.ResetLowRating;
+        if (C.ShowDebugUi && Widgets.SwitchRow(GamesStrings.ResetLowRating, ref resetLow, GamesStrings.ResetLowRatingHelp))
+        {
+            MahjongCfg.ResetLowRating = resetLow;
             C.Save();
         }
 
@@ -69,11 +77,34 @@ public partial class PluginUI
         }
 
         ImGui.TextDisabled(Loc.T(MahjongSession.Status));
-        ImGui.TextDisabled(Loc.Format(MahjongCfg.WinsOnly ? GamesStrings.WinsLeftThisSessionX : GamesStrings.MatchesLeftThisSessionX,
-            MahjongSession.RemainingMatches));
+        ImGui.TextDisabled(MahjongCfg.StopByTime
+            ? Loc.Format(GamesStrings.MinutesLeftThisSessionX, MahjongSession.MinutesLeft)
+            : Loc.Format(MahjongCfg.WinsOnly ? GamesStrings.WinsLeftThisSessionX : GamesStrings.MatchesLeftThisSessionX, MahjongSession.RemainingMatches));
         if (C.ShowDebugUi && MahjongAutoPlay.LastDecision.Length > 0)
         {
             SaucyTheme.TextMuted(MahjongAutoPlay.LastDecision);
+        }
+    }
+
+    private static void DrawMahjongAmount()
+    {
+        if (MahjongCfg.StopByTime)
+        {
+            var minutes = Math.Max(1, MahjongCfg.MinutesToPlay);
+            if (Widgets.NumberRow(GamesStrings.MinutesToPlay, ref minutes, 1, 24 * 60, 10))
+            {
+                MahjongCfg.MinutesToPlay = minutes;
+                C.Save();
+            }
+
+            return;
+        }
+
+        var count = Math.Max(1, MahjongCfg.MatchCount);
+        if (Widgets.NumberRow(GamesStrings.MatchesToPlay, ref count, 1, GoldSaucerRunSettingsUi.MaxCount))
+        {
+            MahjongCfg.MatchCount = count;
+            C.Save();
         }
     }
 }

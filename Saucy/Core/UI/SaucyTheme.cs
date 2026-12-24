@@ -13,10 +13,7 @@ public struct BannerInfo
 
 internal static class SaucyTheme
 {
-    private static readonly Vector4 TextErrorColor = new(1f, 0x4B / 255f, 0x9E / 255f, 1f);
-
     public static Vector4 SectionTitle => Theme.Colors.Accent.Heading;
-    public static Vector4 ColumnHeader => Theme.Colors.Accent.Main;
     public static Vector4 BodyText => Theme.Colors.Text;
     public static Vector4 BodyTextAccent => Theme.Colors.Accent.Bright;
     public static Vector4 MenuSelected => Theme.Colors.Control;
@@ -26,17 +23,11 @@ internal static class SaucyTheme
 
     public static void TextMuted(string text) => ImGui.TextColored(TextMutedColor, text);
 
-    public static void TextWarning(string text) => ImGui.TextColored(BodyTextAccent, text);
-
-    public static void TextErrorWrapped(string text)
-    {
-        using var color = ImRaii.PushColor(ImGuiCol.Text, TextErrorColor);
-        ImGui.TextWrapped(text);
-    }
+    public static void TextWarning(string text) => ImGui.TextColored(Theme.Warning, text);
 
     public static void TextWarningWrapped(string text)
     {
-        using var color = ImRaii.PushColor(ImGuiCol.Text, BodyTextAccent);
+        using var color = ImRaii.PushColor(ImGuiCol.Text, Theme.Warning);
         ImGui.TextWrapped(text);
     }
 

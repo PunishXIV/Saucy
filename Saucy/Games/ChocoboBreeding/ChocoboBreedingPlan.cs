@@ -217,6 +217,10 @@ internal static class ChocoboBreedingPlan
         return score;
     }
 
+    // Only once a pedigree 9 chocobo is raised: a lower retired form can still be the only parent before that.
+    public static uint[] OldForms(IEnumerable<BreedingForm> forms) =>
+        [.. forms.Where(f => f.Kind is FormKind.Retired or FormKind.Permission && f.Pedigree < MaxPedigree).Select(f => f.ItemId).Distinct()];
+
     private static bool IsWorthUsing(BreedingForm mate, int pedigree) => mate.Kind switch
     {
         FormKind.Retired => mate.Pedigree >= pedigree,
@@ -282,6 +286,9 @@ internal static class ChocoboBreedingPlan
                PlanTraining([60, 60, 99, 60, 60], [2], 5).SequenceEqual([0, 0, 1, 0, 0]) &&
                PlanTraining([60, 60, 60, 60, 60], [], 50).Sum() == 0 &&
                NextTrainedStat([70, 60, 60, 100, 60], [0, 3]) == 0 &&
+               OldForms([new(11, FormKind.Retired, true, 8, 0), new(11, FormKind.Retired, true, 8, 9), new(12, FormKind.Permission, true, 1, 1),
+                   new(13, FormKind.Retired, true, 9, 1), new(14, FormKind.Permission, true, 9, 1), new(15, FormKind.Fledgling, true, 1, 0),
+                   new(16, FormKind.Proof, true, 0, 0)]).SequenceEqual([11u, 12u]) &&
                NextStableAction(true, false, false, false) == StableAction.BuyLethe &&
                NextStableAction(true, false, true, false) == StableAction.BuyManual &&
                NextStableAction(true, false, true, true) == StableAction.Unlearn &&

@@ -35,7 +35,7 @@ public unsafe partial class PluginUI
         if (BreedingRun.IsRunning)
         {
             ImGui.TextWrapped(BreedingRun.Status);
-            if (ImGui.Button($"{GamesStrings.Stop}###SaucyBreedingRunStop"))
+            if (Widgets.DangerButton($"{GamesStrings.Stop}###SaucyBreedingRunStop"))
             {
                 BreedingRun.Stop();
             }
@@ -46,7 +46,7 @@ public unsafe partial class PluginUI
         if (StableErrand.IsRunning)
         {
             ImGui.TextUnformatted(Loc.T(StableErrand.Status));
-            if (ImGui.Button($"{GamesStrings.Stop}###SaucyStableStop"))
+            if (Widgets.DangerButton($"{GamesStrings.Stop}###SaucyStableStop"))
             {
                 StableErrand.Stop();
             }
@@ -61,6 +61,7 @@ public unsafe partial class PluginUI
         }
 
         DrawBreedingRunStart();
+        DrawDiscardOldForms();
         if (!RaceChocobo.CanCover)
         {
             ImGui.TextWrapped(RaceChocobo.UnlockCoveringText);
@@ -102,11 +103,35 @@ public unsafe partial class PluginUI
         }
     }
 
+    private static void DrawDiscardOldForms()
+    {
+        if (PermissionDiscard.IsRunning)
+        {
+            if (Widgets.DangerButton($"{GamesStrings.Stop}###SaucyDiscardStop"))
+            {
+                PermissionDiscard.Stop();
+            }
+        }
+        else if (BreedingRun.CanDiscardOldForms)
+        {
+            var isHeld = ImGui.GetIO().KeyCtrl;
+            using (ImRaii.Disabled(!isHeld))
+            {
+                if (Widgets.DangerButton($"{GamesStrings.DiscardOldFormsNow}###SaucyDiscardNow"))
+                {
+                    BreedingRun.DiscardOldForms();
+                }
+            }
+
+            Widgets.HelpMarker(GamesStrings.DiscardOldFormsNowHelp);
+        }
+    }
+
     private static void DrawBreedingRunStart()
     {
         using (ImRaii.Disabled(!BreedingRun.CanStart))
         {
-            if (ImGui.Button($"{GamesStrings.BreedToPedigree9Automatically}###SaucyBreedingRun"))
+            if (Widgets.PrimaryButton($"{GamesStrings.BreedToPedigree9Automatically}###SaucyBreedingRun"))
             {
                 BreedingRun.Start();
             }
@@ -157,6 +182,13 @@ public unsafe partial class PluginUI
         if (Widgets.SwitchRow(GamesStrings.DiscardLeftoverPermissions, ref discard, GamesStrings.DiscardLeftoverPermissionsHelp))
         {
             RaceCfg.DiscardLeftoverPermissions = discard;
+            C.Save();
+        }
+
+        var discardOld = RaceCfg.DiscardOldFormsWhenDone;
+        if (Widgets.SwitchRow(GamesStrings.DiscardOldFormsWhenDone, ref discardOld, GamesStrings.DiscardOldFormsWhenDoneHelp))
+        {
+            RaceCfg.DiscardOldFormsWhenDone = discardOld;
             C.Save();
         }
 

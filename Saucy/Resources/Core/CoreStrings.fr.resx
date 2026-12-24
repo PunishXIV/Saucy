@@ -113,9 +113,6 @@
   <data name="MiniCactpot" xml:space="preserve">
     <value>Mini Cactpot</value>
   </data>
-  <data name="Minigames" xml:space="preserve">
-    <value>Mini-jeux</value>
-  </data>
   <data name="NoActiveGateDirector" xml:space="preserve">
     <value>Aucun JACTA en cours.</value>
   </data>
@@ -173,9 +170,6 @@
   <data name="StopAllAutomation" xml:space="preserve">
     <value>Arrêter toute l'automatisation</value>
   </data>
-  <data name="SwitchedOn" xml:space="preserve">
-    <value>Activés</value>
-  </data>
   <data name="Timeline" xml:space="preserve">
     <value>Chronologie</value>
   </data>
@@ -221,7 +215,37 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>Attrap'Mog</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Utiliser le thème de Dalamud</value>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>Thème {0}</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Thème Dalamud : les couleurs choisies dans Dalamud</value>
+  </data>
+  <data name="GATESchedule" xml:space="preserve">
+    <value>Programme des JACTA</value>
+  </data>
+  <data name="StartGATERunner" xml:space="preserve">
+    <value>Participer aux JACTA</value>
+  </data>
+  <data name="StopGATERunner" xml:space="preserve">
+    <value>Arrêter les JACTA</value>
+  </data>
+  <data name="PlaysIt" xml:space="preserve">
+    <value>Joué</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>Ignoré</value>
+  </data>
+  <data name="NotSupported" xml:space="preserve">
+    <value>Non pris en charge</value>
+  </data>
+  <data name="NeedsBossMod" xml:space="preserve">
+    <value>Nécessite Boss Mod</value>
+  </data>
+  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
+    <value>Cliquez pour jouer ou ignorer ce JACTA à chaque fois.</value>
+  </data>
+  <data name="AllSettings" xml:space="preserve">
+    <value>Tous les réglages</value>
   </data>
 </root>

@@ -52,7 +52,7 @@ internal static class ImGuiLayout
         }
 
         ImGui.SameLine();
-        ImGui.TextColored(color, text);
+        ImGui.TextColored(SaucyTheme.TextMutedColor, text);
     }
 
     public static PlainTextLinkScope PlainTextLink(Vector4? textColor = null) => new(textColor);

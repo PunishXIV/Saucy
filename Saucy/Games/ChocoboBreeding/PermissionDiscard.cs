@@ -5,6 +5,7 @@ using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using Lumina.Excel.Sheets;
 using Saucy.Framework;
 using System;
+using System.Collections.Generic;
 
 namespace Saucy.ChocoboBreeding;
 
@@ -13,6 +14,7 @@ internal static unsafe class PermissionDiscard
     private const long TimeoutMs = 20000;
     private const long OwnPromptMs = 3000;
 
+    private static readonly Queue<uint> pending = [];
     private static uint item;
     private static int lastCount;
     private static long progressAt;
@@ -20,16 +22,35 @@ internal static unsafe class PermissionDiscard
 
     public static bool IsRunning => item != 0;
 
-    public static void Start(uint permission)
+    public static void Start(params IEnumerable<uint> forms)
     {
-        item = permission;
+        pending.Clear();
+        foreach (var form in forms)
+        {
+            pending.Enqueue(form);
+        }
+
+        StartNext();
+    }
+
+    private static void StartNext()
+    {
+        if (!pending.TryDequeue(out item))
+        {
+            return;
+        }
+
         lastCount = Count();
         progressAt = Environment.TickCount64;
         requestedAt = 0;
         Svc.Log.Information($"[ChocoboBreeding] Discarding {lastCount} leftover {RaceChocobo.ItemName(item)}");
     }
 
-    public static void Stop() => item = 0;
+    public static void Stop()
+    {
+        pending.Clear();
+        item = 0;
+    }
 
     public static void Tick()
     {
@@ -45,9 +66,11 @@ internal static unsafe class PermissionDiscard
             if (count > 0)
             {
                 Svc.Log.Warning($"[ChocoboBreeding] Gave up discarding {RaceChocobo.ItemName(item)}, {count} left");
+                Stop();
+                return;
             }
 
-            Stop();
+            StartNext();
             return;
         }
 

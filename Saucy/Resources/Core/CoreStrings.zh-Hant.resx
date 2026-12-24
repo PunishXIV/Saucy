@@ -113,9 +113,6 @@
   <data name="MiniCactpot" xml:space="preserve">
     <value>迷你仙人仙彩</value>
   </data>
-  <data name="Minigames" xml:space="preserve">
-    <value>小遊戲</value>
-  </data>
   <data name="NoActiveGateDirector" xml:space="preserve">
     <value>目前沒有進行中的 GATE。</value>
   </data>
@@ -173,9 +170,6 @@
   <data name="StopAllAutomation" xml:space="preserve">
     <value>停止所有自動化</value>
   </data>
-  <data name="SwitchedOn" xml:space="preserve">
-    <value>已開啟</value>
-  </data>
   <data name="Timeline" xml:space="preserve">
     <value>時間軸</value>
   </data>
@@ -212,7 +206,37 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>陸行鳥繁殖</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>使用 Dalamud 主題</value>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0} 主題</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud 主題：使用你在 Dalamud 中設定的顏色</value>
+  </data>
+  <data name="GATESchedule" xml:space="preserve">
+    <value>GATE 時間表</value>
+  </data>
+  <data name="StartGATERunner" xml:space="preserve">
+    <value>啟動 GATE 自動執行</value>
+  </data>
+  <data name="StopGATERunner" xml:space="preserve">
+    <value>停止 GATE 自動執行</value>
+  </data>
+  <data name="PlaysIt" xml:space="preserve">
+    <value>參加</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>跳過</value>
+  </data>
+  <data name="NotSupported" xml:space="preserve">
+    <value>不支援</value>
+  </data>
+  <data name="NeedsBossMod" xml:space="preserve">
+    <value>需要Boss Mod</value>
+  </data>
+  <data name="ClickToPlayOrSkipThisGATE" xml:space="preserve">
+    <value>點擊切換每次都參加或跳過此 GATE。</value>
+  </data>
+  <data name="AllSettings" xml:space="preserve">
+    <value>全部設定</value>
   </data>
 </root>

@@ -328,6 +328,7 @@ internal static unsafe class ChocoboRacingSession
 
         ChocoboRaceLog.RequestChocobo();
         Status = "Queuing";
+        DutyFinderJoin.ResetOptions();
         var agent = AgentContentsFinder.Instance();
         if (!TryGetAddonByName<AtkUnitBase>("ContentsFinder", out var finder) || !finder->IsReady() || !IsConfiguredRace(agent->SelectedDuty))
         {

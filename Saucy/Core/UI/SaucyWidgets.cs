@@ -1,6 +1,7 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
+using System;
 using System.Numerics;
 namespace Saucy;
 
@@ -27,7 +28,7 @@ internal static class SaucyWidgets
             drawList.AddRectFilled(
                 pos + new Vector2(0, height * 0.25f),
                 pos + new Vector2(3f * scale, height * 0.75f),
-                ImGui.GetColorU32(SaucyTheme.SectionTitle), 2f * scale);
+                ImGui.GetColorU32(SaucyTheme.BodyTextAccent), 2f * scale);
         }
 
         if (running)
@@ -42,7 +43,7 @@ internal static class SaucyWidgets
         {
             var glyph = icon.ToIconString();
             drawList.AddText(pos + (iconBox - ImGui.CalcTextSize(glyph)) / 2f,
-                selected || running ? ImGui.GetColorU32(SaucyTheme.SectionTitle) : textColor, glyph);
+                selected || running ? ImGui.GetColorU32(SaucyTheme.BodyTextAccent) : textColor, glyph);
         }
 
         if (!iconsOnly)
@@ -56,4 +57,25 @@ internal static class SaucyWidgets
 
         return clicked;
     }
+
+    public static void Tabs(string id, params (string Label, Action Draw)[] tabs)
+    {
+        using var bar = ImRaii.TabBar(id);
+        if (!bar)
+        {
+            return;
+        }
+
+        foreach (var (label, draw) in tabs)
+        {
+            using var tab = Widgets.Tab(label);
+            if (tab)
+            {
+                draw();
+            }
+        }
+    }
+
+    public static bool RunButton(string label, bool isRunning) =>
+        isRunning ? Widgets.DangerButton(label) : ImGui.Button(label);
 }

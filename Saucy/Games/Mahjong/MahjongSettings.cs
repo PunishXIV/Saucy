@@ -8,6 +8,9 @@ public class MahjongSettings
     public uint Source { get; set; } = MahjongSources.NoviceTable;
     public int MatchCount { get; set; } = 1;
     public bool WinsOnly { get; set; }
+    public bool StopByTime { get; set; }
+    public bool ResetLowRating { get; set; }
+    public int MinutesToPlay { get; set; } = 60;
 }
 
 public static class MahjongSources

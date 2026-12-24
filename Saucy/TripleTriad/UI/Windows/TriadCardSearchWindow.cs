@@ -479,7 +479,7 @@ public unsafe class TriadCardSearchWindow : ThemedWindow, IDisposable
         if (!deckEditMode)
         {
             ImGui.Spacing();
-            if (ImGui.Checkbox(TriadStrings.NPCRewardCardsOnly, ref showNpcMatchesOnly))
+            if (Widgets.Check(TriadStrings.NPCRewardCardsOnly, ref showNpcMatchesOnly))
             {
                 C.TriadCollection.CheckCardNpcMatchOnly = showNpcMatchesOnly;
                 C.Save();
@@ -487,7 +487,7 @@ public unsafe class TriadCardSearchWindow : ThemedWindow, IDisposable
 
             if (showNotOwnedCheckbox)
             {
-                if (ImGui.Checkbox(TriadStrings.UnownedOnly, ref showNotOwnedOnly))
+                if (Widgets.Check(TriadStrings.UnownedOnly, ref showNotOwnedOnly))
                 {
                     if (showNotOwnedOnly)
                     {
@@ -612,7 +612,7 @@ public unsafe class TriadCardSearchWindow : ThemedWindow, IDisposable
         }
 
         ImGui.Spacing();
-        if (ImGui.Checkbox(TriadStrings.HideBeatenNPCs, ref hideNpcBeatenOnce))
+        if (Widgets.Check(TriadStrings.HideBeatenNPCs, ref hideNpcBeatenOnce))
         {
             npcFilterDataStale = true;
             RefreshNpcProgress();
@@ -621,7 +621,7 @@ public unsafe class TriadCardSearchWindow : ThemedWindow, IDisposable
             C.Save();
         }
 
-        if (ImGui.Checkbox(TriadStrings.HideCompletedNPCs, ref hideNpcCompleted))
+        if (Widgets.Check(TriadStrings.HideCompletedNPCs, ref hideNpcCompleted))
         {
             npcFilterDataStale = true;
             RefreshNpcProgress();

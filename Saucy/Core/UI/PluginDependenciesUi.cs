@@ -1,6 +1,5 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.Reflection;
 using Saucy.IPC;
@@ -176,11 +175,11 @@ internal static class PluginDependenciesUi
         switch (state)
         {
             case DependencyState.Ready:
-                DrawStatusLine(FontAwesomeIcon.Check, ImGuiColors.HealerGreen, DependenciesStrings.Installed);
+                DrawStatusLine(FontAwesomeIcon.Check, SaucyTheme.BodyTextAccent, DependenciesStrings.Installed);
                 break;
             case DependencyState.InstalledNotLoaded:
             case DependencyState.Outdated:
-                DrawStatusLine(FontAwesomeIcon.ExclamationTriangle, ImGuiColors.DalamudYellow,
+                DrawStatusLine(FontAwesomeIcon.ExclamationTriangle, Theme.Warning,
                     state == DependencyState.Outdated ? DependenciesStrings.UpdateNeeded : DependenciesStrings.InstalledButNotLoaded);
                 ImGui.SameLine();
                 if (ImGui.Button(DependenciesStrings.OpenInstaller))
@@ -189,7 +188,7 @@ internal static class PluginDependenciesUi
                 }
                 break;
             default:
-                DrawStatusLine(FontAwesomeIcon.Times, ImGuiColors.DalamudRed, DependenciesStrings.NotInstalled);
+                DrawStatusLine(FontAwesomeIcon.Times, Theme.Warning, DependenciesStrings.NotInstalled);
                 break;
         }
     }

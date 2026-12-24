@@ -117,7 +117,7 @@ public partial class PluginUI
         StatsRow(StatsStrings.Draws, life.GamesDrawnWithSaucy, sess.GamesDrawnWithSaucy);
         StatsRow(StatsStrings.CardsWon, life.CardsDroppedWithSaucy, sess.CardsDroppedWithSaucy);
         StatsRow(StatsStrings.CardResaleValue, $"{GetDroppedCardValues(life):N0}", $"{GetDroppedCardValues(sess):N0}");
-        StatsRow(StatsStrings.MGPWon, $"{life.MGPWon:N0}", $"{sess.MGPWon:N0}", true,
+        StatsRow(StatsStrings.MGPWon, $"{life.MGPWon:N0}", $"{sess.MGPWon:N0}",
             perHour: SessionMgpPerHour(sess.MGPWon, StatsSessionClock.GetTriadElapsedHours()));
 
         (var lifeNpc, var lifeNpcTip) = TopNpcCell(life);
@@ -140,7 +140,7 @@ public partial class PluginUI
         StatsRow(StatsStrings.Tournaments, life.TournamentsPlayed, sess.TournamentsPlayed);
         StatsRow(StatsStrings.FirstPlaces, life.TournamentFirstPlaces, sess.TournamentFirstPlaces);
         StatsRow(StatsStrings.TopThreePlaces, life.TournamentTopThrees, sess.TournamentTopThrees);
-        StatsRow(StatsStrings.MGPWon, life.TournamentMGP, sess.TournamentMGP, true);
+        StatsRow(StatsStrings.MGPWon, life.TournamentMGP, sess.TournamentMGP);
     }
 
     private static void DrawCupRows(Stats life, Stats sess)
@@ -169,7 +169,7 @@ public partial class PluginUI
         StatsRow(StatsStrings.Bruisings, life.CuffBruisings, sess.CuffBruisings);
         StatsRow(StatsStrings.Punishings, life.CuffPunishings, sess.CuffPunishings);
         StatsRow(StatsStrings.Brutals, life.CuffBrutals, sess.CuffBrutals);
-        StatsRow(StatsStrings.MGPWon, $"{life.CuffMGP:N0}", $"{sess.CuffMGP:N0}", true,
+        StatsRow(StatsStrings.MGPWon, $"{life.CuffMGP:N0}", $"{sess.CuffMGP:N0}",
             perHour: SessionMgpPerHour(sess.CuffMGP, StatsSessionClock.GetCuffElapsedHours()));
     }
 
@@ -183,7 +183,7 @@ public partial class PluginUI
         StatsHeader();
         StatsRow(StatsStrings.Games, life.LimbGamesPlayed, sess.LimbGamesPlayed,
             perHour: SessionCountPerHour(sess.LimbGamesPlayed, StatsSessionClock.GetLimbElapsedHours()));
-        StatsRow(StatsStrings.MGPWon, $"{life.LimbMGP:N0}", $"{sess.LimbMGP:N0}", true,
+        StatsRow(StatsStrings.MGPWon, $"{life.LimbMGP:N0}", $"{sess.LimbMGP:N0}",
             perHour: SessionMgpPerHour(sess.LimbMGP, StatsSessionClock.GetLimbElapsedHours()));
     }
 
@@ -197,7 +197,7 @@ public partial class PluginUI
         StatsHeader();
         StatsRow(StatsStrings.Games, life.MinerGamesPlayed, sess.MinerGamesPlayed,
             perHour: SessionCountPerHour(sess.MinerGamesPlayed, StatsSessionClock.GetMinerElapsedHours()));
-        StatsRow(StatsStrings.MGPWon, $"{life.MinerMGP:N0}", $"{sess.MinerMGP:N0}", true,
+        StatsRow(StatsStrings.MGPWon, $"{life.MinerMGP:N0}", $"{sess.MinerMGP:N0}",
             perHour: SessionMgpPerHour(sess.MinerMGP, StatsSessionClock.GetMinerElapsedHours()));
     }
 
@@ -217,7 +217,7 @@ public partial class PluginUI
                 var hours = StatsSessionClock.GetMachineElapsedHours(machine);
                 StatsHeader();
                 StatsRow(StatsStrings.Games, life.Games, sess.Games, perHour: SessionCountPerHour(sess.Games, hours));
-                StatsRow(StatsStrings.MGPWon, $"{life.Mgp:N0}", $"{sess.Mgp:N0}", true, perHour: SessionMgpPerHour(sess.Mgp, hours));
+                StatsRow(StatsStrings.MGPWon, $"{life.Mgp:N0}", $"{sess.Mgp:N0}", perHour: SessionMgpPerHour(sess.Mgp, hours));
             });
     }
 
@@ -231,7 +231,7 @@ public partial class PluginUI
         StatsHeader();
         StatsRow(StatsStrings.Games, life.AirForceGamesPlayed, sess.AirForceGamesPlayed,
             perHour: SessionCountPerHour(sess.AirForceGamesPlayed, StatsSessionClock.GetAirForceElapsedHours()));
-        StatsRow(StatsStrings.MGPWon, $"{life.AirForceMGP:N0}", $"{sess.AirForceMGP:N0}", true,
+        StatsRow(StatsStrings.MGPWon, $"{life.AirForceMGP:N0}", $"{sess.AirForceMGP:N0}",
             perHour: SessionMgpPerHour(sess.AirForceMGP, StatsSessionClock.GetAirForceElapsedHours()));
     }
 
@@ -243,9 +243,9 @@ public partial class PluginUI
         var hours = StatsSessionClock.GetBrawlerElapsedHours();
         StatsRow(StatsStrings.Games, life.BrawlerGamesPlayed, sess.BrawlerGamesPlayed,
             perHour: SessionCountPerHour(sess.BrawlerGamesPlayed, hours));
-        StatsRow(StatsStrings.MGPWon, life.BrawlerMGP, sess.BrawlerMGP, true,
+        StatsRow(StatsStrings.MGPWon, life.BrawlerMGP, sess.BrawlerMGP,
             perHour: SessionMgpPerHour(sess.BrawlerMGP, hours));
-        StatsRow(StatsStrings.MGCWon, life.BrawlerMGC, sess.BrawlerMGC, true,
+        StatsRow(StatsStrings.MGCWon, life.BrawlerMGC, sess.BrawlerMGC,
             perHour: SessionCountPerHour(sess.BrawlerMGC, hours));
     }
 
@@ -259,7 +259,7 @@ public partial class PluginUI
             perHour: SessionCountPerHour(sess.ChocoboRacesRun, hours));
         StatsRow(StatsStrings.Wins, life.ChocoboRaceWins, sess.ChocoboRaceWins,
             perHour: SessionCountPerHour(sess.ChocoboRaceWins, hours));
-        StatsRow(StatsStrings.MGPWon, life.ChocoboRaceMGP, sess.ChocoboRaceMGP, true,
+        StatsRow(StatsStrings.MGPWon, life.ChocoboRaceMGP, sess.ChocoboRaceMGP,
             perHour: SessionMgpPerHour(sess.ChocoboRaceMGP, hours));
     }
 
@@ -306,30 +306,28 @@ public partial class PluginUI
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
         ImGui.TableNextColumn();
-        RightAlignCellText(StatsStrings.Lifetime, SaucyTheme.ColumnHeader);
+        RightAlignCellText(StatsStrings.Lifetime, SaucyTheme.TextMutedColor);
         ImGui.TableNextColumn();
-        RightAlignCellText(StatsStrings.Session, SaucyTheme.ColumnHeader);
+        RightAlignCellText(StatsStrings.Session, SaucyTheme.TextMutedColor);
         ImGui.TableNextColumn();
-        RightAlignCellText(StatsStrings.PerHour, SaucyTheme.ColumnHeader);
+        RightAlignCellText(StatsStrings.PerHour, SaucyTheme.TextMutedColor);
         if (ImGui.IsItemHovered())
         {
             ImGui.SetTooltip(StatsStrings.SessionRateSinceTheFirstCountedGameOfThisMinigame);
         }
     }
 
-    private static void StatsRow(string label, int life, int sess, bool accent = false, string? perHour = null) =>
-        StatsRow(label, life.ToString("N0"), sess.ToString("N0"), accent, perHour: perHour);
+    private static void StatsRow(string label, int life, int sess, string? perHour = null) =>
+        StatsRow(label, life.ToString("N0"), sess.ToString("N0"), perHour: perHour);
 
-    private static void StatsRow(string label, string life, string sess, bool accent = false,
+    private static void StatsRow(string label, string life, string sess,
         string? tooltipLife = null, string? tooltipSess = null, string? perHour = null)
     {
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
         ImGui.TextDisabled(label);
 
-        var col = accent
-            ? SaucyTheme.BodyTextAccent
-            : SaucyTheme.BodyText;
+        var col = SaucyTheme.BodyText;
 
         ImGui.TableNextColumn();
         RightAlignCellText(life, col);
