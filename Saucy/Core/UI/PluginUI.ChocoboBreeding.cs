@@ -192,10 +192,7 @@ public unsafe partial class PluginUI
             C.Save();
         }
 
-        if (C.ShowDebugUi)
-        {
-            DrawNewChocoboName();
-        }
+        DrawNewChocoboName();
 
         ImGui.TextUnformatted(GamesStrings.FeedTrainingAtPedigree9);
         Widgets.HelpMarker(GamesStrings.FeedTrainingAtPedigree9Help);

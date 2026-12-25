@@ -19,9 +19,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     private static DateTime vipCardPausedUntilUtc;
     private static int vipCardsBefore;
 
-    // shortcut: ShowDebugUi keeps this hidden until a card was seen working in game.
     private static bool ShouldUseVipCard() =>
-        C.ShowDebugUi &&
         C.GoldSaucerGates.UseVipCards &&
         !tournamentsOnly &&
         IsInGoldSaucer &&

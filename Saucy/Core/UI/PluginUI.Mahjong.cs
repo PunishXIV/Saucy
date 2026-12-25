@@ -65,7 +65,7 @@ public partial class PluginUI
         }
 
         var resetLow = MahjongCfg.ResetLowRating;
-        if (C.ShowDebugUi && Widgets.SwitchRow(GamesStrings.ResetLowRating, ref resetLow, GamesStrings.ResetLowRatingHelp))
+        if (Widgets.SwitchRow(GamesStrings.ResetLowRating, ref resetLow, GamesStrings.ResetLowRatingHelp))
         {
             MahjongCfg.ResetLowRating = resetLow;
             C.Save();
