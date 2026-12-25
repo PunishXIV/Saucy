@@ -1,13 +1,17 @@
 using ECommons.EzIpcManager;
 using System;
+using System.Collections.Generic;
 namespace Saucy.IPC;
 
 internal static class BossMod
 {
     public const string GateAiPresetName = "VBM AI";
 
-    [EzIPC("Presets.GetActive")]
-    private static Func<string?> PresetsGetActiveRpc = null!;
+    [EzIPC("Presets.GetActiveList")]
+    private static Func<List<string>> PresetsGetActiveListRpc = null!;
+
+    [EzIPC("Presets.SetActiveList")]
+    private static Func<List<string>, bool> PresetsSetActiveListRpc = null!;
 
     [EzIPC("Presets.SetActive")]
     private static Func<string, bool> PresetsSetActiveRpc = null!;
@@ -15,7 +19,7 @@ internal static class BossMod
     [EzIPC("Presets.ClearActive")]
     private static Func<bool> PresetsClearActiveRpc = null!;
 
-    private static string? _savedActivePreset;
+    private static List<string> _savedActivePresets = [];
     private static bool _gateAiEngaged;
 
     public static bool IsInstalled => SubscriptionManager.IsInitialized(IPCNames.BossMod);
@@ -32,7 +36,7 @@ internal static class BossMod
             return true;
         }
 
-        _savedActivePreset = PresetsGetActiveRpc.TryInvoke(out var active) ? active : null;
+        _savedActivePresets = PresetsGetActiveListRpc.TryInvoke(out var active) ? active ?? [] : [];
         if (!PresetsSetActiveRpc.TryInvoke(GateAiPresetName, out var started) || !started)
         {
             return false;
@@ -52,15 +56,11 @@ internal static class BossMod
 
         _gateAiEngaged = false;
 
-        if (!string.IsNullOrEmpty(_savedActivePreset))
-        {
-            PresetsSetActiveRpc.TryInvoke(_savedActivePreset, out var _);
-        }
-        else
+        if (!PresetsSetActiveListRpc.TryInvoke(_savedActivePresets, out var restored) || !restored)
         {
             PresetsClearActiveRpc.TryInvoke(out var _);
         }
 
-        _savedActivePreset = null;
+        _savedActivePresets = [];
     }
 }
