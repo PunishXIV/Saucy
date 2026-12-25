@@ -435,6 +435,12 @@ namespace Saucy.Resources.Core {
             }
         }
 
+        internal static string PreparingTheZoneMapX {
+            get {
+                return ResourceManager.GetString("PreparingTheZoneMapX", resourceCulture);
+            }
+        }
+
         internal static string ThemeTooltip {
             get {
                 return ResourceManager.GetString("ThemeTooltip", resourceCulture);

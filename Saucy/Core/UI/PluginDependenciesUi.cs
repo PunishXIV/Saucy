@@ -28,7 +28,7 @@ internal static class PluginDependenciesUi
             "MappingTheRealm",
             IPCNames.MappingTheRealm,
             description,
-            "https://puni.sh/api/repository/knightmore",
+            "https://love.puni.sh/ment.json",
             [],
             () => MappingTheRealm.IsInstalled);
 
@@ -58,6 +58,7 @@ internal static class PluginDependenciesUi
         foreach (var entry in dependencies)
         {
             DrawDependency(entry);
+            ImGui.Dummy(new(0, 6));
         }
     }
 
@@ -121,8 +122,6 @@ internal static class PluginDependenciesUi
                 ImGui.SetTooltip(Loc.Format(DependenciesStrings.InstallXFromItsPluginRepository, entry.DisplayName));
             }
         }
-
-        ImGui.Dummy(new(0, 6));
     }
 
     private static bool IsRepositoryAdded(DependencyEntry entry)

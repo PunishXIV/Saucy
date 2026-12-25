@@ -109,7 +109,8 @@ internal static class BetweenGatesList
         return entry.Game switch
         {
             BetweenGatesActivity.ChocoboRacing => entry.RankGoal > 0 && RaceChocobo.Progress.Rank >= entry.RankGoal,
-            BetweenGatesActivity.ChocoboBreeding => BreedingRun.IsStepKnown && BreedingRun.UpcomingStep == null,
+            BetweenGatesActivity.ChocoboBreeding => BreedingRun.IsStepKnown && BreedingRun.UpcomingStep == null &&
+                                                    !BreedingRun.IsCleanupPending() && !BreedingRun.IsBusy,
             BetweenGatesActivity.TripleTriad => C.TriadMgpStop.IsReached() ||
                                                 (entry.UntilAllCards && FindTriadNpc(entry) is { } npc && TriadCardFarmSession.HasAllNpcRewardsOwned(npc)),
             _ => false
@@ -246,7 +247,8 @@ internal static class BetweenGatesList
         {
             return IsDone(entry) ? GamesStrings.Done
                 : DateTime.UtcNow < GetState(entry).RestUntilUtc ? GamesStrings.TryingAgainLater
-                : BreedingRun.IsStepKnown ? RaceChocobo.Describe(BreedingRun.UpcomingStep!)
+                : BreedingRun.UpcomingStep is { } step && BreedingRun.IsStepKnown ? RaceChocobo.Describe(step)
+                : BreedingRun.IsStepKnown ? GamesStrings.DiscardOldFormsNow
                 : string.Empty;
         }
 

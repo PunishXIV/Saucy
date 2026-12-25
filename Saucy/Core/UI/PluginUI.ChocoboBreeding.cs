@@ -24,10 +24,10 @@ public unsafe partial class PluginUI
     private static void DrawChocoboBreedingPanel()
     {
         RaceChocobo.RequestIfMissing();
-        SaucyTheme.DrawCard(GamesStrings.NextStep, null, DrawBreedingSteps);
-        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawBreedingOptions);
-        SaucyTheme.DrawCard(GamesStrings.YourChocobo, null, DrawRaceChocobo);
-        SaucyTheme.DrawCard(GamesStrings.FormsInYourBags, null, DrawBreedingForms);
+        SaucyTheme.DrawSection(GamesStrings.NextStep, null, DrawBreedingSteps);
+        SaucyTheme.DrawSection(GamesStrings.Options, null, DrawBreedingOptions);
+        SaucyTheme.DrawSection(GamesStrings.YourChocobo, null, DrawRaceChocobo);
+        SaucyTheme.DrawSection(GamesStrings.FormsInYourBags, null, DrawBreedingForms);
     }
 
     private static void DrawBreedingSteps()
@@ -200,7 +200,7 @@ public unsafe partial class PluginUI
         ImGui.TextUnformatted(GamesStrings.FeedTrainingAtPedigree9);
         Widgets.HelpMarker(GamesStrings.FeedTrainingAtPedigree9Help);
         var recommended = RaceCfg.TrainRecommendedStats;
-        if (Widgets.SwitchRow(GamesStrings.RecommendedAllStatsEvenly, ref recommended))
+        if (Widgets.CheckRow(GamesStrings.RecommendedAllStatsEvenly, ref recommended))
         {
             RaceCfg.TrainRecommendedStats = recommended;
             C.Save();
@@ -210,7 +210,7 @@ public unsafe partial class PluginUI
         for (var stat = 0; stat < 5; stat++)
         {
             var train = RaceChocobo.TrainedStats.Contains(stat);
-            if (Widgets.SwitchRow(StatName(stat), ref train))
+            if (Widgets.CheckRow(StatName(stat), ref train))
             {
                 RaceCfg.TrainedStats.Remove(stat);
                 if (train)
@@ -305,8 +305,10 @@ public unsafe partial class PluginUI
         for (var i = 0; i < 5; i++)
         {
             ImGui.TableNextColumn();
+            ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted(StatName(i));
             ImGui.TableNextColumn();
+            ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted(StarText((int)stars.Values[i] + 1));
             ImGui.TableNextColumn();
             ImGui.ProgressBar((float)current.Values[i] / Math.Max(1, maximum.Values[i]), new Vector2(160, 0) * ImGuiHelpers.GlobalScale,

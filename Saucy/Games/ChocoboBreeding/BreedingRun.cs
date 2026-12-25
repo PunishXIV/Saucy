@@ -50,8 +50,12 @@ internal static class BreedingRun
 
     public static bool CanStart =>
         !IsRunning && MappingTheRealm.IsInstalled && IsStepKnown &&
-        UpcomingStep is { } step &&
-        (StableErrand.CanStart || (ChocoboRacingSession.IsActive && step.Kind == BreedingStepKind.Race));
+        (UpcomingStep != null || IsCleanupPending()) &&
+        (StableErrand.CanStart || (ChocoboRacingSession.IsActive && UpcomingStep?.Kind == BreedingStepKind.Race));
+
+    public static bool IsCleanupPending() =>
+        C.ChocoboRacing.DiscardOldFormsWhenDone && !triedCleanup && IsStepKnown && UpcomingStep == null &&
+        ChocoboBreedingPlan.OldForms(RaceChocobo.GetForms()).Length > 0;
 
     public static bool CanDiscardOldForms =>
         !IsRunning && !PermissionDiscard.IsRunning && IsStepKnown && UpcomingStep == null && !Svc.Condition[ConditionFlag.BoundByDuty56] &&
@@ -81,6 +85,7 @@ internal static class BreedingRun
         paid.Clear();
         permissionsBought = 0;
         mayBuyFirstForm = true;
+        triedCleanup = false;
         lastNotice = string.Empty;
     }
 
@@ -327,10 +332,10 @@ internal static class BreedingRun
         var step = UpcomingStep;
         if (step == null)
         {
-            if (C.ChocoboRacing.DiscardOldFormsWhenDone && !triedCleanup && ChocoboBreedingPlan.OldForms(RaceChocobo.GetForms()) is { Length: > 0 } old)
+            if (IsCleanupPending())
             {
                 triedCleanup = true;
-                PermissionDiscard.Start(old);
+                DiscardOldForms();
                 return;
             }
 

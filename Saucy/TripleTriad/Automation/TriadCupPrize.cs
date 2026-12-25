@@ -90,6 +90,11 @@ internal static unsafe class TriadCupPrize
             return;
         }
 
+        if (MappingTheRealm.IsWaitingForMap())
+        {
+            deadlineUtc = DateTime.UtcNow.AddMinutes(LimitMinutes);
+        }
+
         if (DateTime.UtcNow > deadlineUtc)
         {
             Finish(ChatStrings.CouldNotReachTheTournamentRecordkeeper);

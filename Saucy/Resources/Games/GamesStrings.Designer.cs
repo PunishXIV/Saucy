@@ -513,6 +513,18 @@ namespace Saucy.Resources.Games {
             }
         }
 
+        internal static string UseXAtTheStart {
+            get {
+                return ResourceManager.GetString("UseXAtTheStart", resourceCulture);
+            }
+        }
+
+        internal static string UseXAtTheStartHelp {
+            get {
+                return ResourceManager.GetString("UseXAtTheStartHelp", resourceCulture);
+            }
+        }
+
         internal static string FinalSprintFromHelp {
             get {
                 return ResourceManager.GetString("FinalSprintFromHelp", resourceCulture);

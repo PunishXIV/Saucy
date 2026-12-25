@@ -215,6 +215,9 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>Attrap'Mog</value>
   </data>
+  <data name="PreparingTheZoneMapX" xml:space="preserve">
+    <value>MappingTheRealm prépare la carte de cette zone : {0} %</value>
+  </data>
   <data name="ThemeTooltip" xml:space="preserve">
     <value>Thème {0}</value>
   </data>

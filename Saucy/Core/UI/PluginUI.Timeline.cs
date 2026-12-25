@@ -17,15 +17,15 @@ public partial class PluginUI
         var now = GoldSaucerGateTimeline.Now;
         var pinned = GoldSaucerGateTimeline.Current(now);
 
-        DrawGateCard();
-        SaucyTheme.DrawCard(StatsStrings.Tournaments, null, () => DrawTournamentTimes(now));
+        DrawCurrentGate();
+        SaucyTheme.DrawSection(StatsStrings.Tournaments, null, () => DrawTournamentTimes(now));
 
-        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
+        SaucyTheme.DrawSection(GamesStrings.Options, null, () =>
         {
             for (var i = 0; i < GoldSaucerGateTimeline.Names.Length; i++)
             {
                 var selected = (C.GoldSaucerGates.TimelineGateFilter & (1 << i)) != 0;
-                if (Widgets.SwitchRow(GoldSaucerGateTimeline.Names[i].Localized, ref selected))
+                if (Widgets.CheckRow(GoldSaucerGateTimeline.Names[i].Localized, ref selected))
                 {
                     C.GoldSaucerGates.TimelineGateFilter ^= 1 << i;
                     _timelineRowsVisible = TimelineRowsPerPage;
@@ -44,14 +44,14 @@ public partial class PluginUI
             {
                 using var _ = ImRaii.PushIndent();
                 var quietInDuty = C.GoldSaucerGates.TimelineQuietInDuty;
-                if (Widgets.SwitchRow(GamesStrings.NotWhileInADuty, ref quietInDuty))
+                if (Widgets.CheckRow(GamesStrings.NotWhileInADuty, ref quietInDuty))
                 {
                     C.GoldSaucerGates.TimelineQuietInDuty = quietInDuty;
                     C.Save();
                 }
 
                 var sound = C.GoldSaucerGates.TimelineNotifySound;
-                if (Widgets.SwitchRow(GamesStrings.AlsoPlayASound, ref sound))
+                if (Widgets.CheckRow(GamesStrings.AlsoPlayASound, ref sound))
                 {
                     C.GoldSaucerGates.TimelineNotifySound = sound;
                     C.Save();
@@ -64,13 +64,13 @@ public partial class PluginUI
             }
         });
 
-        SaucyTheme.DrawCard(GamesStrings.Upcoming, null, () => DrawUpcomingGates(pinned, now));
+        SaucyTheme.DrawSection(GamesStrings.Upcoming, null, () => DrawUpcomingGates(pinned, now));
     }
 
-    private static void DrawGateCard()
+    private static void DrawCurrentGate()
     {
         var gate = CurrentGate();
-        SaucyTheme.DrawCard(gate.Heading, null, () =>
+        SaucyTheme.DrawSection(gate.Heading, null, () =>
         {
             ImGui.TextWrapped(gate.Name);
             ImGui.TextDisabled($"{gate.Start} \u2022 {gate.Countdown}");

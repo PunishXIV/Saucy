@@ -215,6 +215,9 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>Mogry-Greifer</value>
   </data>
+  <data name="PreparingTheZoneMapX" xml:space="preserve">
+    <value>MappingTheRealm bereitet die Karte dieses Gebiets vor: {0} %</value>
+  </data>
   <data name="ThemeTooltip" xml:space="preserve">
     <value>{0}-Design</value>
   </data>

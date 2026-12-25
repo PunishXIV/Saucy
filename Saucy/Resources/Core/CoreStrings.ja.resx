@@ -215,6 +215,9 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>モーグリキャッチャー</value>
   </data>
+  <data name="PreparingTheZoneMapX" xml:space="preserve">
+    <value>MappingTheRealmがこのエリアのマップを準備中：{0}%</value>
+  </data>
   <data name="ThemeTooltip" xml:space="preserve">
     <value>{0}テーマ</value>
   </data>

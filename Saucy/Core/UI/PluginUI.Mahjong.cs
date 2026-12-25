@@ -15,7 +15,7 @@ public partial class PluginUI
 
     private static MahjongSettings MahjongCfg => C.Mahjong;
 
-    private static void DrawMahjongPanel() => SaucyTheme.DrawCard(GamesStrings.Options, null, DrawMahjongOptions);
+    private static void DrawMahjongPanel() => SaucyTheme.DrawSection(GamesStrings.Options, null, DrawMahjongOptions);
 
     private static List<(uint Id, string Name)> MahjongSourceList()
     {
@@ -50,7 +50,7 @@ public partial class PluginUI
         });
 
         var byTime = MahjongCfg.StopByTime;
-        if (Widgets.SwitchRow(GamesStrings.PlayForASetTime, ref byTime, GamesStrings.PlayForASetTimeHelp))
+        if (Widgets.CheckRow(GamesStrings.PlayForASetTime, ref byTime, GamesStrings.PlayForASetTimeHelp))
         {
             MahjongCfg.StopByTime = byTime;
             C.Save();
@@ -58,7 +58,7 @@ public partial class PluginUI
 
         DrawMahjongAmount();
         var winsOnly = MahjongCfg.WinsOnly;
-        if (!byTime && Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly, GamesStrings.OnlyFirstPlaceCountsTowardTheNumberOfMatches))
+        if (!byTime && Widgets.CheckRow(GamesStrings.CountWinsOnly, ref winsOnly, GamesStrings.OnlyFirstPlaceCountsTowardTheNumberOfMatches))
         {
             MahjongCfg.WinsOnly = winsOnly;
             C.Save();

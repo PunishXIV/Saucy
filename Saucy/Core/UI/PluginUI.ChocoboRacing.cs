@@ -41,14 +41,14 @@ public partial class PluginUI
 
     private static void DrawChocoboRacingPanel()
     {
-        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawChocoboRacingOptions);
-        SaucyTheme.DrawCard(GamesStrings.RaceSettings, null, DrawChocoboRaceSettings);
-        SaucyTheme.DrawCard(GamesStrings.Pacing, null, DrawChocoboRacePacing);
-        SaucyTheme.DrawCard(GamesStrings.Items, null, DrawChocoboRaceItems);
-        SaucyTheme.DrawCard(GamesStrings.Abilities, null, DrawChocoboRaceAbilities);
+        SaucyTheme.DrawSection(GamesStrings.Options, null, DrawChocoboRacingOptions);
+        SaucyTheme.DrawSection(GamesStrings.RaceSettings, null, DrawChocoboRaceSettings);
+        SaucyTheme.DrawSection(GamesStrings.Pacing, null, DrawChocoboRacePacing);
+        SaucyTheme.DrawSection(GamesStrings.Items, null, DrawChocoboRaceItems);
+        SaucyTheme.DrawSection(GamesStrings.Abilities, null, DrawChocoboRaceAbilities);
         if (C.ShowDebugUi)
         {
-            SaucyTheme.DrawCard("Debug", null, DrawChocoboRaceDebug);
+            SaucyTheme.DrawSection("Debug", null, DrawChocoboRaceDebug);
         }
     }
 
@@ -85,7 +85,7 @@ public partial class PluginUI
 
         DrawRaceCount();
         var winsOnly = RaceCfg.WinsOnly;
-        if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly))
+        if (Widgets.CheckRow(GamesStrings.CountWinsOnly, ref winsOnly))
         {
             RaceCfg.WinsOnly = winsOnly;
             C.Save();
@@ -143,7 +143,7 @@ public partial class PluginUI
         }
 
         var freeLane = RaceCfg.FreeLane;
-        if (Widgets.SwitchRow(GamesStrings.NoPreferredLane, ref freeLane))
+        if (Widgets.CheckRow(GamesStrings.NoPreferredLane, ref freeLane))
         {
             RaceCfg.FreeLane = freeLane;
             C.Save();
@@ -199,6 +199,17 @@ public partial class PluginUI
         if (!RaceCfg.UseAbilities)
         {
             return;
+        }
+
+        using (ImRaii.Disabled(RaceCfg.ExcludedAbilities.Contains(ChocoboRaceDriver.SuperSprintAbility)))
+        {
+            var sprintAtStart = RaceCfg.SuperSprintAtStart;
+            var superSprint = Svc.Data.GetExcelSheet<ChocoboRaceAbility>().GetRow(ChocoboRaceDriver.SuperSprintAbility).Name.ToString();
+            if (Widgets.CheckRow(Loc.Format(GamesStrings.UseXAtTheStart, superSprint), ref sprintAtStart, GamesStrings.UseXAtTheStartHelp))
+            {
+                RaceCfg.SuperSprintAtStart = sprintAtStart;
+                C.Save();
+            }
         }
 
         using var table = ImRaii.Table("###SaucyRaceAbilities", 3);

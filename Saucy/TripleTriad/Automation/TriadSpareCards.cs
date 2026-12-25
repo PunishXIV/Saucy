@@ -321,6 +321,11 @@ internal static unsafe class TriadSpareCards
 
     private static void TickTrip()
     {
+        if (MappingTheRealm.IsWaitingForMap())
+        {
+            deadlineUtc = DateTime.UtcNow.AddMinutes(LimitMinutes);
+        }
+
         if (DateTime.UtcNow > deadlineUtc)
         {
             Finish(ChatStrings.CouldNotReachTheTripleTriadTrader);

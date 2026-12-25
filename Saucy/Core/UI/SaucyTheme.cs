@@ -16,9 +16,6 @@ internal static class SaucyTheme
     public static Vector4 SectionTitle => Theme.Colors.Accent.Heading;
     public static Vector4 BodyText => Theme.Colors.Text;
     public static Vector4 BodyTextAccent => Theme.Colors.Accent.Bright;
-    public static Vector4 MenuSelected => Theme.Colors.Control;
-    public static Vector4 MenuHovered => Theme.Colors.Panel;
-    public static Vector4 MenuRunning => Theme.Colors.Accent.Main with { W = 0.25f };
     public static Vector4 TextMutedColor => Theme.Colors.Muted;
 
     public static void TextMuted(string text) => ImGui.TextColored(TextMutedColor, text);
@@ -37,24 +34,16 @@ internal static class SaucyTheme
         ImGui.TextWrapped(text);
     }
 
-    public static void DrawCard(string? name, string? subtitle, Action body)
+    public static void DrawSection(string name, string? subtitle, Action body)
     {
-        using var card = Widgets.Card();
-        Widgets.Fit($"###SaucyCard{name}", () =>
+        using var id = ImRaii.PushId(name);
+        using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + Widgets.Available);
+        Widgets.Section(name);
+        if (!string.IsNullOrEmpty(subtitle))
         {
-            if (name != null)
-            {
-                ImGui.TextColored(SectionTitle, name);
-                if (!string.IsNullOrEmpty(subtitle))
-                {
-                    ImGui.SameLine();
-                    ImGui.TextDisabled(subtitle);
-                }
+            ImGui.TextDisabled(subtitle);
+        }
 
-                ImGui.Spacing();
-            }
-
-            body();
-        });
+        body();
     }
 }

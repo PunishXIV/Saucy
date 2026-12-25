@@ -872,4 +872,10 @@
   <data name="ResetLowRatingHelp" xml:space="preserve">
     <value>Checked before the first match and after each one, for all match types. Your rank starts over too; your highest rating is kept.</value>
   </data>
+  <data name="UseXAtTheStart" xml:space="preserve">
+    <value>Use {0} right at the start</value>
+  </data>
+  <data name="UseXAtTheStartHelp" xml:space="preserve">
+    <value>When off, Saucy saves it for the last 20% of the race.</value>
+  </data>
 </root>

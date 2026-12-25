@@ -45,6 +45,7 @@ internal static unsafe class KeyboundBrawlerAutomation
     private const uint QueueNpcBaseId = 1058751;
     private const uint QueueAcceptButtonId = 9;
     private const uint ResultCloseButtonId = 48;
+    private const uint NoKeyboardPromptRowId = 17826;
     private const uint CursedGazeActionId = 49529;
     private const uint SensoryJammerActionId = 49532;
     private const uint SensoryJammerAltActionId = 49702;
@@ -457,6 +458,20 @@ internal static unsafe class KeyboundBrawlerAutomation
                 }
 
                 BrawlerStatus = "Confirming queue prompt";
+                return;
+            }
+
+            if (SelectYesnoHelper.TryGetVisible(out var warning) &&
+                SelectYesnoHelper.MatchesText(SelectYesnoHelper.GetPromptText(warning),
+                    Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRow(NoKeyboardPromptRowId).Text))
+            {
+                queueRetryAt = now + 5000;
+                if (EzThrottler.Throttle("Saucy.KeyboundBrawler.KeyboardYesno", 1000))
+                {
+                    SelectYesnoHelper.PressYes(warning);
+                }
+
+                BrawlerStatus = "Confirming keyboard warning";
                 return;
             }
 

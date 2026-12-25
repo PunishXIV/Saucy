@@ -49,19 +49,19 @@ internal static class TriadSettingsUi
     {
         DraftMatchCount = Math.Max(1, C.TriadMatchCount);
 
-        SaucyTheme.DrawCard(TriadStrings.RunMode, null, DrawRunModeBody);
-        SaucyTheme.DrawCard(GamesStrings.CardTour, null, DrawCardTourBody);
-        SaucyTheme.DrawCard(GamesStrings.OpenTournament, null, DrawTournamentBody);
-        SaucyTheme.DrawCard(GamesStrings.BattlehallCup, null, DrawBattlehallCupBody);
-        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawOptionsBody);
-        SaucyTheme.DrawCard(TriadStrings.Notifications, null, DrawNotificationsBody);
-        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawDependencies);
+        SaucyTheme.DrawSection(TriadStrings.RunMode, null, DrawRunModeBody);
+        SaucyTheme.DrawSection(GamesStrings.CardTour, null, DrawCardTourBody);
+        SaucyTheme.DrawSection(GamesStrings.OpenTournament, null, DrawTournamentBody);
+        SaucyTheme.DrawSection(GamesStrings.BattlehallCup, null, DrawBattlehallCupBody);
+        SaucyTheme.DrawSection(GamesStrings.Options, null, DrawOptionsBody);
+        SaucyTheme.DrawSection(TriadStrings.Notifications, null, DrawNotificationsBody);
+        SaucyTheme.DrawSection(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawDependencies);
     }
 
     public static void DrawDeck()
     {
-        SaucyTheme.DrawCard(TriadStrings.Deck, null, DrawDeckBody);
-        SaucyTheme.DrawCard(CoreStrings.Cache, null, TriadCacheSettingsUi.Draw);
+        SaucyTheme.DrawSection(TriadStrings.Deck, null, DrawDeckBody);
+        SaucyTheme.DrawSection(CoreStrings.Cache, null, TriadCacheSettingsUi.Draw);
     }
 
     private static void DrawTournamentBody()
@@ -167,14 +167,14 @@ internal static class TriadSettingsUi
     private static void DrawOptionsBody()
     {
         var autoOpen = C.OpenAutomatically;
-        if (Widgets.SwitchRow(TriadStrings.OpenWindowWhenChallengingAnNPC, ref autoOpen))
+        if (Widgets.CheckRow(TriadStrings.OpenWindowWhenChallengingAnNPC, ref autoOpen))
         {
             C.OpenAutomatically = autoOpen;
             C.Save();
         }
 
         var collectionUi = C.CollectionUiEnabled;
-        if (Widgets.SwitchRow(TriadStrings.GoldSaucerCardSearchPanels, ref collectionUi, TriadStrings.ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd))
+        if (Widgets.CheckRow(TriadStrings.GoldSaucerCardSearchPanels, ref collectionUi, TriadStrings.ShowsASearchableCardListBesideTheGoldSaucerCardUIIncludingEd))
         {
             C.CollectionUiEnabled = collectionUi;
             C.Save();
@@ -225,7 +225,7 @@ internal static class TriadSettingsUi
     {
         using var indent = ImRaii.PushIndent();
         var showOptimizerChatSpam = C.ShowOptimizerChatSpam;
-        if (Widgets.SwitchRow(TriadStrings.ShowDeckAutomationMessagesInChat, ref showOptimizerChatSpam, TriadStrings.ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI))
+        if (Widgets.CheckRow(TriadStrings.ShowDeckAutomationMessagesInChat, ref showOptimizerChatSpam, TriadStrings.ShowsSaucyDeckOptimizerDeckSelectionAndProfileWriteMessagesI))
         {
             C.ShowOptimizerChatSpam = showOptimizerChatSpam;
             C.Save();
@@ -235,14 +235,14 @@ internal static class TriadSettingsUi
         DrawDeckOptimizerTimeout();
 
         var skipBeatenOrCompleted = C.SkipOptimizedDeckForBeatenOrCompletedNpcs;
-        if (Widgets.SwitchRow(TriadStrings.SkipBeatenOrCompletedNPCs, ref skipBeatenOrCompleted, TriadStrings.DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB))
+        if (Widgets.CheckRow(TriadStrings.SkipBeatenOrCompletedNPCs, ref skipBeatenOrCompleted, TriadStrings.DonTStartABackgroundDeckBuildWhenYouTargetAnNPCYouVeAlreadyB))
         {
             C.SkipOptimizedDeckForBeatenOrCompletedNpcs = skipBeatenOrCompleted;
             C.Save();
         }
 
         var pauseForQuestionable = C.PauseOptimizedDeckBuildWhileQuestionable;
-        if (Widgets.SwitchRow(TriadStrings.PauseWhileQuestionableIsRunning, ref pauseForQuestionable, TriadStrings.PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc))
+        if (Widgets.CheckRow(TriadStrings.PauseWhileQuestionableIsRunning, ref pauseForQuestionable, TriadStrings.PausesBackgroundDeckBuildsWhileQuestionableQstIsQuestingMatc))
         {
             C.PauseOptimizedDeckBuildWhileQuestionable = pauseForQuestionable;
             C.Save();
@@ -330,17 +330,18 @@ internal static class TriadSettingsUi
             }
 
             var deckSource = C.AlwaysBuildOptimizedDeck ? 2 : C.UseCachedOptimizedDeckIfAvailable ? 1 : 0;
-            var picked = deckSource;
-            ImGui.RadioButton($"{TriadStrings.ProfileDecksOnly}###SaucyDeckSource0", ref picked, 0);
-            ImGui.RadioButton($"{TriadStrings.UseCachedDeckIfAvailable}###SaucyDeckSource1", ref picked, 1);
-            Widgets.HelpMarker(TriadStrings.AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx);
-            ImGui.RadioButton($"{TriadStrings.BuildOptimizedDeck}###SaucyDeckSource2", ref picked, 2);
-            Widgets.HelpMarker(
+            DrawDeckSource(TriadStrings.ProfileDecksOnly, 0, null);
+            DrawDeckSource(TriadStrings.UseCachedDeckIfAvailable, 1, TriadStrings.AtMatchPrepLoadsAMatchingCachedDeckIntoProfileSlot5WhenOneEx);
+            DrawDeckSource(TriadStrings.BuildOptimizedDeck, 2,
                 Loc.Format(TriadStrings.AtMatchPrepBuildsADeckFromYourOwnedCardsWhenNoValidCacheOrEx,
                     TriadOptimizedDeckCacheStore.RebuildAfterNewCardCount));
-            if (picked != deckSource)
+
+            void DrawDeckSource(string label, int source, string? help)
             {
-                SetDeckSource(deckSource, picked);
+                if (Widgets.Radio(label, deckSource == source, help) && deckSource != source)
+                {
+                    SetDeckSource(deckSource, source);
+                }
             }
 
             if (C.AlwaysBuildOptimizedDeck)
@@ -426,7 +427,7 @@ internal static class TriadSettingsUi
             TriadStrings.ChooseWhenSaucyStopsPlayingOnPluginLoadNoOptionIsSelectedAnd);
         ImGui.Dummy(new(0, 4));
 
-        if (ImGui.RadioButton(TriadStrings.FixedMatchCount, TriadRunSession.PlayXTimes))
+        if (Widgets.Radio(TriadStrings.FixedMatchCount, TriadRunSession.PlayXTimes))
         {
             CommitDraftMatchCount();
             TriadRunSession.ApplyRunMode(TriadRunMode.PlayXTimes, matchCount: DraftMatchCount);
@@ -438,7 +439,7 @@ internal static class TriadSettingsUi
             DrawMatchCount();
 
             var winsOnly = C.TriadWinsOnly;
-            if (Widgets.SwitchRow(GamesStrings.CountWinsOnly, ref winsOnly))
+            if (Widgets.CheckRow(GamesStrings.CountWinsOnly, ref winsOnly))
             {
                 C.TriadWinsOnly = winsOnly;
                 C.Save();
@@ -450,12 +451,12 @@ internal static class TriadSettingsUi
             ImGui.TextDisabled(Loc.Format(C.TriadWinsOnly ? GamesStrings.WinsLeftThisSessionX : TriadStrings.MatchesLeftThisSessionX, remaining));
         }
 
-        if (ImGui.RadioButton(TriadStrings.StopAfterFirstCardDrop, TriadRunSession.PlayUntilCardDrops))
+        if (Widgets.Radio(TriadStrings.StopAfterFirstCardDrop, TriadRunSession.PlayUntilCardDrops))
         {
             TriadRunSession.ApplyRunMode(TriadRunMode.PlayUntilAnyCard);
         }
 
-        if (ImGui.RadioButton(TriadStrings.FarmAllNPCCardsOnce, TriadRunSession.PlayUntilAllCardsDropOnce))
+        if (Widgets.Radio(TriadStrings.FarmAllNPCCardsOnce, TriadRunSession.PlayUntilAllCardsDropOnce))
         {
             TriadRunSession.ApplyRunMode(TriadRunMode.PlayUntilAllCards, TriadRunTarget.Resolve());
         }
@@ -496,7 +497,7 @@ internal static class TriadSettingsUi
             }
 
             var onlyUnobtained = C.OnlyUnobtainedCards;
-            if (Widgets.SwitchRow(TriadStrings.MissingCardsOnly, ref onlyUnobtained))
+            if (Widgets.CheckRow(TriadStrings.MissingCardsOnly, ref onlyUnobtained))
             {
                 C.OnlyUnobtainedCards = onlyUnobtained;
                 C.Save();
@@ -567,7 +568,7 @@ internal static class TriadSettingsUi
     private static void DrawNotificationsBody()
     {
         var playSound = C.PlaySound;
-        if (Widgets.SwitchRow(TriadStrings.PlaySoundWhenRunCompletes, ref playSound))
+        if (Widgets.CheckRow(TriadStrings.PlaySoundWhenRunCompletes, ref playSound))
         {
             C.PlaySound = playSound;
             C.Save();

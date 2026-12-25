@@ -216,6 +216,9 @@
   <data name="TheMooglesPaw" xml:space="preserve">
     <value>모그리 캐처</value>
   </data>
+  <data name="PreparingTheZoneMapX" xml:space="preserve">
+    <value>MappingTheRealm이 이 지역의 지도를 준비하는 중: {0}%</value>
+  </data>
   <data name="ThemeTooltip" xml:space="preserve">
     <value>{0} 테마</value>
   </data>

@@ -7,6 +7,7 @@ using PunishLib.ImGuiMethods;
 using Saucy.Arcade;
 using Saucy.ChocoboRacing;
 using Saucy.Framework;
+using Saucy.IPC;
 using Saucy.Resources.Core;
 using Saucy.Resources.Triad;
 using System;
@@ -19,10 +20,9 @@ namespace Saucy;
 public unsafe partial class PluginUI : ThemedWindow
 {
     private const long DeltaVisibleMs = 30_000;
+    private const long MapProgressDelayMs = 2_000;
 
     private const string KagekazuKofiUrl = "https://ko-fi.com/kagekazu";
-
-    private const float NarrowWidth = 480f;
 
     private static readonly Page[] Pages =
     [
@@ -94,7 +94,9 @@ public unsafe partial class PluginUI : ThemedWindow
 
     private static int _lastMgp = -1;
     private static long _lastMgpIncreaseMs;
+    private long _mapBuildingSinceMs;
     private BannerInfo _banner;
+    private readonly SideMenu _menu = new("saucy") { NarrowWidth = 480f };
     private NavItem _selectedNav = NavItem.Home;
 
     public PluginUI() : base("Saucy###SaucyWindow")
@@ -173,23 +175,9 @@ public unsafe partial class PluginUI : ThemedWindow
 
     protected override void DrawContent()
     {
-        var avail = ImGui.GetContentRegionAvail();
-        var scale = ImGuiHelpers.GlobalScale;
-        var narrow = avail.X < NarrowWidth * scale;
-        var iconsOnly = narrow || C.MenuCollapsed;
+        DrawMenu();
 
-        using (ImRaii.PushColor(ImGuiCol.ChildBg, ImGui.GetStyle().Colors[(int)ImGuiCol.TitleBg]))
-        using (var menu = ImRaii.Child("##Menu", new((iconsOnly ? 46f : 168f) * scale, avail.Y), true, ImGuiWindowFlags.NoScrollbar))
-        {
-            if (menu)
-            {
-                DrawMenu(iconsOnly, narrow);
-            }
-        }
-
-        ImGui.SameLine();
-
-        using (var panel = ImRaii.Child("##Panel", new(0, avail.Y), false))
+        using (var panel = ImRaii.Child("##Panel", Vector2.Zero, false))
         {
             if (panel)
             {
@@ -204,6 +192,7 @@ public unsafe partial class PluginUI : ThemedWindow
                     DrawPageHeader(page);
                 }
 
+                DrawMapProgress();
                 using var body = ImRaii.Child($"##Page{page.Item}", Vector2.Zero, false);
                 if (body)
                 {
@@ -215,73 +204,51 @@ public unsafe partial class PluginUI : ThemedWindow
         DrawTitleBarVersion(TitleBarButtons.Count, AllowPinning || AllowClickthrough);
     }
 
-    private static bool IsVisible(Page page) =>
-        C.ShowDebugUi || page.Item != NavItem.Debug;
-
-    private void DrawMenu(bool iconsOnly, bool narrow)
+    private void DrawMapProgress()
     {
-        using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(4f, 2f) * ImGuiHelpers.GlobalScale);
-        var pages = Pages.Where(IsVisible).ToArray();
-        var rowHeight = MenuRowHeight(pages, iconsOnly, narrow);
-        var group = "";
-        foreach (var page in pages)
+        if (MappingTheRealm.MapProgress is not { } progress)
         {
-            if (page.Group != group)
-            {
-                group = page.Group;
-                ImGui.Dummy(new(0, 4));
-                if (iconsOnly)
-                {
-                    ImGui.Separator();
-                }
-                else
-                {
-                    ImGui.TextColored(SaucyTheme.TextMutedColor, Loc.T(group));
-                }
-            }
-
-            if (SaucyWidgets.MenuRow($"##Menu{page.Item}", page.Icon, Loc.T(page.Label), _selectedNav == page.Item, iconsOnly, rowHeight,
-                    page.Switch?.IsOn() == true))
-            {
-                _selectedNav = page.Item;
-            }
+            _mapBuildingSinceMs = 0;
+            return;
         }
 
-        if (narrow)
+        if (_mapBuildingSinceMs == 0)
+        {
+            _mapBuildingSinceMs = Environment.TickCount64;
+        }
+
+        if (Environment.TickCount64 - _mapBuildingSinceMs < MapProgressDelayMs)
         {
             return;
         }
 
-        ImGui.Separator();
-        if (SaucyWidgets.MenuRow("##MenuCollapse",
-                C.MenuCollapsed ? FontAwesomeIcon.AngleDoubleRight : FontAwesomeIcon.AngleDoubleLeft,
-                Loc.T(C.MenuCollapsed ? "Expand menu" : "Collapse menu"), false, iconsOnly, rowHeight))
+        ImGui.TextUnformatted(Loc.Format(CoreStrings.PreparingTheZoneMapX, (int)(progress * 100)));
+        Widgets.Bar(progress, Widgets.Available, Theme.Colors.Accent.Main);
+        ImGui.Spacing();
+    }
+
+    private static bool IsVisible(Page page) =>
+        C.ShowDebugUi || page.Item != NavItem.Debug;
+
+    private void DrawMenu()
+    {
+        var pages = Pages.Where(IsVisible)
+            .Select(static page => new MenuPage(Loc.T(page.Group), page.Item.ToString(), Loc.T(page.Label), page.Icon, page.Switch?.IsOn() == true))
+            .ToArray();
+        var selected = _selectedNav.ToString();
+        _menu.Collapsed = C.MenuCollapsed;
+        _menu.Draw(pages, ref selected, new("", "", "", Loc.T("Collapse menu"), Loc.T("Expand menu")));
+        _selectedNav = Enum.Parse<NavItem>(selected);
+        if (_menu.Collapsed != C.MenuCollapsed)
         {
-            C.MenuCollapsed = !C.MenuCollapsed;
+            C.MenuCollapsed = _menu.Collapsed;
             C.Save();
         }
     }
 
-    private static float MenuRowHeight(Page[] pages, bool iconsOnly, bool narrow)
-    {
-        var lineHeight = ImGui.GetTextLineHeight();
-        var spacing = ImGui.GetStyle().ItemSpacing.Y;
-        var groups = pages.Select(static page => page.Group).Where(static group => group.Length > 0).Distinct().Count();
-        var headers = groups * (4f + (iconsOnly ? 1f : lineHeight) + spacing * 2f);
-        var rows = pages.Length;
-        if (!narrow)
-        {
-            headers += 1f + spacing;
-            rows++;
-        }
-
-        var fit = (ImGui.GetContentRegionAvail().Y + spacing - headers) / rows - spacing;
-        return Math.Clamp(MathF.Floor(fit), lineHeight, 26f * ImGuiHelpers.GlobalScale);
-    }
-
     private static float PageTitleWidth(Page page)
     {
-        var titleWidth = ImGui.CalcTextSize(Loc.T(page.Label)).X * 1.25f;
+        var titleWidth = Widgets.TitleWidth(Loc.T(page.Label));
         if (page.Switch != null)
         {
             titleWidth += (34f * ImGuiHelpers.GlobalScale) + ImGui.GetFontSize() + (ImGui.GetStyle().ItemSpacing.X * 2f);
@@ -309,9 +276,7 @@ public unsafe partial class PluginUI : ThemedWindow
 
     private static void DrawPageHeader(Page page)
     {
-        ImGui.SetWindowFontScale(1.25f);
-        ImGui.TextColored(SaucyTheme.SectionTitle, Loc.T(page.Label));
-        ImGui.SetWindowFontScale(1f);
+        Widgets.Title(Loc.T(page.Label), SaucyTheme.SectionTitle);
 
         if (page.Switch is { } gameSwitch)
         {

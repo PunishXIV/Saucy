@@ -203,6 +203,9 @@
   <data name="ChocoboBreeding" xml:space="preserve">
     <value>陆行鸟繁殖</value>
   </data>
+  <data name="PreparingTheZoneMapX" xml:space="preserve">
+    <value>MappingTheRealm 正在准备此区域的地图：{0}%</value>
+  </data>
   <data name="ThemeTooltip" xml:space="preserve">
     <value>{0} 主题</value>
   </data>

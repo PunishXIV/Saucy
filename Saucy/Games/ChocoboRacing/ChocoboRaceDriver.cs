@@ -75,6 +75,7 @@ internal static unsafe class ChocoboRaceDriver
     private const uint Tireless = 631;
     private const uint Frenzied = 632;
     private const uint SuperSprint = 1058;
+    public const uint SuperSprintAbility = 58;
     private const int SprintBoost = 2;
     private static readonly uint[] Enfeebled = [Heavy, Frenzied, 633, 634, 635]; // Lamed, Silenced, Distracted
 
@@ -196,6 +197,10 @@ internal static unsafe class ChocoboRaceDriver
         else
         {
             StopSteering();
+            if (Cfg.SuperSprintAtStart)
+            {
+                UseHotbar(lanes, SuperSprintAbility);
+            }
         }
 
         Wanted.Clear();
@@ -673,7 +678,7 @@ internal static unsafe class ChocoboRaceDriver
         return best >= 0 ? best : panelLane * 2 <= last ? last : 0;
     }
 
-    private static void UseHotbar(List<List<Vector3>> lanes)
+    private static void UseHotbar(List<List<Vector3>> lanes, uint onlyAbility = 0)
     {
         var hotbars = RaptureHotbarModule.Instance();
         if (hotbars == null || Player.IsAnimationLocked || !ChocoboRaceReader.TryGetLocalRacer(out var racer))
@@ -697,6 +702,11 @@ internal static unsafe class ChocoboRaceDriver
 
             var isItem = slot.CommandType == RaptureHotbarModule.HotbarSlotType.ChocoboRaceItem;
             var isAbility = slot.CommandType == RaptureHotbarModule.HotbarSlotType.ChocoboRaceAbility;
+            if (onlyAbility != 0 && (!isAbility || slot.CommandId != onlyAbility))
+            {
+                continue;
+            }
+
             if (isItem
                     ? Cfg.ExcludedItems.Contains(slot.CommandId) || (!isChestAhead && !ShouldUseItem(slot.CommandId, racer))
                     : !isAbility || !Cfg.UseAbilities || Cfg.ExcludedAbilities.Contains(slot.CommandId) || !ShouldUseAbility(slot.CommandId, racer))
@@ -736,7 +746,7 @@ internal static unsafe class ChocoboRaceDriver
             >= 13 and <= 15 => ChocoboRaceReader.HasStatus(racer, Frenzied) || stamina < 60,
             >= 16 and <= 18 or >= 22 and <= 27 or >= 48 and <= 50 or >= 55 and <= 57 => RivalsWithin(CrowdRange) >= 1,
             >= 19 and <= 21 or >= 52 and <= 54 => ChocoboRaceReader.GetPlace(racer) > 1,
-            58 => progress > 80,
+            SuperSprintAbility => Cfg.SuperSprintAtStart || progress > 80,
             _ => true
         };
     }

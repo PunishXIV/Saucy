@@ -281,7 +281,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         }
         else if (Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] ||
                  ChocoboRacingSession.IsInRace || MahjongSession.IsInMatch || TriadUiState.IsBoardVisible() ||
-                 (!isEnding && OwnsBreeding && StableErrand.IsRunning) ||
+                 (!isEnding && ((OwnsBreeding && StableErrand.IsRunning) || MappingTheRealm.IsWaitingForMap())) ||
                  (BetweenGatesList.GetMachine(current.Game) is { } machine && GoldSaucerArcadeFakeBreak.IsActive(machine)))
         {
             lastAliveUtc = DateTime.UtcNow;

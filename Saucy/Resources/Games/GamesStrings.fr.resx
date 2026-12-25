@@ -872,4 +872,10 @@
   <data name="ResetLowRatingHelp" xml:space="preserve">
     <value>Vérifié avant la première partie et après chacune, pour tous les types de parties. Votre rang repart aussi de zéro ; votre meilleure cote est conservée.</value>
   </data>
+  <data name="UseXAtTheStart" xml:space="preserve">
+    <value>Utiliser {0} dès le départ</value>
+  </data>
+  <data name="UseXAtTheStartHelp" xml:space="preserve">
+    <value>Si désactivé, Saucy la garde pour les derniers 20 % de la course.</value>
+  </data>
 </root>

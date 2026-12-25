@@ -228,7 +228,8 @@ internal static class TriadCardTour
     private static void TickReach(GameNpcInfo npcInfo)
     {
         var isHallNpc = TriadBattleHall.IsBattleHallNpc(npcInfo);
-        if ((Svc.Condition[ConditionFlag.BoundByDuty56] && !TriadBattlehallDoor.IsInside) || (!isHallNpc && DutyConfirmHelper.IsQueued()))
+        if ((Svc.Condition[ConditionFlag.BoundByDuty56] && !TriadBattlehallDoor.IsInside) || (!isHallNpc && DutyConfirmHelper.IsQueued()) ||
+            MappingTheRealm.IsWaitingForMap())
         {
             SetDeadline(ReachMinutes);
             return;
@@ -281,7 +282,7 @@ internal static class TriadCardTour
 
         if (TriadRunSession.ModuleEnabled || TriadMapNavigation.IsNavigationActive)
         {
-            if (TriadUiState.IsBoardVisible() || TriadRun.OptimizerInProgress)
+            if (TriadUiState.IsBoardVisible() || TriadRun.OptimizerInProgress || MappingTheRealm.IsWaitingForMap())
             {
                 SetDeadline(StallMinutes);
             }

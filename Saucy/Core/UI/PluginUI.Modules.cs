@@ -57,7 +57,7 @@ public unsafe partial class PluginUI
 
     private static void DrawSliceIsRightPanel()
     {
-        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
+        SaucyTheme.DrawSection(GamesStrings.Options, null, () =>
         {
             ImGui.TextWrapped(GamesStrings.DrawsSliceAndAoEMarkersDuringTheGATE);
             var autoMove = C.GoldSaucerGates.SliceIsRightAutoMovement;
@@ -73,12 +73,12 @@ public unsafe partial class PluginUI
             }
         });
 
-        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawSliceIsRightDependencies);
+        SaucyTheme.DrawSection(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawSliceIsRightDependencies);
     }
 
     private static void DrawWindBlowsPanel()
     {
-        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
+        SaucyTheme.DrawSection(GamesStrings.Options, null, () =>
         {
             ImGui.TextWrapped(GamesStrings.ShowsTheStatisticalSafeSpotDuringTheGATE);
             var autoMove = C.GoldSaucerGates.WindBlowsAutoMovement;
@@ -94,17 +94,17 @@ public unsafe partial class PluginUI
             }
         });
 
-        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawWindBlowsDependencies);
+        SaucyTheme.DrawSection(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, DrawWindBlowsDependencies);
     }
 
     private static void DrawAirForcePanel() =>
-        SaucyTheme.DrawCard(GamesStrings.Options, null, static () => ImGui.TextWrapped(
+        SaucyTheme.DrawSection(GamesStrings.Options, null, static () => ImGui.TextWrapped(
             GamesStrings.RunsAutomaticallyWhenEnabledPlaysTheAirForceOneRideShootingM));
 
     private static void DrawKeyboundBrawlerPanel()
     {
-        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawKeyboundBrawlerPanelBody);
-        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, static () =>
+        SaucyTheme.DrawSection(GamesStrings.Options, null, DrawKeyboundBrawlerPanelBody);
+        SaucyTheme.DrawSection(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, static () =>
             DrawWalkingDependencies(GamesStrings.OptionalPluginsForWalkingToTheEntryNPCAlsoUsedBySaucyBrawlerGo, GamesStrings.WalksYouToTheKeyboundBrawlerEntryNPC));
     }
 
@@ -118,7 +118,7 @@ public unsafe partial class PluginUI
     private static void DrawKeyboundBrawlerPanelBody()
     {
         var openAutomatically = C.KeyboundBrawlerOpenAutomatically;
-        if (Widgets.SwitchRow(GamesStrings.OpenWindowWhenAMatchStarts, ref openAutomatically))
+        if (Widgets.CheckRow(GamesStrings.OpenWindowWhenAMatchStarts, ref openAutomatically))
         {
             C.KeyboundBrawlerOpenAutomatically = openAutomatically;
             C.Save();
@@ -176,7 +176,7 @@ public unsafe partial class PluginUI
         var stopAtCap = C.KeyboundBrawlerStopAtMgcCap;
         var inventory = InventoryManager.Instance();
         var owned = inventory == null ? null : $"({inventory->GetInventoryItemCount(KeyboundBrawlerAutomation.MgcItemId, false, false, false)})";
-        if (Widgets.SwitchRow(Loc.Format(GamesStrings.StopAtTheMGCCapOfX, KeyboundBrawlerAutomation.MgcCap), ref stopAtCap, warning: owned))
+        if (Widgets.CheckRow(Loc.Format(GamesStrings.StopAtTheMGCCapOfX, KeyboundBrawlerAutomation.MgcCap), ref stopAtCap, warning: owned))
         {
             C.KeyboundBrawlerStopAtMgcCap = stopAtCap;
             C.Save();
@@ -192,7 +192,7 @@ public unsafe partial class PluginUI
     private static void DrawBrawlerMatchCount()
     {
         var playXTimes = C.KeyboundBrawlerPlayXTimes;
-        if (Widgets.SwitchRow(TriadStrings.FixedMatchCount, ref playXTimes))
+        if (Widgets.CheckRow(TriadStrings.FixedMatchCount, ref playXTimes))
         {
             C.KeyboundBrawlerPlayXTimes = playXTimes;
             C.Save();
@@ -212,13 +212,13 @@ public unsafe partial class PluginUI
     }
 
     private static void DrawMiniCactpotPanel() =>
-        SaucyTheme.DrawCard(GamesStrings.Options, null, static () => ImGui.TextWrapped(
+        SaucyTheme.DrawSection(GamesStrings.Options, null, static () => ImGui.TextWrapped(
             GamesStrings.PlaysMiniCactpotAutomaticallyWhenYouOpenTheDailyScratcherAtT));
 
     private static void DrawJumboCactpotPanel()
     {
-        SaucyTheme.DrawCard(GamesStrings.Options, null, DrawJumboCactpotPanelBody);
-        SaucyTheme.DrawCard(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, static () =>
+        SaucyTheme.DrawSection(GamesStrings.Options, null, DrawJumboCactpotPanelBody);
+        SaucyTheme.DrawSection(TriadStrings.Dependencies, TriadStrings.OptionalIntegrations, static () =>
             DrawWalkingDependencies(GamesStrings.OptionalPluginsForWalkingToTheBrokerAlsoUsedBySaucyJumboGo, GamesStrings.WalksYouToTheJumboCactpotBroker));
     }
 
@@ -230,14 +230,14 @@ public unsafe partial class PluginUI
         ImGui.TextUnformatted(GamesStrings.NumberSelection);
         var numberMode = C.JumboCactpot.NumberMode;
         var save = false;
-        if (ImGui.RadioButton($"{GamesStrings.Random}###SaucyJumboNumbersRandom", numberMode == JumboCactpotNumberMode.Random))
+        if (Widgets.Radio(GamesStrings.Random, numberMode == JumboCactpotNumberMode.Random))
         {
             numberMode = JumboCactpotNumberMode.Random;
             save = true;
         }
 
         ImGui.SameLine();
-        if (ImGui.RadioButton($"{GamesStrings.SpecificNumbers}###SaucyJumboNumbersSpecific", numberMode == JumboCactpotNumberMode.Specific))
+        if (Widgets.Radio(GamesStrings.SpecificNumbers, numberMode == JumboCactpotNumberMode.Specific))
         {
             numberMode = JumboCactpotNumberMode.Specific;
             save = true;

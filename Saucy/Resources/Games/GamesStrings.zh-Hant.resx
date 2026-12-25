@@ -872,4 +872,10 @@
   <data name="ResetLowRatingHelp" xml:space="preserve">
     <value>在第一場對局前和每場對局後檢查，適用於所有對局類型。段位也會重新開始，最高評分會保留。</value>
   </data>
+  <data name="UseXAtTheStart" xml:space="preserve">
+    <value>開局立即使用{0}</value>
+  </data>
+  <data name="UseXAtTheStartHelp" xml:space="preserve">
+    <value>關閉時，Saucy 會留到比賽最後 20% 再用。</value>
+  </data>
 </root>

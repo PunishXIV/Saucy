@@ -34,14 +34,14 @@ public unsafe partial class MinerManager
             GoldSaucerArcadeMachine.Miner,
             GamesStrings.RunsAutomaticallyWhenEnabledAtTheFinerMinerMachine);
 
-        SaucyTheme.DrawCard(GamesStrings.Options, null, () =>
+        SaucyTheme.DrawSection(GamesStrings.Options, null, () =>
         {
-            Widgets.SwitchRow(GamesStrings.StopAtNextDoubleDown, ref Exit);
+            Widgets.CheckRow(GamesStrings.StopAtNextDoubleDown, ref Exit);
             SaucyTheme.TextDisabledWrapped(GamesStrings.CashesOutAtTheNextDoubleDownAndDisablesAutomationAfterTheRew);
             SaucyTheme.TextDisabledWrapped(GamesStrings.DutyFinderReadyAlsoCashesOutButLeavesAutomationEnabled);
         });
 
-        SaucyTheme.DrawCard(GamesStrings.Tuning, null, () =>
+        SaucyTheme.DrawSection(GamesStrings.Tuning, null, () =>
         {
             ImGui.SetNextItemWidth(120f);
             save |= DrawDifficultyCombo();

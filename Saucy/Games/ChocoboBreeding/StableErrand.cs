@@ -679,7 +679,7 @@ internal static unsafe class StableErrand
             return;
         }
 
-        if (Player.IsMoving)
+        if (Player.IsMoving || MappingTheRealm.IsWaitingForMap())
         {
             progressAt = Environment.TickCount64;
         }

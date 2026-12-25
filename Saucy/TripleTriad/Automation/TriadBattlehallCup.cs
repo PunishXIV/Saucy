@@ -189,6 +189,11 @@ internal static unsafe partial class TriadBattlehallCup
             TickOutside();
         }
 
+        if (step == Step.Entering && MappingTheRealm.IsWaitingForMap())
+        {
+            SetStep(Step.Entering, EnterMinutes);
+        }
+
         if (IsRunning && DateTime.UtcNow > deadlineUtc)
         {
             GiveUp();

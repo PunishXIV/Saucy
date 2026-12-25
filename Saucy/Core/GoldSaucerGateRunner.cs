@@ -21,6 +21,7 @@ internal static unsafe partial class GoldSaucerGateRunner
     private const int GateBeforeTournamentSeconds = 600; // longest GATE play time plus the walk back
     private const int BellTripMinSeconds = 600;
     private const int CardTripMinSeconds = 180;
+    private const int TravelMinutes = 2;
     private const int MaxFailedRoutes = 4;
     private const int SlotsAhead = 6;
     private const int PlayingSettleSeconds = 5;
@@ -232,6 +233,11 @@ internal static unsafe partial class GoldSaucerGateRunner
             return;
         }
 
+        if (phase == Phase.Travel && MappingTheRealm.IsWaitingForMap())
+        {
+            deadlineUtc = now.AddMinutes(TravelMinutes);
+        }
+
         if (now >= deadlineUtc && phase != Phase.Resume)
         {
             GiveUpPhase(now);
@@ -279,7 +285,7 @@ internal static unsafe partial class GoldSaucerGateRunner
                     return;
                 }
 
-                deadlineUtc = now.AddMinutes(2);
+                deadlineUtc = now.AddMinutes(TravelMinutes);
                 phase = Phase.Travel;
                 goto case Phase.Travel;
 

@@ -25,8 +25,8 @@ internal static class GoldSaucerRunSettingsUi
 
     public static void Draw(GoldSaucerArcadeMachine machine, string moduleBlurb)
     {
-        SaucyTheme.DrawCard(TriadStrings.RunMode, null, () => DrawRunMode(machine, moduleBlurb));
-        SaucyTheme.DrawCard("AutoRetainer", null, () => DrawAutoRetainerIntegration(machine));
+        SaucyTheme.DrawSection(TriadStrings.RunMode, null, () => DrawRunMode(machine, moduleBlurb));
+        SaucyTheme.DrawSection("AutoRetainer", null, () => DrawAutoRetainerIntegration(machine));
     }
 
     private static void DrawRunMode(GoldSaucerArcadeMachine machine, string moduleBlurb)
@@ -63,7 +63,7 @@ internal static class GoldSaucerRunSettingsUi
     {
         var settings = GoldSaucerArcadeRunSession.GetSettings(machine);
         var playFixedCount = settings.PlayXTimes;
-        if (Widgets.SwitchRow(TriadStrings.FixedMatchCount, ref playFixedCount))
+        if (Widgets.CheckRow(TriadStrings.FixedMatchCount, ref playFixedCount))
         {
             settings.PlayXTimes = playFixedCount;
             if (playFixedCount && settings.MatchCount <= 0)
@@ -91,7 +91,7 @@ internal static class GoldSaucerRunSettingsUi
     public static void DrawMgpStop(MgpStopSettings settings, string id)
     {
         var enabled = settings.Enabled;
-        if (Widgets.SwitchRow(DependenciesStrings.StopWhenMGPReaches, ref enabled))
+        if (Widgets.CheckRow(DependenciesStrings.StopWhenMGPReaches, ref enabled))
         {
             settings.Enabled = enabled;
             C.Save();

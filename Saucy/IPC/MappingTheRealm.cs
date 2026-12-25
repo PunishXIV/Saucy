@@ -7,8 +7,8 @@ namespace Saucy.IPC;
 
 internal static class MappingTheRealm
 {
-    // ApiVersion started over at 1 with this release, so it can't tell the older ones apart.
-    private static readonly Version MinVersion = new(1, 2, 3, 4);
+    // ApiVersion is still 1 in 2.0, so it can't tell the older ones apart.
+    private static readonly Version MinVersion = new(2, 0, 0, 0);
 
     [EzIPC("IsPathing")]
     private static Func<bool> IsPathingRpc = null!;
@@ -21,6 +21,9 @@ internal static class MappingTheRealm
 
     [EzIPC("GetMeshStatus")]
     private static Func<(uint TerritoryId, bool GroundReady, bool FlightReady, bool JumpsReady, bool IsBuilding, float Progress)> GetMeshStatusRpc = null!;
+
+    [EzIPC("GetNavigationStatus")]
+    private static Func<string> GetNavigationStatusRpc = null!;
 
     [EzIPC("GetFloor")]
     private static Func<Vector3, bool, float, Vector3?> GetFloorRpc = null!;
@@ -53,19 +56,25 @@ internal static class MappingTheRealm
         SubscriptionManager.IsInitialized(IPCNames.MappingTheRealm) &&
         ((IsPathingRpc.TryInvoke(out var pathing) && pathing) || IsMoving());
 
+    // MTR waits without a limit for a zone's first map, so time limits on a trip must not run meanwhile.
+    public static bool IsWaitingForMap() =>
+        IsInstalled && GetNavigationStatusRpc.TryInvoke(out var status) && status == "WaitingForMesh";
+
     public static bool ShouldDeferHeavyWork() =>
-        IsInstalled && (IsMeshBuilding() || IsPathfinding());
+        IsMeshBuilding() || (IsInstalled && IsPathfinding());
 
     public static bool ShouldDeferDeckOptimizerWork() =>
-        IsInstalled && (IsMeshBuilding() || IsPathfinding() || IsMoving());
+        IsMeshBuilding() || (IsInstalled && (IsPathfinding() || IsMoving()));
 
     // Walks other plugins start through MTR's old vnavmesh calls only show up here, and MTR refuses a route during one.
     private static bool IsMoving() => IsMovingRpc.TryInvoke(out var moving) && moving;
 
     private static bool IsPathfinding() => IsPathfindingRpc.TryInvoke(out var pathfinding) && pathfinding;
 
-    private static bool IsMeshBuilding() =>
-        GetMeshStatusRpc.TryInvoke(out var status) && status is { IsBuilding: true, GroundReady: false };
+    private static bool IsMeshBuilding() => MapProgress != null;
+
+    public static float? MapProgress =>
+        IsInstalled && GetMeshStatusRpc.TryInvoke(out var status) && status is { IsBuilding: true, GroundReady: false } ? Math.Clamp(status.Progress, 0f, 1f) : null;
 
     public static Vector3? GetReachableFloor(Vector3 position, float radius) =>
         IsInstalled && GetFloorRpc.TryInvoke(position, false, radius, out var floor) ? floor : null;

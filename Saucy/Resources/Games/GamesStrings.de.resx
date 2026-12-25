@@ -872,4 +872,10 @@
   <data name="ResetLowRatingHelp" xml:space="preserve">
     <value>Wird vor der ersten und nach jeder Partie geprüft und gilt für alle Partiearten. Auch dein Rang beginnt von vorn; deine höchste Wertung bleibt erhalten.</value>
   </data>
+  <data name="UseXAtTheStart" xml:space="preserve">
+    <value>{0} direkt beim Start einsetzen</value>
+  </data>
+  <data name="UseXAtTheStartHelp" xml:space="preserve">
+    <value>Wenn aus, hebt Saucy sie für die letzten 20 % des Rennens auf.</value>
+  </data>
 </root>

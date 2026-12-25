@@ -40,18 +40,15 @@ public partial class PluginUI
 
     private void DrawHomeHeader()
     {
-        const float mgpScale = 1.4f;
         var mgp = $"{_banner.Mgp:N0} MGP";
         var spacing = ImGui.GetStyle().ItemSpacing.X;
-        var mgpWidth = ImGui.CalcTextSize(mgp).X * mgpScale;
+        var mgpWidth = Widgets.TitleWidth(mgp);
         var stopWidth = ButtonWidth(CoreStrings.StopAllAutomation);
         var stopRight = Widgets.Available - Widgets.ThemeDotsWidth - spacing;
         DrawThemeDots(mgpWidth);
 
         var start = ImGui.GetCursorPos();
-        ImGui.SetWindowFontScale(mgpScale);
-        ImGui.TextColored(SaucyTheme.SectionTitle, mgp);
-        ImGui.SetWindowFontScale(1f);
+        Widgets.Title(mgp, SaucyTheme.SectionTitle);
         if (mgpWidth + spacing + stopWidth <= stopRight)
         {
             ImGui.SameLine();
@@ -150,10 +147,10 @@ public partial class PluginUI
         var drawList = ImGui.GetWindowDrawList();
         void Text(float x, float y, Vector4 color, string text) => drawList.AddText(new(x, y), ImGui.GetColorU32(color), text);
 
-        drawList.AddRectFilled(min, min + size, ImGui.GetColorU32(isCurrent ? colors.Accent.Main with { W = 0.18f } : colors.Panel), 3f * scale);
+        drawList.AddRectFilled(min, min + size, ImGui.GetColorU32(isCurrent ? colors.Accent.Main with { W = 0.18f } : colors.Panel), 2f * scale);
         if (hovered && canPlay)
         {
-            drawList.AddRectFilled(min, min + size, ImGui.GetColorU32(colors.ControlHover with { W = 0.4f }), 3f * scale);
+            drawList.AddRectFilled(min, min + size, ImGui.GetColorU32(colors.ControlHover with { W = 0.4f }), 2f * scale);
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
         }
 
@@ -176,9 +173,9 @@ public partial class PluginUI
             Text(nameLeft, top + line, colors.Muted, Shorten(current.Countdown, right - nameLeft));
             var barMin = new Vector2(left, top + (line * 2f) + (4f * scale));
             var barMax = new Vector2(right, barMin.Y + barHeight);
-            drawList.AddRectFilled(barMin, barMax, ImGui.GetColorU32(colors.Track), barHeight / 2f);
+            drawList.AddRectFilled(barMin, barMax, ImGui.GetColorU32(colors.Track));
             drawList.AddRectFilled(barMin, barMax with { X = barMin.X + Math.Max(barHeight, (right - left) * Math.Clamp(current.Done, 0f, 1f)) },
-                ImGui.GetColorU32(colors.Accent.Bright), barHeight / 2f);
+                ImGui.GetColorU32(colors.Accent.Bright));
         }
 
         if (hovered && place != row.Gate.Variant.Localized)
@@ -270,7 +267,7 @@ public partial class PluginUI
         var size = new Vector2(tileWidth, padding * 2f + iconSize + labelGap + labelHeight);
 
         var start = ImGui.GetCursorPos();
-        var rounding = 8f * scale;
+        var rounding = 2f * scale;
         for (var index = 0; index < games.Length; index++)
         {
             var (page, on) = games[index];
@@ -282,7 +279,11 @@ public partial class PluginUI
 
             var drawList = ImGui.GetWindowDrawList();
             drawList.AddRectFilled(min, min + size, ImGui.GetColorU32(hovered ? Theme.Colors.Control : Theme.Colors.Panel), rounding);
-            drawList.AddRect(min, min + size, ImGui.GetColorU32(on ? Theme.Colors.Accent.Bright : Theme.Colors.PanelBorder), rounding);
+            if (on)
+            {
+                drawList.AddRect(min, min + size, ImGui.GetColorU32(Theme.Colors.Accent.Bright), rounding);
+            }
+
             Widgets.DrawIconTile(page.Icon, min + new Vector2((size.X - iconSize) / 2f, padding), iconSize, on ? 1f : 0f);
             var top = min.Y + padding + iconSize + labelGap;
             foreach (var line in labels[index])
@@ -293,11 +294,11 @@ public partial class PluginUI
 
             if (on && RunProgress(page.Item) is { } progress)
             {
-                var barMin = new Vector2(min.X + rounding, min.Y + size.Y - (5f * scale));
-                var barMax = new Vector2(min.X + size.X - rounding, barMin.Y + (3f * scale));
-                drawList.AddRectFilled(barMin, barMax, ImGui.GetColorU32(Theme.Colors.Track), 1.5f * scale);
+                var barMin = new Vector2(min.X + padding, min.Y + size.Y - (5f * scale));
+                var barMax = new Vector2(min.X + size.X - padding, barMin.Y + (3f * scale));
+                drawList.AddRectFilled(barMin, barMax, ImGui.GetColorU32(Theme.Colors.Track));
                 drawList.AddRectFilled(barMin, barMax with { X = barMin.X + ((barMax.X - barMin.X) * progress.Done) },
-                    ImGui.GetColorU32(Theme.Colors.Accent.Bright), 1.5f * scale);
+                    ImGui.GetColorU32(Theme.Colors.Accent.Bright));
             }
 
             if (hovered)
@@ -400,7 +401,8 @@ public partial class PluginUI
 
     private static void DrawSettingsPanel()
     {
-        SaucyTheme.DrawCard(CoreStrings.Language, null, DrawLanguageSelector);
-        SaucyTheme.DrawCard(null, null, () => ImGui.TextDisabled(CoreStrings.DesignedByWah));
+        SaucyTheme.DrawSection(CoreStrings.Language, null, DrawLanguageSelector);
+        ImGui.Spacing();
+        ImGui.TextDisabled(CoreStrings.DesignedByWah);
     }
 }

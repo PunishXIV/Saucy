@@ -872,4 +872,10 @@
   <data name="ResetLowRatingHelp" xml:space="preserve">
     <value>最初の対局前と各対局後に確認し、すべての対局種別が対象です。段位も最初からになりますが、最高レートは残ります。</value>
   </data>
+  <data name="UseXAtTheStart" xml:space="preserve">
+    <value>スタート直後に{0}を使う</value>
+  </data>
+  <data name="UseXAtTheStartHelp" xml:space="preserve">
+    <value>オフの場合、Saucyはレースの残り20%まで温存します。</value>
+  </data>
 </root>

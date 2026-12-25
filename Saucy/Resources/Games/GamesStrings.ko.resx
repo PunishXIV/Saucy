@@ -872,4 +872,10 @@
   <data name="ResetLowRatingHelp" xml:space="preserve">
     <value>첫 대국 전과 매 대국 후에 확인하며 모든 대국 종류에 적용됩니다. 단위도 처음부터 시작하지만 최고 레이팅은 유지됩니다.</value>
   </data>
+  <data name="UseXAtTheStart" xml:space="preserve">
+    <value>출발하자마자 {0} 사용</value>
+  </data>
+  <data name="UseXAtTheStartHelp" xml:space="preserve">
+    <value>끄면 Saucy는 경주의 마지막 20%까지 아껴 둡니다.</value>
+  </data>
 </root>

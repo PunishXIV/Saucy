@@ -105,6 +105,7 @@ public sealed partial class Saucy(IDalamudPluginInterface pluginInterface) : IAs
 
         Resources.Localization.Init();
         Theme.SetPunishLook(SaucyLook.Look);
+        Theme.LoadTitleFont(Svc.PluginInterface.UiBuilder);
         Theme.Choice = C.SelectedTheme ?? (C.UseDalamudTheme ? ThemeChoice.Dalamud : ThemeChoice.Punish);
         if (movedToRaceRewards)
         {

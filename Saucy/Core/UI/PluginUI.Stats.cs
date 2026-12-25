@@ -17,23 +17,23 @@ public partial class PluginUI
 
         (var life, var sess) = (C.Stats, C.SessionStats);
 
-        DrawStatsCard(CoreStrings.TripleTriad, TriadHeadline(life), () => DrawTriadRows(life, sess));
-        DrawStatsCard(GamesStrings.OpenTournament,
+        DrawStatsSection(CoreStrings.TripleTriad, TriadHeadline(life), () => DrawTriadRows(life, sess));
+        DrawStatsSection(GamesStrings.OpenTournament,
             life.TournamentsPlayed == 0 ? StatsStrings.NoTournamentsPlayed : Loc.Format(StatsStrings.XTournaments, life.TournamentsPlayed.ToString("N0")),
             () => DrawTournamentRows(life, sess));
-        DrawStatsCard(GamesStrings.BattlehallCup,
+        DrawStatsSection(GamesStrings.BattlehallCup,
             life.CupMatches == 0 ? StatsStrings.NoCupMatchesPlayed : Loc.Format(StatsStrings.XCupMatches, life.CupMatches.ToString("N0")),
             () => DrawCupRows(life, sess));
-        DrawStatsCard(CoreStrings.CuffACur, CuffHeadline(life), () => DrawCuffRows(life, sess));
-        DrawStatsCard(CoreStrings.OutOnALimb, LimbHeadline(life), () => DrawLimbRows(life, sess));
-        DrawStatsCard(Loc.T(ModuleDisplayNames.FinerMiner), MinerHeadline(life), () => DrawMinerRows(life, sess));
+        DrawStatsSection(CoreStrings.CuffACur, CuffHeadline(life), () => DrawCuffRows(life, sess));
+        DrawStatsSection(CoreStrings.OutOnALimb, LimbHeadline(life), () => DrawLimbRows(life, sess));
+        DrawStatsSection(Loc.T(ModuleDisplayNames.FinerMiner), MinerHeadline(life), () => DrawMinerRows(life, sess));
         DrawMachineCard(GoldSaucerArcadeMachine.Striker, static stats => (stats.StrikerGamesPlayed, stats.StrikerMGP));
         DrawMachineCard(GoldSaucerArcadeMachine.Toss, static stats => (stats.TossGamesPlayed, stats.TossMGP));
         DrawMachineCard(GoldSaucerArcadeMachine.Paw, static stats => (stats.PawGamesPlayed, stats.PawMGP));
-        DrawStatsCard(CoreStrings.AirForceOne, AirForceHeadline(life), () => DrawAirForceRows(life, sess));
-        DrawStatsCard(Loc.T(ModuleDisplayNames.KeyboundBrawler), BrawlerHeadline(life), () => DrawBrawlerRows(life, sess));
-        DrawStatsCard(Loc.T(ModuleDisplayNames.ChocoboRacing), ChocoboRacingHeadline(life), () => DrawChocoboRacingRows(life, sess));
-        DrawStatsCard(Loc.T(ModuleDisplayNames.Mahjong),
+        DrawStatsSection(CoreStrings.AirForceOne, AirForceHeadline(life), () => DrawAirForceRows(life, sess));
+        DrawStatsSection(Loc.T(ModuleDisplayNames.KeyboundBrawler), BrawlerHeadline(life), () => DrawBrawlerRows(life, sess));
+        DrawStatsSection(Loc.T(ModuleDisplayNames.ChocoboRacing), ChocoboRacingHeadline(life), () => DrawChocoboRacingRows(life, sess));
+        DrawStatsSection(Loc.T(ModuleDisplayNames.Mahjong),
             life.MahjongMatches == 0 ? StatsStrings.NoGamesPlayed : Loc.Format(StatsStrings.XGames, life.MahjongMatches.ToString("N0")),
             () => DrawMahjongRows(life, sess));
     }
@@ -204,7 +204,7 @@ public partial class PluginUI
     private static void DrawMachineCard(GoldSaucerArcadeMachine machine, Func<Stats, (int Games, int Mgp)> read)
     {
         var (life, sess) = (read(C.Stats), read(C.SessionStats));
-        DrawStatsCard(Loc.T(GoldSaucerArcadeMachineHelper.GetDisplayName(machine)),
+        DrawStatsSection(Loc.T(GoldSaucerArcadeMachineHelper.GetDisplayName(machine)),
             life.Games == 0 ? StatsStrings.NoGamesPlayed : Loc.Format(StatsStrings.XGames, life.Games.ToString("N0")),
             () =>
             {
@@ -369,8 +369,8 @@ public partial class PluginUI
         ImGui.TextColored(color, text);
     }
 
-    private static void DrawStatsCard(string name, string subtitle, Action body) =>
-        SaucyTheme.DrawCard(name, subtitle, body);
+    private static void DrawStatsSection(string name, string subtitle, Action body) =>
+        SaucyTheme.DrawSection(name, subtitle, body);
 
     private static string SessionMgpPerHour(int sessionMgp, double elapsedHours)
     {
