@@ -80,7 +80,7 @@ internal static class JumboCactpotBrokerPath
             return;
         }
 
-        if (ObjectHelper.IsInInteractRange(npc))
+        if (path is not { IsCompleted: false } && ObjectHelper.IsInInteractRange(npc))
         {
             ReleasePath();
 

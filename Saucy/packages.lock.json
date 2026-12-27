@@ -16,9 +16,9 @@
       },
       "ECommons": {
         "type": "Direct",
-        "requested": "[3.2.1.28, )",
-        "resolved": "3.2.1.28",
-        "contentHash": "BV1+/KxqomEGtqiG7HK8u7S5YTalsYtrGn5eA34tW3Eo8yf7TQUPLqr0tKO9UVracfASDHNT5RU6hEa0QF5v2Q=="
+        "requested": "[3.2.1.31, )",
+        "resolved": "3.2.1.31",
+        "contentHash": "WV7KKHls7YcXGjjI7Wa8JsaesWeLfBC/yQTvETQyiR6m50ekmB6UnD98BzCXXt0XpVRJoLctq4xcbchrgwVfng=="
       },
       "NAudio": {
         "type": "Direct",

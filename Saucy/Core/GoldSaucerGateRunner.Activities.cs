@@ -225,7 +225,8 @@ internal static unsafe partial class GoldSaucerGateRunner
             return;
         }
 
-        if (ObjectHelper.FindNearestByBaseId(CactpotNpcs.MiniBrokerBaseId) is { } broker && ObjectHelper.IsInInteractRange(broker))
+        if (route is not { IsCompleted: false } &&
+            ObjectHelper.FindNearestByBaseId(CactpotNpcs.MiniBrokerBaseId) is { } broker && ObjectHelper.IsInInteractRange(broker))
         {
             StopRoute();
             if (ObjectHelper.TryInteractWithObject(broker, "Saucy.GateRunner.Cactpot"))

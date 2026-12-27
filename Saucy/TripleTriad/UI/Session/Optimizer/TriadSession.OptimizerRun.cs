@@ -424,39 +424,6 @@ public partial class TriadSession
         BlockOptimizerStartForSessionLocked(result.SessionKey, OptimizerStartFailureCooldown);
     }
 
-    private void RecordOptimizedDeckBuiltUtc(TriadNpc npc)
-    {
-        C.TriadOptimizedDeckBuiltUtcTicksByNpcId[npc.Id] = DateTime.UtcNow.Ticks;
-        PruneLegacyOptimizedDeckBuildTimestamps();
-        C.Save();
-    }
-
-    private static void PruneLegacyOptimizedDeckBuildTimestamps()
-    {
-        if (C.TriadOptimizedDeckBuiltUtcTicksByNpcId.Count == 0)
-        {
-            return;
-        }
-
-        var cutoffTicks = DateTime.UtcNow.Subtract(OptimizedDeckRebuildCooldown).Ticks;
-        var staleNpcIds = C.TriadOptimizedDeckBuiltUtcTicksByNpcId
-            .Where(kvp => kvp.Value < cutoffTicks)
-            .Select(kvp => kvp.Key)
-            .ToList();
-
-        if (staleNpcIds.Count == 0)
-        {
-            return;
-        }
-
-        foreach (var npcId in staleNpcIds)
-        {
-            C.TriadOptimizedDeckBuiltUtcTicksByNpcId.Remove(npcId);
-        }
-
-        C.Save();
-    }
-
     private bool TryAdoptExistingSaucyDeckLocked(TriadNpc npc, List<TriadGameModifier> regionMods)
     {
         // The deck name only holds the NPC, so without a cache entry the saved deck can be from a match with other rules.
@@ -582,7 +549,6 @@ public partial class TriadSession
         ClearOptimizerStartBlockLocked();
         _navigationOptimizerRetryCount = 0;
         _navigationOptimizerRetrySessionKey = string.Empty;
-        RecordOptimizedDeckBuiltUtc(npc);
 
         var deckName = GetSaucyDeckName(npc);
         var deckData = new DeckData

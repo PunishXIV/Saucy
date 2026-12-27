@@ -79,9 +79,7 @@ internal static unsafe class ChocoboRaceDriver
     private const int SprintBoost = 2;
     private static readonly uint[] Enfeebled = [Heavy, Frenzied, 633, 634, 635]; // Lamed, Silenced, Distracted
 
-    private delegate void HandleInputDelegate(RaceChocoboDirector* director);
-
-    private static Hook<HandleInputDelegate>? handleInputHook;
+    private static Hook<RaceChocoboDirector.Delegates.HandleInput>? handleInputHook;
     private static readonly HashSet<Command> Wanted = [];
     private static bool jumpWanted;
     private static long lastDriveAt;
@@ -133,7 +131,7 @@ internal static unsafe class ChocoboRaceDriver
 
         try
         {
-            handleInputHook = Svc.Hook.HookFromAddress<HandleInputDelegate>(RaceChocoboDirector.Addresses.HandleInput.Value, HandleInputDetour);
+            handleInputHook = Svc.Hook.HookFromAddress<RaceChocoboDirector.Delegates.HandleInput>(RaceChocoboDirector.Addresses.HandleInput.Value, HandleInputDetour);
             handleInputHook.Enable();
         }
         catch (Exception ex)

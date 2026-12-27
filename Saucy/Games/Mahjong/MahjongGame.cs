@@ -75,7 +75,7 @@ internal static unsafe class MahjongGame
             return false;
         }
 
-        var slot = (uint*)(*(byte**)((byte*)game->Engine + 8) + AiActionOffset);
+        var slot = (uint*)((byte*)game->Engine->Core + AiActionOffset);
         action = [slot[0], slot[1], slot[2], slot[3], slot[4]];
         return true;
     }

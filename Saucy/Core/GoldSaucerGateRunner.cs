@@ -709,7 +709,7 @@ internal static unsafe partial class GoldSaucerGateRunner
             return;
         }
 
-        if (!ObjectHelper.IsInInteractRange(npc))
+        if (route is { IsCompleted: false } || !ObjectHelper.IsInInteractRange(npc))
         {
             TravelTo(SaucerTerritoryId, npc.Position, npc.BaseId);
             return;
@@ -783,10 +783,7 @@ internal static unsafe partial class GoldSaucerGateRunner
         }
 
         routeKey = key;
-        // GATE NPCs aren't loaded between GATEs, and a route to a missing NPC fails on arrival.
-        route = range > 0f
-            ? MappingTheRealm.PathToArea(territoryId, position, range)
-            : MappingTheRealm.PathToInteractable(territoryId, position, baseId);
+        route = MappingTheRealm.PathToInteractable(territoryId, position, baseId);
         return false;
     }
 

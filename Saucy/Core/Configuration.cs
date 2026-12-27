@@ -33,8 +33,6 @@ public class Configuration : IPluginConfiguration
     public bool UseCachedOptimizedDeckIfAvailable { get; set; }
     public bool ShowOptimizerChatSpam { get; set; }
 
-    public Dictionary<int, long> TriadOptimizedDeckBuiltUtcTicksByNpcId { get; set; } = [];
-
     public int SelectedDeckIndex { get; set; } = -1;
 
     [JsonIgnore]

@@ -1,11 +1,11 @@
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Saucy.FinerMiner;
 using Saucy.Framework;
 using Saucy.OutOnALimb.ECEmbedded;
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 using static ECommons.GenericHelpers;
 namespace Saucy.OutOnALimb;
 
@@ -207,9 +207,9 @@ public unsafe partial class LimbManager
         }
     }
 
-    private static uint GetHealth(AtkUnitBase* addon) => AddonMiniGameBotanist.From(addon)->Health;
+    private static uint GetHealth(AtkUnitBase* addon) => AddonMiniGameSwing.From(addon)->Health;
 
-    private static bool GetHitPending(AtkUnitBase* addon) => AddonMiniGameBotanist.From(addon)->HitPending;
+    private static bool GetHitPending(AtkUnitBase* addon) => AddonMiniGameSwing.From(addon)->HitPending;
 
     private HitPower GetHitPower(uint previousHealth, uint health)
     {
@@ -412,18 +412,6 @@ public unsafe partial class LimbManager
 
         return data->IntArray[2];
     }
-}
-
-[StructLayout(LayoutKind.Explicit)]
-internal unsafe struct AddonMiniGameBotanist
-{
-    [FieldOffset(0)] public AtkUnitBase AtkUnitBase;
-    [FieldOffset(0x2D1)] public byte HitPendingRaw;
-    [FieldOffset(0x328)] public uint Health;
-
-    public readonly bool HitPending => HitPendingRaw != 0;
-
-    internal static AddonMiniGameBotanist* From(AtkUnitBase* addon) => (AddonMiniGameBotanist*)addon;
 }
 
 public unsafe class ReaderMiniGameBotanist(AtkUnitBase* UnitBase, int BeginOffset = 0) : AtkReader(UnitBase, BeginOffset)

@@ -12,7 +12,6 @@ internal static class TriadOptimizedDeckCacheStore
     public const int RebuildAfterNewCardCount = 5;
 
     private const string CacheFileName = "OptimizedDeckCache.json";
-    private const string LegacyCacheFolderName = "OptimizedDeckCache";
 
     private static readonly object FileLock = new();
 
@@ -391,16 +390,10 @@ internal static class TriadOptimizedDeckCacheStore
             var path = GetCachePath(contentId);
             if (!File.Exists(path))
             {
-                TryMigrateLegacyCache(contentId, path);
-            }
-
-            if (!File.Exists(path))
-            {
                 activeFile = new()
                 {
                     RegionalRuleSignaturesByNpcId = []
                 };
-                ImportLegacyBuildTimestampsLocked();
                 return;
             }
 
@@ -425,43 +418,12 @@ internal static class TriadOptimizedDeckCacheStore
                 }
 
                 activeFile.RegionalRuleSignaturesByNpcId ??= [];
-                ImportLegacyBuildTimestampsLocked();
             }
             catch (Exception ex)
             {
                 Svc.Log.Warning(ex, "[Saucy] Failed to load optimized deck cache; starting empty.");
                 activeFile = new();
             }
-        }
-    }
-
-    private static void ImportLegacyBuildTimestampsLocked()
-    {
-        if (activeFile == null || C.TriadOptimizedDeckBuiltUtcTicksByNpcId.Count == 0)
-        {
-            return;
-        }
-
-        var changed = false;
-        foreach (var entry in activeFile.Entries.Values)
-        {
-            if (entry.BuiltUtcTicks > 0)
-            {
-                continue;
-            }
-
-            if (!C.TriadOptimizedDeckBuiltUtcTicksByNpcId.TryGetValue(entry.NpcId, out var ticks))
-            {
-                continue;
-            }
-
-            entry.BuiltUtcTicks = ticks;
-            changed = true;
-        }
-
-        if (changed)
-        {
-            SaveActive();
         }
     }
 
@@ -611,26 +573,5 @@ internal static class TriadOptimizedDeckCacheStore
 
         var world = Svc.Data.GetExcelSheet<World>()?.GetRow(homeWorldRowId);
         return world?.Name.ToString() ?? string.Empty;
-    }
-
-    private static void TryMigrateLegacyCache(ulong contentId, string newPath)
-    {
-        var pluginDir = Svc.PluginInterface.GetPluginConfigDirectory();
-        var legacyPath = Path.Combine(pluginDir, LegacyCacheFolderName, $"{contentId}.json");
-        if (!File.Exists(legacyPath))
-        {
-            return;
-        }
-
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(newPath)!);
-            File.Move(legacyPath, newPath);
-            Svc.Log.Info($"[Saucy] Migrated optimized deck cache to CHAR_{contentId} layout.");
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[Saucy] Failed to migrate legacy optimized deck cache.");
-        }
     }
 }

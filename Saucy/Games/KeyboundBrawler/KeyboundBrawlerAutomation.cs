@@ -604,17 +604,17 @@ internal static unsafe class KeyboundBrawlerAutomation
             return;
         }
 
+        if (queuePath is { IsCompleted: false })
+        {
+            BrawlerStatus = "Moving to entry NPC";
+            return;
+        }
+
         if (!ObjectHelper.IsInInteractRange(npc))
         {
             if (!MappingTheRealm.IsInstalled)
             {
                 BrawlerStatus = "Move closer to entry NPC (MappingTheRealm unavailable)";
-                return;
-            }
-
-            if (queuePath is { IsCompleted: false })
-            {
-                BrawlerStatus = "Moving to entry NPC";
                 return;
             }
 

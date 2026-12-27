@@ -664,7 +664,7 @@ internal static unsafe class StableErrand
             _ => (ChocoboSquare, "Travelling to Chocobo Square", "At the race chocobo trainer")
         };
         var npc = Svc.ClientState.TerritoryType == territory ? ObjectHelper.FindNearestByBaseId(npcId) : null;
-        if (npc != null && ObjectHelper.IsInInteractRange(npc))
+        if (route is not { IsCompleted: false } && npc != null && ObjectHelper.IsInInteractRange(npc))
         {
             StopRoute();
             Status = arrived;

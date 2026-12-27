@@ -7,17 +7,10 @@ namespace Saucy.Verminion;
 
 internal static unsafe class VerminionCommandLogger
 {
-    private delegate bool ExecuteCommandDelegate(int command, int param1, int param2, int param3, int param4);
-    private delegate bool ExecuteLocationCommandDelegate(int command, Vector3* position, int param1, int param2, int param3, int param4);
-    private delegate bool UseActionDelegate(ActionManager* manager, ActionType type, uint actionId, ulong targetId, uint extraParam,
-        ActionManager.UseActionMode mode, uint comboRouteId, bool* outOptAreaTargeted);
-    private delegate bool UseActionLocationDelegate(ActionManager* manager, ActionType type, uint actionId, ulong targetId, Vector3* location,
-        uint extraParam, byte a7);
-
-    private static Hook<ExecuteCommandDelegate>? executeCommand;
-    private static Hook<ExecuteLocationCommandDelegate>? executeLocationCommand;
-    private static Hook<UseActionDelegate>? useAction;
-    private static Hook<UseActionLocationDelegate>? useActionLocation;
+    private static Hook<GameMain.Delegates.ExecuteCommand>? executeCommand;
+    private static Hook<GameMain.Delegates.ExecuteLocationCommand>? executeLocationCommand;
+    private static Hook<ActionManager.Delegates.UseAction>? useAction;
+    private static Hook<ActionManager.Delegates.UseActionLocation>? useActionLocation;
 
     public static bool Enabled => executeCommand != null;
 
@@ -36,10 +29,10 @@ internal static unsafe class VerminionCommandLogger
 
         try
         {
-            executeCommand = Svc.Hook.HookFromAddress<ExecuteCommandDelegate>(GameMain.Addresses.ExecuteCommand.Value, ExecuteCommandDetour);
-            executeLocationCommand = Svc.Hook.HookFromAddress<ExecuteLocationCommandDelegate>(GameMain.Addresses.ExecuteLocationCommand.Value, ExecuteLocationCommandDetour);
-            useAction = Svc.Hook.HookFromAddress<UseActionDelegate>(ActionManager.Addresses.UseAction.Value, UseActionDetour);
-            useActionLocation = Svc.Hook.HookFromAddress<UseActionLocationDelegate>(ActionManager.Addresses.UseActionLocation.Value, UseActionLocationDetour);
+            executeCommand = Svc.Hook.HookFromAddress<GameMain.Delegates.ExecuteCommand>(GameMain.Addresses.ExecuteCommand.Value, ExecuteCommandDetour);
+            executeLocationCommand = Svc.Hook.HookFromAddress<GameMain.Delegates.ExecuteLocationCommand>(GameMain.Addresses.ExecuteLocationCommand.Value, ExecuteLocationCommandDetour);
+            useAction = Svc.Hook.HookFromAddress<ActionManager.Delegates.UseAction>(ActionManager.Addresses.UseAction.Value, UseActionDetour);
+            useActionLocation = Svc.Hook.HookFromAddress<ActionManager.Delegates.UseActionLocation>(ActionManager.Addresses.UseActionLocation.Value, UseActionLocationDetour);
             executeCommand.Enable();
             executeLocationCommand.Enable();
             useAction.Enable();

@@ -53,7 +53,7 @@ internal enum FinerMinerState : uint
 }
 
 [StructLayout(LayoutKind.Explicit)]
-internal unsafe struct AddonMiniGameMiner
+internal unsafe struct AddonMiniGameSwing
 {
     [FieldOffset(0)] public AtkUnitBase AtkUnitBase;
 
@@ -63,7 +63,7 @@ internal unsafe struct AddonMiniGameMiner
 
     public readonly bool HitPending => HitPendingRaw != 0;
 
-    internal static AddonMiniGameMiner* From(AtkUnitBase* addon) => (AddonMiniGameMiner*)addon;
+    internal static AddonMiniGameSwing* From(AtkUnitBase* addon) => (AddonMiniGameSwing*)addon;
 }
 
 public unsafe class ReaderMiniGameMiner(AtkUnitBase* UnitBase, int BeginOffset = 0) : AtkReader(UnitBase, BeginOffset)

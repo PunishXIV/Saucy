@@ -2,13 +2,20 @@ using ECommons.EzIpcManager;
 using System;
 using System.Linq;
 using System.Numerics;
+using System.Threading;
 using System.Threading.Tasks;
+using ENpcBase = Lumina.Excel.Sheets.ENpcBase;
 namespace Saucy.IPC;
 
 internal static class MappingTheRealm
 {
     // ApiVersion is still 1 in 2.0, so it can't tell the older ones apart.
     private static readonly Version MinVersion = new(2, 0, 0, 0);
+
+    private static readonly object Queued = new { QueueIfBusy = true };
+
+    private static Task npcWalk = Task.CompletedTask;
+    private static CancellationTokenSource npcWalkCancel = new();
 
     [EzIPC("IsPathing")]
     private static Func<bool> IsPathingRpc = null!;
@@ -28,8 +35,11 @@ internal static class MappingTheRealm
     [EzIPC("GetFloor")]
     private static Func<Vector3, bool, float, Vector3?> GetFloorRpc = null!;
 
-    [EzIPC("MoveTo")]
-    private static Func<Vector3, bool, Task> MoveToRpc = null!;
+    [EzIPC("CanReach")]
+    private static Func<uint, Vector3, CancellationToken, object?, Task<bool>> CanReachRpc = null!;
+
+    [EzIPC("MoveToWithOptions")]
+    private static Func<Vector3, bool, object?, Task> MoveToRpc = null!;
 
     [EzIPC("MoveAlongPath")]
     private static Func<Vector3[], bool, Task> MoveAlongPathRpc = null!;
@@ -52,7 +62,9 @@ internal static class MappingTheRealm
     public static bool IsOutdated =>
         Svc.PluginInterface.InstalledPlugins.Any(static x => x.InternalName == IPCNames.MappingTheRealm && x.IsLoaded && x.Version < MinVersion);
 
-    public static bool IsPathing() =>
+    public static bool IsPathing() => !npcWalk.IsCompleted || IsOnRoute();
+
+    private static bool IsOnRoute() =>
         SubscriptionManager.IsInitialized(IPCNames.MappingTheRealm) &&
         ((IsPathingRpc.TryInvoke(out var pathing) && pathing) || IsMoving());
 
@@ -76,24 +88,43 @@ internal static class MappingTheRealm
     public static float? MapProgress =>
         IsInstalled && GetMeshStatusRpc.TryInvoke(out var status) && status is { IsBuilding: true, GroundReady: false } ? Math.Clamp(status.Progress, 0f, 1f) : null;
 
-    public static Vector3? GetReachableFloor(Vector3 position, float radius) =>
-        IsInstalled && GetFloorRpc.TryInvoke(position, false, radius, out var floor) ? floor : null;
+    public static Vector3[] SpotsAround(Vector3 npc) =>
+        Svc.Objects.LocalPlayer is { } player
+            ? StandingSpot.Around(npc, player.Position, StandingSpot.Others(Svc.Objects, player.Position), GetReachableFloor, spot => StandingSpot.Sees(spot, npc))
+            : [];
+
+    private static Vector3? GetReachableFloor(Vector3 position) =>
+        IsInstalled && GetFloorRpc.TryInvoke(position, false, StandingSpot.Reach, out var floor) ? floor : null;
 
     public static Task MoveTo(Vector3 destination) =>
-        StartRoute(() => MoveToRpc(destination, false));
+        StartRoute(() => MoveToRpc(destination, false, Queued));
 
     public static Task MoveStraightTo(Vector3 destination) =>
-        StartRoute(() => MoveAlongPathRpc([destination], false));
+        // This call can't wait its turn, and MTR writes a failure report for every refused route.
+        IsPathing()
+            ? Task.FromException(new InvalidOperationException("MappingTheRealm is already on a route."))
+            : StartRoute(() => MoveAlongPathRpc([destination], false));
 
-    // Range 0 is the game's own talk range; a fixed one fails for anyone behind a counter.
     public static Task PathToInteractable(uint territoryId, Vector3 position, uint baseId) =>
-        StartRoute(() => PathToInteractableRpc(territoryId, position, baseId, 0f, null));
-
-    public static Task PathToArea(uint territoryId, Vector3 center, float radius) =>
-        StartRoute(() => PathToAreaRpc(territoryId, center, radius, true, null));
+        StartRoute(() => Svc.Data.GetExcelSheet<ENpcBase>().HasRow(baseId)
+            ? StartNpcWalk(territoryId, position)
+            : PathToInteractableRpc(territoryId, position, baseId, 0f, Queued));
 
     public static Task PathToNearestEobj(uint[] objectIds) =>
-        StartRoute(() => PathToNearestEobjRpc(objectIds, null));
+        StartRoute(() => PathToNearestEobjRpc(objectIds, Queued));
+
+    private static Task StartNpcWalk(uint territoryId, Vector3 npc)
+    {
+        npcWalkCancel = new();
+        var token = npcWalkCancel.Token;
+        return npcWalk = Svc.Framework.Run(() => StandingSpot.Walk(
+            // GATE NPCs aren't loaded between GATEs, and a route to a missing NPC fails on arrival.
+            () => PathToAreaRpc(territoryId, npc, StandingSpot.LookRange, true, Queued),
+            () => SpotsAround(npc),
+            spot => CanReachRpc(territoryId, spot, token, Queued),
+            spot => PathToAreaRpc(territoryId, spot, StandingSpot.Reach, true, new { QueueIfBusy = true, StayInZone = true, LandAndDismount = true }),
+            $"No free spot near the NPC at {npc}.", token), token);
+    }
 
     private static Task StartRoute(Func<Task> start)
     {
@@ -102,10 +133,10 @@ internal static class MappingTheRealm
             return Task.FromException(new InvalidOperationException("MappingTheRealm is missing or too old."));
         }
 
-        // MTR runs one route at a time and writes a failure report for every refused one.
-        if (IsPathing())
+        // Without this, a second walk goes on in between the two halves of the first one.
+        if (!npcWalk.IsCompleted)
         {
-            return Task.FromException(new InvalidOperationException("MappingTheRealm is already on a route."));
+            return Task.FromException(new InvalidOperationException("Saucy is still walking to an NPC."));
         }
 
         try
@@ -122,6 +153,7 @@ internal static class MappingTheRealm
 
     public static void Stop()
     {
+        npcWalkCancel.Cancel();
         if (!SubscriptionManager.IsInitialized(IPCNames.MappingTheRealm))
         {
             return;

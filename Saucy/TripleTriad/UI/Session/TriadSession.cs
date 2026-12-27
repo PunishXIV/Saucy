@@ -21,7 +21,6 @@ public partial class TriadSession
     private const int MaxNavigationOptimizerRetries = 2;
 
     public const int DeckSelectPostProfileWriteFrames = 45;
-    private static readonly TimeSpan OptimizedDeckRebuildCooldown = TimeSpan.FromMinutes(15);
     private static readonly TimeSpan OptimizerStartFailureCooldown = TimeSpan.FromMinutes(2);
     private static readonly List<TriadCard?> UnlockedDeckSlots = [null, null, null, null, null];
 

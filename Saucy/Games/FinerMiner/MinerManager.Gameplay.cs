@@ -222,9 +222,9 @@ public unsafe partial class MinerManager
         }
     }
 
-    private static uint GetHealth(AtkUnitBase* addon) => AddonMiniGameMiner.From(addon)->Health;
+    private static uint GetHealth(AtkUnitBase* addon) => AddonMiniGameSwing.From(addon)->Health;
 
-    private static bool GetHitPending(AtkUnitBase* addon) => AddonMiniGameMiner.From(addon)->HitPending;
+    private static bool GetHitPending(AtkUnitBase* addon) => AddonMiniGameSwing.From(addon)->HitPending;
 
     private HitPower GetHitPower(uint previousHealth, uint health)
     {
