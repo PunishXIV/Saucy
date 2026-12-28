@@ -14,7 +14,7 @@ internal static class PersonalSpace
 {
     public const float WaitRange = StandingSpot.Farthest + StandingSpot.Reach;
 
-    private const float MinGap = StandingSpot.Room - StandingSpot.Reach;
+    private const float MinGap = 1f;
     private static readonly TimeSpan StepInterval = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(4);
 

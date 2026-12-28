@@ -35,8 +35,11 @@ internal static class MappingTheRealm
     [EzIPC("GetFloor")]
     private static Func<Vector3, bool, float, Vector3?> GetFloorRpc = null!;
 
-    [EzIPC("CanReach")]
-    private static Func<uint, Vector3, CancellationToken, object?, Task<bool>> CanReachRpc = null!;
+    [EzIPC("CalculatePath")]
+    private static Func<Vector3, Vector3, bool, CancellationToken, Task<Vector3[]>> CalculatePathRpc = null!;
+
+    [EzIPC("CanFly")]
+    private static Func<bool> CanFlyRpc = null!;
 
     [EzIPC("MoveToWithOptions")]
     private static Func<Vector3, bool, object?, Task> MoveToRpc = null!;
@@ -90,11 +93,11 @@ internal static class MappingTheRealm
 
     public static Vector3[] SpotsAround(Vector3 npc) =>
         Svc.Objects.LocalPlayer is { } player
-            ? StandingSpot.Around(npc, player.Position, StandingSpot.Others(Svc.Objects, player.Position), GetReachableFloor, spot => StandingSpot.Sees(spot, npc))
+            ? StandingSpot.Around(npc, player.Position, StandingSpot.Others(Svc.Objects, player.Position), GetReachableFloor, spot => StandingSpot.Sees(spot, npc), StandingSpot.IsLevel)
             : [];
 
     private static Vector3? GetReachableFloor(Vector3 position) =>
-        IsInstalled && GetFloorRpc.TryInvoke(position, false, StandingSpot.Reach, out var floor) ? floor : null;
+        IsInstalled && GetFloorRpc.TryInvoke(position, false, StandingSpot.FloorSearch, out var floor) ? floor : null;
 
     public static Task MoveTo(Vector3 destination) =>
         StartRoute(() => MoveToRpc(destination, false, Queued));
@@ -120,11 +123,16 @@ internal static class MappingTheRealm
         return npcWalk = Svc.Framework.Run(() => StandingSpot.Walk(
             // GATE NPCs aren't loaded between GATEs, and a route to a missing NPC fails on arrival.
             () => PathToAreaRpc(territoryId, npc, StandingSpot.LookRange, true, Queued),
+            IsMeshBuilding,
             () => SpotsAround(npc),
-            spot => CanReachRpc(territoryId, spot, token, Queued),
+            spot => HasPath(spot, token),
             spot => PathToAreaRpc(territoryId, spot, StandingSpot.Reach, true, new { QueueIfBusy = true, StayInZone = true, LandAndDismount = true }),
             $"No free spot near the NPC at {npc}.", token), token);
     }
+
+    private static Task<bool> HasPath(Vector3 spot, CancellationToken token) => Svc.Objects.LocalPlayer?.Position is { } here
+        ? StandingSpot.HasPath(fly => CalculatePathRpc(here, spot, fly, token), spot, CanFlyRpc.TryInvoke(out var canFly) && canFly)
+        : Task.FromResult(false);
 
     private static Task StartRoute(Func<Task> start)
     {
