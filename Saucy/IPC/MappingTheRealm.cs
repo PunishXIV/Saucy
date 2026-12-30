@@ -12,7 +12,7 @@ internal static class MappingTheRealm
     // ApiVersion is still 1 in 2.0, so it can't tell the older ones apart.
     private static readonly Version MinVersion = new(2, 0, 0, 0);
 
-    private static readonly object Queued = new { QueueIfBusy = true };
+    private static readonly MovementOptions Queued = new();
 
     private static Task npcWalk = Task.CompletedTask;
     private static CancellationTokenSource npcWalkCancel = new();
@@ -126,7 +126,7 @@ internal static class MappingTheRealm
             IsMeshBuilding,
             () => SpotsAround(npc),
             spot => HasPath(spot, token),
-            spot => PathToAreaRpc(territoryId, spot, StandingSpot.Reach, true, new { QueueIfBusy = true, StayInZone = true, LandAndDismount = true }),
+            spot => PathToAreaRpc(territoryId, spot, StandingSpot.Reach, true, new MovementOptions { StayInZone = true, LandAndDismount = true }),
             $"No free spot near the NPC at {npc}.", token), token);
     }
 
@@ -175,5 +175,31 @@ internal static class MappingTheRealm
         {
             Svc.Log.Warning(ex, "Could not stop MappingTheRealm");
         }
+    }
+
+    internal sealed record MovementOptions
+    {
+        public bool? QueueIfBusy { get; init; } = true;
+        public bool? StayInZone { get; init; }
+        public bool? LandAndDismount { get; init; }
+        // MappingTheRealm's own defaults, or a player who changed one there gets no route.
+        public bool? PreferCheapest { get; init; } = false;
+        public bool? PreferFastest { get; init; } = false;
+        public int? MinimumPaidTravelSavingsSeconds { get; init; } = 0;
+        public bool? UseMount { get; init; } = true;
+        public bool? UseMountRoulette { get; init; } = true;
+        public uint? MountId { get; init; } = 1;
+        public bool? UseFlight { get; init; } = true;
+        public bool? UseJumps { get; init; } = true;
+        public bool? UseSprint { get; init; } = true;
+        public uint? MinMountDistance { get; init; } = 0;
+        public uint? MinRunDistance { get; init; } = 30;
+        public bool? UseAetherytes { get; init; } = true;
+        public bool? UseAethernet { get; init; } = true;
+        public bool? UseWarps { get; init; } = true;
+        public bool? UseChocoboPorter { get; init; } = true;
+        public bool? UseConnectionCheck { get; init; } = true;
+        public int? MinimumGilReserve { get; init; } = 0;
+        public uint[]? ExcludedAetheryteIds { get; init; } = [];
     }
 }
