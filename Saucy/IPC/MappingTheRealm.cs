@@ -91,9 +91,9 @@ internal static class MappingTheRealm
     public static float? MapProgress =>
         IsInstalled && GetMeshStatusRpc.TryInvoke(out var status) && status is { IsBuilding: true, GroundReady: false } ? Math.Clamp(status.Progress, 0f, 1f) : null;
 
-    public static Vector3[] SpotsAround(Vector3 npc) =>
+    public static Vector3[] SpotsAround(Vector3 npc, bool landing = false) =>
         Svc.Objects.LocalPlayer is { } player
-            ? StandingSpot.Around(npc, player.Position, StandingSpot.Others(Svc.Objects, player.Position), GetReachableFloor, spot => StandingSpot.Sees(spot, npc), StandingSpot.IsLevel)
+            ? StandingSpot.Around(npc, player.Position, StandingSpot.Others(Svc.Objects, player.Position), GetReachableFloor, spot => StandingSpot.Sees(spot, npc), landing ? spot => StandingSpot.CanLand(spot, player.Position) : StandingSpot.IsLevel)
             : [];
 
     private static Vector3? GetReachableFloor(Vector3 position) =>
@@ -124,7 +124,7 @@ internal static class MappingTheRealm
             // GATE NPCs aren't loaded between GATEs, and a route to a missing NPC fails on arrival.
             () => PathToAreaRpc(territoryId, npc, StandingSpot.LookRange, true, Queued),
             IsMeshBuilding,
-            () => SpotsAround(npc),
+            () => SpotsAround(npc, landing: true),
             spot => HasPath(spot, token),
             spot => PathToAreaRpc(territoryId, spot, StandingSpot.Reach, true, new MovementOptions { StayInZone = true, LandAndDismount = true }),
             $"No free spot near the NPC at {npc}.", token), token);
