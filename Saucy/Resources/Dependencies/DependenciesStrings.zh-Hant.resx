@@ -83,6 +83,12 @@
   <data name="OnBreakXXRemaining" xml:space="preserve">
     <value>休息中 — 剩餘 {0}:{1}</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>正在安裝</value>
+  </data>
   <data name="OpenInstaller" xml:space="preserve">
     <value>開啟安裝器</value>
   </data>

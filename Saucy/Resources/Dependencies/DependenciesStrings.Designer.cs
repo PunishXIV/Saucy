@@ -135,6 +135,18 @@ namespace Saucy.Resources.Dependencies {
             }
         }
 
+        internal static string Enable {
+            get {
+                return ResourceManager.GetString("Enable", resourceCulture);
+            }
+        }
+
+        internal static string Installing {
+            get {
+                return ResourceManager.GetString("Installing", resourceCulture);
+            }
+        }
+
         internal static string OpenInstaller {
             get {
                 return ResourceManager.GetString("OpenInstaller", resourceCulture);

@@ -14,6 +14,8 @@ internal static class PluginDependenciesUi
 {
     public const string VeynRepositoryUrl = "https://puni.sh/api/repository/veyn";
 
+    private static string? installing;
+
     public static DependencyEntry BossModPlugin(string description) =>
         new(
             "Boss Mod",
@@ -71,7 +73,7 @@ internal static class PluginDependenciesUi
         ImGui.TextWrapped(entry.Description);
 
         ImGui.Spacing();
-        DrawStatus(state);
+        DrawStatus(entry, state);
 
         if (state == DependencyState.Ready)
         {
@@ -112,9 +114,12 @@ internal static class PluginDependenciesUi
                 ImGui.SameLine();
             }
 
-            if (ImGui.Button(DependenciesStrings.InstallPlugin))
+            using (ImRaii.Disabled(installing != null))
             {
-                TryInstallPlugin(entry);
+                if (ImGui.Button(installing == entry.InternalName ? DependenciesStrings.Installing : DependenciesStrings.InstallPlugin))
+                {
+                    TryInstallPlugin(entry);
+                }
             }
 
             if (ImGui.IsItemHovered())
@@ -159,7 +164,22 @@ internal static class PluginDependenciesUi
 
     private static async Task InstallPluginAsync(DependencyEntry entry, string repoUrl)
     {
-        if (await DalamudReflector.AddPlugin(repoUrl, entry.InternalName))
+        var installed = false;
+        installing = entry.InternalName;
+        try
+        {
+            installed = await DalamudReflector.AddPlugin(repoUrl, entry.InternalName);
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Error(ex, $"[Saucy] Could not install {entry.InternalName}");
+        }
+        finally
+        {
+            installing = null;
+        }
+
+        if (installed)
         {
             Svc.Chat.Print(Loc.Format(DependenciesStrings.InstalledX, entry.DisplayName));
         }
@@ -169,7 +189,7 @@ internal static class PluginDependenciesUi
         }
     }
 
-    private static void DrawStatus(DependencyState state)
+    private static void DrawStatus(DependencyEntry entry, DependencyState state)
     {
         switch (state)
         {
@@ -181,9 +201,16 @@ internal static class PluginDependenciesUi
                 DrawStatusLine(FontAwesomeIcon.ExclamationTriangle, Theme.Warning,
                     state == DependencyState.Outdated ? DependenciesStrings.UpdateNeeded : DependenciesStrings.InstalledButNotLoaded);
                 ImGui.SameLine();
-                if (ImGui.Button(DependenciesStrings.OpenInstaller))
+                if (state == DependencyState.Outdated)
                 {
-                    Svc.PluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, string.Empty);
+                    if (ImGui.Button(DependenciesStrings.OpenInstaller))
+                    {
+                        Svc.PluginInterface.OpenPluginInstallerTo(PluginInstallerOpenKind.InstalledPlugins, string.Empty);
+                    }
+                }
+                else if (ImGui.Button(DependenciesStrings.Enable))
+                {
+                    Svc.Commands.ProcessCommand($"/xlenableplugin \"{entry.InternalName}\"");
                 }
                 break;
             default:

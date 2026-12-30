@@ -83,6 +83,12 @@
   <data name="OnBreakXXRemaining" xml:space="preserve">
     <value>On break — {0}:{1} remaining</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>Installing</value>
+  </data>
   <data name="OpenInstaller" xml:space="preserve">
     <value>Open installer</value>
   </data>
