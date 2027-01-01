@@ -16,6 +16,7 @@ internal static unsafe class MahjongRankReset
 {
     private const int MinRating = 1500;
     private const int MahjongTab = 5;
+    private const uint ResetButtonNodeId = 25; // ResetRankButton in ClientStructs is a text node, clicking it crashes the game
     private const uint ResetQuestion = 12427;
     private const long TimeoutMs = 20000;
     private const long SettleMs = 1500;
@@ -113,7 +114,7 @@ internal static unsafe class MahjongRankReset
             return false;
         }
 
-        if (EzThrottler.Throttle("Saucy.Mahjong.ResetRating", 4000) && AddonButton.TryClick(&page->AtkUnitBase, page->ResetRankButton))
+        if (EzThrottler.Throttle("Saucy.Mahjong.ResetRating", 4000) && AddonButton.TryClick(&page->AtkUnitBase, ResetButtonNodeId))
         {
             askedAt = now;
         }
