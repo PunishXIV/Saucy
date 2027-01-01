@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Conditions;
 using ECommons.EzIpcManager;
 using System;
 using System.Linq;
@@ -122,17 +123,23 @@ internal static class MappingTheRealm
         var token = npcWalkCancel.Token;
         return npcWalk = Svc.Framework.Run(() => StandingSpot.Walk(
             // GATE NPCs aren't loaded between GATEs, and a route to a missing NPC fails on arrival.
-            () => PathToAreaRpc(territoryId, npc, StandingSpot.LookRange, true, Queued),
+            () => PathToAreaRpc(territoryId, npc, StandingSpot.ApproachRange, true, Queued),
             IsMeshBuilding,
-            () => SpotsAround(npc, landing: true),
-            spot => HasPath(spot, token),
-            spot => PathToAreaRpc(territoryId, spot, StandingSpot.Reach, true, new MovementOptions { StayInZone = true, LandAndDismount = true }),
+            () => CanSwitch(territoryId, npc) ? SpotsAround(npc, landing: true) : [],
+            spot => LengthTo(spot, token),
+            spot => PathToAreaRpc(territoryId, spot, StandingSpot.Reach, true, new MovementOptions { ReplaceOwnRoute = true, StayInZone = true, LandAndDismount = true }),
             $"No free spot near the NPC at {npc}.", token), token);
     }
 
-    private static Task<bool> HasPath(Vector3 spot, CancellationToken token) => Svc.Objects.LocalPlayer?.Position is { } here
-        ? StandingSpot.HasPath(fly => CalculatePathRpc(here, spot, fly, token), spot, CanFlyRpc.TryInvoke(out var canFly) && canFly)
-        : Task.FromResult(false);
+    // Switching routes stops the player, and in the middle of a jump that drops them short.
+    private static bool CanSwitch(uint territoryId, Vector3 npc) =>
+        Svc.ClientState.TerritoryType == territoryId &&
+        Svc.Objects.LocalPlayer is { } player && Vector3.Distance(player.Position, npc) <= StandingSpot.LookRange &&
+        !Svc.Condition.Any(ConditionFlag.BetweenAreas, ConditionFlag.BetweenAreas51, ConditionFlag.Jumping, ConditionFlag.Casting, ConditionFlag.MountOrOrnamentTransition);
+
+    private static Task<float?> LengthTo(Vector3 spot, CancellationToken token) => Svc.Objects.LocalPlayer?.Position is { } here
+        ? StandingSpot.LengthTo(fly => CalculatePathRpc(here, spot, fly, token), here, spot, CanFlyRpc.TryInvoke(out var canFly) && canFly)
+        : Task.FromResult<float?>(null);
 
     private static Task StartRoute(Func<Task> start)
     {
@@ -180,6 +187,7 @@ internal static class MappingTheRealm
     internal sealed record MovementOptions
     {
         public bool? QueueIfBusy { get; init; } = true;
+        public bool? ReplaceOwnRoute { get; init; }
         public bool? StayInZone { get; init; }
         public bool? LandAndDismount { get; init; }
         // MappingTheRealm's own defaults, or a player who changed one there gets no route.

@@ -14,7 +14,8 @@ namespace Saucy;
 // Idea from WahTools (NpcSpot).
 internal static class StandingSpot
 {
-    public const float LookRange = 15f;
+    public const float ApproachRange = 15f;
+    public const float LookRange = 40f;
     // MappingTheRealm's floor can be up to 0.9 above the ground the player ends up on.
     public const float Reach = 1f;
     public const float FloorSearch = 0.5f;
@@ -22,6 +23,7 @@ internal static class StandingSpot
     public const float Nearest = 1.5f;
     public const float Room = 1.5f;
     private const float CutOff = 1f;
+    private const float LongestWalk = 60f;
     private const float MaxStep = 2f;
     private const float MaxGap = 0.3f;
     private const float EyeHeight = 1.5f;
@@ -39,16 +41,26 @@ internal static class StandingSpot
     private const int NoLandingWall = 0x100000;
     private static readonly Vector3[] Sides = [new(0, 0, -1), new(-0.866f, 0, 0.5f), new(0.866f, 0, 0.5f)];
     private const int Looks = 40;
-    private const int AgainMs = 250;
+    private const int AgainMs = 100;
 
-    public static async Task Walk(Func<Task> approach, Func<bool> isBuilding, Func<IEnumerable<Vector3>> look, Func<Vector3, Task<bool>> canReach,
+    public static async Task Walk(Func<Task> approach, Func<bool> isBuilding, Func<IEnumerable<Vector3>> look, Func<Vector3, Task<float?>> lengthTo,
         Func<Vector3, Task> stand, string noSpot, CancellationToken token, int lookMs = 10_000)
     {
-        await approach();
-        long until = Environment.TickCount64 + lookMs;
         List<Vector3> cutOff = [];
-        do
+        Task? route = null;
+        bool arrived = false;
+        long until = 0;
+        while (true)
         {
+            if (!arrived && route is { IsCompleted: true })
+            {
+                await route;
+                arrived = true;
+                until = Environment.TickCount64 + lookMs;
+                // What was cut off from further away can be within reach from here.
+                cutOff.Clear();
+            }
+
             // MappingTheRealm can end a flight before it knows the floor there.
             if (isBuilding())
             {
@@ -57,33 +69,50 @@ internal static class StandingSpot
 
             foreach (Vector3 spot in look().Where(spot => cutOff.All(other => Vector3.Distance(other, spot) > CutOff)))
             {
-                bool reachable = await canReach(spot);
+                float? length = await lengthTo(spot);
                 token.ThrowIfCancellationRequested();
-                if (reachable)
+                // Without this, a trip the player stopped meanwhile starts again.
+                if (route is { IsCompleted: true })
+                {
+                    await route;
+                }
+
+                if (length <= (arrived ? float.MaxValue : LongestWalk))
                 {
                     await stand(spot);
                     return;
                 }
 
-                cutOff.Add(spot);
-                if (Environment.TickCount64 >= until)
+                if (length == null)
+                {
+                    cutOff.Add(spot);
+                }
+
+                if (!arrived || Environment.TickCount64 >= until)
                 {
                     break;
                 }
             }
 
+            if (arrived && Environment.TickCount64 >= until)
+            {
+                throw new InvalidOperationException(noSpot);
+            }
+
+            route ??= approach();
             await Task.Delay(AgainMs, token);
         }
-        while (Environment.TickCount64 < until);
-
-        throw new InvalidOperationException(noSpot);
     }
 
     // MappingTheRealm's CanReach says yes to every spot in the zone, also to floor that is cut off.
-    public static async Task<bool> HasPath(Func<bool, Task<Vector3[]>> path, Vector3 spot, bool canFly) =>
-        EndsAt(await path(false), spot) || (canFly && EndsAt(await path(true), spot));
+    public static async Task<float?> LengthTo(Func<bool, Task<Vector3[]>> path, Vector3 here, Vector3 spot, bool canFly)
+    {
+        float? walk = Length(await path(false), here, spot);
+        return walk <= LongestWalk || !canFly ? walk : Length(await path(true), here, spot) ?? walk;
+    }
 
-    private static bool EndsAt(Vector3[] path, Vector3 spot) => path.Length > 0 && Vector3.Distance(path[^1], spot) <= Reach;
+    private static float? Length(Vector3[] path, Vector3 here, Vector3 spot) =>
+        path.Length > 0 && Vector3.Distance(path[^1], spot) <= Reach ? path.Prepend(here).Zip(path, Vector3.Distance).Sum() : null;
 
     public static Vector3[] Around(Vector3 npc, Vector3 player, IReadOnlyCollection<Vector3> others, Func<Vector3, Vector3?> floor,
         Func<Vector3, bool> sees, Func<Vector3, bool> canLand, float farthest = Farthest, Random? random = null)
